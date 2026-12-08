@@ -1,4 +1,4 @@
-import {makeEnunciation,copyPayload,lexicalUnits,meaningCandidates,stripQuantity,normalizedHead,citationReference,LIBRARY_KEY,validateLibrary,rememberEntry,toggleFavorite,matchSpans} from './reading-tools.mjs';
+import {makeEnunciation,copyPayload,lexicalUnits,meaningCandidates,stripQuantity,normalizedHead,citationReference,LIBRARY_KEY,validateLibrary,rememberEntry,toggleFavorite,matchSpans,searchFold} from './reading-tools.mjs';
 const $=id=>document.getElementById(id);
 const node=(tag,text,className)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(className)n.className=className;return n;};
 const langNames={fr:'Francés',es:'Castellano',ca:'Valenciano / catalán',en:'Inglés',other:'Otro (manual)'};
@@ -75,10 +75,9 @@ export function createReaderTools({status,openOrdinal,translate,canTranslate,pre
     const snapshot=ordinal,payload=copyPayload(form);
     const result=await writeClipboard(payload);
     if(snapshot!==ordinal)return;
-    if(result==='manual'){
+    if(result!=='rich'){
       showComposer({form,items:[],units:lexicalUnits(entry.latin_raw),headOnly:true});
-      $('copy-status').textContent='El navegador no ha permitido copiar. Usa el texto de la vista previa.';
-      $('copy-preview').focus();$('copy-preview').select();
+      $('copy-status').textContent=result==='plain'?'Copiado sin formato. Puedes seleccionar la vista previa con cursivas.':'Selecciona la vista previa con cursivas y usa el menú Copiar.';
     }else announceCopy(result);
   }
   function chosenFrench(){
@@ -90,8 +89,15 @@ export function createReaderTools({status,openOrdinal,translate,canTranslate,pre
     if(!composer)return;
     const language=$('copy-language').value;
     const meaning=composer.headOnly?'':$('copy-meaning').value.trim();
-    const payload=composer.fixedPayload??copyPayload(composer.form,{meaning,units:composer.units,reference:composer.reference??''});
+    const payload=composer.fixedPayload??copyPayload(composer.form,{meaning,units:composer.units,reference:composer.reference??'',language});
     $('copy-preview').value=payload.text;
+    const rich=$('copy-rich-preview');
+    if(payload.parts){
+      const {latin,meta,quoted,reference,language}=payload.parts;
+      renderForm(rich,{latin,meta});
+      if(quoted){const span=node('span',quoted);if(['fr','es','ca','en'].includes(language))span.lang=language;rich.append(document.createTextNode(': '),span);}
+      if(reference)rich.append(document.createTextNode(' — '+reference));
+    }else rich.textContent=payload.text;
     $('copy-confirm').disabled=!!copyRequest||(!composer.headOnly&&!meaning&&!composer.allowEmpty);
     $('copy-translate').hidden=composer.headOnly||language==='fr'||language==='other';
     $('copy-translate').disabled=!!copyRequest||!canTranslate(language)||!chosenFrench().length;
@@ -123,6 +129,7 @@ export function createReaderTools({status,openOrdinal,translate,canTranslate,pre
     $('copy-title').textContent=fixedPayload?'Copiar referencia':headOnly?'Copiar enunciado':reference?'Copiar ejemplo':'Enunciado + significado';
     $('copy-language-wrap').hidden=headOnly;
     $('copy-meanings').replaceChildren();
+    $('copy-filter').value='';$('copy-filter').hidden=headOnly||items.length<=8;
     $('copy-meanings-wrap').hidden=headOnly||!items.length;
     $('copy-meaning-wrap').hidden=headOnly;
     // The user explicitly selects the intended meaning. Select the first
@@ -152,6 +159,10 @@ export function createReaderTools({status,openOrdinal,translate,canTranslate,pre
   $('copy-head').addEventListener('click',copyHead);
   $('copy-with-meaning').addEventListener('click',showMeaning);
   $('copy-language').addEventListener('change',setLanguage);
+  $('copy-filter').addEventListener('input',()=>{
+    const query=searchFold($('copy-filter').value).trim();
+    for(const label of $('copy-meanings').querySelectorAll('label'))label.hidden=!!query&&!searchFold(label.textContent).includes(query);
+  });
   $('copy-meaning').addEventListener('input',updatePreview);
   $('copy-translate').addEventListener('click',async()=>{
     if(!composer||copyRequest)return;
@@ -171,16 +182,16 @@ export function createReaderTools({status,openOrdinal,translate,canTranslate,pre
     const result=await writeClipboard(payload);
     if(own!==composer)return;
     announceCopy(result,true);
-    if(result==='manual'){$('copy-preview').focus();$('copy-preview').select();}
+    if(result==='manual')$('copy-status').textContent='Selecciona la vista previa con cursivas y usa el menú Copiar.';
   });
   $('copy-close').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('close',()=>{cancelCopyTranslation();composer=null;$('copy-preview').value='';$('copy-meaning').value='';$('copy-meanings').replaceChildren();});
+  dialog.addEventListener('close',()=>{cancelCopyTranslation();composer=null;$('copy-preview').value='';$('copy-rich-preview').replaceChildren();$('copy-meaning').value='';$('copy-meanings').replaceChildren();});
   $('copy-reference').addEventListener('click',async()=>{
     if(!entry)return;
     const ref=referenceForCurrent(),snapshot=ordinal;
     const result=await writeClipboard({text:ref,html:node('span',ref).outerHTML});
     if(snapshot!==ordinal)return;
-    if(result==='manual'){showComposer({form:{latin:entry.latin_raw,meta:''},items:[],units:1,headOnly:true,fixedPayload:{text:ref,html:node('span',ref).outerHTML}});$('copy-preview').focus();$('copy-preview').select();}
+    if(result==='manual'){showComposer({form:{latin:entry.latin_raw,meta:''},items:[],units:1,headOnly:true,fixedPayload:{text:ref,html:node('span',ref).outerHTML}});$('copy-status').textContent='Selecciona la referencia en la vista previa y usa el menú Copiar.';}
     else announceCopy(result);
   });
   $('favorite').addEventListener('click',()=>{

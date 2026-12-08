@@ -103,15 +103,16 @@ function quoteMeaning(meaning,units){
   return units>1?'"'+s+'"':"'"+s+"'";
 }
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-export function copyPayload(form,{meaning='',units=1,reference=''}={}){
+export function copyPayload(form,{meaning='',units=1,reference='',language='fr'}={}){
   if(!form||!clean(form.latin))throw Error('No hay enunciado.');
   const latin=clean(form.latin),meta=clean(form.meta),quoted=quoteMeaning(meaning,units),ref=clean(reference);
   const text=latin+(meta?' '+meta:'')+(quoted?': '+quoted:'')+(ref?' — '+ref:'');
+  const meaningLang=['fr','es','ca','en'].includes(language)?' lang="'+language+'"':'';
   const html='<span lang="la" style="font-style:italic"><i>'+esc(latin)+'</i></span>'+
     (meta?' <span style="font-style:normal">'+esc(meta)+'</span>':'')+
-    (quoted?': <span style="font-style:normal">'+esc(quoted)+'</span>':'')+
+    (quoted?': <span'+meaningLang+' style="font-style:normal">'+esc(quoted)+'</span>':'')+
     (ref?' — <span style="font-style:normal">'+esc(ref)+'</span>':'');
-  return {text,html};
+  return {text,html,parts:{latin,meta,quoted,reference:ref,language}};
 }
 function meaningCandidate(value){
   let s=clean(value).replace(/^[,;:]+\s*/u,'').replace(/^(?:(?:tr|intr|abs|fig|subst|adj|adv|interj|indécl|ind|prép|conj|pron|loc|plur|sing)\.\s*[,;]?\s*)+/iu,'').replace(/\s*[,;:]+\s*$/u,'');

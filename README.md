@@ -1,6 +1,6 @@
 # MagisterGaffiot
 
-Diccionario latino de consulta personal basado en Gaffiot 2016. Versión candidata **0.3.2**.
+Diccionario latino de consulta personal basado en Gaffiot 2016. Versión candidata **0.3.3**.
 
 ## Uso
 
@@ -42,3 +42,5 @@ La tarjeta del lema reúne la cabecera y las desinencias/géneros marcados al in
 El formato docente incluye los doce modelos verbales comprobados en el JSON (amo, moneo, mitto, audio, capio 1, proficiscor, audeo, sum 1, possum, timeo, fero y fio). Para sustantivos sólo se añade la raya a un conjunto limitado de desinencias abreviadas explícitas, sin deducir genitivos completos. El formato docente se copia sin cantidades vocálicas.
 
 El flujo de prueba del diccionario comprueba también el contrato HTML/texto del portapapeles con un adaptador de prueba, el diálogo de significado, las preferencias, el historial y favoritos persistentes, la búsqueda interna y el ancho móvil. El cotejo del corpus comprueba los 12 modelos docentes contra la fuente real y la construcción de enunciados de todas las entradas. El pegado enriquecido real en Word/Pages de iPad debe probarse físicamente.
+
+El diálogo incluye vista previa enriquecida seleccionable, alternativa de texto plano plegada, filtro para artículos largos y atributo de idioma en el HTML copiado. Si el navegador no admite HTML en el portapapeles, se informa explícitamente y se conserva la vista previa con cursivas.

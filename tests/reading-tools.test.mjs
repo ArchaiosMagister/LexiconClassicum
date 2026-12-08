@@ -77,3 +77,11 @@ test('verified irregulars and explicit alternative perfects use the teacher form
   assert.equal(makeEnunciation(row('proelium','prœlĭum,',' \\des{ĭī,} \\gen{n.}, combat, bataille'),{format:'teacher'}).selected.latin,'prœlium, –ii');
   assert.equal(makeEnunciation(row('vis','vis,',' \\des{vis,} \\gen{f.}, force'),{format:'teacher'}).fallback,true);
 });
+
+test('clipboard language is explicit for supported languages; unknown labels are not injected',()=>{
+  const form={latin:'prœlium',meta:'(n.)'};
+  const es=copyPayload(form,{meaning:'combate',language:'es'});
+  assert.match(es.html,/<span lang="es" style="font-style:normal">/);
+  assert.deepEqual(es.parts,{latin:'prœlium',meta:'(n.)',quoted:"'combate'",reference:'',language:'es'});
+  assert.doesNotMatch(copyPayload(form,{meaning:'x',language:'" onclick="x'}).html,/onclick/);
+});
