@@ -111,6 +111,13 @@ try{
     first:!![...article.querySelectorAll('.fr-fragment')].find(n=>n.textContent.includes('prendre à soi'))
   }));
   assert.ok(sumoBefore.count>12&&sumoBefore.first,JSON.stringify(sumoBefore));
+  const liveSumo=await page.evaluate(async()=>{
+    const {translateOnline}=await import('./online-translation.mjs');
+    const target=[...document.querySelectorAll('#article .fr-fragment')].find(n=>n.textContent.includes('prendre à soi'));
+    try{return await translateOnline([target.textContent.trim()],{timeout:10000});}catch(error){return {error:String(error.message??error)};}
+  });
+  if(liveSumo.error)console.warn(browserName+': live SUMO gloss unavailable: '+liveSumo.error);
+  else{assert.ok(liveSumo.output[0]&&/tomar|coger|apoder|agarr|asum|prender/i.test(liveSumo.output[0]),'Unexpected live SUMO translation: '+liveSumo.output[0]);console.log(browserName+': live SUMO first gloss translated by Apertium.');}
   // A stale selection must not silently reduce the request to one fragment.
   await page.evaluate(()=>{
     const target=[...document.querySelectorAll('#article .fr-fragment')].find(n=>n.textContent.includes('prendre à soi'));
@@ -147,34 +154,44 @@ try{
   await page.waitForFunction(()=>document.querySelector('#copy-meaning').value.trim(),{}, {timeout:180000});
   assert.match((await page.locator('#copy-meaning').inputValue()).normalize('NFD').replace(/\p{M}/gu,''),/tom[ae]|cog|apoder|agarr|asum/i);
   await page.locator('#copy-close').click();
-  // Test online provider contract and actual full-entry DOM alignment, even
-  // if the public API is temporarily down. No source entry is sent by CI.
-  let onlineRequests=0,onlineFragments=0;
-  await context.route('https://www.apertium.org/apy/translate',async route=>{
-    const params=new URLSearchParams(route.request().postData()??'');
-    assert.equal(route.request().method(),'POST');
-    assert.equal(params.get('langpair'),'fra|spa');
-    const parts=params.get('q').split('\n\n');
-    onlineRequests++;onlineFragments+=parts.length;
-    await route.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*','Content-Type':'application/json'},body:JSON.stringify({responseStatus:200,responseData:{translatedText:parts.map((_,i)=>'traducción '+i).join('\n\n')}})});
+  // WebKit's SW interception bypasses Playwright's cross-origin route in
+  // some versions. Inject a deterministic fetch transport for contract
+  // checks separately from the real CORS probe above. Disable both local
+  // engines, so success cannot depend on the machine that runs the test.
+  await page.evaluate(()=>{
+    window.__fetchOriginal=globalThis.fetch;
+    window.__onlineRequests=0;window.__onlineFragments=0;
+    window.__cachesOriginal=globalThis.caches;
+    Object.defineProperty(globalThis,'caches',{configurable:true,value:undefined});
+    globalThis.fetch=async (url,options)=>{
+      if(!['https://www.apertium.org/apy/translate','https://beta.apertium.org/apy/translate'].includes(String(url)))return window.__fetchOriginal(url,options);
+      if(options.method!=='POST'||options.body.get('langpair')!=='fra|spa')throw Error('Incorrect online request');
+      const parts=options.body.get('q').split('\n\n');
+      window.__onlineRequests++;window.__onlineFragments+=parts.length;
+      return new Response(JSON.stringify({responseStatus:200,responseData:{translatedText:parts.map((_,i)=>'traducción '+i).join('\n\n')}}));
+    };
   });
   await page.locator('#translate-open').click();
-  assert.equal(onlineRequests,0,'Opening the article must not send text');
+  assert.equal(await page.evaluate(()=>window.__onlineRequests),0,'Opening the article must not send text');
   await page.locator('#translate-online').click();
   await page.waitForFunction(()=>document.querySelector('#translation-status').textContent.includes('Traducción automática · Apertium')&&document.querySelector('#translate-online').disabled===false,{}, {timeout:60000});
   assert.equal(await page.locator('#article .machine-gloss').count(),53);
-  assert.equal(onlineFragments,53);
-  assert.ok(onlineRequests<=6);
+  assert.equal(await page.evaluate(()=>window.__onlineFragments),53);
+  assert.ok(await page.evaluate(()=>window.__onlineRequests)<=6);
   await page.locator('#translate-close').click();
   await page.locator('#copy-with-meaning').click();
   await page.locator('#copy-language').selectOption('es');
-  const beforeCopy=onlineRequests;
+  const beforeCopy=await page.evaluate(()=>window.__onlineRequests);
   await page.locator('#copy-online').click();
   await page.waitForFunction(()=>document.querySelector('#copy-meaning').value.includes('traducción'),{}, {timeout:60000});
-  assert.equal(onlineRequests,beforeCopy+1);
+  assert.equal(await page.evaluate(()=>window.__onlineRequests),beforeCopy+1);
   await page.locator('#copy-close').click();
-  await context.unroute('https://www.apertium.org/apy/translate');
-  console.log(browserName+': Apertium UI contract, all 53 SUMO fragments, explicit consent and copy passed.');
+  await page.evaluate(()=>{
+    globalThis.fetch=window.__fetchOriginal;
+    Object.defineProperty(globalThis,'caches',{configurable:true,value:window.__cachesOriginal});
+    delete window.__fetchOriginal;delete window.__cachesOriginal;
+  });
+  console.log(browserName+': Apertium UI contract, all 53 SUMO fragments, no local engine, explicit consent and copy passed.');
   // No origin response can supply an application asset from this point.
   // WebKit's emulated offline reload has an internal error in Playwright 1.51.
   // A fresh navigation with the entire origin unavailable tests the SW cache

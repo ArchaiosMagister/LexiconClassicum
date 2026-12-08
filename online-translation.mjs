@@ -2,6 +2,7 @@
 // the user selects the online option. No third-party scripts or proxy.
 import {translationBatch,frenchTranslationInput,usableTranslation} from './translation.mjs';
 export const APERTIUM_URL='https://www.apertium.org/apy/translate';
+export const APERTIUM_BETA_URL='https://beta.apertium.org/apy/translate';
 const languagePairs=Object.freeze({es:'fra|spa',ca:'fra|cat'});
 const maxBytes=4500,maxSegments=12,maxRequests=80;
 const byteLength=s=>new TextEncoder().encode(s).length;
@@ -20,7 +21,7 @@ export function onlineGroups(texts){
   if(current.length)groups.push(current);
   return groups;
 }
-async function request(text,language,{signal,fetcher,timeout}){
+async function requestEndpoint(endpoint,text,language,{signal,fetcher,timeout}){
   const controller=new AbortController();
   const cancel=()=>controller.abort(signal?.reason);
   signal?.addEventListener('abort',cancel,{once:true});if(signal?.aborted)cancel();
@@ -28,7 +29,7 @@ async function request(text,language,{signal,fetcher,timeout}){
   try{
     controller.signal.throwIfAborted();
     const params=new URLSearchParams({q:text,langpair:languagePairs[language],format:'txt',markUnknown:'yes'});
-    const response=await fetcher(APERTIUM_URL,{method:'POST',body:params,credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,cache:'no-store'});
+    const response=await fetcher(endpoint,{method:'POST',body:params,credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,cache:'no-store'});
     if(!response.ok)throw Error('Apertium: HTTP '+response.status+'.');
     const data=await response.json();
     if(Number(data?.responseStatus)!==200||typeof data?.responseData?.translatedText!=='string')throw Error('Apertium no devolvió una traducción válida.');
@@ -38,6 +39,17 @@ async function request(text,language,{signal,fetcher,timeout}){
     if(controller.signal.aborted)throw controller.signal.reason;
     throw error;
   }finally{clearTimeout(timer);signal?.removeEventListener('abort',cancel);}
+}
+// Both hosts are operated by Apertium. An explicit online request may
+// use the alternate host when the stable endpoint is temporarily down.
+async function request(text,language,options){
+  let lastError;
+  for(const endpoint of [APERTIUM_URL,APERTIUM_BETA_URL]){
+    options.signal?.throwIfAborted();
+    try{return await requestEndpoint(endpoint,text,language,options);}
+    catch(error){options.signal?.throwIfAborted();lastError=error;}
+  }
+  throw lastError;
 }
 // A newline-separated text batch avoids making a request per dictionary
 // fragment. If the server changes boundaries, split rather than misalign.

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {translateOnline,onlineGroups,APERTIUM_URL,onlineLanguage} from '../online-translation.mjs';
+import {translateOnline,onlineGroups,APERTIUM_URL,APERTIUM_BETA_URL,onlineLanguage} from '../online-translation.mjs';
 const ok=translatedText=>new Response(JSON.stringify({responseStatus:200,responseData:{translatedText}}));
 test('explicit online requests send only the selected text and direct language pair',async()=>{
   let calls=0;
@@ -32,4 +32,10 @@ test('network failures are not mistaken for translated text',async()=>{
   let called=false;
   await assert.rejects(translateOnline(['aimer'],{signal:c.signal,fetcher:async()=>{called=true;return ok('amar');}}),{name:'AbortError'});
   assert.equal(called,false);
+});
+
+test('temporary primary-server outage uses the same provider alternate host',async()=>{
+  const seen=[];
+  const result=await translateOnline(['aimer'],{fetcher:async(url)=>{seen.push(url);return url===APERTIUM_URL?new Response('unavailable',{status:500}):ok('amar');}});
+  assert.deepEqual(seen,[APERTIUM_URL,APERTIUM_BETA_URL]);assert.deepEqual(result.output,['amar']);
 });
