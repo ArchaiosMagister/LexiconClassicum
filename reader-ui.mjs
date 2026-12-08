@@ -42,7 +42,7 @@ export function createReaderTools({status,openOrdinal,translate,canTranslate,pre
     if(!entry)return;
     enunciation=makeEnunciation(entry,{quantity,format});
     renderForm($('entry-enunciation'),enunciation.selected);
-    $('copy-format-note').textContent=enunciation.fallback?'Formato original · paradigma no verificado':enunciation.selected.format==='teacher'?'Formato docente verificado':'Enunciado Gaffiot';
+    $('copy-format-note').textContent=enunciation.fallback?'Formato original · paradigma no verificado':enunciation.selected.format==='teacher'?'Formato docente verificado · sin cantidades':'Enunciado Gaffiot';
     $('copy-format').value=format;
     const candidate=candidates.find(x=>x.kind==='definition')??candidates[0];
     $('entry-preview').hidden=!candidate;
@@ -90,9 +90,9 @@ export function createReaderTools({status,openOrdinal,translate,canTranslate,pre
     if(!composer)return;
     const language=$('copy-language').value;
     const meaning=composer.headOnly?'':$('copy-meaning').value.trim();
-    const payload=copyPayload(composer.form,{meaning,units:composer.units,reference:composer.reference??''});
+    const payload=composer.fixedPayload??copyPayload(composer.form,{meaning,units:composer.units,reference:composer.reference??''});
     $('copy-preview').value=payload.text;
-    $('copy-confirm').disabled=!composer.headOnly&&!meaning&&!composer.allowEmpty;
+    $('copy-confirm').disabled=!!copyRequest||(!composer.headOnly&&!meaning&&!composer.allowEmpty);
     $('copy-translate').hidden=composer.headOnly||language==='fr'||language==='other';
     $('copy-translate').disabled=!!copyRequest||!canTranslate(language)||!chosenFrench().length;
     $('copy-language').disabled=!!copyRequest;
@@ -116,11 +116,11 @@ export function createReaderTools({status,openOrdinal,translate,canTranslate,pre
     if($('copy-language').value==='fr')setMeaning(chosenFrench().join('; '));
     else{$('copy-meaning').value='';$('copy-status').textContent='Selección modificada. Traduce de nuevo o escribe el significado.';updatePreview();}
   }
-  function showComposer({form,items,units,reference='',headOnly=false,allowEmpty=false}){
+  function showComposer({form,items,units,reference='',headOnly=false,allowEmpty=false,fixedPayload=null}){
     cancelCopyTranslation();
-    composer={form,items,units,reference,headOnly,allowEmpty};
+    composer={form,items,units,reference,headOnly,allowEmpty,fixedPayload};
     renderForm($('copy-heading'),form);
-    $('copy-title').textContent=headOnly?'Copiar enunciado':reference?'Copiar ejemplo':'Enunciado + significado';
+    $('copy-title').textContent=fixedPayload?'Copiar referencia':headOnly?'Copiar enunciado':reference?'Copiar ejemplo':'Enunciado + significado';
     $('copy-language-wrap').hidden=headOnly;
     $('copy-meanings').replaceChildren();
     $('copy-meanings-wrap').hidden=headOnly||!items.length;
@@ -180,7 +180,7 @@ export function createReaderTools({status,openOrdinal,translate,canTranslate,pre
     const ref=referenceForCurrent(),snapshot=ordinal;
     const result=await writeClipboard({text:ref,html:node('span',ref).outerHTML});
     if(snapshot!==ordinal)return;
-    if(result==='manual'){showComposer({form:{latin:entry.latin_raw,meta:''},items:[],units:1,reference:ref,headOnly:true});$('copy-preview').value=ref;$('copy-preview').focus();$('copy-preview').select();}
+    if(result==='manual'){showComposer({form:{latin:entry.latin_raw,meta:''},items:[],units:1,headOnly:true,fixedPayload:{text:ref,html:node('span',ref).outerHTML}});$('copy-preview').focus();$('copy-preview').select();}
     else announceCopy(result);
   });
   $('favorite').addEventListener('click',()=>{
@@ -202,7 +202,7 @@ export function createReaderTools({status,openOrdinal,translate,canTranslate,pre
   // Local library: ordinals, not Gaffiot IDs or normalized strings, distinguish homographs.
   const libraryDialog=$('library-dialog');
   function renderLibrary(){
-    const type=$('library-mode').value==='recent'?'recent':'favorites',list=$('library-list');list.replaceChildren();
+    const type=$('library-mode').value==='recent'?'recent':'favorites',list=$('library-list');list.replaceChildren();$('library-clear').hidden=type!=='recent';
     const entries=library[type];
     if(!entries.length){list.append(node('p',type==='recent'?'Aún no hay consultas.':'Aún no hay favoritos.','empty-library'));return;}
     for(const item of entries){
@@ -243,7 +243,7 @@ export function createReaderTools({status,openOrdinal,translate,canTranslate,pre
     const query=$('article-find').value.trim();
     if(!query||query.length>150)return;
     const root=$('article'),walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
-      acceptNode(n){return n.parentElement?.closest('button,textarea,select,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}
+      acceptNode(n){return n.parentElement?.closest('button:not(.cross-reference),textarea,select,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}
     });
     const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
     let limited=false;

@@ -14,27 +14,33 @@ export function normalizedHead(row,quantity=true){
   return quantity?text:stripQuantity(text);
 }
 function leadingGrammar(row){
-  const tokens=parseGaffiotMarkup(row.french),des=[],genders=[];
-  let i=0;
+  const tokens=parseGaffiotMarkup(row.french),des=[],genders=[],desConnectors=[];
+  let i=0,connector=', ',previousName=null;
   // Only consecutive marked inflection/gender tokens, before etymologies,
   // alternative lemmata and definitions. Never borrow another lemma's ending.
   while(i<tokens.length){
     const t=tokens[i];
     if(t.type==='text'&&/^[\s,;]*$/u.test(t.value)){i++;continue;}
+    if(t.type==='text'&&/^\s*(et|ou)\s*$/u.test(t.value)&&previousName==='des'&&tokens[i+1]?.type==='command'&&tokens[i+1].name==='des'){
+      connector=' '+t.value.trim()+' ';i++;continue;
+    }
     if(t.type==='command'&&['des','gen'].includes(t.name)){
       const value=trimPunctuation(plain(t.children));
-      if(value)(t.name==='des'?des:genders).push(value);
-      i++;continue;
+      if(value){
+        if(t.name==='des'){des.push(value);desConnectors.push(connector);connector=', ';}
+        else genders.push(value);
+      }
+      previousName=t.name;i++;continue;
     }
     break;
   }
-  return {des,genders};
+  return {des,genders,desConnectors};
 }
 function stripNumber(s){return clean(s).replace(/^\d+\s+/u,'');}
 function verbForm(row,des){
   const head=stripNumber(stripQuantity(trimPunctuation(normalizedHead(row))));
   const raw=clean(row.latin_raw);
-  const paradigm=des.length===1?stripQuantity(des[0]).replace(/\s*,\s*/gu,', '):'';
+  const paradigm=des.map(v=>stripQuantity(v).replace(/\s*,\s*/gu,', ')).join(' | ');
   if(!/^[a-zæœ]+$/u.test(head))return null;
   // Exact source suffix triples, not an inferred perfect/supine.
   // The Gaffiot explicitly provides these endings and the infinitive.
@@ -55,19 +61,36 @@ function verbForm(row,des){
   // Individually verified source signatures, including homograph number.
   const verified={
     '1 sum':{signature:'fui, esse',latin:'sum, fui –',meta:'(irr.)'},
-    proficiscor:{signature:'fectus sum, i',latin:'proficiscor, profectus sum',meta:'(3ª)'}
+    proficiscor:{signature:'fectus sum, i',latin:'proficiscor, profectus sum',meta:'(3ª)'},
+    mitto:{signature:'misi, missum, ere',latin:'mitto, misi, missum',meta:'(3ª)'},
+    audio:{signature:'ivi | ii, itum, ire',latin:'audio, audivi, auditum',meta:'(4ª)'},
+    '1 capio':{signature:'cepi, captum, ere',latin:'capio, cepi, captum',meta:'(mx.)'},
+    audeo:{signature:'ausus sum, audere',latin:'audeo, ausus sum',meta:'(2ª)'},
+    possum:{signature:'potui, posse',latin:'possum, potui –',meta:'(irr.)'},
+    timeo:{signature:'ui, ere',latin:'timeo, timui –',meta:'(2ª)'},
+    fero:{signature:'tuli, latum, ferre',latin:'fero, tuli, latum',meta:'(irr.)'},
+    fio:{signature:'factus sum, fieri',latin:'fio, factus sum',meta:'(irr.)'}
   };
   const entry=verified[raw];
   if(entry&&paradigm===entry.signature)return {latin:entry.latin,meta:entry.meta,format:'teacher'};
   return null;
 }
+// A bounded set of abbreviated nominal endings; preserve all other forms.
+const nominalEndings=new Set(['æ','ae','i','ii','is','us','ei','es','orum','arum','uum','ium','um','onis','inis','oris','eris','atis','itis','utis','etis','idis','adis','icis','acis','gis','dis','tis']);
+function nounForm(row,des,genders){
+  if(des.length!==1||!genders.length||!genders.every(g=>/^[mfn]\.?$/u.test(g)))return null;
+  const head=stripNumber(stripQuantity(trimPunctuation(normalizedHead(row))));
+  const ending=stripQuantity(des[0]);
+  if(!/^[\p{L}]+$/u.test(head)||head.length<=ending.length||!nominalEndings.has(ending.toLowerCase()))return null;
+  return {latin:head+', –'+ending,meta:'('+genders.join(', ')+')',format:'teacher'};
+}
 export function makeEnunciation(row,{quantity=false,format='original'}={}){
-  const {des,genders}=leadingGrammar(row);
+  const {des,genders,desConnectors}=leadingGrammar(row);
   const head=trimPunctuation(normalizedHead(row,true));
   if(!head)throw Error('Enunciado vacío.');
-  const latin=[head,...des].join(', ');
+  const latin=head+des.map((part,i)=>desConnectors[i]+part).join('');
   const original={latin:quantity?latin:stripQuantity(latin),meta:genders.length?'('+genders.join(', ')+')':'',format:'original'};
-  const teacher=verbForm(row,des);
+  const teacher=genders.length?nounForm(row,des,genders):verbForm(row,des);
   // Teacher paradigms are deliberately quantity-free. Do not invent marks.
   return {original,teacher,selected:format==='teacher'&&teacher?teacher:original,fallback:format==='teacher'&&!teacher};
 }

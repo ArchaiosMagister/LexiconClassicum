@@ -55,3 +55,25 @@ test('reference never asserts estimated page exactness',()=>{
   assert.match(citationReference('prœlium,',index,0,1),/p\. PDF 12 \(aprox\.\)$/);
   assert.doesNotMatch(citationReference('prœlium,',index,0,2),/p\. PDF/);
 });
+
+test('verified irregulars and explicit alternative perfects use the teacher format',()=>{
+  const examples=[
+    ['mitto','mittō,','\\des{mīsī, missum, ĕre,}','mitto, misi, missum','(3ª)'],
+    ['audio','audĭō,','\\des{īvī} et \\des{ĭī, ītum, īre}','audio, audivi, auditum','(4ª)'],
+    ['1 capio','1 căpĭō,','\\des{cēpī, captum, ĕre,}','capio, cepi, captum','(mx.)'],
+    ['audeo','audĕō,','\\des{ausus sum, audēre,}','audeo, ausus sum','(2ª)'],
+    ['possum','possum,','\\des{pŏtŭī, posse}','possum, potui –','(irr.)'],
+    ['timeo','tĭmĕō,','\\des{ŭī, ēre,}','timeo, timui –','(2ª)'],
+    ['fero','fĕrō,','\\des{tŭlī, lātum, ferre}','fero, tuli, latum','(irr.)'],
+    ['fio','fīō,','\\des{factus sum, fĭĕrī,}','fio, factus sum','(irr.)'],
+    ['moneo','mŏnĕō,','\\des{ŭī, ĭtum, ēre,}','moneo, monui, monitum','(2ª)']
+  ];
+  for(const [head,latin,des,expected,meta] of examples){
+    const r=row(head,latin,' '+des+' sens');
+    assert.deepEqual(makeEnunciation(r,{format:'teacher'}).selected,{latin:expected,meta,format:'teacher'},head);
+  }
+  assert.equal(makeEnunciation(row('audio','audĭō,',' \\des{īvī} et \\des{ĭī, ītum, īre} sens')).selected.latin,'audio, ivi et ii, itum, ire');
+  assert.equal(makeEnunciation(row('2 capio','2 căpiō,',' \\des{ōnis,} \\gen{f.} sens'),{format:'teacher'}).selected.latin,'capio, –onis');
+  assert.equal(makeEnunciation(row('proelium','prœlĭum,',' \\des{ĭī,} \\gen{n.}, combat, bataille'),{format:'teacher'}).selected.latin,'prœlium, –ii');
+  assert.equal(makeEnunciation(row('vis','vis,',' \\des{vis,} \\gen{f.}, force'),{format:'teacher'}).fallback,true);
+});
