@@ -360,7 +360,12 @@ async function runTranslation(forceLocal=false,allowDownload=true){
       onProgress:(done,total)=>{if(active())$('translation-status').textContent='Traduciendo '+done+'/'+total+'…';},
       onResult:showResult
     });
-    if(active())$('translation-status').textContent=result.engine==='bergamot'?'Traducción automática · vía inglés.':'Traducción automática.';
+    if(active()){
+      const missing=result.output.filter(value=>value===null).length;
+      const done=result.output.length-missing;
+      const label=result.engine==='bergamot'?'Traducción automática · vía inglés':result.engine==='mixed'?'Traducción automática · motores combinados':'Traducción automática';
+      $('translation-status').textContent=done===0?'No se pudo traducir este fragmento. El original se conserva.':label+(missing?' · '+done+'/'+result.output.length+' fragmentos; '+missing+' sin traducir.':'.');
+    }
   }catch(error){
     if(active())$('translation-status').textContent=!allowDownload&&bergamotCapable()&&!bergamotReady?'Traductor del navegador no disponible. Pulsa Descargar traductor.':'No se pudo traducir: '+String(error.message??error);
   }finally{if(translationRequest===controller){translationRequest=null;refreshTranslationControls();}}
