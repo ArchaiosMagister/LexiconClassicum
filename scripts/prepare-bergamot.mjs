@@ -1,5 +1,5 @@
 // Optional experiment: produces locally packaged translation assets, no dictionary data.
-import {readFile,writeFile,mkdir,mkdtemp,rm,rename,cp} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,mkdtemp,rm,cp} from 'node:fs/promises';
 import {resolve,join,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
@@ -51,6 +51,7 @@ try{
   await writeFile(join(staging,'NOTICE.md'),license);
   await mkdir(dirname(out),{recursive:true});
   // Refuse to overwrite an existing output, including incomplete earlier builds.
-  await cp(staging,out,{recursive:true,force:false,errorOnExist:true});
+  await mkdir(out);
+  try{await cp(staging,out,{recursive:true,force:false,errorOnExist:true});}catch(error){await rm(out,{recursive:true,force:true});throw error;}
   console.log('Prepared '+entries.length+' verified resources in '+out+'; model bytes: '+entries.filter(e=>e.path.startsWith('models/')).reduce((n,e)=>n+e.bytes,0));
 }finally{await rm(temp,{recursive:true,force:true});}
