@@ -56,3 +56,11 @@ test('installable manifest includes genuine PNG icons with the declared dimensio
   }
   assert.ok(text('index.html').includes('rel="apple-touch-icon"'));
 });
+
+test('main dictionary layout is flat and primary actions are present',()=>{
+  const html=text('index.html'),css=text('style.css');
+  assert.ok(!html.includes('lemma-card'));
+  assert.ok(html.indexOf('id="search-form"')<html.indexOf('id="settings"'));
+  for(const id of ['copy-head','copy-with-meaning','translate-open','local-page','sense-jump','find-toggle'])assert.ok(html.includes('id="'+id+'"'));
+  assert.match(css,/\.workspace\.single-result #results-panel\{display:none\}/);
+});

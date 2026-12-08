@@ -23,7 +23,7 @@ export async function writeClipboard(payload){
   }
   return 'manual';
 }
-export function createReaderTools({status,openOrdinal,translate,canTranslate,preference,getPageContext,rerender}){
+export function createReaderTools({status,openOrdinal,translate,canTranslate,needsDownload=()=>false,preference,getPageContext,rerender}){
   let entry=null,ordinal=null,recordCount=0,candidates=[],enunciation=null;
   let quantity=preference('quantity')!=='off',format=preference('copy-format')==='teacher'?'teacher':'original';
   let library;
@@ -44,10 +44,7 @@ export function createReaderTools({status,openOrdinal,translate,canTranslate,pre
     renderForm($('entry-enunciation'),enunciation.selected);
     $('copy-format-note').textContent=enunciation.fallback?'Formato original · paradigma no verificado':enunciation.selected.format==='teacher'?'Formato docente verificado · sin cantidades':'Enunciado Gaffiot';
     $('copy-format').value=format;
-    const candidate=candidates.find(x=>x.kind==='definition')??candidates[0];
-    $('entry-preview').hidden=!candidate;
-    $('entry-preview').textContent=candidate?.text??'';
-    $('entry-preview').title=candidate?'Primer fragmento francés identificado · no es un resumen exhaustivo':'';
+    $('copy-format-note').hidden=!enunciation.fallback;
     $('entry-prev').disabled=ordinal<=0;
     $('entry-next').disabled=ordinal>=recordCount-1;
     persist();
@@ -101,6 +98,7 @@ export function createReaderTools({status,openOrdinal,translate,canTranslate,pre
     $('copy-confirm').disabled=!!copyRequest||(!composer.headOnly&&!meaning&&!composer.allowEmpty);
     $('copy-translate').hidden=composer.headOnly||language==='fr'||language==='other';
     $('copy-translate').disabled=!!copyRequest||!canTranslate(language)||!chosenFrench().length;
+    $('copy-translate').textContent=copyRequest?'Traduciendo…':needsDownload(language)?'Descargar y traducir':'Traducir selección';
     $('copy-language').disabled=!!copyRequest;
     $('copy-meaning').readOnly=!!copyRequest;
     for(const input of $('copy-meanings').querySelectorAll('input'))input.disabled=!!copyRequest;
@@ -114,7 +112,7 @@ export function createReaderTools({status,openOrdinal,translate,canTranslate,pre
     const language=$('copy-language').value;
     preference('copy-language',language);
     $('copy-meaning').value=language==='fr'?chosenFrench().join('; '):'';
-    $('copy-status').textContent=language==='fr'?'':language==='other'?'Escribe o pega el significado en el idioma deseado.':canTranslate(language)?'Traduce la selección o escribe el significado.':language==='es'?'Instala el traductor en Ajustes o escribe el significado.':'Traducción local no disponible para este idioma; puedes escribirla o pegarla.';
+    $('copy-status').textContent=language==='fr'?'':language==='other'?'Escribe o pega el significado en el idioma deseado.':canTranslate(language)?(needsDownload(language)?'Primera consulta: descarga local de unos 50 MB.':''):language==='es'?'Traductor no disponible; puedes escribir el significado.':'Traducción local no disponible para este idioma; puedes escribirla o pegarla.';
     updatePreview();
   }
   function selectedChanged(){
@@ -171,7 +169,7 @@ export function createReaderTools({status,openOrdinal,translate,canTranslate,pre
     const controller=new AbortController(),seq=++copySeq,own=composer;copyRequest=controller;
     $('copy-status').textContent='Traduciendo localmente…';updatePreview();
     try{
-      const result=await translate(texts,language,controller.signal);
+      const result=await translate(texts,language,controller.signal,message=>{if(seq===copySeq&&own===composer)$('copy-status').textContent=message;});
       if(seq!==copySeq||own!==composer||controller.signal.aborted)return;
       setMeaning(result.join('; '));$('copy-status').textContent='Traducción automática no revisada; puedes corregirla.';
     }catch(error){if(seq===copySeq&&own===composer&&!controller.signal.aborted)$('copy-status').textContent=String(error.message??error)+' Puedes escribir el significado.';}

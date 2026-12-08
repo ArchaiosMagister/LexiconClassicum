@@ -32,7 +32,8 @@ async function verifiedBytes(response,entry){
   if(bytes.byteLength!==entry.bytes||await digest(bytes)!==entry.sha256)throw Error('Huella incorrecta: '+entry.path);
   return bytes;
 }
-export function bergamotSupported(){return typeof WebAssembly==='object'&&typeof Worker==='function'&&typeof caches!=='undefined'&&!!globalThis.navigator?.serviceWorker?.controller;}
+export function bergamotCapable(){return typeof WebAssembly==='object'&&typeof Worker==='function'&&typeof caches!=='undefined'&&!!globalThis.navigator?.serviceWorker;}
+export function bergamotSupported(){return bergamotCapable()&&!!globalThis.navigator?.serviceWorker?.controller;}
 async function manifestFrom(cache){
   const response=await cache.match(marker());
   if(!response)return null;

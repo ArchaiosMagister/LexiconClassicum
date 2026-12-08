@@ -88,13 +88,16 @@ try{
     const exact=await buttons.evaluateAll(nodes=>nodes.map(n=>({head:n.querySelector('.result-lemma').textContent,ordinal:n.dataset.ordinal})));
     const chosen=exact.findIndex(x=>key(x.head)===key(term));
     assert.ok(chosen>=0,'No exact result for '+term);
-    await buttons.nth(chosen).click();
+    if(await buttons.nth(chosen).isVisible())await buttons.nth(chosen).click();
     await page.waitForFunction(t=>{const el=document.querySelector('#lemma');return !document.querySelector('#reading').hidden&&el.textContent.replace(/[\u0304\u0306]/g,'').trim()&&document.querySelector('#results button[aria-current="true"]')?.dataset.ordinal===t;},exact[chosen].ordinal,{timeout:60000});
     return Number(exact[chosen].ordinal);
   };
   const proeliumOrdinal=await chooseTerm('proelium');
+  assert.equal(await page.locator('#results-panel').isVisible(),false,'A unique match must not duplicate the article');
+  assert.equal(await page.locator('.lemma-card').count(),0,'No decorative lemma card');
   if(!await page.locator('#settings').isVisible())await page.locator('#settings-toggle').click();
   await page.locator('#quantity-toggle').uncheck();
+  await page.locator('#settings-toggle').click();
   await page.locator('.entry-more summary').click();
   await page.locator('#copy-format').selectOption('teacher');
   assert.equal(await page.locator('#entry-enunciation').textContent(),'prœlium, –ii (n.)');
@@ -153,7 +156,7 @@ try{
   assert.equal(await page.locator('html').getAttribute('data-font'),'gentium');
   const offline=await query('proelium');
   assert.ok(offline.some(h=>key(h)==='proelium'),'Offline dictionary unavailable');
-  await page.locator('#entry-enunciation').waitFor({state:'visible'});
+  await page.locator('#lemma').waitFor({state:'visible'});
   assert.equal(await page.locator('#entry-enunciation').textContent(),'prœlium, –ii (n.)');
   assert.equal(await page.locator('#favorite').getAttribute('aria-pressed'),'true');
   await page.locator('#library-open').click();

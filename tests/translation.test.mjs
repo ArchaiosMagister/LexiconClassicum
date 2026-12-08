@@ -42,3 +42,22 @@ test('partitioning preserves order and respects per-request translation limits',
   for(const g of groups)assert.equal(translationBatch(g.map(i=>texts[i])).length,g.length);
   assert.deepEqual(partitionTranslation(['a'.repeat(4000),'b'.repeat(4000),'c'.repeat(4000),'d'.repeat(4000),'e'.repeat(4000)]),[[0,1,2,3],[4]]);
 });
+
+import {translateWithFallback} from '../translation.mjs';
+test('unavailable native API falls back to the installed or explicitly downloadable local engine',async()=>{
+  const api={async create(){return {async translate(text){return 'es:'+text;}};}};
+  let nativeCalls=0,downloads=0;
+  const nativeApi={async create(){nativeCalls++;throw Error('Unsupported language pair');}};
+  const installed=await translateWithFallback(['combat'],{nativeApi,localApi:api});
+  assert.deepEqual(installed,{engine:'bergamot',output:['es:combat']});assert.equal(nativeCalls,0);
+  const out=await translateWithFallback(['combat'],{nativeApi,prepareLocal:async()=>{downloads++;return api;}});
+  assert.deepEqual(out,installed);assert.equal(nativeCalls,1);assert.equal(downloads,1);
+  await assert.rejects(translateWithFallback(['combat'],{nativeApi,targetLanguage:'ca',prepareLocal:async()=>{downloads++;return api;}}),/Unsupported/);
+  assert.equal(downloads,1);
+});
+test('short translation groups preserve every fragment and render incrementally',async()=>{
+  assert.deepEqual(partitionTranslation(Array(25).fill('combat'),{maxItems:12,maxChars:4000}).map(x=>x.length),[12,12,1]);
+  const seen=[];
+  await translateLocal({async create(){return {async translate(s){return s+'!';}};}},['a','b','a'],{onResult:(s,i)=>seen.push([s,i])});
+  assert.deepEqual(seen,[['a!',0],['b!',1],['a!',2]]);
+});
