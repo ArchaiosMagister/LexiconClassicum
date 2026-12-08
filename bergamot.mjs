@@ -69,6 +69,7 @@ export async function installBergamot({signal,onProgress=()=>{}}={}){
   signal?.throwIfAborted();
   await cache.put(marker(),new Response(JSON.stringify(manifest),{headers:{'Content-Type':'application/json'}}));
 }
+export async function hasBergamotResources(){if(typeof caches==='undefined'||!await caches.has(BERGAMOT_CACHE))return false;return (await (await caches.open(BERGAMOT_CACHE)).keys()).length>0;}
 export async function removeBergamot(){if(typeof caches!=='undefined')await caches.delete(BERGAMOT_CACHE);}
 export function createWorkerRpc(worker,signal,timeout=120000){
   let seq=0,dead=false;

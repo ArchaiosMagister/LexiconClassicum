@@ -21,6 +21,7 @@ jobs:
           node --check page-index.mjs
           node --check scripts/index-pages.mjs
           node --check scripts/prepare-bergamot.mjs
+          node --check scripts/bergamot-browser-smoke.mjs
           node --check dictionary-worker.mjs
           node --check morph-worker.js
           node --check sw.js

@@ -18,6 +18,8 @@ try{
   const result=JSON.parse(execFileSync('npm',['pack',spec.packageName+'@'+spec.packageVersion,'--json','--ignore-scripts','--pack-destination',temp],{encoding:'utf8',timeout:120000}));
   if(result.length!==1||result[0].name!==spec.packageName||result[0].version!==spec.packageVersion)throw Error('Paquete inesperado.');
   const archive=join(temp,result[0].filename);
+  const integrity='sha512-'+createHash('sha512').update(await readFile(archive)).digest('base64');
+  if(integrity!==spec.packageIntegrity)throw Error('La huella del paquete npm no coincide.');
   execFileSync('tar',['-xzf',archive,'-C',temp,...engineFiles.map(p=>'package/'+p)],{timeout:30000});
   const entries=[];
   for(const path of engineFiles){

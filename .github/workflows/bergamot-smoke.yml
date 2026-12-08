@@ -1,0 +1,37 @@
+name: Bergamot real-browser smoke
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - dev/lexicon-core
+    paths:
+      - 'bergamot.mjs'
+      - 'translation.mjs'
+      - 'sw.js'
+      - 'scripts/prepare-bergamot.mjs'
+      - 'scripts/bergamot-browser-smoke.mjs'
+      - 'experimental/bergamot-models.json'
+      - '.github/workflows/bergamot-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare verified model assets
+        run: node scripts/prepare-bergamot.mjs build/bergamot
+      - name: Install test browser
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Translate without network
+        run: node scripts/bergamot-browser-smoke.mjs ${{ matrix.browser }}
