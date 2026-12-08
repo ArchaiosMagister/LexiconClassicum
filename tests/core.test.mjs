@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {fold,key,buildIndex,inspect,parseGaffiotMarkup,makeSections,flattenSections,plain} from '../core.mjs';
+import {fold,key,buildIndex,inspect,parseGaffiotMarkup,makeSections,flattenSections,plain,splitEditorialBlocks} from '../core.mjs';
 const row=(id,head)=>({id,latin_raw:head,latin:head,french:'synthetic'});
 const data=[row(1,'1 lĕgo'),row(1,'2 lĕgo'),row(3,'lēx'),row(4,'prœlium'),row(5,'? praefero')];
 test('normalization preserves source; homographs and duplicate IDs survive',()=>{
@@ -33,4 +33,13 @@ test('unknown and malformed syntax retains text; HTML remains data',()=>{
   assert.equal(plain(parseGaffiotMarkup('\\future{<img src=x>}')),'<img src=x>');
   assert.equal(plain(parseGaffiotMarkup('\\lat{incomplete')),'\\lat{incomplete');
   assert.equal(plain(parseGaffiotMarkup('\\lat{āmo} || \\aut{Cic.}')),'āmo  ‖  Cic.');
+});
+
+test('visual blocks preserve explicit boundaries, order and nested markup',()=>{
+  const tokens=parseGaffiotMarkup('\\lat{exemplum || aliud}: glose || \\aut{Cic.}\\par fin ||');
+  const blocks=splitEditorialBlocks(tokens);
+  assert.deepEqual(blocks.map(b=>b.boundary?.type??null),[null,'separator','break','separator']);
+  assert.deepEqual(blocks.flatMap(b=>b.boundary?[b.boundary,...b.tokens]:b.tokens),tokens);
+  assert.equal(plain(blocks[0].tokens),'exemplum  ‖  aliud: glose ');
+  assert.deepEqual(splitEditorialBlocks([]),[{boundary:null,tokens:[]}]);
 });

@@ -1,4 +1,4 @@
-import {parseGaffiotMarkup,makeSections,plain} from './core.mjs';
+import {parseGaffiotMarkup,makeSections,splitEditorialBlocks} from './core.mjs';
 const $=id=>document.getElementById(id);
 function rpc(worker){
   let seq=0,dead=false;const pending=new Map();
@@ -41,7 +41,16 @@ function appendTokens(parent,tokens,full=false){
 }
 function renderSection(parent,section){
   const body=node('div',undefined,section.heading?'sense-body':'entry-intro');
-  appendTokens(body,section.tokens);
+  for(const block of splitEditorialBlocks(section.tokens)){
+    if(!block.boundary&&!block.tokens.length)continue;
+    const element=node('div',undefined,'editorial-block');
+    if(block.boundary?.type==='separator'){
+      element.classList.add('has-separator');
+      element.append(node('span','‖ ','separator'));
+    }
+    appendTokens(element,block.tokens);
+    body.append(element);
+  }
   for(const child of section.children){
     const details=node('details',undefined,'sense');details.open=true;
     const summary=node('summary');appendTokens(summary,child.heading.children);details.append(summary);
@@ -73,10 +82,11 @@ async function choose(hit){
 }
 async function search(){
   if(busy)return;
-  const query=$('query').value.trim(), token=++searchSeq;++entrySeq;
+  const query=$('query').value.trim();
   if(!query){status('Escribe un término latino.');return;}
   if(!installed){setSettings(true);status('Descarga o importa el diccionario.');return;}
   if(query.length>120){status('La consulta es demasiado larga.');return;}
+  const token=++searchSeq;++entrySeq;
   status('Buscando…');$('results').replaceChildren();$('results-panel').hidden=true;$('reading').hidden=true;$('welcome').hidden=true;entry=null;selected=null;
   let candidates=[],morphError='';
   if(morphInstalled&&/^\p{L}[\p{L}\p{M}]*$/u.test(query)){
@@ -91,7 +101,8 @@ async function search(){
     $('result-count').textContent=String(hits.length);$('results-panel').hidden=!hits.length;
     for(const hit of hits){
       const btn=node('button');btn.type='button';btn.dataset.ordinal=hit.ordinal;
-      btn.append(node('span',hit.head,'result-lemma'),node('small',hit.readings.length?hit.readings.map(c=>c.lemma).join(' / '):hit.kind));
+      const head=node('span',hit.head,'result-lemma');head.lang='la';
+      btn.append(head,node('small',hit.readings.length?hit.readings.map(c=>c.lemma).join(' / '):hit.kind));
       btn.addEventListener('click',()=>choose(hit));$('results').append(btn);
     }
     if(hits.length===1)await choose(hits[0]);
@@ -116,6 +127,14 @@ $('search-form').addEventListener('submit',event=>{event.preventDefault();search
 for(const b of document.querySelectorAll('[data-view]'))b.addEventListener('click',()=>{view=b.dataset.view;render();});
 $('collapse').addEventListener('click',()=>{const nodes=[...$('article').querySelectorAll('details.sense')],open=nodes.every(n=>!n.open);for(const n of nodes)n.open=open;$('collapse').textContent=open?'Contraer':'Expandir';});
 function preference(key,value){try{if(value===undefined)return localStorage.getItem('magistergaffiot:'+key);localStorage.setItem('magistergaffiot:'+key,value);}catch{}}
+function setReadingFont(value){
+  const font=value==='gentium'?'gentium':'palatino';
+  document.documentElement.dataset.font=font;
+  $('reading-font').value=font;
+  preference('font',font);
+}
+setReadingFont(preference('font'));
+$('reading-font').addEventListener('change',()=>setReadingFont($('reading-font').value));
 let theme=preference('theme');if(theme==='dark'||theme==='light')document.documentElement.dataset.theme=theme;
 $('theme').addEventListener('click',()=>{const dark=theme?theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;theme=dark?'light':'dark';document.documentElement.dataset.theme=theme;preference('theme',theme);});
 let zoom=Number(preference('zoom')??1);if(!Number.isFinite(zoom))zoom=1;zoom=Math.max(.85,Math.min(1.7,zoom));

@@ -189,3 +189,13 @@ export function flattenSections(section){
 export function plain(tokens){
   return tokens.map(t=>t.type==='text'?t.value:t.type==='command'?plain(t.children):t.type==='marker'?t.value:t.type==='separator'?' ‖ ':'\n').join('');
 }
+
+// Only explicit top-level editorial boundaries are split; no translations are inferred.
+export function splitEditorialBlocks(tokens){
+  const blocks=[{boundary:null,tokens:[]}];
+  for(const token of tokens){
+    if(token.type==='separator'||token.type==='break')blocks.push({boundary:token,tokens:[]});
+    else blocks.at(-1).tokens.push(token);
+  }
+  return blocks;
+}

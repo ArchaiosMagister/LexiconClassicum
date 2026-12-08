@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const read=path=>readFileSync(new URL('../'+path,import.meta.url));
+const text=path=>read(path).toString('utf8');
+const expected={
+  "GentiumPlus-Regular.ttf": "42cbe62ce01b975c209574c646796aea3ace9806",
+  "GentiumPlus-Italic.ttf": "47461fc0516b658d7ed8697049e6e4fa61decbd7",
+  "GentiumPlus-Bold.ttf": "0fddfd52c852cf5149c6153c846bbc5cd3bdb877",
+  "GentiumPlus-BoldItalic.ttf": "fcfc5328b990649b8c48331ec52ca561a1bbe313",
+  "OFL.txt": "5a7a2dd8330a6d5bd70468ca98c69fe8c0d73b3c"
+};
+test('all offline shell files exist and Gentium binaries match upstream',()=>{
+  const sw=text('sw.js');
+  const shell=sw.match(/const SHELL=(\[[^\]]+\])/)[1];
+  const paths=[...shell.matchAll(/'([^']+)'/g)].map(m=>m[1]);
+  for(const path of paths)assert.ok(existsSync(new URL('../'+path,import.meta.url)),path);
+  for(const [name,sha] of Object.entries(expected)){
+    const path='fonts/'+name,bytes=read(path);
+    assert.ok(paths.includes('./'+path),path);
+    assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),sha);
+  }
+});
+test('font selection references every bundled face and matching preference',()=>{
+  const css=text('style.css'),html=text('index.html'),app=text('app.mjs');
+  for(const name of Object.keys(expected).filter(n=>n.endsWith('.ttf')))assert.ok(css.includes('./fonts/'+name));
+  assert.match(css,/html\[data-font=gentium\]/);
+  assert.match(html,/<select id="reading-font">/);
+  assert.ok(html.includes('value="gentium"'));
+  assert.ok(app.includes("preference('font',font)"));
+  assert.ok(app.includes("setReadingFont(preference('font'))"));
+});
