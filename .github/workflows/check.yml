@@ -17,6 +17,8 @@ jobs:
           node --check app.mjs
           node --check core.mjs
           node --check translation.mjs
+          node --check page-index.mjs
+          node --check scripts/index-pages.mjs
           node --check dictionary-worker.mjs
           node --check morph-worker.js
           node --check sw.js

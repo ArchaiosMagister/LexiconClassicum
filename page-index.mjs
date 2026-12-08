@@ -1,0 +1,95 @@
+import {SOURCE,fold,plain,parseGaffiotMarkup} from './core.mjs';
+export const PAGE_SCHEMA='magistergaffiot-pages-v1';
+export const PAGE_METHOD='unique-text-anchor-v1';
+export const MAX_PDF_SIZE=256*1024*1024;
+const MAX_RECORDS=150000;
+const words=text=>fold(text).replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(/\s+/u).filter(Boolean);
+const prefix=(list,n)=>list.slice(0,n).join(' ');
+// Retain numbered homographs and the original inflectional head; no guessing by alphabetical range.
+export function articleAnchor(row){
+  const head=words(plain(parseGaffiotMarkup(row.latin)));
+  const body=words(plain(parseGaffiotMarkup(row.french)));
+  if(!head.length||head.length>12||body.length<5)return null;
+  const anchor=[...head,...body.slice(0,Math.min(10,body.length))];
+  if(anchor.join('').length<22)return null;
+  return anchor;
+}
+// Pages are physical, one-based PDF pages, not printed folios. Ambiguous or
+// incomplete anchors return null. Duplicate anchors across dictionary rows are excluded.
+export function matchPages(rows,pageTexts){
+  const signatures=new Map(),prefixes=new Map();
+  for(let i=0;i<rows.length;i++){
+    const anchor=articleAnchor(rows[i]);if(!anchor)continue;
+    const signature=anchor.join(' ');
+    const known=signatures.get(signature);
+    if(known){known.duplicate=true;continue;}
+    const a={ordinal:i,anchor,duplicate:false,page:null,ambiguous:false};
+    signatures.set(signature,a);
+    const p=prefix(anchor,4);
+    if(!prefixes.has(p))prefixes.set(p,[]);
+    prefixes.get(p).push(a);
+  }
+  for(let page=0;page<pageTexts.length;page++){
+    const tokens=words(pageTexts[page]);
+    for(let i=0;i+4<=tokens.length;i++){
+      const candidates=prefixes.get(tokens.slice(i,i+4).join(' '));
+      if(!candidates)continue;
+      for(const a of candidates){
+        if(a.duplicate||a.ambiguous||i+a.anchor.length>tokens.length)continue;
+        if(!a.anchor.every((w,j)=>w===tokens[i+j]))continue;
+        if(a.page!==null&&a.page!==page+1)a.ambiguous=true;
+        else a.page=page+1;
+      }
+    }
+  }
+  const pages=Array(rows.length).fill(null);
+  for(const a of signatures.values())if(!a.duplicate&&!a.ambiguous&&a.page!==null)pages[a.ordinal]=a.page;
+  return pages;
+}
+export function validatePageIndex(value){
+  if(!value||value.schema!==PAGE_SCHEMA||value.method!==PAGE_METHOD||value.dictionarySha!==SOURCE.sha||
+    typeof value.pdfSha256!=='string'||!/^[a-f0-9]{64}$/u.test(value.pdfSha256)||
+    !Number.isInteger(value.pdfBytes)||value.pdfBytes<5||value.pdfBytes>MAX_PDF_SIZE||
+    !Number.isInteger(value.pageCount)||value.pageCount<1||value.pageCount>10000||
+    !Array.isArray(value.pages)||!value.pages.length||value.pages.length>MAX_RECORDS||
+    value.pages.some(n=>n!==null&&(!Number.isInteger(n)||n<1||n>value.pageCount)))
+    throw Error('Índice de páginas incompatible o dañado.');
+  return value;
+}
+export function pageFor(index,ordinal,recordCount){
+  if(!index||index.pages.length!==recordCount||!Number.isInteger(ordinal)||ordinal<0||ordinal>=index.pages.length)return null;
+  return index.pages[ordinal]??null;
+}
+export async function verifyPageBundle(index,pdf){
+  validatePageIndex(index);
+  if(!(pdf instanceof Blob)||pdf.size!==index.pdfBytes)throw Error('El PDF no coincide con el índice.');
+  const magic=await pdf.slice(0,5).text();
+  if(magic!=='%PDF-')throw Error('El archivo no es un PDF válido.');
+  const hash=await crypto.subtle.digest('SHA-256',await pdf.arrayBuffer());
+  const actual=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
+  if(actual!==index.pdfSha256)throw Error('La huella del PDF no coincide con el índice.');
+  return {index,pdf:pdf.type==='application/pdf'?pdf:pdf.slice(0,pdf.size,'application/pdf')};
+}
+function database(){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open('magistergaffiot-pages-v1',1);
+    req.onupgradeneeded=()=>req.result.createObjectStore('local');
+    req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('Cierra otras pestañas del diccionario.'));
+    req.onsuccess=()=>{req.result.onversionchange=()=>req.result.close();resolve(req.result);};
+  });
+}
+export async function readPageBundle(){
+  const db=await database();
+  try{return await new Promise((resolve,reject)=>{
+    const req=db.transaction('local').objectStore('local').get('bundle');
+    req.onsuccess=()=>resolve(req.result??null);req.onerror=()=>reject(req.error);
+  });}finally{db.close();}
+}
+export async function savePageBundle(bundle){
+  const db=await database();
+  try{await new Promise((resolve,reject)=>{
+    const tx=db.transaction('local','readwrite');tx.oncomplete=resolve;
+    tx.onabort=()=>reject(tx.error??Error('No se pudo guardar el PDF.'));
+    const store=tx.objectStore('local');if(bundle===null)store.delete('bundle');else store.put(bundle,'bundle');
+  });}finally{db.close();}
+}

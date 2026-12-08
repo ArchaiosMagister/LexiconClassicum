@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {SOURCE} from '../core.mjs';
+import {PAGE_SCHEMA,PAGE_METHOD,articleAnchor,matchPages,validatePageIndex,pageFor,verifyPageBundle} from '../page-index.mjs';
+const row=(latin,french)=>({latin,french});
+const r1=row('1 lĕgo,','lire attentivement les mots de ce passage dans le livre ancien');
+const r2=row('2 lĕgo,','envoyer une personne pour une mission officielle au nom du sénat');
+const r3=row('nox','la nuit');
+test('unique head and beginning are matched by physical page; short articles omitted',()=>{
+  const pages=['préface','1 lego lire attentivement les mots de ce passage dans le livre ancien',
+    '2 lego envoyer une personne pour une mission officielle au nom du sénat'];
+  assert.deepEqual(matchPages([r1,r2,r3],pages),[2,3,null]);
+  assert.equal(articleAnchor(r3),null);
+});
+test('repeated anchors across pages and duplicate dictionary entries are not assigned',()=>{
+  const t='1 lego lire attentivement les mots de ce passage dans le livre';
+  assert.deepEqual(matchPages([r1],[t,t]),[null]);
+  assert.deepEqual(matchPages([r1,r1],[t]),[null,null]);
+  assert.deepEqual(matchPages([r1],['1 lego lire attentivement les mots','de ce passage dans le livre']),[null]);
+});
+const pdf=new Blob(['%PDF-fake test fixture'],{type:'application/pdf'});
+const hash=createHash('sha256').update('%PDF-fake test fixture').digest('hex');
+const index={schema:PAGE_SCHEMA,method:PAGE_METHOD,dictionarySha:SOURCE.sha,pdfSha256:hash,pdfBytes:pdf.size,pageCount:3,pages:[2,null]};
+test('index rejects wrong dictionary, impossible pages and incorrect PDF hash',async()=>{
+  assert.equal(validatePageIndex(index),index);
+  assert.equal(pageFor(index,0,2),2);
+  assert.equal(pageFor(index,1,2),null);
+  assert.equal(pageFor(index,0,3),null);
+  assert.throws(()=>validatePageIndex({...index,dictionarySha:'other'}));
+  assert.throws(()=>validatePageIndex({...index,pages:[4]}));
+  assert.throws(()=>validatePageIndex({...index,pages:['2']}));
+  assert.equal((await verifyPageBundle(index,pdf)).pdf,pdf);
+  await assert.rejects(verifyPageBundle({...index,pdfSha256:'0'.repeat(64)},pdf),/huella/);
+  await assert.rejects(verifyPageBundle(index,new Blob(['other'])),/no coincide/);
+});

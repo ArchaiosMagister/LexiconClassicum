@@ -1,8 +1,9 @@
 # MagisterGaffiot
 
-PWA de consulta personal del Gaffiot 2016, sin servidor ni registro. Primera base de desarrollo: 0.1.5.
+PWA de consulta personal del Gaffiot 2016, sin servidor ni registro. Primera base de desarrollo: 0.1.6.
 
 ## Consulta
+- PDF 2016 e índice locales opcionales: enlace a la página física mediante coincidencia textual única, con PDF verificado por SHA-256 y asociación al JSON original. No se asignan páginas a las entradas sin evidencia suficiente.
 - Navegación móvil: tras seleccionar un resultado se desplaza al artículo; alternativa de copia accesible aunque el portapapeles no esté disponible.
 - Traducción opcional francés-castellano mediante la API `Translator` del navegador (sin servicio remoto de traducción ni claves). Traduce una selección del usuario o las glosas francesas identificadas en Acepciones, sin sustituir el original. En navegadores incompatibles se puede copiar el texto francés; la traducción automática no está garantizada en iPad/iPhone. Las traducciones son efímeras y no revisadas.
 - Actualización explícita desde Ajustes, con activación de la nueva caché y recarga controlada sin borrar los datos IndexedDB.
@@ -17,8 +18,8 @@ PWA de consulta personal del Gaffiot 2016, sin servidor ni registro. Primera bas
 
 Para probar: servir el directorio por HTTP local (p. ej. `python3 -m http.server 8000`) o HTTPS. Abrir la raíz. `node --test` ejecuta las pruebas del núcleo. No necesita npm para la aplicación.
 
-## Límites de 0.1.5
-No constituye una edición nueva ni certificada del diccionario. La vista estructurada usa marcas explícitas y una regla conservadora de presentación, examinada en cinco muestras de 60 registros del JSON original; no certifica todas las correspondencias. Las pruebas unitarias son sintéticas y no reproducen las entradas originales. Pendientes: auditoría exhaustiva de macros y ampliación de las correspondencias verificadas, análisis de grupos (p. ej. perfectos deponentes), motor de traducción local compatible con iPad/iPhone, índice de páginas cotejado contra el PDF y pruebas WebKit/iPad de rendimiento y almacenamiento. No se ofrece número de página ficticio. El enlace de 1934 busca el lema en un servicio externo y no certifica la ubicación exacta de cada homógrafo; el enlace de 2016 abre el documento completo.
+## Límites de 0.1.6
+No constituye una edición nueva ni certificada del diccionario. La vista estructurada usa marcas explícitas y una regla conservadora de presentación, examinada en cinco muestras de 60 registros del JSON original; no certifica todas las correspondencias. Las pruebas unitarias son sintéticas y no reproducen las entradas originales. Pendientes: auditoría exhaustiva de macros y ampliación de las correspondencias verificadas, análisis de grupos (p. ej. perfectos deponentes), motor de traducción local compatible con iPad/iPhone, generación y auditoría del índice con el PDF real y pruebas WebKit/iPad de rendimiento y almacenamiento. No se ofrece número de página ficticio. El enlace de 1934 busca el lema en un servicio externo y no certifica la ubicación exacta de cada homógrafo; el enlace de 2016 abre el documento completo salvo que se haya importado un PDF con su índice local; el enlace local es una coincidencia automática, no una cita certificada.
 
 ## Fuentes
 Gaffiot 2016, komarov-1.1 (2 de mayo de 2016), Gérard Gréco, Mark De Wilde, Bernard Maréchal y Katsuhiko Ôkubo. © Gérard Gréco 2015–2016; fuente consultada 23.10.2017; conversión JSON: https://github.com/Gaffiot/digital-gaffiot-json. Última versión de la fuente: http://gerardgreco.free.fr/spip.php?article47. CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/. El archivo no se redistribuye ni modifica: la presentación se deriva localmente para consulta personal. No exportar ni difundir adaptaciones de la fuente sin autorización.
@@ -26,3 +27,12 @@ Gaffiot 2016, komarov-1.1 (2 de mayo de 2016), Gérard Gréco, Mark De Wilde, Be
 El adaptador del marcado y el motor de análisis proceden del proyecto [Scrinium](https://github.com/ArchaiosMagister/ThesaurusScriptorumLatinorum/tree/8061def707690189f1d3b5aa2f2c3cf1326ea182); el motor Examinator declara GPL v3 en su código. Sus ficheros originales se obtienen directamente del repositorio de origen con autorización expresa del usuario.
 
 Gentium Plus: archivos originales de [Google Fonts](https://github.com/google/fonts/tree/main/ofl/gentiumplus), cotejados con sus huellas Git. Licencia SIL Open Font License 1.1 en `fonts/OFL.txt`.
+
+## Índice local de páginas (experimental)
+En un Mac con Node.js y Poppler (pdftotext), descargar el JSON original y obtener el PDF auténtico de 2016. Ejecutar desde el repositorio:
+
+```sh
+node scripts/index-pages.mjs gaffiot.json Gaffiot2016.pdf paginas.json
+```
+
+Importar juntos el PDF y paginas.json en Ajustes. El índice contiene únicamente ordinales y números de página, huellas y metadatos, sin reproducir el texto del diccionario. Las páginas son las posiciones físicas del archivo, no necesariamente los números impresos. El generador exige coincidencia única de cabecera y comienzo del artículo; omite entradas ambiguas, cortadas o con diferencias de extracción. No se ha ejecutado todavía sobre el PDF auténtico. La apertura por #page depende del visor del navegador, especialmente en iOS. Conservar y utilizar estas copias localmente.

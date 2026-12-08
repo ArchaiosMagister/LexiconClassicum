@@ -1,5 +1,6 @@
 import {parseGaffiotMarkup,makeSections,splitEditorialBlocks,splitCitations,scan1934Url} from './core.mjs';
 import {translateLocal,translationBatch} from './translation.mjs';
+import {validatePageIndex,verifyPageBundle,pageFor,readPageBundle,savePageBundle} from './page-index.mjs';
 const $=id=>document.getElementById(id);
 function rpc(worker){
   let seq=0,dead=false;const pending=new Map();
@@ -16,10 +17,11 @@ const dict=rpc(new Worker('./dictionary-worker.mjs',{type:'module'}));
 const morph=rpc(new Worker('./morph-worker.js'));
 let installed=false,morphInstalled=false,busy=false,searchSeq=0,entrySeq=0,entry=null,selected=null,view='structured';
 let translationRequest=null,translationPlan=null,selectedFrench='',registration=null,reloading=false;
+let pageBundle=null,pdfUrl=null,pageBusy=false,recordCount=0;
 function setSettings(open){$('settings').hidden=!open;$('settings-toggle').setAttribute('aria-expanded',String(open));}
 function status(text){$('status').textContent=text;}
 function setBusy(on){busy=on;$('update-app').disabled=on;for(const id of ['download','file','import-button','morph-install','search'])$(id).disabled=on; if(!on){$('download').disabled=installed;$('morph-install').disabled=morphInstalled;}}
-function dictionaryState(state){installed=state.installed;$('welcome-text').textContent=installed?'Escribe un término latino en el buscador.':'Descarga o importa el Gaffiot 2016 para comenzar.';$('setup').hidden=installed;$('dictionary-status').textContent=installed?state.count.toLocaleString('es-ES')+' entradas · offline':'Sin instalar';$('download').disabled=installed;}
+function dictionaryState(state){installed=state.installed;recordCount=state.count??0;renderPageLink();$('welcome-text').textContent=installed?'Escribe un término latino en el buscador.':'Descarga o importa el Gaffiot 2016 para comenzar.';$('setup').hidden=installed;$('dictionary-status').textContent=installed?state.count.toLocaleString('es-ES')+' entradas · offline':'Sin instalar';$('download').disabled=installed;}
 function morphologyState(state){morphInstalled=state.installed;$('morph-status').textContent=morphInstalled?'Disponible offline':'Opcional · 11,3 MB';$('morph-install').disabled=morphInstalled;}
 function node(tag,text,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;}
 const latin=new Set(['lat','latv','latc','latpf','latdim','latp','latpl','freq','cl','des','desv','el','es','etyml']);
@@ -80,6 +82,7 @@ function render(){
   const article=$('article');article.replaceChildren();if(!entry)return;
   $('translate-open').hidden=view==='source';
   $('lemma').replaceChildren();appendTokens($('lemma'),parseGaffiotMarkup(entry.latin));
+  renderPageLink();
   const scan=scan1934Url(entry.latin_raw);$('scan-1934').hidden=!scan;
   if(scan)$('scan-1934').href=scan;else $('scan-1934').removeAttribute('href');
   for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===view));
@@ -202,6 +205,47 @@ $('translate-copy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(text);if(translationPlan===plan)$('translation-status').textContent='Francés copiado.';}
   catch{if(translationPlan===plan){$('translation-text').closest('details').open=true;$('translation-text').focus();$('translation-text').select();$('translation-status').textContent='Selecciona Copiar en el menú del dispositivo.';}}
 });
+function renderPageLink(){
+  const link=$('local-page');
+  const page=entry&&pdfUrl?pageFor(pageBundle?.index,selected,recordCount):null;
+  link.hidden=page===null;
+  if(page!==null){link.textContent='Página PDF '+page;link.href=pdfUrl+'#page='+page;}
+  else link.removeAttribute('href');
+}
+function applyPageBundle(bundle){
+  if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=null;pageBundle=null;
+  if(bundle){
+    validatePageIndex(bundle.index);
+    if(!(bundle.pdf instanceof Blob)||bundle.pdf.size!==bundle.index.pdfBytes)throw Error('Copia local incompleta.');
+    pdfUrl=URL.createObjectURL(bundle.pdf);pageBundle=bundle;
+  }
+  $('page-status').textContent=pageBundle?pageBundle.index.pages.filter(p=>p!==null).length.toLocaleString('es-ES')+' coincidencias textuales · offline':'Sin índice local';
+  $('remove-pages').hidden=!pageBundle;renderPageLink();
+}
+function setPageBusy(on){pageBusy=on;$('import-pages').disabled=on;$('remove-pages').disabled=on;}
+$('import-pages').addEventListener('click',()=>$('page-files').click());
+$('page-files').addEventListener('change',async()=>{
+  const files=[...$('page-files').files];$('page-files').value='';
+  if(!files.length||pageBusy)return;
+  setPageBusy(true);
+  try{
+    const pdf=files.find(f=>/\.pdf$/i.test(f.name)),json=files.find(f=>/\.json$/i.test(f.name));
+    if(files.length!==2||!pdf||!json||json.size>3*1024*1024)throw Error('Selecciona juntos el PDF de 2016 y su índice JSON.');
+    $('page-status').textContent='Comprobando PDF…';
+    const index=validatePageIndex(JSON.parse(await json.text()));
+    if(recordCount&&index.pages.length!==recordCount)throw Error('El índice no coincide con el diccionario instalado.');
+    const bundle=await verifyPageBundle(index,pdf);
+    await savePageBundle(bundle);applyPageBundle(bundle);status('PDF e índice locales instalados.');
+  }catch(error){$('page-status').textContent=pageBundle?'Se conserva el índice anterior.':'Sin índice local';status(String(error.message??error));}
+  finally{setPageBusy(false);}
+});
+$('remove-pages').addEventListener('click',async()=>{
+  if(pageBusy)return;setPageBusy(true);
+  try{await savePageBundle(null);applyPageBundle(null);}catch(error){status(String(error.message??error));}
+  finally{setPageBusy(false);}
+});
+setPageBusy(true);
+readPageBundle().then(bundle=>{if(bundle)applyPageBundle(bundle);}).catch(()=>{$('page-status').textContent='Índice local no disponible';}).finally(()=>setPageBusy(false));
 $('settings-toggle').addEventListener('click',()=>setSettings($('settings').hidden));
 $('setup').addEventListener('click',()=>setSettings(true));
 $('download').addEventListener('click',()=>install('download'));
@@ -233,7 +277,7 @@ Promise.allSettled([dict('status'),morph('status')]).then(([d,m])=>{
 });
 function showUpdate(){if(registration?.waiting&&navigator.serviceWorker.controller)$('update-app').textContent='Actualizar ahora';}
 $('update-app').addEventListener('click',async()=>{
-  if(busy||translationRequest){status('Termina la operación en curso antes de actualizar.');return;}
+  if(busy||pageBusy||translationRequest){status('Termina la operación en curso antes de actualizar.');return;}
   if(!registration){status('La actualización requiere HTTPS y un navegador compatible.');return;}
   $('update-app').disabled=true;
   try{
