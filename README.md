@@ -22,7 +22,7 @@ La agrupación de citas y los fragmentos franceses son interpretaciones locales 
 
 ## Preparación y validación
 
-Node.js 22. `node --test` ejecuta las pruebas unitarias. `node scripts/build-release.mjs site` prepara el paquete estático completo con PDF.js y Bergamot verificados; servir `site/` por HTTPS o localhost. El flujo Release package preview genera el paquete sin publicar. Publish stable Pages es manual, sólo en main, y requiere configurar GitHub Pages para Actions. No se despliega desde la rama de desarrollo.
+Node.js 22. `node --test` ejecuta las pruebas unitarias. `node scripts/build-release.mjs site` prepara el paquete estático completo con PDF.js y Bergamot verificados; servir `site/` por HTTPS o localhost. El flujo Release package preview genera el paquete sin publicar. Publish stable Pages se ejecuta al actualizar main o manualmente en esa rama, y requiere configurar GitHub Pages para Actions. No se despliega desde la rama de desarrollo.
 
 Los flujos de navegador comprueban el JSON original, homógrafos, ligaduras, remisiones, Collatinus explícito y consulta offline; traducción neuronal con el origen inaccesible; importación del PDF auténtico, cobertura, renderizado no vacío y reapertura offline. La auditoría del corpus y el cotejo Poppler son independientes. No se suben el PDF, el JSON original ni índices derivados a los artefactos.
 
