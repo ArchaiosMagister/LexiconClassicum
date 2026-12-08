@@ -1,0 +1,191 @@
+// The original dictionary is never rewritten. Ordinal, not ID, identifies a record.
+export const SOURCE=Object.freeze({
+  url:'https://raw.githubusercontent.com/Gaffiot/digital-gaffiot-json/f88dc7480d44e6f3713e46770ef2c473fee77694/gaffiot.json',
+  bytes:26712708, sha:'3d83c5cb082d1d3ee64c32a939857f784461d336'
+});
+export function fold(value){
+  return String(value??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
+    .replaceAll('æ','ae').replaceAll('œ','oe').replaceAll('j','i').replaceAll('v','u')
+    .trim().replace(/\s+/gu,' ');
+}
+export function key(value){
+  return fold(String(value??'').trim().replace(/^\d+\s+/u,'').replace(/^[?*]+\s*/u,'')
+    .replace(/\s*[!?*.,;:]+$/u,'').replace(/\d+$/u,''));
+}
+export function inspect(rows){
+  if(!Array.isArray(rows)||!rows.length)throw Error('Formato del Gaffiot no reconocido.');
+  for(const row of rows){
+    if(!row||!Number.isInteger(row.id)||typeof row.latin_raw!=='string'||typeof row.latin!=='string'||typeof row.french!=='string')
+      throw Error('Registro del Gaffiot inválido.');
+  }
+  return rows.length;
+}
+export async function gitHash(bytes){
+  const prefix=new TextEncoder().encode('blob '+bytes.byteLength+'\0');
+  const data=new Uint8Array(prefix.length+bytes.byteLength);
+  data.set(prefix);data.set(new Uint8Array(bytes),prefix.length);
+  const digest=await crypto.subtle.digest('SHA-1',data);
+  return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+}
+export function buildIndex(rows){
+  inspect(rows);
+  const exact=new Map();
+  for(let i=0;i<rows.length;i++){
+    const k=key(rows[i].latin_raw);if(!k)continue;
+    if(!exact.has(k))exact.set(k,[]);
+    exact.get(k).push(i);
+  }
+  const keys=[...exact.keys()].sort();
+  const describe=(ordinal,kind,readings=[])=>({ordinal,head:rows[ordinal].latin_raw,kind,readings});
+  function search(query,candidates=[],limit=70){
+    const q=key(query), hits=new Map(),unmatched=[];
+    if(!q)return {hits:[],unmatched:[]};
+    for(const i of exact.get(q)??[])hits.set(i,describe(i,'lema'));
+    for(const candidate of candidates){
+      if(typeof candidate?.lemma!=='string')continue;
+      const lemma=key(candidate.lemma.split(/[,;(]/u)[0]);
+      const ids=exact.get(lemma)??[];
+      if(!ids.length)unmatched.push(candidate);
+      for(const i of ids){
+        if(!hits.has(i))hits.set(i,describe(i,'forma'));
+        hits.get(i).readings.push(candidate);
+      }
+    }
+    const exactCount=hits.size;
+    if(!exactCount){
+      for(const k of keys){
+        if(!k.startsWith(q))continue;
+        for(const i of exact.get(k)){
+          if(hits.size>=limit)break;
+          hits.set(i,describe(i,'prefijo'));
+        }
+        if(hits.size>=limit)break;
+      }
+    }
+    return {hits:[...hits.values()],unmatched,exactCount};
+  }
+  return {search,entry(ordinal){if(!Number.isInteger(ordinal)||ordinal<0||ordinal>=rows.length)throw Error('Entrada no válida.');return rows[ordinal];}};
+}
+// Parser from the user's Scrinium project, same pinned source as morphology.
+export function parseGaffiotMarkup(value) {
+  const source = String(value ?? '');
+  let cursor = 0;
+  const command = /\\([A-Za-z]+)(\*)?/y;
+  function scan(nested, depth) {
+    const tokens = [];
+    let plain = '';
+    function flush() {
+      if (plain) tokens.push({ type: 'text', value: plain });
+      plain = '';
+    }
+    while (cursor < source.length) {
+      const char = source[cursor];
+      if (nested && char === '}') {
+        cursor++;
+        flush();
+        return { tokens, closed: true };
+      }
+      if (char === '\\') {
+        const start = cursor;
+        command.lastIndex = cursor;
+        const match = command.exec(source);
+        if (!match) {
+          const escaped = source[cursor + 1];
+          if (escaped === '\\') {
+            flush();
+            tokens.push({ type: 'break' });
+            cursor += 2;
+          } else if (escaped && '{}%$#&_ '.includes(escaped)) {
+            plain += escaped === ' ' ? '\u00a0' : escaped;
+            cursor += 2;
+          } else {
+            plain += char;
+            cursor++;
+          }
+          continue;
+        }
+        const name = match[1];
+        cursor += match[0].length;
+        if (source[cursor] === '{') {
+          if (depth >= 24) {
+            plain += source.slice(start);
+            cursor = source.length;
+            break;
+          }
+          cursor++;
+          const arg = scan(true, depth + 1);
+          if (!arg.closed) {
+            plain += source.slice(start, cursor);
+            break;
+          }
+          flush();
+          tokens.push({ type: 'command', name, children: arg.tokens });
+        } else if (name === 'par' || name === 'break' || name === 'newline') {
+          flush();
+          tokens.push({ type: 'break' });
+        } else if (name === 'F') {
+          // Original editorial marker; retain the F without a TeX backslash.
+          flush();
+          tokens.push({ type: 'marker', value: 'F' });
+        } else if (name === 'S') {
+          plain += '§';
+        } else if (['endtriplecolumns','vfill','eject','begintriplecolumns','douzerm'].includes(name)) {
+          // Page layout and font-size switches have no textual content.
+        } else if (name === 'quad' || name === 'qquad') {
+          plain += '\u00a0';
+        } else {
+          plain += match[0];
+        }
+        continue;
+      }
+      if (char === '{' && nested) {
+        if (depth >= 24) {
+          plain += source.slice(cursor);
+          cursor = source.length;
+          break;
+        }
+        // Preserve literal nested groups without mistaking their close for
+        // the end of the command argument.
+        cursor++;
+        const group = scan(true, depth + 1);
+        flush();
+        tokens.push({ type: 'text', value: '{' });
+        tokens.push(...group.tokens);
+        if (group.closed) tokens.push({ type: 'text', value: '}' });
+        else break;
+        continue;
+      }
+      if (char === '|' && source[cursor + 1] === '|') {
+        flush();
+        tokens.push({ type: 'separator' });
+        cursor += 2;
+        continue;
+      }
+      plain += char === '~' ? '\u00a0' : char;
+      cursor++;
+    }
+    flush();
+    return { tokens, closed: !nested };
+  }
+  return scan(false, 0).tokens;
+}
+
+const levels=Object.freeze({rub:1,pp:2,qq:3,kkz:4});
+export function makeSections(tokens){
+  const root={tokens:[],children:[]}, stack=[root];
+  for(const token of tokens){
+    const level=token.type==='command'&&Object.hasOwn(levels,token.name)?levels[token.name]:0;
+    if(level){
+      while(stack.length>1&&stack.at(-1).level>=level)stack.pop();
+      const section={level,heading:token,tokens:[],children:[]};
+      stack.at(-1).children.push(section);stack.push(section);
+    }else stack.at(-1).tokens.push(token);
+  }
+  return root;
+}
+export function flattenSections(section){
+  return [...(section.heading?[section.heading]:[]),...section.tokens,...section.children.flatMap(flattenSections)];
+}
+export function plain(tokens){
+  return tokens.map(t=>t.type==='text'?t.value:t.type==='command'?plain(t.children):t.type==='marker'?t.value:t.type==='separator'?' ‖ ':'\n').join('');
+}
