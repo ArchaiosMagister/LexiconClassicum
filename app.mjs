@@ -1,5 +1,5 @@
 import {parseGaffiotMarkup,makeSections,splitEditorialBlocks,splitCitations,scan1934Url,crossReferenceTarget,tokenPresentation} from './core.mjs';
-import {translateLocal,translationBatch} from './translation.mjs';
+import {translateLocal,translationBatch,candidateFrenchText,partitionTranslation} from './translation.mjs';
 import {bergamotSupported,bergamotInstalled,installBergamot,hasBergamotResources,removeBergamot,createBergamotApi} from './bergamot.mjs';
 import {validatePageIndex,verifyPageBundle,pageFor,pageCoverage,pageEvidence,detailedCoverage,readPageBundle,savePageBundle} from './page-index.mjs';
 import {extractPdfPages} from './pdf-runtime.mjs';
@@ -19,7 +19,7 @@ function rpc(worker){
 const dict=rpc(new Worker('./dictionary-worker.mjs',{type:'module'}));
 let morphClient=null,morphPending=false;
 let installed=false,busy=false,searchSeq=0,entrySeq=0,entry=null,selected=null,view='structured';
-let translationRequest=null,translationPlan=null,selectedFrench='',registration=null,reloading=false;
+let translationRequest=null,translationPlan=null,translationGroups=[],selectedFrench='',registration=null,reloading=false;
 let pageBundle=null,pdfUrl=null,pageBusy=false,recordCount=0,pageJob=null;
 const pdfViewer=createPdfViewer($('pdf-dialog'));
 let bergamotReady=false,bergamotPartial=false,bergamotInstall=null;
@@ -31,9 +31,12 @@ function setBusy(on){busy=on;updateBack();updateMorphButton();$('update-app').di
 function dictionaryState(state){installed=state.installed;recordCount=state.count??0;renderPageLink();$('welcome-text').textContent=installed?'Escribe un término latino en el buscador.':'Descarga o importa el Gaffiot 2016 para comenzar.';$('setup').hidden=installed;$('dictionary-status').textContent=installed?state.count.toLocaleString('es-ES')+' entradas · offline':'Sin instalar';$('download').disabled=installed;}
 
 function node(tag,text,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;}
-function appendTokens(parent,tokens,full=false){
+function appendTokens(parent,tokens,full=false,markFrench=false){
   for(const t of tokens){
-    if(t.type==='text')parent.append(document.createTextNode(t.value));
+    if(t.type==='text'){
+      if(markFrench&&candidateFrenchText(t.value)){const span=node('span',t.value,'fr-fragment');span.lang='fr';parent.append(span);}
+      else parent.append(document.createTextNode(t.value));
+    }
     else if(t.type==='break')parent.append(node('br'));
     else if(t.type==='separator'){parent.append(node('span',' ‖ ','separator'));if(!full)parent.append(node('br'));}
     else if(t.type==='marker')parent.append(node('span',t.value,'marker'));
@@ -55,7 +58,7 @@ function appendTokens(parent,tokens,full=false){
 }
 function renderCitations(parent,tokens){
   for(const run of splitCitations(tokens)){
-    if(run.kind==='inline'){appendTokens(parent,run.tokens);continue;}
+    if(run.kind==='inline'){appendTokens(parent,run.tokens,false,true);continue;}
     const block=node('div',undefined,'citation');
     const line=node('div',undefined,'citation-line');
     appendTokens(line,run.quote);
@@ -99,7 +102,7 @@ function render(){
   $('collapse').hidden=true;
   if(view==='source'){article.append(node('pre',entry.latin+'\n\n'+entry.french));return;}
   const tokens=parseGaffiotMarkup(entry.french);
-  if(view==='full'){appendTokens(article,tokens,true);return;}
+  if(view==='full'){appendTokens(article,tokens,true,true);return;}
   const sections=makeSections(tokens);renderSection(article,sections);
   $('collapse').hidden=sections.children.length===0;$('collapse').textContent='Contraer';
 }
@@ -186,7 +189,7 @@ async function install(kind,file){
   }catch(error){status(error.message);}finally{setBusy(false);}
 }
 function clearTranslation(){
-  translationRequest?.abort();translationRequest=null;translationPlan=null;selectedFrench='';
+  translationRequest?.abort();translationRequest=null;translationPlan=null;translationGroups=[];selectedFrench='';$('translation-scope').replaceChildren();$('translation-scope-wrap').hidden=true;
   $('translation-panel').hidden=true;$('translate-open').setAttribute('aria-expanded','false');$('translation-status').textContent='';
   $('translation-text').value='';$('translation-output').textContent='';
   for(const n of $('article').querySelectorAll('.machine-gloss'))n.remove();
@@ -202,6 +205,7 @@ function currentSelection(){
 function translationApi(){return globalThis.Translator?.create?globalThis.Translator:bergamotReady?createBergamotApi():null;}
 function refreshTranslationControls(){
   $('translate-run').disabled=!translationPlan?.texts.length||!!translationRequest||!translationApi();
+  $('translation-scope').disabled=!!translationRequest;
   $('translate-experimental').hidden=!bergamotReady||!globalThis.Translator?.create;
   $('translate-experimental').disabled=!translationPlan?.texts.length||!!translationRequest;
   $('bergamot-install').disabled=!!bergamotInstall||bergamotReady||!bergamotSupported();
@@ -232,22 +236,34 @@ $('bergamot-remove').addEventListener('click',async()=>{
   try{await removeBergamot();await refreshBergamot();}catch(error){$('bergamot-status').textContent=String(error.message??error);}
 });
 refreshBergamot();
+function showTranslationGroup(i){
+  const plan=translationGroups[i]??{targets:[],texts:[]};translationPlan=plan;
+  $('translation-text').value=plan.texts.join('\n\n');$('translation-output').textContent='';
+  $('translation-status').textContent=plan.selection?'Selección · comprueba que sea texto francés.':plan.texts.length?plan.texts.length+' fragmentos franceses · traducción orientativa.':'Selecciona texto francés en el artículo y vuelve a pulsar Traducir.';
+  refreshTranslationControls();$('translate-copy').disabled=!plan.texts.length;
+  if(plan.texts.length&&!translationApi())$('translation-status').textContent+=' Instala el motor experimental en Ajustes o copia el francés.';
+  else if(plan.texts.length&&!globalThis.Translator?.create)$('translation-status').textContent+=' FR → EN → ES.';
+}
 function openTranslation(){
   const picked=currentSelection()||selectedFrench;
   clearTranslation();
   if(!entry||view==='source')return;
-  const targets=picked?[]:[...$('article').querySelectorAll('.citation-gloss')].filter(n=>n.textContent.trim());
-  const texts=picked?[picked]:targets.map(n=>n.textContent.trim());
-  translationPlan={targets,texts};
   $('translation-panel').hidden=false;$('translate-open').setAttribute('aria-expanded','true');
-  $('translation-text').value=texts.join('\n\n');
-  $('translation-output').textContent='';
-  $('translation-status').textContent=picked?'Selección · comprueba que sea texto francés.':texts.length?texts.length+' glosas francesas identificadas.':'Selecciona texto francés en el artículo y vuelve a pulsar Traducir.';
-  refreshTranslationControls();
-  $('translate-copy').disabled=!texts.length;
-  if(texts.length&&!translationApi())$('translation-status').textContent+=' Instala el motor experimental en Ajustes o copia el francés.';
-  else if(texts.length&&!globalThis.Translator?.create)$('translation-status').textContent+=' Motor experimental (FR → EN → ES).';
+  if(picked)translationGroups=[{targets:[],texts:[picked],selection:true}];
+  else{
+    const targets=[...$('article').querySelectorAll('.citation-gloss,.fr-fragment')].filter(n=>candidateFrenchText(n.textContent));
+    const texts=targets.map(n=>n.textContent.trim());
+    translationGroups=partitionTranslation(texts).map(ids=>({targets:ids.map(i=>targets[i]),texts:ids.map(i=>texts[i])}));
+  }
+  $('translation-scope-wrap').hidden=translationGroups.length<=1;
+  let offset=0;
+  translationGroups.forEach((group,i)=>{
+    const start=offset+1;offset+=group.texts.length;
+    const option=node('option','Fragmentos '+start+'–'+offset);option.value=String(i);$('translation-scope').append(option);
+  });
+  showTranslationGroup(0);
 }
+$('translation-scope').addEventListener('change',()=>showTranslationGroup(Number($('translation-scope').value)));
 async function runTranslation(forceExperimental=false){
   if(!translationPlan||translationRequest)return;
   const api=forceExperimental?(bergamotReady?createBergamotApi():null):translationApi();if(!api)return;
@@ -268,7 +284,8 @@ async function runTranslation(forceExperimental=false){
       plan.targets.forEach((target,i)=>{
         if(!$('article').contains(target))return;
         if(target.nextElementSibling?.classList.contains('machine-gloss'))target.nextElementSibling.remove();
-        const result=node('div',out[i],'machine-gloss');result.lang='es';
+        const inline=target.classList.contains('fr-fragment');
+        const result=node(inline?'span':'div',out[i],inline?'machine-gloss machine-gloss-inline':'machine-gloss');result.lang='es';
         target.after(result);
       });
     }else $('translation-output').textContent=out[0];

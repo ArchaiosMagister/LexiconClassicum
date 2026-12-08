@@ -1,6 +1,6 @@
 # MagisterGaffiot
 
-PWA de consulta personal del Gaffiot 2016, sin servidor ni registro. Versión candidata: 0.2.0.
+PWA de consulta personal del Gaffiot 2016, sin servidor ni registro. Versión candidata: 0.2.1.
 
 ## Consulta
 - PDF 2016 e índice locales opcionales: enlace a la página física mediante coincidencia textual única, con PDF verificado por SHA-256 y asociación al JSON original. No se asignan páginas a las entradas sin evidencia suficiente.
@@ -18,7 +18,7 @@ PWA de consulta personal del Gaffiot 2016, sin servidor ni registro. Versión ca
 
 Para probar: servir el directorio por HTTP local (p. ej. `python3 -m http.server 8000`) o HTTPS. Abrir la raíz. `node --test` ejecuta las pruebas del núcleo. No necesita npm para la aplicación.
 
-## Límites de 0.2.0
+## Límites de 0.2.1
 No constituye una edición nueva ni certificada del diccionario. La vista estructurada usa marcas explícitas y una regla conservadora de presentación, examinada en cinco muestras de 60 registros del JSON original; no certifica todas las correspondencias. Las pruebas unitarias son sintéticas y no reproducen las entradas originales. Pendientes: revisión filológica de las correspondencias candidatas y de las macros menos frecuentes, pruebas en iPad/iPhone reales del motor de traducción local, generación y auditoría del índice con el PDF real y pruebas WebKit/iPad de rendimiento y almacenamiento. No se ofrece número de página ficticio. El enlace de 1934 busca el lema en un servicio externo y no certifica la ubicación exacta de cada homógrafo; el enlace de 2016 abre el documento completo salvo que se haya importado un PDF con su índice local; el enlace local es una coincidencia automática, no una cita certificada.
 
 ## Fuentes
@@ -66,3 +66,5 @@ La copia Komarov 2016 localizada en Alesia Jura tiene 44.366.323 bytes y 1.440 p
 
 ## Visor e indexación en la PWA (0.2.0)
 Preparar el sitio completo con `node scripts/build-release.mjs site`. El PDF Komarov fijado puede importarse solo, sin índice previo: SHA-256, extracción por páginas, cotejo en el worker del diccionario y almacenamiento local. Se conserva la importación PDF + JSON generada con Poppler. El visor interno muestra una página física en canvas, con salto, navegación y zoom, y conserva la alternativa de abrir el PDF original. El motor y sus recursos se descargan expresamente al importar o abrir un PDF; se verifican y guardan aparte de la caché principal. PDF.js 6.0.227 (Apache-2.0), https://github.com/mozilla/pdf.js; el paquete incluye la licencia original. La cobertura real de PDF.js debe medirse por separado de Poppler. El paquete de publicación no contiene el Gaffiot ni su PDF ni un índice derivado.
+
+Desde 0.2.1, Traducir incluye tanto las glosas de citas como los fragmentos franceses del texto principal que no están marcados como latín, griego ni referencia. Son candidatos automáticos, no una segmentación filológica certificada; el original permanece visible. Los artículos muy extensos se dividen en bloques seleccionables y se mantiene la traducción manual de una selección.

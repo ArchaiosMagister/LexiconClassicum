@@ -31,3 +31,30 @@ export async function translateLocal(api,texts,{signal,onProgress=()=>{},onDownl
     return out;
   }finally{engine.destroy?.();}
 }
+
+// Plain top-level dictionary text is a candidate, not an asserted translation
+// alignment. Explicit Latin, Greek, and reference commands are never included.
+export function candidateFrenchText(value){
+  const text=String(value??'').trim();
+  if(!text||text.length>MAX_TRANSLATION_CHARS||text.includes('\\')||/[\p{Script=Greek}]/u.test(text))return null;
+  const words=text.match(/\p{L}+/gu)??[];
+  if(!words.some(w=>w.length>=3))return null;
+  const grammar=new Set(['adj','adv','conj','prep','pré','pron','nom','gen','gén','dat','acc','abl','voc','plur','sing','part','inf','pass','act','fig','abs','intr','trans','subst','cf','etc','de','du','des','par','en','et','ou','les','le','la','un','une','au','aux','sur','sous','avec','sans','pour']);
+  if(words.every(w=>grammar.has(w.toLowerCase())||w.length<=2))return null;
+  // Do not automatically translate a terse cross-reference instruction.
+  if(/^(?:cf|v|comp|voy)\.\s*/iu.test(text))return null;
+  return text;
+}
+export function partitionTranslation(texts){
+  const groups=[];let current=[],length=0;
+  for(let i=0;i<texts.length;i++){
+    const text=String(texts[i]??'').trim();
+    if(!text||text.length>MAX_TRANSLATION_CHARS)continue;
+    if(current.length&&(current.length===MAX_GLOSSES||length+text.length>16000)){
+      groups.push(current);current=[];length=0;
+    }
+    current.push(i);length+=text.length;
+  }
+  if(current.length)groups.push(current);
+  return groups;
+}
