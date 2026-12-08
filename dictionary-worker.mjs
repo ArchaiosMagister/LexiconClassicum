@@ -48,7 +48,7 @@ async function handle(method,args){
     if(!(args.file instanceof Blob)||args.file.size!==SOURCE.bytes)throw Error('Selecciona el JSON original de 26.712.708 bytes.');
     return install(await args.file.arrayBuffer());
   }
-  if(method==='search')return (await load()).search(args.query,args.candidates);
+  if(method==='search')return (await load()).search(args.query,args.candidates,70,{exactOnly:args.exactOnly===true});
   if(method==='entry')return (await load()).entry(args.ordinal);
   throw Error('Operación no reconocida.');
 }

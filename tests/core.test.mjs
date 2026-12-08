@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {fold,key,buildIndex,inspect,parseGaffiotMarkup,makeSections,flattenSections,plain,splitEditorialBlocks,splitCitations,scan1934Url} from '../core.mjs';
+import {fold,key,buildIndex,inspect,parseGaffiotMarkup,makeSections,flattenSections,plain,splitEditorialBlocks,splitCitations,scan1934Url,crossReferenceTarget} from '../core.mjs';
 const row=(id,head)=>({id,latin_raw:head,latin:head,french:'synthetic'});
 const data=[row(1,'1 lĕgo'),row(1,'2 lĕgo'),row(3,'lēx'),row(4,'prœlium'),row(5,'? praefero')];
 test('normalization preserves source; homographs and duplicate IDs survive',()=>{
@@ -83,4 +83,21 @@ test('historical facsimile lookup preserves Latin spelling and never invents 201
   assert.equal(new URL(scan1934Url('? prœlium')).searchParams.get('q'),'proelium');
   assert.equal(new URL(scan1934Url('a & b')).searchParams.get('q'),'a & b');
   assert.equal(scan1934Url('??'),null);
+});
+
+test('explicit cross-reference only links single lexical units and retains punctuation',()=>{
+  const t=parseGaffiotMarkup('\\latv{prœlium :}')[0];
+  assert.equal(crossReferenceTarget(t),'prœlium');
+  for(const raw of ['\\latv{a 3}','\\latv{arma, bellum}','\\latv{semi-}','\\latv{ad urbem}','\\latv{jacio \\F}','\\lat{jacio}']){
+    assert.equal(crossReferenceTarget(parseGaffiotMarkup(raw)[0]),null,raw);
+  }
+  assert.equal(plain([t]),'prœlium :');
+});
+test('exact reference lookup does not use prefix fallback or unrelated morphology',()=>{
+  const idx=buildIndex(data);
+  assert.deepEqual(idx.search('leg',[],70,{exactOnly:true}).hits,[]);
+  assert.deepEqual(idx.search('lego',[{lemma:'lex'}],70,{exactOnly:true}).hits.map(x=>x.ordinal),[0,1]);
+  assert.equal(idx.search('leg',[],1).truncated,true);
+  assert.equal(idx.search('leg',[],2).truncated,false);
+  assert.equal(idx.search('zz',[],1).truncated,false);
 });

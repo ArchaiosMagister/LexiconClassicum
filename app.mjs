@@ -1,4 +1,4 @@
-import {parseGaffiotMarkup,makeSections,splitEditorialBlocks,splitCitations,scan1934Url} from './core.mjs';
+import {parseGaffiotMarkup,makeSections,splitEditorialBlocks,splitCitations,scan1934Url,crossReferenceTarget} from './core.mjs';
 import {translateLocal,translationBatch} from './translation.mjs';
 import {bergamotSupported,bergamotInstalled,installBergamot,hasBergamotResources,removeBergamot,createBergamotApi} from './bergamot.mjs';
 import {validatePageIndex,verifyPageBundle,pageFor,readPageBundle,savePageBundle} from './page-index.mjs';
@@ -20,9 +20,10 @@ let installed=false,morphInstalled=false,busy=false,searchSeq=0,entrySeq=0,entry
 let translationRequest=null,translationPlan=null,selectedFrench='',registration=null,reloading=false;
 let pageBundle=null,pdfUrl=null,pageBusy=false,recordCount=0;
 let bergamotReady=false,bergamotPartial=false,bergamotInstall=null;
+const previousSearches=[];let currentSearch=null;
 function setSettings(open){$('settings').hidden=!open;$('settings-toggle').setAttribute('aria-expanded',String(open));}
 function status(text){$('status').textContent=text;}
-function setBusy(on){busy=on;$('update-app').disabled=on;for(const id of ['download','file','import-button','morph-install','search'])$(id).disabled=on; if(!on){$('download').disabled=installed;$('morph-install').disabled=morphInstalled;}}
+function setBusy(on){busy=on;updateBack();$('update-app').disabled=on;for(const id of ['download','file','import-button','morph-install','search'])$(id).disabled=on; if(!on){$('download').disabled=installed;$('morph-install').disabled=morphInstalled;}}
 function dictionaryState(state){installed=state.installed;recordCount=state.count??0;renderPageLink();$('welcome-text').textContent=installed?'Escribe un término latino en el buscador.':'Descarga o importa el Gaffiot 2016 para comenzar.';$('setup').hidden=installed;$('dictionary-status').textContent=installed?state.count.toLocaleString('es-ES')+' entradas · offline':'Sin instalar';$('download').disabled=installed;}
 function morphologyState(state){morphInstalled=state.installed;$('morph-status').textContent=morphInstalled?'Disponible offline':'Opcional · 11,3 MB';$('morph-install').disabled=morphInstalled;}
 function node(tag,text,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;}
@@ -36,6 +37,12 @@ function appendTokens(parent,tokens,full=false){
     else if(t.type==='separator'){parent.append(node('span',' ‖ ','separator'));if(!full)parent.append(node('br'));}
     else if(t.type==='marker')parent.append(node('span',t.value,'marker'));
     else if(t.type==='command'){
+      const target=crossReferenceTarget(t);
+      if(target&&!parent.closest('summary,#lemma')){
+        const link=node('button',undefined,'cross-reference');link.type='button';link.lang='la';
+        link.title='Consultar '+target;appendTokens(link,t.children,full);
+        link.addEventListener('click',()=>followReference(target));parent.append(link);continue;
+      }
       const tag=latin.has(t.name)||t.name==='ital'||t.name==='oeuv'?'i':bold.has(t.name)?'strong':t.name==='up'?'sup':'span';
       const n=node(tag,undefined,latin.has(t.name)?'example':references.has(t.name)?'reference':'');
       if(latin.has(t.name))n.lang='la';if(t.name==='grec')n.lang='el';
@@ -106,24 +113,42 @@ async function choose(hit){
     render();
   }catch(error){if(token===entrySeq)status(error.message);}
 }
-async function search(){
+function updateBack(){ $('search-back').hidden=!previousSearches.length;$('search-back').disabled=busy; }
+async function followReference(target){
+  if(busy||!installed)return;
+  // Verify exact lookup before changing the current reading.
+  const snapshot=searchSeq,chosen=entrySeq;
+  try{
+    const found=await dict('search',{query:target,exactOnly:true});
+    if(snapshot!==searchSeq||chosen!==entrySeq||busy)return;
+    if(!found.hits.length){status('Sin entrada exacta para '+target+'.');return;}
+    $('query').value=target;await search({exactOnly:true});
+    $('search-form').scrollIntoView({block:'start'});
+  }catch(error){if(snapshot===searchSeq)status(error.message);}
+}
+async function search({exactOnly=false,back=false,restoreOrdinal=null}={}){
   if(busy)return;
   const query=$('query').value.trim();
   if(!query){status('Escribe un término latino.');return;}
   if(!installed){setSettings(true);status('Descarga o importa el diccionario.');return;}
   if(query.length>120){status('La consulta es demasiado larga.');return;}
+  if(!back&&currentSearch&&(currentSearch.query!==query||currentSearch.exactOnly!==exactOnly)){
+    previousSearches.push({...currentSearch,ordinal:selected});
+    if(previousSearches.length>40)previousSearches.shift();
+  }
+  currentSearch={query,exactOnly};updateBack();
   const token=++searchSeq;++entrySeq;
   clearTranslation();status('Buscando…');$('results').replaceChildren();$('results-panel').hidden=true;$('reading').hidden=true;$('welcome').hidden=true;entry=null;selected=null;
   let candidates=[],morphError='';
-  if(morphInstalled&&/^\p{L}[\p{L}\p{M}]*$/u.test(query)){
+  if(!exactOnly&&morphInstalled&&/^\p{L}[\p{L}\p{M}]*$/u.test(query)){
     try{candidates=await morph('analyze',{query});}catch(error){morphError=' · Collatinus no disponible: '+error.message;}
   }
   if(token!==searchSeq)return;
   try{
-    const result=await dict('search',{query,candidates});if(token!==searchSeq)return;
-    const {hits,unmatched}=result;
+    const result=await dict('search',{query,candidates,exactOnly});if(token!==searchSeq)return;
+    const {hits,unmatched,truncated}=result;
     const text=hits.length?(hits.length===1?'1 resultado':hits.length+' resultados'):'Sin coincidencias';
-    status(text+(morphInstalled?'':' · Búsqueda por lema; instala Collatinus para formas flexionadas')+morphError+(unmatched.length?' · Lemas sin entrada: '+[...new Set(unmatched.map(c=>c.lemma))].join(', '):''));
+    status(text+(truncated?' · Afina la búsqueda':'')+(exactOnly||morphInstalled?'':' · Búsqueda por lema; instala Collatinus para formas flexionadas')+morphError+(unmatched.length?' · Lemas sin entrada: '+[...new Set(unmatched.map(c=>c.lemma))].join(', '):''));
     $('result-count').textContent=String(hits.length);$('results-panel').hidden=!hits.length;
     for(const hit of hits){
       const btn=node('button');btn.type='button';btn.dataset.ordinal=hit.ordinal;
@@ -131,7 +156,9 @@ async function search(){
       btn.append(head,node('small',hit.readings.length?hit.readings.map(c=>c.lemma).join(' / '):hit.kind));
       btn.addEventListener('click',async()=>{await choose(hit);if(selected===hit.ordinal&&!$('reading').hidden&&matchMedia('(max-width:680px)').matches)$('reading').scrollIntoView({block:'start'});});$('results').append(btn);
     }
-    if(hits.length===1)await choose(hits[0]);
+    const restored=hits.find(hit=>hit.ordinal===restoreOrdinal);
+    if(restored)await choose(restored);
+    else if(hits.length===1)await choose(hits[0]);
     else if(hits.length)status($('status').textContent+' · Selecciona una entrada');
   }catch(error){if(token===searchSeq)status(error.message);}
 }
@@ -293,6 +320,7 @@ $('import-button').addEventListener('click',()=>$('file').click());
 $('file').addEventListener('change',()=>{const file=$('file').files[0];$('file').value='';if(file)install('import',file);});
 $('morph-install').addEventListener('click',()=>install('morph'));
 $('search-form').addEventListener('submit',event=>{event.preventDefault();search();});
+$('search-back').addEventListener('click',()=>{if(busy)return;const previous=previousSearches.pop();if(!previous)return;$('query').value=previous.query;updateBack();search({exactOnly:previous.exactOnly,back:true,restoreOrdinal:previous.ordinal});});
 for(const b of document.querySelectorAll('[data-view]'))b.addEventListener('click',()=>{view=b.dataset.view;render();});
 $('collapse').addEventListener('click',()=>{const nodes=[...$('article').querySelectorAll('details.sense')],open=nodes.every(n=>!n.open);for(const n of nodes)n.open=open;$('collapse').textContent=open?'Contraer':'Expandir';});
 function preference(key,value){try{if(value===undefined)return localStorage.getItem('magistergaffiot:'+key);localStorage.setItem('magistergaffiot:'+key,value);}catch{}}

@@ -1,0 +1,22 @@
+name: Real Gaffiot corpus audit
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - dev/lexicon-core
+    paths:
+      - 'core.mjs'
+      - 'scripts/audit-gaffiot.mjs'
+      - '.github/workflows/corpus-audit.yml'
+permissions:
+  contents: read
+jobs:
+  corpus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/audit-gaffiot.mjs

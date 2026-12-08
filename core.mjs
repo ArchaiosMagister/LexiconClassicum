@@ -37,11 +37,11 @@ export function buildIndex(rows){
   }
   const keys=[...exact.keys()].sort();
   const describe=(ordinal,kind,readings=[])=>({ordinal,head:rows[ordinal].latin_raw,kind,readings});
-  function search(query,candidates=[],limit=70){
+  function search(query,candidates=[],limit=70,{exactOnly=false}={}){
     const q=key(query), hits=new Map(),unmatched=[];
-    if(!q)return {hits:[],unmatched:[]};
+    if(!q)return {hits:[],unmatched:[],exactCount:0,truncated:false};
     for(const i of exact.get(q)??[])hits.set(i,describe(i,'lema'));
-    for(const candidate of candidates){
+    for(const candidate of exactOnly?[]:candidates){
       if(typeof candidate?.lemma!=='string')continue;
       const lemma=key(candidate.lemma.split(/[,;(]/u)[0]);
       const ids=exact.get(lemma)??[];
@@ -52,17 +52,19 @@ export function buildIndex(rows){
       }
     }
     const exactCount=hits.size;
-    if(!exactCount){
-      for(const k of keys){
-        if(!k.startsWith(q))continue;
-        for(const i of exact.get(k)){
-          if(hits.size>=limit)break;
+    let truncated=false;
+    if(!exactCount&&!exactOnly){
+      // Binary search first matching prefix, without scanning the whole lexicon.
+      let lo=0,hi=keys.length;
+      while(lo<hi){const mid=(lo+hi)>>>1;if(keys[mid]<q)lo=mid+1;else hi=mid;}
+      outer:for(let j=lo;j<keys.length&&keys[j].startsWith(q);j++){
+        for(const i of exact.get(keys[j])){
+          if(hits.size>=limit){truncated=true;break outer;}
           hits.set(i,describe(i,'prefijo'));
         }
-        if(hits.size>=limit)break;
       }
     }
-    return {hits:[...hits.values()],unmatched,exactCount};
+    return {hits:[...hits.values()],unmatched,exactCount,truncated};
   }
   return {search,entry(ordinal){if(!Number.isInteger(ordinal)||ordinal<0||ordinal>=rows.length)throw Error('Entrada no válida.');return rows[ordinal];}};
 }
@@ -248,4 +250,12 @@ export function scan1934Url(head){
   if(!q||!/\p{L}/u.test(q))return null;
   const url=new URL('https://www.lexilogos.com/document/gaffiot.htm');
   url.searchParams.set('q',q);return url.href;
+}
+
+// Only links from the explicit \latv cross-reference macro. A numeral or
+// multiword list is not silently discarded: those remain ordinary text.
+export function crossReferenceTarget(token){
+  if(token?.type!=='command'||token.name!=='latv'||token.children.some(t=>t.type!=='text'))return null;
+  const target=plain(token.children).trim().replace(/[,.:;]\s*$/u,'').trim();
+  return /^\p{L}[\p{L}\p{M}]*$/u.test(target)?target:null;
 }
