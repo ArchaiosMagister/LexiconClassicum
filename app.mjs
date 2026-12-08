@@ -1,5 +1,6 @@
 import {parseGaffiotMarkup,makeSections,splitEditorialBlocks,splitCitations,scan1934Url} from './core.mjs';
 import {translateLocal,translationBatch} from './translation.mjs';
+import {bergamotSupported,bergamotInstalled,installBergamot,removeBergamot,createBergamotApi} from './bergamot.mjs';
 import {validatePageIndex,verifyPageBundle,pageFor,readPageBundle,savePageBundle} from './page-index.mjs';
 const $=id=>document.getElementById(id);
 function rpc(worker){
@@ -18,6 +19,7 @@ const morph=rpc(new Worker('./morph-worker.js'));
 let installed=false,morphInstalled=false,busy=false,searchSeq=0,entrySeq=0,entry=null,selected=null,view='structured';
 let translationRequest=null,translationPlan=null,selectedFrench='',registration=null,reloading=false;
 let pageBundle=null,pdfUrl=null,pageBusy=false,recordCount=0;
+let bergamotReady=false,bergamotInstall=null;
 function setSettings(open){$('settings').hidden=!open;$('settings-toggle').setAttribute('aria-expanded',String(open));}
 function status(text){$('status').textContent=text;}
 function setBusy(on){busy=on;$('update-app').disabled=on;for(const id of ['download','file','import-button','morph-install','search'])$(id).disabled=on; if(!on){$('download').disabled=installed;$('morph-install').disabled=morphInstalled;}}
@@ -154,6 +156,39 @@ function currentSelection(){
   if(!article.contains(selection.anchorNode)||!article.contains(selection.focusNode))return '';
   return selection.toString().trim();
 }
+function translationApi(){return globalThis.Translator?.create?globalThis.Translator:bergamotReady?createBergamotApi():null;}
+function refreshTranslationControls(){
+  $('translate-run').disabled=!translationPlan?.texts.length||!!translationRequest||!translationApi();
+  $('translate-experimental').hidden=!bergamotReady||!globalThis.Translator?.create;
+  $('translate-experimental').disabled=!translationPlan?.texts.length||!!translationRequest;
+  $('bergamot-install').disabled=!!bergamotInstall||bergamotReady||!bergamotSupported();
+  $('bergamot-remove').hidden=!bergamotReady;
+  $('bergamot-remove').disabled=!!bergamotInstall||!!translationRequest;
+  $('bergamot-cancel').hidden=!bergamotInstall;
+}
+async function refreshBergamot(){
+  try{bergamotReady=await bergamotInstalled();}
+  catch{bergamotReady=false;}
+  $('bergamot-status').textContent=bergamotReady?'Instalado · FR → EN → ES':bergamotSupported()?'Opcional · experimental':'Requiere recargar la PWA';
+  refreshTranslationControls();
+}
+$('bergamot-install').addEventListener('click',async()=>{
+  if(bergamotInstall||bergamotReady)return;
+  const controller=new AbortController();bergamotInstall=controller;refreshTranslationControls();
+  $('bergamot-status').textContent='Preparando descarga…';
+  let failure='';
+  try{await installBergamot({signal:controller.signal,onProgress:(done,total)=>{
+    if(bergamotInstall===controller)$('bergamot-status').textContent=Math.round(100*done/total)+' % · '+(done/1e6).toFixed(1)+' MB';
+  }});}
+  catch(error){failure=controller.signal.aborted?'Descarga cancelada.':String(error.message??error);}
+  finally{if(bergamotInstall===controller)bergamotInstall=null;await refreshBergamot();if(failure)$('bergamot-status').textContent=failure;}
+});
+$('bergamot-cancel').addEventListener('click',()=>bergamotInstall?.abort());
+$('bergamot-remove').addEventListener('click',async()=>{
+  if(bergamotInstall||translationRequest)return;
+  try{await removeBergamot();await refreshBergamot();}catch(error){$('bergamot-status').textContent=String(error.message??error);}
+});
+refreshBergamot();
 function openTranslation(){
   const picked=currentSelection()||selectedFrench;
   clearTranslation();
@@ -165,19 +200,22 @@ function openTranslation(){
   $('translation-text').value=texts.join('\n\n');
   $('translation-output').textContent='';
   $('translation-status').textContent=picked?'Selección · comprueba que sea texto francés.':texts.length?texts.length+' glosas francesas identificadas.':'Selecciona texto francés en el artículo y vuelve a pulsar Traducir.';
-  $('translate-run').disabled=!texts.length||!globalThis.Translator?.create;
+  refreshTranslationControls();
   $('translate-copy').disabled=!texts.length;
-  if(texts.length&&!globalThis.Translator?.create)$('translation-status').textContent+=' Traducción local no disponible; puedes copiar el francés.';
+  if(texts.length&&!translationApi())$('translation-status').textContent+=' Instala el motor experimental en Ajustes o copia el francés.';
+  else if(texts.length&&!globalThis.Translator?.create)$('translation-status').textContent+=' Motor experimental (FR → EN → ES).';
 }
-async function runTranslation(){
+async function runTranslation(forceExperimental=false){
   if(!translationPlan||translationRequest)return;
+  const api=forceExperimental?(bergamotReady?createBergamotApi():null):translationApi();if(!api)return;
+  const experimental=api!==globalThis.Translator;
   const plan=translationPlan,controller=new AbortController();translationRequest=controller;
-  $('translate-run').disabled=true;$('translation-status').textContent='Preparando el traductor local…';
+  refreshTranslationControls();$('translation-status').textContent=experimental?'Preparando Bergamot (FR → EN → ES)…':'Preparando el traductor local…';
   $('translation-output').textContent='';
   const active=()=>translationRequest===controller&&translationPlan===plan&&!controller.signal.aborted;
   try{
     translationBatch(plan.texts);
-    const out=await translateLocal(globalThis.Translator,plan.texts,{
+    const out=await translateLocal(api,plan.texts,{
       signal:controller.signal,
       onDownload:loaded=>{if(active())$('translation-status').textContent='Descargando modelo · '+Math.round(Math.max(0,Math.min(1,loaded))*100)+' %';},
       onProgress:(done,total)=>{if(active())$('translation-status').textContent='Traduciendo '+done+'/'+total+'…';}
@@ -191,14 +229,15 @@ async function runTranslation(){
         target.after(result);
       });
     }else $('translation-output').textContent=out[0];
-    $('translation-status').textContent='Traducción automática no revisada.';
+    $('translation-status').textContent=experimental?'Traducción experimental vía inglés · no revisada.':'Traducción automática no revisada.';
   }catch(error){if(active())$('translation-status').textContent='No se pudo traducir localmente. '+String(error.message??error)+' Puedes copiar el francés.';}
-  finally{if(translationRequest===controller){translationRequest=null;$('translate-run').disabled=!globalThis.Translator?.create;}}
+  finally{if(translationRequest===controller){translationRequest=null;refreshTranslationControls();}}
 }
 $('translate-open').addEventListener('pointerdown',()=>{selectedFrench=currentSelection();});
 $('translate-open').addEventListener('click',openTranslation);
 $('translate-close').addEventListener('click',()=>{clearTranslation();$('translate-open').focus();});
-$('translate-run').addEventListener('click',runTranslation);
+$('translate-run').addEventListener('click',()=>runTranslation());
+$('translate-experimental').addEventListener('click',()=>runTranslation(true));
 $('translate-copy').addEventListener('click',async()=>{
   const text=$('translation-text').value;if(!text)return;
   const plan=translationPlan;
@@ -277,7 +316,7 @@ Promise.allSettled([dict('status'),morph('status')]).then(([d,m])=>{
 });
 function showUpdate(){if(registration?.waiting&&navigator.serviceWorker.controller)$('update-app').textContent='Actualizar ahora';}
 $('update-app').addEventListener('click',async()=>{
-  if(busy||pageBusy||translationRequest){status('Termina la operación en curso antes de actualizar.');return;}
+  if(busy||pageBusy||translationRequest||bergamotInstall){status('Termina la operación en curso antes de actualizar.');return;}
   if(!registration){status('La actualización requiere HTTPS y un navegador compatible.');return;}
   $('update-app').disabled=true;
   try{
@@ -291,7 +330,7 @@ $('update-app').addEventListener('click',async()=>{
   finally{if(!reloading)$('update-app').disabled=busy;}
 });
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)location.reload();});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)location.reload();else refreshBergamot();});
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
     registration=reg;showUpdate();
     const watch=worker=>worker?.addEventListener('statechange',showUpdate);
