@@ -114,7 +114,7 @@ export function createReaderTools({status,openOrdinal,translate,translateOnline,
     const language=$('copy-language').value;
     preference('copy-language',language);
     $('copy-meaning').value=language==='fr'?chosenFrench().join('; '):'';
-    $('copy-status').textContent=language==='fr'?'':language==='other'?'Escribe o pega el significado en el idioma deseado.':canTranslate(language)?(needsDownload(language)?'Primera consulta: descarga local de unos 50 MB.':''):language==='es'?'Traductor no disponible; puedes escribir el significado.':'Traducción local no disponible para este idioma; puedes escribirla o pegarla.';
+    $('copy-status').textContent=language==='fr'?'':language==='other'?'Escribe o pega el significado en el idioma deseado.':onlineLanguage(language)?'En línea envía la selección francesa a Apertium.':canTranslate(language)?'':'Traducción no disponible para este idioma; puedes escribirla o pegarla.';
     updatePreview();
   }
   function selectedChanged(){

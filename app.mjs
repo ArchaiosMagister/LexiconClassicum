@@ -226,7 +226,6 @@ function currentSelection(){
 function nativeTranslator(){return typeof globalThis.Translator?.create==='function'?globalThis.Translator:null;}
 function canTranslateTo(language){return ['es','ca','en'].includes(language)&&(!!nativeTranslator()||(language==='es'&&bergamotCapable()));}
 function needsTranslationDownload(language){return language==='es'&&!bergamotReady&&bergamotCapable()&&(!nativeTranslator()||nativeUnreliable);}
-function automaticTranslationReady(){return bergamotReady||(!nativeUnreliable&&!!nativeTranslator());}
 function webFallback(texts=[]){const link=$('translate-web'),href=externalTranslationUrl(texts);link.hidden=!href;if(href)link.href=href;else link.removeAttribute('href');}
 function refreshTranslationControls(){
   const available=canTranslateTo('es'),running=!!translationRequest;
@@ -378,7 +377,7 @@ async function runTranslation(forceLocal=false,allowDownload=true,online=false){
     if(active()){
       const unresolved=plan.texts.filter((_,i)=>result.output[i]===null),missing=unresolved.length;
       if(missing)webFallback(unresolved);
-      if(missing&&!allowDownload&&!bergamotReady&&bergamotCapable()){nativeUnreliable=true;}
+      if(missing&&!online&&!bergamotReady&&bergamotCapable()){nativeUnreliable=true;}
       const done=result.output.length-missing;
       const label=result.engine==='apertium'?'Traducción automática · Apertium':result.engine==='bergamot'?'Traducción automática · vía inglés':result.engine==='mixed'?'Traducción automática · motores combinados':'Traducción automática';
       $('translation-status').textContent=done===0?'No se pudo traducir ninguno de los '+result.output.length+' fragmentos. El original se conserva.':label+' · '+done+'/'+result.output.length+' fragmentos'+(missing?'; '+missing+' sin traducir.':'.');
@@ -386,7 +385,7 @@ async function runTranslation(forceLocal=false,allowDownload=true,online=false){
     }
   }catch(error){
     if(active()){
-      if(!allowDownload&&bergamotCapable()&&!bergamotReady)nativeUnreliable=true;
+      if(!online&&bergamotCapable()&&!bergamotReady&&nativeTranslator())nativeUnreliable=true;
       webFallback(plan.texts);
       $('translation-status').textContent=online?'Apertium no disponible: '+String(error.message??error)+'. Puedes usar el traductor local o Google.':'No se pudo traducir localmente: '+String(error.message??error)+'. Prueba En línea · Apertium.';
     }
