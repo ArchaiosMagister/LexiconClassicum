@@ -1,0 +1,36 @@
+name: Real PDF browser smoke
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - dev/lexicon-core
+    paths:
+      - 'app.mjs'
+      - 'index.html'
+      - 'page-index.mjs'
+      - 'pdf-runtime.mjs'
+      - 'pdf-viewer.mjs'
+      - 'dictionary-worker.mjs'
+      - 'scripts/prepare-pdfjs.mjs'
+      - 'scripts/pdf-browser-smoke.mjs'
+      - '.github/workflows/pdf-browser-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/prepare-pdfjs.mjs build/pdfjs
+      - run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node scripts/pdf-browser-smoke.mjs ${{ matrix.browser }}
