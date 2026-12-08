@@ -84,3 +84,6 @@ main{max-width:1320px;padding-top:.45rem;padding-inline:clamp(.85rem,3vw,2.4rem)
 
 /* A unique match is the article itself, not a second result block. */
 .workspace.single-result{grid-template-columns:minmax(0,1fr)}.workspace.single-result #results-panel{display:none}.workspace.single-result #reading{width:min(100%,1040px)}.copy-enunciation{padding:.35rem 0}.copy-enunciation>small:first-child{font-size:.72rem}#entry-enunciation{color:var(--fg)}.entry-actions #translate-open{font-weight:600}.entry-actions #translate-open[aria-expanded=true]{text-decoration:underline;text-underline-offset:3px}
+
+/* Keep Spanish visually legible, with a restrained label, without cards. */
+#translation-output:not(:empty),.machine-gloss{color:var(--fg);border-inline-start:2px solid var(--accent);padding-inline-start:.55rem}.machine-gloss::before{content:"ES · ";font:600 .68em system-ui;color:var(--accent)}

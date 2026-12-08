@@ -89,6 +89,47 @@ try{
   assert.match(await page.locator('#copy-meaning').inputValue(),/combate|batalla|lucha/i);
   await page.locator('#copy-close').click();
   console.log(browserName+': first-use translation, failed download retry, inline meaning and copy dialog passed.');
+  // Regression reported on iPad: translate the actual SUMO article from the
+  // pinned Gaffiot, through the visible UI, not a synthetic gloss.
+  await page.setViewportSize({width:390,height:844});
+  await page.locator('#query').fill('sumo');await page.locator('#search').click();
+  await page.waitForFunction(()=>document.querySelector('#lemma').textContent.normalize('NFD').replace(/\p{M}/gu,'').trim().startsWith('sumo'),{}, {timeout:60000});
+  const sumoBefore=await page.locator('#article').evaluate(article=>({
+    count:article.querySelectorAll('.fr-fragment,.citation-gloss').length,
+    first:!![...article.querySelectorAll('.fr-fragment')].find(n=>n.textContent.includes('prendre à soi'))
+  }));
+  assert.ok(sumoBefore.count>12&&sumoBefore.first,JSON.stringify(sumoBefore));
+  // A stale selection must not silently reduce the request to one fragment.
+  await page.evaluate(()=>{
+    const target=[...document.querySelectorAll('#article .fr-fragment')].find(n=>n.textContent.includes('prendre à soi'));
+    const range=document.createRange();range.selectNodeContents(target);
+    const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+  });
+  await page.locator('#translate-open').click();
+  await page.waitForFunction(()=>document.querySelector('#article .machine-gloss')?.textContent.trim(),{}, {timeout:180000});
+  await page.waitForFunction(()=>document.querySelector('#translation-status').textContent.includes('Traducción automática')&&document.querySelector('#translate-run').disabled===false,{}, {timeout:360000});
+  const sumo=await page.locator('#article').evaluate(article=>{
+    const translationFor=n=>n.parentElement.querySelector('.machine-gloss')?.textContent.trim()??'';
+    const targets=[...article.querySelectorAll('.fr-fragment,.citation-gloss')];
+    const main=targets.filter(n=>/prendre à soi|choisir pour une argumentation|s'arroger, s'attribuer|poser en principe/.test(n.textContent));
+    return {
+      total:targets.length,translated:article.querySelectorAll('.machine-gloss').length,
+      first:translationFor(targets.find(n=>n.textContent.includes('prendre à soi'))),
+      main:main.length,mainTranslated:main.filter(n=>translationFor(n)).length,
+      last:targets.slice(-8).some(n=>translationFor(n))
+    };
+  });
+  assert.ok(sumo.translated>12,'SUMO still stops after first block: '+JSON.stringify(sumo));
+  assert.match(sumo.first,/tomar|coger|apoder|agarr|asum/i,sumo.first);
+  assert.ok(sumo.main>=3&&sumo.mainTranslated===sumo.main&&sumo.last,JSON.stringify(sumo));
+  console.log(browserName+': actual SUMO article: '+sumo.translated+'/'+sumo.total+' displayed translations; '+sumo.mainTranslated+'/'+sumo.main+' main meanings; late example rendered.');
+  await page.locator('#translate-close').click();
+  await page.locator('#copy-with-meaning').click();
+  await page.locator('#copy-language').selectOption('es');
+  await page.locator('#copy-translate').click();
+  await page.waitForFunction(()=>document.querySelector('#copy-meaning').value.trim(),{}, {timeout:180000});
+  assert.match(await page.locator('#copy-meaning').inputValue(),/tomar|coger|apoder|agarr|asum/i);
+  await page.locator('#copy-close').click();
   // No origin response can supply an application asset from this point.
   // WebKit's emulated offline reload has an internal error in Playwright 1.51.
   // A fresh navigation with the entire origin unavailable tests the SW cache

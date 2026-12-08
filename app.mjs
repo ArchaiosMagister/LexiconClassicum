@@ -1,5 +1,5 @@
 import {parseGaffiotMarkup,makeSections,splitEditorialBlocks,splitCitations,scan1934Url,crossReferenceTarget,tokenPresentation,plain} from './core.mjs';
-import {translateWithFallback,translationBatch,candidateFrenchText,partitionTranslation} from './translation.mjs';
+import {translateWithFallback,translationBatch,candidateFrenchText,partitionArticle} from './translation.mjs';
 import {bergamotCapable,bergamotSupported,bergamotInstalled,installBergamot,hasBergamotResources,removeBergamot,createBergamotApi} from './bergamot.mjs';
 import {validatePageIndex,verifyPageBundle,pageFor,pageCoverage,pageEvidence,pageRange,detailedCoverage,readPageBundle,savePageBundle} from './page-index.mjs';
 import {extractPdfPages} from './pdf-runtime.mjs';
@@ -310,7 +310,7 @@ refreshBergamot();
 function showTranslationGroup(i){
   const plan=translationGroups[i]??{targets:[],texts:[]};translationPlan=plan;
   $('translation-text').value=plan.texts.join('\n\n');$('translation-output').textContent='';
-  $('translation-status').textContent=!plan.texts.length?'Selecciona un fragmento francés.':needsTranslationDownload('es')?'Primera consulta: descarga local de unos 50 MB.':!canTranslateTo('es')?'Este navegador no admite traducción local.':plan.selection?'Fragmento seleccionado.':'';
+  $('translation-status').textContent=!plan.texts.length?'No hay fragmentos franceses identificados.':needsTranslationDownload('es')?'Primera consulta: descarga local de unos 50 MB.':!canTranslateTo('es')?'Este navegador no admite traducción local.':plan.selection?'Fragmento seleccionado.':plan.texts.length+' fragmentos franceses.';
   refreshTranslationControls();$('translate-copy').disabled=!plan.texts.length;
 }
 function openTranslation(){
@@ -318,22 +318,26 @@ function openTranslation(){
   clearTranslation();
   if(!entry||view==='source')return;
   $('translation-panel').hidden=false;$('translate-open').setAttribute('aria-expanded','true');
-  if(picked)translationGroups=[{targets:[],texts:[picked],selection:true}];
-  else{
-    const targets=[...$('article').querySelectorAll('.citation-gloss,.fr-fragment')].filter(n=>candidateFrenchText(n.textContent));
-    const texts=targets.map(n=>n.textContent.trim());
-    translationGroups=partitionTranslation(texts,{maxItems:12,maxChars:4000}).map(ids=>({targets:ids.map(i=>targets[i]),texts:ids.map(i=>texts[i])}));
-  }
+  // Always default to the full article, even if a mobile text selection
+  // happened to survive a previous long press.
+  const targets=[...$('article').querySelectorAll('.citation-gloss,.fr-fragment')].filter(n=>candidateFrenchText(n.textContent));
+  const texts=targets.map(n=>n.textContent.trim());
+  translationGroups=partitionArticle(texts).map(ids=>({targets:ids.map(i=>targets[i]),texts:ids.map(i=>texts[i]),article:true}));
+  // A selected fragment is an explicit alternate scope, never an implicit
+  // replacement for the article.
+  if(picked&&picked.length<=4000&&candidateFrenchText(picked))translationGroups.push({targets:[],texts:[picked],selection:true});
   $('translation-scope-wrap').hidden=translationGroups.length<=1;
   let offset=0;
+  const articleGroups=translationGroups.filter(group=>group.article).length;
   translationGroups.forEach((group,i)=>{
-    const start=offset+1;offset+=group.texts.length;
-    const option=node('option','Fragmentos '+start+'–'+offset);option.value=String(i);$('translation-scope').append(option);
+    const start=offset+1;offset+=group.article?group.texts.length:0;
+    const label=group.selection?'Selección':articleGroups===1?'Artículo completo':'Artículo · '+start+'–'+offset;
+    const option=node('option',label);option.value=String(i);$('translation-scope').append(option);
   });
   showTranslationGroup(0);
   if(translationPlan?.texts.length&&(bergamotReady||nativeTranslator()))runTranslation(false,false);
 }
-$('translation-scope').addEventListener('change',()=>showTranslationGroup(Number($('translation-scope').value)));
+$('translation-scope').addEventListener('change',()=>{showTranslationGroup(Number($('translation-scope').value));if(translationPlan?.texts.length&&(bergamotReady||nativeTranslator()))runTranslation(false,false);});
 async function runTranslation(forceLocal=false,allowDownload=true){
   if(!translationPlan?.texts.length||translationRequest)return;
   const plan=translationPlan,controller=new AbortController();translationRequest=controller;
@@ -354,7 +358,7 @@ async function runTranslation(forceLocal=false,allowDownload=true){
       nativeApi:forceLocal?null:nativeTranslator(),
       localApi:bergamotReady?createBergamotApi():null,
       prepareLocal:allowDownload&&bergamotCapable()?signal=>prepareSpanish(signal,(done,total)=>{if(active())$('translation-status').textContent='Descargando traductor · '+Math.round(100*done/total)+' %';}):null,
-      signal:controller.signal,
+      signal:controller.signal,article:!!plan.article,
       onEngine:engine=>{if(active())$('translation-status').textContent=engine==='download'?'Preparando descarga…':'Preparando traducción…';},
       onDownload:loaded=>{if(active())$('translation-status').textContent='Descargando modelo · '+Math.round(Math.max(0,Math.min(1,loaded))*100)+' %';},
       onProgress:(done,total)=>{if(active())$('translation-status').textContent='Traduciendo '+done+'/'+total+'…';},
@@ -364,7 +368,7 @@ async function runTranslation(forceLocal=false,allowDownload=true){
       const missing=result.output.filter(value=>value===null).length;
       const done=result.output.length-missing;
       const label=result.engine==='bergamot'?'Traducción automática · vía inglés':result.engine==='mixed'?'Traducción automática · motores combinados':'Traducción automática';
-      $('translation-status').textContent=done===0?'No se pudo traducir este fragmento. El original se conserva.':label+(missing?' · '+done+'/'+result.output.length+' fragmentos; '+missing+' sin traducir.':'.');
+      $('translation-status').textContent=done===0?'No se pudo traducir ninguno de los '+result.output.length+' fragmentos. El original se conserva.':label+' · '+done+'/'+result.output.length+' fragmentos'+(missing?'; '+missing+' sin traducir.':'.');
     }
   }catch(error){
     if(active())$('translation-status').textContent=!allowDownload&&bergamotCapable()&&!bergamotReady?'Traductor del navegador no disponible. Pulsa Descargar traductor.':'No se pudo traducir: '+String(error.message??error);

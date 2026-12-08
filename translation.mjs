@@ -2,18 +2,31 @@
 export const LANGUAGES=Object.freeze({sourceLanguage:'fr',targetLanguage:'es'});
 export const MAX_TRANSLATION_CHARS=4000;
 export const MAX_GLOSSES=60;
-export function translationBatch(texts){
-  if(!Array.isArray(texts)||!texts.length||texts.length>MAX_GLOSSES)throw Error('Selecciona menos glosas o un fragmento.');
+export const MAX_ARTICLE_GLOSSES=600;
+export const MAX_ARTICLE_CHARS=160000;
+export function translationBatch(texts,{article=false}={}){
+  const maxItems=article?MAX_ARTICLE_GLOSSES:MAX_GLOSSES,maxChars=article?MAX_ARTICLE_CHARS:16000;
+  if(!Array.isArray(texts)||!texts.length||texts.length>maxItems)throw Error('Selecciona menos glosas o un fragmento.');
   const cleaned=texts.map(text=>String(text).trim());
-  if(cleaned.some(text=>!text||text.length>MAX_TRANSLATION_CHARS)||cleaned.reduce((n,t)=>n+t.length,0)>16000)
+  if(cleaned.some(text=>!text||text.length>MAX_TRANSLATION_CHARS)||cleaned.reduce((n,t)=>n+t.length,0)>maxChars)
     throw Error('Selecciona un fragmento más breve.');
   return cleaned;
 }
 // A blank or punctuation-only response is not a translation of a lexical gloss.
 export const usableTranslation=value=>typeof value==='string'&&/[\p{L}\p{N}]/u.test(value);
+// Expand only unambiguous French dictionary abbreviations in the input sent
+// to the translator. The source article and the user's clipboard stay intact.
+export function frenchTranslationInput(value){
+  return String(value??'').normalize('NFC')
+    .replace(/[\u00ad\u200b\u2060\ufeff]/gu,'')
+    .replace(/\bqqch\b\.?/giu,'quelque chose')
+    .replace(/\bqqn\b\.?/giu,"quelqu’un")
+    .replace(/[,;]\s*(?:cf|comp|voy)\.\s*$/iu,'')
+    .replace(/\s+/gu,' ').trim();
+}
 export function retryForms(text){
   const original=String(text).trim(),forms=[],seen=new Set([original]);
-  const normalized=original.normalize('NFC').replace(/[\u00ad\u200b\u2060\ufeff]/gu,'').replace(/\s+/gu,' ').trim();
+  const normalized=frenchTranslationInput(original);
   const bare=normalized.replace(/^[\s,;:|‖–—]+|[\s,;:|‖–—]+$/gu,'').trim();
   function add(value,addedPeriod=false){
     if(value&&value.length<=MAX_TRANSLATION_CHARS&&/[\p{L}\p{N}]/u.test(value)&&!seen.has(value)){seen.add(value);forms.push({text:value,addedPeriod});}
@@ -24,8 +37,8 @@ export function retryForms(text){
   if(bare&&!/[.!?…]$/u.test(bare))add(bare+'.',true);
   return forms;
 }
-export async function translateLocal(api,texts,{signal,targetLanguage='es',onProgress=()=>{},onDownload=()=>{},onResult=()=>{},allowPartial=false}={}){
-  const batch=translationBatch(texts);
+export async function translateLocal(api,texts,{signal,targetLanguage='es',onProgress=()=>{},onDownload=()=>{},onResult=()=>{},allowPartial=false,article=false}={}){
+  const batch=translationBatch(texts,{article});
   if(!api||typeof api.create!=='function')throw Error('Este navegador no dispone de traducción local.');
   signal?.throwIfAborted();
   // Call create directly from the user gesture, before awaiting availability.
@@ -36,9 +49,13 @@ export async function translateLocal(api,texts,{signal,targetLanguage='es',onPro
     for(const text of batch){
       signal?.throwIfAborted();
       if(!memo.has(text)){
-        let result=await engine.translate(text,{signal});
+        const input=frenchTranslationInput(text);
+        // Keep the original as the last resort if expansion would exceed a
+        // per-fragment limit.
+        const first=input&&input.length<=MAX_TRANSLATION_CHARS?input:text;
+        let result=await engine.translate(first,{signal});
         if(!usableTranslation(result)){
-          for(const variant of retryForms(text)){
+          for(const variant of retryForms(first)){
             signal?.throwIfAborted();
             result=await engine.translate(variant.text,{signal});
             if(usableTranslation(result)){
@@ -73,8 +90,8 @@ export function candidateFrenchText(value){
   if(/^(?:cf|v|comp|voy)\.\s*/iu.test(text))return null;
   return text;
 }
-export function partitionTranslation(texts,{maxItems=MAX_GLOSSES,maxChars=16000}={}){
-  if(!Number.isInteger(maxItems)||maxItems<1||maxItems>MAX_GLOSSES||!Number.isInteger(maxChars)||maxChars<MAX_TRANSLATION_CHARS||maxChars>16000)throw Error('Límites de traducción inválidos.');
+export function partitionTranslation(texts,{maxItems=MAX_GLOSSES,maxChars=16000,article=false}={}){
+  if(!Number.isInteger(maxItems)||maxItems<1||maxItems>(article?MAX_ARTICLE_GLOSSES:MAX_GLOSSES)||!Number.isInteger(maxChars)||maxChars<MAX_TRANSLATION_CHARS||maxChars>(article?MAX_ARTICLE_CHARS:16000))throw Error('Límites de traducción inválidos.');
   const groups=[];let current=[],length=0;
   for(let i=0;i<texts.length;i++){
     const text=String(texts[i]??'').trim();
@@ -88,11 +105,17 @@ export function partitionTranslation(texts,{maxItems=MAX_GLOSSES,maxChars=16000}
   return groups;
 }
 
+// Translate an ordinary article in one model session; only exceptionally
+// large articles are split into bounded parts. No twelve-fragment ceiling.
+export function partitionArticle(texts){
+  return partitionTranslation(texts,{article:true,maxItems:MAX_ARTICLE_GLOSSES,maxChars:MAX_ARTICLE_CHARS});
+}
+
 // Preserve already translated fragments, and give the other available engine
 // only the unresolved indices. Null is an explicit missing translation;
 // never copy the French original into a Spanish result.
-export async function translateWithFallback(texts,{nativeApi=null,localApi=null,prepareLocal=null,targetLanguage='es',signal,onEngine=()=>{},onResult=()=>{},onProgress=()=>{},...options}={}){
-  const batch=translationBatch(texts);signal?.throwIfAborted();
+export async function translateWithFallback(texts,{nativeApi=null,localApi=null,prepareLocal=null,targetLanguage='es',signal,onEngine=()=>{},onResult=()=>{},onProgress=()=>{},article=false,...options}={}){
+  const batch=translationBatch(texts,{article});signal?.throwIfAborted();
   const output=Array(batch.length).fill(null),engines=new Set();
   let attempted=false,lastError=null,lastEngine=null;
   const pending=()=>output.flatMap((value,i)=>value===null?[i]:[]);
@@ -101,7 +124,7 @@ export async function translateWithFallback(texts,{nativeApi=null,localApi=null,
     signal?.throwIfAborted();onEngine(name);lastEngine=name;
     try{
       await translateLocal(api,indices.map(i=>batch[i]),{
-        ...options,targetLanguage,signal,allowPartial:true,
+        ...options,targetLanguage,signal,article,allowPartial:true,
         onResult:(value,j)=>{const index=indices[j];output[index]=value;engines.add(name);onResult(value,index);},
         onProgress:done=>onProgress(batch.length-indices.length+done,batch.length)
       });
