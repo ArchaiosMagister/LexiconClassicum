@@ -20,6 +20,7 @@ jobs:
           node --check translation.mjs
           node --check bergamot.mjs
           node --check page-index.mjs
+          node --check pdf-runtime.mjs
           node --check scripts/index-pages.mjs
           node --check scripts/probe-pdf.mjs
           node --check scripts/prepare-bergamot.mjs
