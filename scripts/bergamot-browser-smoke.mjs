@@ -46,6 +46,23 @@ try{
     await page.waitForFunction(()=>document.querySelector('#article .fr-fragment')?.textContent.includes('combat'),{}, {timeout:60000});
   };
   await search();
+  // Regression: a native engine returning empty text for one fragment must
+  // not stop other fragments or mislabel the French original as Spanish.
+  await page.evaluate(()=>{
+    Object.defineProperty(globalThis,'Translator',{configurable:true,value:{async create(){return {async translate(s){return /lacune/i.test(s)?'':'es:'+s;}};}}});
+    const article=document.querySelector('#article');
+    for(const text of ['lacune','venir ensuite']){
+      const span=document.createElement('span');span.className='fr-fragment';span.lang='fr';span.textContent=text;article.append(span);
+    }
+  });
+  await page.locator('#translate-open').click();
+  await page.waitForFunction(()=>document.querySelector('#translation-status').textContent.includes('sin traducir'),{}, {timeout:60000});
+  assert.ok((await page.locator('#article .machine-gloss').allTextContents()).some(t=>t.includes('venir ensuite')));
+  assert.ok(!(await page.locator('#article .machine-gloss').allTextContents()).some(t=>t.includes('lacune')));
+  assert.ok((await page.locator('#article').textContent()).includes('lacune'));
+  await page.locator('#translate-close').click();
+  await page.evaluate(()=>Object.defineProperty(globalThis,'Translator',{value:undefined,configurable:true}));
+  await search();
   assert.equal(await page.locator('#settings').isVisible(),false);
   assert.equal(await page.locator('#results-panel').isVisible(),false);
   assert.equal(await page.locator('.lemma-card').count(),0);
@@ -89,6 +106,19 @@ try{
   assert.match(await page.locator('#article .machine-gloss').first().textContent(),/combate|batalla|lucha/i);
   await page.locator('#translate-close').click();
   assert.equal(downloads,2,'Offline reopen must not redownload model manifest');
+  // Real engine: dictionary-like fragments and short words, not only a
+  // grammatical sentence. Verify result alignment and report only counts.
+  const short=await page.evaluate(async()=>{
+    const {createBergamotApi}=await import('./bergamot.mjs');
+    const {translateWithFallback}=await import('./translation.mjs');
+    const terms=['aimer','combat, bataille','force','aller','venir','auprès de','dès lors','; aimer :','traverser','être','avoir','grand','petit','à','oui','non'];
+    const result=await translateWithFallback(terms,{localApi:createBergamotApi()});
+    return {total:result.output.length,translated:result.output.filter(x=>x!==null).length,first:result.output[0]};
+  });
+  assert.equal(short.total,16);
+  assert.ok(short.translated>=12,'Real lexical gloss coverage: '+short.translated);
+  assert.ok(short.first&&/am[ao]|quer/i.test(short.first),'French infinitive must translate');
+  console.log(browserName+': short lexical fragments: '+short.translated+'/'+short.total);
   const output=await page.evaluate(async()=>{
     const api=await import('./bergamot.mjs');
     const {translateLocal}=await import('./translation.mjs');

@@ -21,3 +21,15 @@ test('experimental package and model inputs are pinned and limited to the requir
   }
   assert.equal(spec.models.reduce((n,x)=>n+x.bytes,0),32561245);
 });
+
+import {translatePivot} from '../bergamot.mjs';
+test('empty pivot output retries the same models as two explicit legs',async()=>{
+  const calls=[];
+  const call=async(name,[request])=>{
+    assert.equal(name,'translate');calls.push([request.models.map(x=>x.from+x.to),request.texts[0].text]);
+    return [{target:{text:request.models.length===2?'':request.models[0].from==='fr'?'love':'amar'}}];
+  };
+  assert.equal(await translatePivot(call,'aimer'),'amar');
+  assert.deepEqual(calls,[[['fren','enes'],'aimer'],[['fren'],'aimer'],[['enes'],'love']]);
+  assert.equal(await translatePivot(async()=>[{target:{text:' '}}],'aimer'),null);
+});

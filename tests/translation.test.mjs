@@ -61,3 +61,50 @@ test('short translation groups preserve every fragment and render incrementally'
   await translateLocal({async create(){return {async translate(s){return s+'!';}};}},['a','b','a'],{onResult:(s,i)=>seen.push([s,i])});
   assert.deepEqual(seen,[['a!',0],['b!',1],['a!',2]]);
 });
+
+import {retryForms,usableTranslation} from '../translation.mjs';
+test('empty gloss retry is formatting-only and does not invent context',async()=>{
+  assert.deepEqual(retryForms(' ; aimer : '),[{text:'aimer',addedPeriod:false},{text:'aimer.',addedPeriod:true}]);
+  assert.deepEqual(retryForms('a\u200bimer'),[{text:'aimer',addedPeriod:false},{text:'aimer.',addedPeriod:true}]);
+  assert.equal(usableTranslation('...'),false);
+  assert.equal(usableTranslation('sí'),true);
+  const seen=[];
+  const api={async create(){return {async translate(text){seen.push(text);return text==='aimer.'?'amar.':' ';}};}};
+  assert.deepEqual(await translateLocal(api,['aimer']),['amar']);
+  assert.deepEqual(seen,['aimer','aimer.']);
+});
+test('a permanently empty fragment does not interrupt later glosses and remains explicitly null',async()=>{
+  const seen=[],progress=[];
+  const api={async create(){return {async translate(text){return text.startsWith('lacune')?'':text==='aimer'?'amar':'venir';}};}};
+  const out=await translateLocal(api,['aimer','lacune','venir','lacune'],{allowPartial:true,onResult:(s,i)=>seen.push([s,i]),onProgress:(n,total)=>progress.push([n,total])});
+  assert.deepEqual(out,['amar',null,'venir',null]);
+  assert.deepEqual(seen,[['amar',0],['venir',2]]);
+  assert.deepEqual(progress,[[1,4],[2,4],[3,4],[4,4]]);
+});
+test('fallback only processes missing indices, preserving earlier successes and order',async()=>{
+  const calls=[],seen=[];
+  const localApi={async create(){return {async translate(s){return s.startsWith('lacune')?'':'es:'+s;}};}};
+  const nativeApi={async create(){return {async translate(s){calls.push(s);return 'recuperado';}};}};
+  const result=await translateWithFallback(['aimer','lacune','venir'],{localApi,nativeApi,onResult:(s,i)=>seen.push([s,i])});
+  assert.deepEqual(result,{engine:'mixed',output:['es:aimer','recuperado','es:venir']});
+  assert.deepEqual(calls,['lacune']);
+  assert.deepEqual(seen,[['es:aimer',0],['es:venir',2],['recuperado',1]]);
+});
+test('native empty fragments can use the downloadable engine without replacing completed results',async()=>{
+  const nativeApi={async create(){return {async translate(s){return s.startsWith('lacune')?'':'es:'+s;}};}};
+  let calls=0;
+  const result=await translateWithFallback(['aimer','lacune'],{nativeApi,prepareLocal:async()=>({async create(){return {async translate(s){calls++;assert.equal(s,'lacune');return 'recuperado';}};}})});
+  assert.deepEqual(result,{engine:'mixed',output:['es:aimer','recuperado']});
+  assert.equal(calls,1);
+});
+test('all missing results are honest, and a late failure preserves successful fragments',async()=>{
+  const empty={async create(){return {async translate(){return '';}};}};
+  assert.deepEqual(await translateWithFallback(['lacune','autre'],{localApi:empty}),{engine:'bergamot',output:[null,null]});
+  const broken={async create(){return {async translate(s){if(s==='aimer')return 'amar';throw Error('engine stopped');}};}};
+  assert.deepEqual(await translateWithFallback(['aimer','venir'],{localApi:broken}),{engine:'bergamot',output:['amar',null]});
+  const cancelled=new AbortController();
+  const aborting={async create(){return {async translate(){cancelled.abort();return '';}};}};
+  let fallback=false;
+  await assert.rejects(translateWithFallback(['aimer'],{localApi:aborting,nativeApi:{async create(){fallback=true;}},signal:cancelled.signal}),{name:'AbortError'});
+  assert.equal(fallback,false);
+});

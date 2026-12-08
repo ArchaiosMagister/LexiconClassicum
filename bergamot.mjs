@@ -99,6 +99,21 @@ export function createWorkerRpc(worker,signal,timeout=120000){
   }
   return {call,close};
 }
+// The pivot operation can return an empty result for a short segment.
+// Try the same two verified models as separate legs before declaring failure.
+export async function translatePivot(call,text){
+  const send=async(models,value)=>{
+    const result=await call('translate',[{models,texts:[{text:value,html:false,qualityScores:false}]}]);
+    return result?.[0]?.target?.text;
+  };
+  const usable=value=>typeof value==='string'&&/[\p{L}\p{N}]/u.test(value);
+  const pivot=await send(pairs,text);
+  if(usable(pivot))return pivot;
+  const english=await send([pairs[0]],text);
+  if(!usable(english))return null;
+  const spanish=await send([pairs[1]],english);
+  return usable(spanish)?spanish:null;
+}
 export function createBergamotApi(){
   return {async create({sourceLanguage,targetLanguage,signal}){
     if(sourceLanguage!=='fr'||targetLanguage!=='es')throw Error('Par de lenguas no disponible.');
@@ -119,8 +134,7 @@ export function createBergamotApi(){
       }
       return {async translate(text){
         signal?.throwIfAborted();
-        const result=await rpc.call('translate',[{models:pairs,texts:[{text,html:false,qualityScores:false}]}]);
-        return result?.[0]?.target?.text;
+        return translatePivot((...args)=>{signal?.throwIfAborted();return rpc.call(...args);},text);
       },destroy(){rpc.close();}};
     }catch(error){rpc.close();throw error;}
   }};

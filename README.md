@@ -1,6 +1,6 @@
 # MagisterGaffiot
 
-Diccionario latino de consulta personal basado en Gaffiot 2016. Versión candidata **0.3.4**.
+Diccionario latino de consulta personal basado en Gaffiot 2016. Versión candidata **0.3.5**.
 
 ## Uso
 
@@ -51,3 +51,5 @@ Las pruebas Chromium y WebKit usan la imagen oficial de Playwright 1.51.1 sobre 
 La 0.3.4 elimina las tarjetas y organiza la consulta como diccionario: buscador, lista plana y artículo continuo. Traducción desde el artículo o el diálogo de copia: si no hay motor compatible instalado, se puede descargar el motor castellano directamente desde la consulta (unos 50 MB); después funciona offline. Se prefiere Bergamot instalado y se gestiona el fallo del traductor nativo. Los artículos se traducen en grupos más cortos, con resultados incrementales.
 
 La prueba integral de traducción ahora instala el diccionario original, pulsa Traducir sin motor nativo, provoca un error temporal de descarga y verifica el reintento, traduce el significado del artículo y el diálogo de copia, y repite la traducción sin conexión. Una búsqueda con un único resultado muestra directamente el artículo; el enunciado de copia se consulta en Más para evitar duplicarlo.
+
+La traducción reintenta las respuestas vacías con normalización tipográfica y, en Bergamot, con las dos etapas por separado. Los fragmentos no traducidos se conservan en francés, no interrumpen los demás ni se presentan como una traducción. El otro motor disponible recibe únicamente los fragmentos pendientes. Se indica si la traducción es parcial, también al copiar significados. Las pruebas incluyen respuestas vacías deterministas y glosas cortas con el motor real.

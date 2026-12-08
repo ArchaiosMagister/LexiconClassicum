@@ -171,7 +171,10 @@ export function createReaderTools({status,openOrdinal,translate,canTranslate,nee
     try{
       const result=await translate(texts,language,controller.signal,message=>{if(seq===copySeq&&own===composer)$('copy-status').textContent=message;});
       if(seq!==copySeq||own!==composer||controller.signal.aborted)return;
-      setMeaning(result.join('; '));$('copy-status').textContent='Traducción automática no revisada; puedes corregirla.';
+      const translated=result.filter(value=>typeof value==='string'&&value.trim());
+      const missing=result.length-translated.length;
+      if(translated.length)setMeaning(translated.join('; '));
+      $('copy-status').textContent=!translated.length?'No se pudo traducir la selección. Puedes escribir el significado.':missing?'Traducción parcial: '+translated.length+'/'+result.length+' fragmentos. Completa o revisa el significado antes de copiar.':'Traducción automática no revisada; puedes corregirla.';
     }catch(error){if(seq===copySeq&&own===composer&&!controller.signal.aborted)$('copy-status').textContent=String(error.message??error)+' Puedes escribir el significado.';}
     finally{if(seq===copySeq){copyRequest=null;updatePreview();}}
   });
