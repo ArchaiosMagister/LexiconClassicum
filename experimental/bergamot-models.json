@@ -8,43 +8,63 @@
       "part": "model",
       "name": "model.fren.intgemm.alphas.bin.gz",
       "bytes": 12641501,
-      "sha256": "4f5618b93d08bd82bdafc096b5cdfe459e24b263f0a5a23dcf641a070ebb60b5"
+      "sha256": "4f5618b93d08bd82bdafc096b5cdfe459e24b263f0a5a23dcf641a070ebb60b5",
+      "legacyName": "model.fren.intgemm.alphas.bin",
+      "rawBytes": 17140961,
+      "rawSha256": "185f76d24c2d400fe4ea0cb2487df77722641b97a3ef10633872e8a7fdf40e09"
     },
     {
       "pair": "fren",
       "part": "lex",
       "name": "lex.50.50.fren.s2t.bin.gz",
       "bytes": 4761904,
-      "sha256": "17b933f2b42516ed0d325dd862ee7c50acc74ffc5d2a66059b357b931f788df7"
+      "sha256": "17b933f2b42516ed0d325dd862ee7c50acc74ffc5d2a66059b357b931f788df7",
+      "legacyName": "lex.50.50.fren.s2t.bin",
+      "rawBytes": 8818768,
+      "rawSha256": "3148abf21ea98a4d69d0e4504e0d68a6c060204a9b9a39b76855aee1d5b2c8ea"
     },
     {
       "pair": "fren",
       "part": "vocab",
       "name": "vocab.fren.spm.gz",
       "bytes": 419721,
-      "sha256": "e90e0e635234445df4defafdea8aff23f8a0d68c73744462c021b5dbff36e55f"
+      "sha256": "e90e0e635234445df4defafdea8aff23f8a0d68c73744462c021b5dbff36e55f",
+      "legacyName": "vocab.fren.spm",
+      "rawBytes": 831382,
+      "rawSha256": "4c84b95b62c930f0791466d73eb996841eef474c96d0c2f0e6c6d80640f2005a"
     },
     {
       "pair": "enes",
       "part": "model",
       "name": "model.enes.intgemm.alphas.bin.gz",
       "bytes": 12602853,
-      "sha256": "2f2cdfb25d855c7c4dd874c2d5d97154339ca9e93c5336c2ec0236415ffcb1ae"
+      "sha256": "2f2cdfb25d855c7c4dd874c2d5d97154339ca9e93c5336c2ec0236415ffcb1ae",
+      "legacyName": "model.enes.intgemm.alphas.bin",
+      "rawBytes": 17140755,
+      "rawSha256": "fa7460037a3163e03fe1d23602f964bff2331da6ee813637e092ddf37156ef53"
     },
     {
       "pair": "enes",
       "part": "lex",
       "name": "lex.50.50.enes.s2t.bin.gz",
       "bytes": 1720700,
-      "sha256": "ada43ef1592f2f8f2ab26125358a814f7704f28ab77829a859846d21630f28fb"
+      "sha256": "ada43ef1592f2f8f2ab26125358a814f7704f28ab77829a859846d21630f28fb",
+      "legacyName": "lex.50.50.enes.s2t.bin",
+      "rawBytes": 3347104,
+      "rawSha256": "3a113d713dec3cf1d12bba5b138ae616e28bba4bbc7fe7fd39ba145e26b86d7f"
     },
     {
       "pair": "enes",
       "part": "vocab",
       "name": "vocab.enes.spm.gz",
       "bytes": 414566,
-      "sha256": "97fd4de57bc3dd9daf15216f84df1d1f1f32e57adfac0c89332a2dbf466a857f"
+      "sha256": "97fd4de57bc3dd9daf15216f84df1d1f1f32e57adfac0c89332a2dbf466a857f",
+      "legacyName": "vocab.esen.spm",
+      "rawBytes": 825463,
+      "rawSha256": "909b1eea1face0d7f90a474fe29a8c0fef8d104b6e41e65616f864c964ba8845"
     }
   ],
-  "packageIntegrity": "sha512-bNuuCwM/JnsIYQCKXcYKFT4Qc5vLMoB8Nbvz8ReIgs7xzebK8Sa+R8iEK8mLvNBe/WaZ6zrPaUQilLsRT/ea8Q=="
+  "packageIntegrity": "sha512-bNuuCwM/JnsIYQCKXcYKFT4Qc5vLMoB8Nbvz8ReIgs7xzebK8Sa+R8iEK8mLvNBe/WaZ6zrPaUQilLsRT/ea8Q==",
+  "legacyRegistryBlob": "2dde597235ff6428e9fb9f6642209e6f742e3aed",
+  "legacyRegistryVersion": "0.3.4"
 }

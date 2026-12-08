@@ -3,7 +3,7 @@ import {readFile,writeFile,mkdir,mkdtemp,rm,cp} from 'node:fs/promises';
 import {resolve,join,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
-import {gunzipSync} from 'node:zlib';
+import {downloadModel} from './model-download.mjs';
 import {execFileSync} from 'node:child_process';
 const spec=JSON.parse(await readFile(new URL('../experimental/bergamot-models.json',import.meta.url),'utf8'));
 const hash=b=>createHash('sha256').update(b).digest('hex');
@@ -31,12 +31,7 @@ try{
   }
   const registry={};
   for(const model of spec.models){
-    const url='https://media.githubusercontent.com/media/mozilla/firefox-translations-models/'+spec.modelCommit+'/models/tiny/'+model.pair+'/'+model.name;
-    const response=await fetch(url,{signal:AbortSignal.timeout(120000)});
-    if(!response.ok)throw Error('HTTP '+response.status+' descargando '+model.name);
-    const compressed=Buffer.from(await response.arrayBuffer());
-    if(compressed.length!==model.bytes||hash(compressed)!==model.sha256)throw Error('Huella incorrecta: '+model.name);
-    const bytes=gunzipSync(compressed,{maxOutputLength:64*1024*1024});
+    const bytes=await downloadModel(model,spec,{localDirectory:process.env.BERGAMOT_MODELS_DIR});
     const path='models/'+model.name.replace(/\.gz$/,'');
     await mkdir(dirname(join(staging,path)),{recursive:true});
     await writeFile(join(staging,path),bytes);

@@ -9,6 +9,7 @@ on:
       - 'translation.mjs'
       - 'sw.js'
       - 'scripts/prepare-bergamot.mjs'
+      - 'scripts/model-download.mjs'
       - 'scripts/bergamot-browser-smoke.mjs'
       - 'experimental/bergamot-models.json'
       - '.github/workflows/bergamot-smoke.yml'

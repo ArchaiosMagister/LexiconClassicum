@@ -13,6 +13,9 @@ test('experimental package and model inputs are pinned and limited to the requir
   }
   for(const model of spec.models){
     assert.match(model.sha256,/^[a-f0-9]{64}$/);
+    assert.match(model.rawSha256,/^[a-f0-9]{64}$/);
+    assert.ok(model.rawBytes>model.bytes);
+    assert.match(model.legacyName,/^[a-z0-9.]+$/);
     assert.ok(Number.isInteger(model.bytes)&&model.bytes>0);
     assert.match(model.name,/^[a-z0-9.]+\.gz$/);
   }
