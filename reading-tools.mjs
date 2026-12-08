@@ -114,7 +114,10 @@ export function copyPayload(form,{meaning='',units=1,reference=''}={}){
   return {text,html};
 }
 function meaningCandidate(value){
-  const s=clean(value).replace(/^(?:(?:tr|intr|abs|fig|subst|adj|adv|interj|indécl|ind|prép|conj|pron|loc|plur|sing)\.\s*[,;]?\s*)+/iu,'').replace(/^[,;:]+\s*/u,'').replace(/\s*[,;:]+\s*$/u,'');
+  let s=clean(value).replace(/^[,;:]+\s*/u,'').replace(/^(?:(?:tr|intr|abs|fig|subst|adj|adv|interj|indécl|ind|prép|conj|pron|loc|plur|sing)\.\s*[,;]?\s*)+/iu,'').replace(/\s*[,;:]+\s*$/u,'');
+  // Avoid isolated etymological notes and grammar fragments at the head.
+  if(/^\s*\((?:rac|inch|cf|de|c)\b/iu.test(s)||/^\s*[\])]/u.test(s))return null;
+  s=s.replace(/\s*[\[(]\s*$/u,'').trim();
   return candidateFrenchText(s);
 }
 export function meaningCandidates(row){

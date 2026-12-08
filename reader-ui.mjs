@@ -1,4 +1,4 @@
-import {makeEnunciation,copyPayload,lexicalUnits,meaningCandidates,stripQuantity,citationReference,LIBRARY_KEY,validateLibrary,rememberEntry,toggleFavorite,matchSpans} from './reading-tools.mjs';
+import {makeEnunciation,copyPayload,lexicalUnits,meaningCandidates,stripQuantity,normalizedHead,citationReference,LIBRARY_KEY,validateLibrary,rememberEntry,toggleFavorite,matchSpans} from './reading-tools.mjs';
 const $=id=>document.getElementById(id);
 const node=(tag,text,className)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(className)n.className=className;return n;};
 const langNames={fr:'Francés',es:'Castellano',ca:'Valenciano / catalán',en:'Inglés',other:'Otro (manual)'};
@@ -64,7 +64,7 @@ export function createReaderTools({status,openOrdinal,translate,canTranslate,pre
   function selectedForm(){return enunciation?.selected;}
   function referenceForCurrent(){
     const {index,count}=getPageContext();
-    return citationReference(entry.latin_raw,index,ordinal,count);
+    return citationReference(normalizedHead(entry,true),index,ordinal,count);
   }
   function announceCopy(result,local=false){
     const msg=result==='rich'?'Copiado con cursivas.':result==='plain'?'Copiado como texto plano (el navegador no admite el formato enriquecido).':'Selecciona y copia el texto mostrado.';
@@ -108,7 +108,7 @@ export function createReaderTools({status,openOrdinal,translate,canTranslate,pre
     const language=$('copy-language').value;
     preference('copy-language',language);
     $('copy-meaning').value=language==='fr'?chosenFrench().join('; '):'';
-    $('copy-status').textContent=language==='fr'?'':language==='other'?'Escribe o pega el significado en el idioma deseado.':canTranslate(language)?'Traduce la selección o escribe el significado.':'Traducción local no disponible para este idioma; puedes escribirla o pegarla.';
+    $('copy-status').textContent=language==='fr'?'':language==='other'?'Escribe o pega el significado en el idioma deseado.':canTranslate(language)?'Traduce la selección o escribe el significado.':language==='es'?'Instala el traductor en Ajustes o escribe el significado.':'Traducción local no disponible para este idioma; puedes escribirla o pegarla.';
     updatePreview();
   }
   function selectedChanged(){
@@ -147,7 +147,7 @@ export function createReaderTools({status,openOrdinal,translate,canTranslate,pre
     showComposer({form:selectedForm(),items:candidates,units:lexicalUnits(entry.latin_raw)});
   }
   function showExample(quote,gloss,reference){
-    showComposer({form:{latin:quantity?quote:stripQuantity(quote),meta:''},items:gloss?[{text:gloss,kind:'gloss',label:'Traducción del ejemplo'}]:[],units:lexicalUnits(quote),reference,allowEmpty:true});
+    showComposer({form:{latin:quantity?quote:stripQuantity(quote),meta:''},items:gloss?[{text:gloss,kind:'gloss',label:'Traducción del ejemplo'}]:[],units:lexicalUnits(quote),reference:reference.replace(/[,;:]\s*$/u,''),allowEmpty:true});
   }
   $('copy-head').addEventListener('click',copyHead);
   $('copy-with-meaning').addEventListener('click',showMeaning);

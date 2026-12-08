@@ -124,7 +124,9 @@ async function choose(hit){
   }catch(error){if(token===entrySeq)status(error.message);}
 }
 async function openOrdinal(ordinal){
-  if(busy||!installed||!Number.isInteger(ordinal)||ordinal<0||ordinal>=recordCount)return;
+  if(busy)return;
+  if(!installed){setSettings(true);status('Descarga o importa el diccionario.');return;}
+  if(!Number.isInteger(ordinal)||ordinal<0||ordinal>=recordCount)return;
   const snapshot=searchSeq,chosen=entrySeq;
   try{
     const row=await dict('entry',{ordinal});

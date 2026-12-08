@@ -6,6 +6,7 @@ on:
       - dev/lexicon-core
     paths:
       - 'core.mjs'
+      - 'reading-tools.mjs'
       - 'scripts/audit-gaffiot.mjs'
       - '.github/workflows/corpus-audit.yml'
 permissions:

@@ -1,6 +1,6 @@
 # MagisterGaffiot
 
-Diccionario latino de consulta personal basado en Gaffiot 2016. Versión candidata **0.3.1**.
+Diccionario latino de consulta personal basado en Gaffiot 2016. Versión candidata **0.3.2**.
 
 ## Uso
 
@@ -40,3 +40,5 @@ Para generar un índice local alternativo con Poppler: `node scripts/index-pages
 La tarjeta del lema reúne la cabecera y las desinencias/géneros marcados al inicio del artículo. La copia HTML conserva cursivas, ligaduras originales y género en redonda; dispone de alternativa de texto plano. El formato docente se limita a paradigmas con patrones explícitos o comprobados; en caso contrario se conserva el original. La copia con significado permite elegir fragmentos, editar la traducción, elegir francés (predeterminado), castellano, valenciano/catalán, inglés u otro idioma manualmente. La traducción automática a idiomas distintos del castellano depende del traductor nativo del navegador; Bergamot sólo admite castellano vía inglés. Se incluye copia de ejemplos y referencia, índice de acepciones, búsqueda interna, favoritos/historial local, navegación por ordinal, cantidades vocálicas y lectura bilingüe. La fuente original nunca se reescribe.
 
 El formato docente incluye los doce modelos verbales comprobados en el JSON (amo, moneo, mitto, audio, capio 1, proficiscor, audeo, sum 1, possum, timeo, fero y fio). Para sustantivos sólo se añade la raya a un conjunto limitado de desinencias abreviadas explícitas, sin deducir genitivos completos. El formato docente se copia sin cantidades vocálicas.
+
+El flujo de prueba del diccionario comprueba también el contrato HTML/texto del portapapeles con un adaptador de prueba, el diálogo de significado, las preferencias, el historial y favoritos persistentes, la búsqueda interna y el ancho móvil. El cotejo del corpus comprueba los 12 modelos docentes contra la fuente real y la construcción de enunciados de todas las entradas. El pegado enriquecido real en Word/Pages de iPad debe probarse físicamente.

@@ -6,6 +6,8 @@ on:
       - dev/lexicon-core
     paths:
       - 'app.mjs'
+      - 'reading-tools.mjs'
+      - 'reader-ui.mjs'
       - 'core.mjs'
       - 'dictionary-worker.mjs'
       - 'morph-worker.js'
