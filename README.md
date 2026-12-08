@@ -1,8 +1,9 @@
 # MagisterGaffiot
 
-PWA de consulta personal del Gaffiot 2016, sin servidor ni registro. Primera base de desarrollo: 0.1.4.
+PWA de consulta personal del Gaffiot 2016, sin servidor ni registro. Primera base de desarrollo: 0.1.5.
 
 ## Consulta
+- Navegación móvil: tras seleccionar un resultado se desplaza al artículo; alternativa de copia accesible aunque el portapapeles no esté disponible.
 - Traducción opcional francés-castellano mediante la API `Translator` del navegador (sin servicio remoto de traducción ni claves). Traduce una selección del usuario o las glosas francesas identificadas en Acepciones, sin sustituir el original. En navegadores incompatibles se puede copiar el texto francés; la traducción automática no está garantizada en iPad/iPhone. Las traducciones son efímeras y no revisadas.
 - Actualización explícita desde Ajustes, con activación de la nueva caché y recarga controlada sin borrar los datos IndexedDB.
 - Descarga expresa del JSON original (o importación del mismo archivo), comprobando tamaño y huella Git.
@@ -16,7 +17,7 @@ PWA de consulta personal del Gaffiot 2016, sin servidor ni registro. Primera bas
 
 Para probar: servir el directorio por HTTP local (p. ej. `python3 -m http.server 8000`) o HTTPS. Abrir la raíz. `node --test` ejecuta las pruebas del núcleo. No necesita npm para la aplicación.
 
-## Límites de 0.1.4
+## Límites de 0.1.5
 No constituye una edición nueva ni certificada del diccionario. La vista estructurada usa marcas explícitas y una regla conservadora de presentación, examinada en cinco muestras de 60 registros del JSON original; no certifica todas las correspondencias. Las pruebas unitarias son sintéticas y no reproducen las entradas originales. Pendientes: auditoría exhaustiva de macros y ampliación de las correspondencias verificadas, análisis de grupos (p. ej. perfectos deponentes), motor de traducción local compatible con iPad/iPhone, índice de páginas cotejado contra el PDF y pruebas WebKit/iPad de rendimiento y almacenamiento. No se ofrece número de página ficticio. El enlace de 1934 busca el lema en un servicio externo y no certifica la ubicación exacta de cada homógrafo; el enlace de 2016 abre el documento completo.
 
 ## Fuentes

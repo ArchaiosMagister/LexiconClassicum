@@ -22,3 +22,5 @@ html[data-font=gentium]{--reading-font:"Gentium Plus","Palatino Linotype",Palati
 #translation-output:not(:empty),.machine-gloss{margin-top:.35rem;padding:.3rem .55rem;border-inline-start:2px solid var(--accent);background:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--reading-font)}
 .machine-gloss::before{content:"ES · ";font:600 .72em system-ui;color:var(--muted)}
 @media(max-width:680px){#translation-panel{margin-inline:1rem}.translation-actions strong{flex-basis:100%}}
+
+@media(max-width:680px){#translation-text{font-size:16px}#query{font-size:1.2rem}#reading{scroll-margin-top:.7rem}.reading-actions button,.translation-actions button{min-height:44px}}

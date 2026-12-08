@@ -124,7 +124,7 @@ async function search(){
       const btn=node('button');btn.type='button';btn.dataset.ordinal=hit.ordinal;
       const head=node('span',hit.head,'result-lemma');head.lang='la';
       btn.append(head,node('small',hit.readings.length?hit.readings.map(c=>c.lemma).join(' / '):hit.kind));
-      btn.addEventListener('click',()=>choose(hit));$('results').append(btn);
+      btn.addEventListener('click',async()=>{await choose(hit);if(selected===hit.ordinal&&!$('reading').hidden&&matchMedia('(max-width:680px)').matches)$('reading').scrollIntoView({block:'start'});});$('results').append(btn);
     }
     if(hits.length===1)await choose(hits[0]);
     else if(hits.length)status($('status').textContent+' · Selecciona una entrada');
@@ -140,7 +140,7 @@ async function install(kind,file){
 }
 function clearTranslation(){
   translationRequest?.abort();translationRequest=null;translationPlan=null;selectedFrench='';
-  $('translation-panel').hidden=true;$('translation-status').textContent='';
+  $('translation-panel').hidden=true;$('translate-open').setAttribute('aria-expanded','false');$('translation-status').textContent='';
   $('translation-text').value='';$('translation-output').textContent='';
   for(const n of $('article').querySelectorAll('.machine-gloss'))n.remove();
 }
@@ -158,7 +158,7 @@ function openTranslation(){
   const targets=picked?[]:[...$('article').querySelectorAll('.citation-gloss')].filter(n=>n.textContent.trim());
   const texts=picked?[picked]:targets.map(n=>n.textContent.trim());
   translationPlan={targets,texts};
-  $('translation-panel').hidden=false;
+  $('translation-panel').hidden=false;$('translate-open').setAttribute('aria-expanded','true');
   $('translation-text').value=texts.join('\n\n');
   $('translation-output').textContent='';
   $('translation-status').textContent=picked?'Selección · comprueba que sea texto francés.':texts.length?texts.length+' glosas francesas identificadas.':'Selecciona texto francés en el artículo y vuelve a pulsar Traducir.';
@@ -194,13 +194,13 @@ async function runTranslation(){
 }
 $('translate-open').addEventListener('pointerdown',()=>{selectedFrench=currentSelection();});
 $('translate-open').addEventListener('click',openTranslation);
-$('translate-close').addEventListener('click',clearTranslation);
+$('translate-close').addEventListener('click',()=>{clearTranslation();$('translate-open').focus();});
 $('translate-run').addEventListener('click',runTranslation);
 $('translate-copy').addEventListener('click',async()=>{
   const text=$('translation-text').value;if(!text)return;
   const plan=translationPlan;
   try{await navigator.clipboard.writeText(text);if(translationPlan===plan)$('translation-status').textContent='Francés copiado.';}
-  catch{if(translationPlan===plan){$('translation-text').focus();$('translation-text').select();$('translation-status').textContent='Selecciona Copiar en el menú del dispositivo.';}}
+  catch{if(translationPlan===plan){$('translation-text').closest('details').open=true;$('translation-text').focus();$('translation-text').select();$('translation-status').textContent='Selecciona Copiar en el menú del dispositivo.';}}
 });
 $('settings-toggle').addEventListener('click',()=>setSettings($('settings').hidden));
 $('setup').addEventListener('click',()=>setSettings(true));
