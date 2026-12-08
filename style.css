@@ -13,3 +13,12 @@ html[data-font=gentium]{--reading-font:"Gentium Plus","Palatino Linotype",Palati
 .citation{margin:.5rem 0;padding:.3rem .6rem;border-inline-start:2px solid var(--line);border-radius:0 5px 5px 0}
 .citation-line{line-height:1.45}.citation-source{white-space:normal;margin-inline-start:.35em;color:var(--muted)}
 .citation-gloss{margin-top:.12rem;color:var(--fg);font-style:normal}
+
+.reading-actions,.translation-actions{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+#translation-panel{margin:.8rem 1.4rem 0;padding:.65rem .8rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:.86rem}
+.translation-actions strong{flex:1;min-width:9rem}
+#translation-status{margin:.45rem 0;color:var(--muted)}
+#translation-text{display:block;width:100%;margin-top:.5rem;padding:.5rem;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:6px;font:1rem/1.5 var(--reading-font);resize:vertical}
+#translation-output:not(:empty),.machine-gloss{margin-top:.35rem;padding:.3rem .55rem;border-inline-start:2px solid var(--accent);background:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--reading-font)}
+.machine-gloss::before{content:"ES · ";font:600 .72em system-ui;color:var(--muted)}
+@media(max-width:680px){#translation-panel{margin-inline:1rem}.translation-actions strong{flex-basis:100%}}

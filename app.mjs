@@ -1,4 +1,5 @@
 import {parseGaffiotMarkup,makeSections,splitEditorialBlocks,splitCitations,scan1934Url} from './core.mjs';
+import {translateLocal,translationBatch} from './translation.mjs';
 const $=id=>document.getElementById(id);
 function rpc(worker){
   let seq=0,dead=false;const pending=new Map();
@@ -14,9 +15,10 @@ function rpc(worker){
 const dict=rpc(new Worker('./dictionary-worker.mjs',{type:'module'}));
 const morph=rpc(new Worker('./morph-worker.js'));
 let installed=false,morphInstalled=false,busy=false,searchSeq=0,entrySeq=0,entry=null,selected=null,view='structured';
+let translationRequest=null,translationPlan=null,selectedFrench='',registration=null,reloading=false;
 function setSettings(open){$('settings').hidden=!open;$('settings-toggle').setAttribute('aria-expanded',String(open));}
 function status(text){$('status').textContent=text;}
-function setBusy(on){busy=on;for(const id of ['download','file','import-button','morph-install','search'])$(id).disabled=on; if(!on){$('download').disabled=installed;$('morph-install').disabled=morphInstalled;}}
+function setBusy(on){busy=on;$('update-app').disabled=on;for(const id of ['download','file','import-button','morph-install','search'])$(id).disabled=on; if(!on){$('download').disabled=installed;$('morph-install').disabled=morphInstalled;}}
 function dictionaryState(state){installed=state.installed;$('welcome-text').textContent=installed?'Escribe un término latino en el buscador.':'Descarga o importa el Gaffiot 2016 para comenzar.';$('setup').hidden=installed;$('dictionary-status').textContent=installed?state.count.toLocaleString('es-ES')+' entradas · offline':'Sin instalar';$('download').disabled=installed;}
 function morphologyState(state){morphInstalled=state.installed;$('morph-status').textContent=morphInstalled?'Disponible offline':'Opcional · 11,3 MB';$('morph-install').disabled=morphInstalled;}
 function node(tag,text,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;}
@@ -74,7 +76,9 @@ function renderSection(parent,section){
   if(body.childNodes.length)parent.append(body);
 }
 function render(){
+  clearTranslation();
   const article=$('article');article.replaceChildren();if(!entry)return;
+  $('translate-open').hidden=view==='source';
   $('lemma').replaceChildren();appendTokens($('lemma'),parseGaffiotMarkup(entry.latin));
   const scan=scan1934Url(entry.latin_raw);$('scan-1934').hidden=!scan;
   if(scan)$('scan-1934').href=scan;else $('scan-1934').removeAttribute('href');
@@ -104,7 +108,7 @@ async function search(){
   if(!installed){setSettings(true);status('Descarga o importa el diccionario.');return;}
   if(query.length>120){status('La consulta es demasiado larga.');return;}
   const token=++searchSeq;++entrySeq;
-  status('Buscando…');$('results').replaceChildren();$('results-panel').hidden=true;$('reading').hidden=true;$('welcome').hidden=true;entry=null;selected=null;
+  clearTranslation();status('Buscando…');$('results').replaceChildren();$('results-panel').hidden=true;$('reading').hidden=true;$('welcome').hidden=true;entry=null;selected=null;
   let candidates=[],morphError='';
   if(morphInstalled&&/^\p{L}[\p{L}\p{M}]*$/u.test(query)){
     try{candidates=await morph('analyze',{query});}catch(error){morphError=' · Collatinus no disponible: '+error.message;}
@@ -127,13 +131,77 @@ async function search(){
   }catch(error){if(token===searchSeq)status(error.message);}
 }
 async function install(kind,file){
-  if(busy)return;setBusy(true);++searchSeq;++entrySeq;
+  if(busy)return;clearTranslation();setBusy(true);++searchSeq;++entrySeq;
   status(kind==='morph'?'Preparando Collatinus…':'Verificando el Gaffiot original…');
   try{
     if(kind==='morph'){morphologyState(await morph('install'));status('Collatinus instalado.');}
     else{dictionaryState(await dict(kind,file?{file}:{}));status('Diccionario instalado.');$('welcome').hidden=false;$('reading').hidden=true;$('results-panel').hidden=true;entry=null;}
   }catch(error){status(error.message);}finally{setBusy(false);}
 }
+function clearTranslation(){
+  translationRequest?.abort();translationRequest=null;translationPlan=null;selectedFrench='';
+  $('translation-panel').hidden=true;$('translation-status').textContent='';
+  $('translation-text').value='';$('translation-output').textContent='';
+  for(const n of $('article').querySelectorAll('.machine-gloss'))n.remove();
+}
+function currentSelection(){
+  const selection=window.getSelection();
+  if(!selection||selection.isCollapsed)return '';
+  const article=$('article');
+  if(!article.contains(selection.anchorNode)||!article.contains(selection.focusNode))return '';
+  return selection.toString().trim();
+}
+function openTranslation(){
+  const picked=currentSelection()||selectedFrench;
+  clearTranslation();
+  if(!entry||view==='source')return;
+  const targets=picked?[]:[...$('article').querySelectorAll('.citation-gloss')].filter(n=>n.textContent.trim());
+  const texts=picked?[picked]:targets.map(n=>n.textContent.trim());
+  translationPlan={targets,texts};
+  $('translation-panel').hidden=false;
+  $('translation-text').value=texts.join('\n\n');
+  $('translation-output').textContent='';
+  $('translation-status').textContent=picked?'Selección · comprueba que sea texto francés.':texts.length?texts.length+' glosas francesas identificadas.':'Selecciona texto francés en el artículo y vuelve a pulsar Traducir.';
+  $('translate-run').disabled=!texts.length||!globalThis.Translator?.create;
+  $('translate-copy').disabled=!texts.length;
+  if(texts.length&&!globalThis.Translator?.create)$('translation-status').textContent+=' Traducción local no disponible; puedes copiar el francés.';
+}
+async function runTranslation(){
+  if(!translationPlan||translationRequest)return;
+  const plan=translationPlan,controller=new AbortController();translationRequest=controller;
+  $('translate-run').disabled=true;$('translation-status').textContent='Preparando el traductor local…';
+  $('translation-output').textContent='';
+  const active=()=>translationRequest===controller&&translationPlan===plan&&!controller.signal.aborted;
+  try{
+    translationBatch(plan.texts);
+    const out=await translateLocal(globalThis.Translator,plan.texts,{
+      signal:controller.signal,
+      onDownload:loaded=>{if(active())$('translation-status').textContent='Descargando modelo · '+Math.round(Math.max(0,Math.min(1,loaded))*100)+' %';},
+      onProgress:(done,total)=>{if(active())$('translation-status').textContent='Traduciendo '+done+'/'+total+'…';}
+    });
+    if(!active())return;
+    if(plan.targets.length){
+      plan.targets.forEach((target,i)=>{
+        if(!$('article').contains(target))return;
+        if(target.nextElementSibling?.classList.contains('machine-gloss'))target.nextElementSibling.remove();
+        const result=node('div',out[i],'machine-gloss');result.lang='es';
+        target.after(result);
+      });
+    }else $('translation-output').textContent=out[0];
+    $('translation-status').textContent='Traducción automática no revisada.';
+  }catch(error){if(active())$('translation-status').textContent='No se pudo traducir localmente. '+String(error.message??error)+' Puedes copiar el francés.';}
+  finally{if(translationRequest===controller){translationRequest=null;$('translate-run').disabled=!globalThis.Translator?.create;}}
+}
+$('translate-open').addEventListener('pointerdown',()=>{selectedFrench=currentSelection();});
+$('translate-open').addEventListener('click',openTranslation);
+$('translate-close').addEventListener('click',clearTranslation);
+$('translate-run').addEventListener('click',runTranslation);
+$('translate-copy').addEventListener('click',async()=>{
+  const text=$('translation-text').value;if(!text)return;
+  const plan=translationPlan;
+  try{await navigator.clipboard.writeText(text);if(translationPlan===plan)$('translation-status').textContent='Francés copiado.';}
+  catch{if(translationPlan===plan){$('translation-text').focus();$('translation-text').select();$('translation-status').textContent='Selecciona Copiar en el menú del dispositivo.';}}
+});
 $('settings-toggle').addEventListener('click',()=>setSettings($('settings').hidden));
 $('setup').addEventListener('click',()=>setSettings(true));
 $('download').addEventListener('click',()=>install('download'));
@@ -163,4 +231,26 @@ Promise.allSettled([dict('status'),morph('status')]).then(([d,m])=>{
   if(m.status==='fulfilled')morphologyState(m.value);else $('morph-status').textContent='No disponible';
   if(!installed)setSettings(true);setBusy(false);
 });
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+function showUpdate(){if(registration?.waiting&&navigator.serviceWorker.controller)$('update-app').textContent='Actualizar ahora';}
+$('update-app').addEventListener('click',async()=>{
+  if(busy||translationRequest){status('Termina la operación en curso antes de actualizar.');return;}
+  if(!registration){status('La actualización requiere HTTPS y un navegador compatible.');return;}
+  $('update-app').disabled=true;
+  try{
+    if(!registration.waiting)await registration.update();
+    if(registration.waiting&&navigator.serviceWorker.controller){
+      reloading=true;registration.waiting.postMessage({type:'MAGISTERGAFFIOT_ACTIVATE'});
+      status('Activando actualización…');
+    }else if(registration.installing){status('Descargando actualización. Vuelve a pulsar cuando esté lista.');}
+    else status('No hay una actualización pendiente.');
+  }catch{status('No se pudo comprobar la actualización. Comprueba la conexión.');}
+  finally{if(!reloading)$('update-app').disabled=busy;}
+});
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)location.reload();});
+  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+    registration=reg;showUpdate();
+    const watch=worker=>worker?.addEventListener('statechange',showUpdate);
+    watch(reg.installing);reg.addEventListener('updatefound',()=>watch(reg.installing));
+  }).catch(()=>{});
+}else $('update-app').hidden=true;

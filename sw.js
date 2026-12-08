@@ -1,7 +1,9 @@
-const CACHE='magistergaffiot-shell-0.1.3';const SHELL=['./','./index.html','./style.css','./app.mjs','./core.mjs','./dictionary-worker.mjs','./morph-worker.js','./manifest.webmanifest','./icon.svg','./fonts/GentiumPlus-Regular.ttf','./fonts/GentiumPlus-Italic.ttf','./fonts/GentiumPlus-Bold.ttf','./fonts/GentiumPlus-BoldItalic.ttf','./fonts/OFL.txt'];
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL))));
+const CACHE='magistergaffiot-shell-0.1.4';const SHELL=['./','./index.html','./style.css','./app.mjs','./core.mjs','./translation.mjs','./dictionary-worker.mjs','./morph-worker.js','./manifest.webmanifest','./icon.svg','./fonts/GentiumPlus-Regular.ttf','./fonts/GentiumPlus-Italic.ttf','./fonts/GentiumPlus-Bold.ttf','./fonts/GentiumPlus-BoldItalic.ttf','./fonts/OFL.txt'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL.map(path=>new Request(path,{cache:'reload'}))))));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('magistergaffiot-shell-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
 self.addEventListener('fetch',event=>{if(event.request.method!=='GET')return;const url=new URL(event.request.url),scope=new URL(self.registration.scope);if(url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
 if(event.request.mode==='navigate'&&(url.pathname===scope.pathname||url.pathname===new URL('./index.html',scope).pathname)){event.respondWith(caches.open(CACHE).then(cache=>cache.match(new URL('./index.html',scope).href).then(hit=>hit||fetch(event.request))));return;}
 if(!SHELL.some(path=>new URL(path,scope).href===url.href))return;
 event.respondWith(caches.open(CACHE).then(cache=>cache.match(event.request).then(hit=>hit||fetch(event.request))));});
+
+self.addEventListener('message',event=>{if(event.data?.type==='MAGISTERGAFFIOT_ACTIVATE')event.waitUntil(self.skipWaiting());});
