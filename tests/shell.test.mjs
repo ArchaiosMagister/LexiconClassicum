@@ -43,3 +43,15 @@ test('Collatinus is started lazily by explicit analysis, not a stored installati
   assert.ok(!worker.includes('indexedDB'));
   assert.match(worker,/await loadOnline\(\)/);
 });
+
+test('installable manifest includes genuine PNG icons with the declared dimensions',()=>{
+  const manifest=JSON.parse(text('manifest.webmanifest'));
+  for(const n of [192,512]){
+    const path='icon-'+n+'.png',bytes=read(path);
+    assert.ok(manifest.icons.some(i=>i.src==='./'+path&&i.sizes===n+'x'+n&&i.type==='image/png'));
+    assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+    assert.equal(bytes.readUInt32BE(16),n);assert.equal(bytes.readUInt32BE(20),n);
+    assert.ok(text('sw.js').includes('./'+path));
+  }
+  assert.ok(text('index.html').includes('rel="apple-touch-icon"'));
+});

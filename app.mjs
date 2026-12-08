@@ -1,7 +1,7 @@
 import {parseGaffiotMarkup,makeSections,splitEditorialBlocks,splitCitations,scan1934Url,crossReferenceTarget,tokenPresentation} from './core.mjs';
 import {translateLocal,translationBatch,candidateFrenchText,partitionTranslation} from './translation.mjs';
 import {bergamotSupported,bergamotInstalled,installBergamot,hasBergamotResources,removeBergamot,createBergamotApi} from './bergamot.mjs';
-import {validatePageIndex,verifyPageBundle,pageFor,pageCoverage,pageEvidence,detailedCoverage,readPageBundle,savePageBundle} from './page-index.mjs';
+import {validatePageIndex,verifyPageBundle,pageFor,pageCoverage,pageEvidence,pageRange,detailedCoverage,readPageBundle,savePageBundle} from './page-index.mjs';
 import {extractPdfPages} from './pdf-runtime.mjs';
 import {createPdfViewer} from './pdf-viewer.mjs';
 const $=id=>document.getElementById(id);
@@ -307,8 +307,10 @@ $('translate-copy').addEventListener('click',async()=>{
 function renderPageLink(){
   const link=$('local-page');
   const page=entry&&pdfUrl?pageFor(pageBundle?.index,selected,recordCount):null;
-  link.hidden=page===null;
+  const range=page===null&&entry&&pdfUrl?pageRange(pageBundle?.index,selected,recordCount):null;
+  link.hidden=page===null&&!range;
   if(page!==null){const evidence=pageEvidence(pageBundle.index,selected,recordCount);link.textContent=(evidence==='estimated'?'Página aprox. ':'Página PDF ')+page;link.title=evidence==='estimated'?'Ubicación estimada entre dos artículos de la misma página':evidence==='corroborated'?'Coincidencia textual corroborada por el orden':'Coincidencia textual directa';link.dataset.page=String(page);}
+  else if(range){link.textContent=range.from===range.to?'Consultar pág. '+range.from:'PDF '+range.from+'–'+range.to;link.title='Intervalo de búsqueda delimitado por artículos vecinos; no es una página exacta';link.dataset.page=String(range.from);}
   else delete link.dataset.page;
 }
 function applyPageBundle(bundle){
@@ -362,6 +364,30 @@ $('remove-pages').addEventListener('click',async()=>{
 });
 setPageBusy(true);
 readPageBundle().then(bundle=>{if(bundle)applyPageBundle(bundle);}).catch(()=>{$('page-status').textContent='Índice local no disponible';}).finally(()=>setPageBusy(false));
+let installPrompt=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function updateInstall(){ $('install-pwa').hidden=standalone(); }
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;updateInstall();});
+window.addEventListener('appinstalled',()=>{installPrompt=null;updateInstall();});
+$('install-pwa').addEventListener('click',async()=>{
+  if(installPrompt){const prompt=installPrompt;installPrompt=null;try{await prompt.prompt();await prompt.userChoice;}catch{}updateInstall();}
+  else status('Usa el menú del navegador → Instalar aplicación o Añadir a pantalla de inicio.');
+});
+updateInstall();
+async function storageState(){
+  try{
+    if(!navigator.storage?.persisted){$('storage-status').textContent='Gestionado por el navegador';$('protect-storage').hidden=true;return;}
+    const persisted=await navigator.storage.persisted();
+    $('storage-status').textContent=persisted?'Almacenamiento persistente':'Almacenamiento local';
+    $('protect-storage').hidden=persisted||!navigator.storage.persist;
+  }catch{$('storage-status').textContent='Gestionado por el navegador';}
+}
+$('protect-storage').addEventListener('click',async()=>{
+  try{const ok=await navigator.storage.persist();status(ok?'Almacenamiento protegido frente a la limpieza automática.':'El navegador no ha concedido almacenamiento persistente.');}
+  catch{status('No se pudo solicitar la persistencia.');}
+  await storageState();
+});
+storageState();
 $('settings-toggle').addEventListener('click',()=>setSettings($('settings').hidden));
 $('setup').addEventListener('click',()=>setSettings(true));
 $('download').addEventListener('click',()=>install('download'));

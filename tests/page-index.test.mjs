@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {SOURCE} from '../core.mjs';
-import {PAGE_SCHEMA,PAGE_METHOD,PAGE_METHOD_V2,articleAnchor,matchPages,matchPagesDetailed,validatePageIndex,pageFor,pageCoverage,pageEvidence,detailedCoverage,verifyPageBundle,splitPdfBytes,rebuildPdf,PDF_CHUNK_BYTES} from '../page-index.mjs';
+import {PAGE_SCHEMA,PAGE_METHOD,PAGE_METHOD_V2,articleAnchor,matchPages,matchPagesDetailed,validatePageIndex,pageFor,pageCoverage,pageEvidence,pageRange,detailedCoverage,verifyPageBundle,splitPdfBytes,rebuildPdf,PDF_CHUNK_BYTES} from '../page-index.mjs';
 const row=(latin,french)=>({latin,french});
 const r1=row('1 lĕgo,','lire attentivement les mots de ce passage dans le livre ancien');
 const r2=row('2 lĕgo,','envoyer une personne pour une mission officielle au nom du sénat');
@@ -75,4 +75,12 @@ test('PDF persistence splits and restores byte-identical data without storing Fi
   assert.equal(createHash('sha256').update(new Uint8Array(await restored.arrayBuffer())).digest('hex'),meta.pdfSha256);
   assert.throws(()=>rebuildPdf(meta,chunks.slice(0,1)));
   assert.throws(()=>rebuildPdf(meta,[chunks[0],new ArrayBuffer(4)]));
+});
+
+test('unmatched entries get only a bounded neighboring page interval',()=>{
+  const mixed={...index,method:PAGE_METHOD_V2,pageCount:20,pages:[2,2,null,3,4,null,18,null],evidence:['direct','estimated',null,'corroborated','direct',null,'direct',null]};
+  assert.deepEqual(pageRange(mixed,2,8),{from:2,to:3});
+  assert.equal(pageRange(mixed,1,8),null);
+  assert.equal(pageRange(mixed,5,8),null);
+  assert.equal(pageRange(mixed,7,8),null);
 });

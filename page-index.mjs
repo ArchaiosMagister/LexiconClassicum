@@ -147,6 +147,18 @@ export function pageFor(index,ordinal,recordCount){
   if(!index||index.pages.length!==recordCount||!Number.isInteger(ordinal)||ordinal<0||ordinal>=index.pages.length)return null;
   return index.pages[ordinal]??null;
 }
+// An unresolved article can still be searched between two text-supported
+// neighboring entries. Never turn this interval into an exact page.
+export function pageRange(index,ordinal,recordCount){
+  if(!index||index.pages.length!==recordCount||!Number.isInteger(ordinal)||ordinal<0||ordinal>=recordCount)return null;
+  if(pageFor(index,ordinal,recordCount)!==null)return null;
+  const strong=i=>{const e=pageEvidence(index,i,recordCount);return e==='direct'||e==='corroborated';};
+  let from=null,to=null;
+  for(let i=ordinal-1;i>=0;i--)if(strong(i)){from=index.pages[i];break;}
+  for(let i=ordinal+1;i<recordCount;i++)if(strong(i)){to=index.pages[i];break;}
+  if(from===null||to===null||from>to||to-from>5)return null;
+  return {from,to};
+}
 export async function verifyPageBundle(index,pdf){
   validatePageIndex(index);
   if(!(pdf instanceof Blob)||pdf.size!==index.pdfBytes)throw Error('El PDF no coincide con el índice.');
