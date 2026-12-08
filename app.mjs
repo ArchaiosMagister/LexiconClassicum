@@ -2,6 +2,8 @@ import {parseGaffiotMarkup,makeSections,splitEditorialBlocks,splitCitations,scan
 import {translateLocal,translationBatch} from './translation.mjs';
 import {bergamotSupported,bergamotInstalled,installBergamot,hasBergamotResources,removeBergamot,createBergamotApi} from './bergamot.mjs';
 import {validatePageIndex,verifyPageBundle,pageFor,pageCoverage,pageEvidence,detailedCoverage,readPageBundle,savePageBundle} from './page-index.mjs';
+import {extractPdfPages} from './pdf-runtime.mjs';
+import {createPdfViewer} from './pdf-viewer.mjs';
 const $=id=>document.getElementById(id);
 function rpc(worker){
   let seq=0,dead=false;const pending=new Map();
@@ -18,7 +20,8 @@ const dict=rpc(new Worker('./dictionary-worker.mjs',{type:'module'}));
 let morphClient=null,morphPending=false;
 let installed=false,busy=false,searchSeq=0,entrySeq=0,entry=null,selected=null,view='structured';
 let translationRequest=null,translationPlan=null,selectedFrench='',registration=null,reloading=false;
-let pageBundle=null,pdfUrl=null,pageBusy=false,recordCount=0;
+let pageBundle=null,pdfUrl=null,pageBusy=false,recordCount=0,pageJob=null;
+const pdfViewer=createPdfViewer($('pdf-dialog'));
 let bergamotReady=false,bergamotPartial=false,bergamotInstall=null;
 const previousSearches=[];let currentSearch=null;
 function setSettings(open){$('settings').hidden=!open;$('settings-toggle').setAttribute('aria-expanded',String(open));}
@@ -288,8 +291,8 @@ function renderPageLink(){
   const link=$('local-page');
   const page=entry&&pdfUrl?pageFor(pageBundle?.index,selected,recordCount):null;
   link.hidden=page===null;
-  if(page!==null){const evidence=pageEvidence(pageBundle.index,selected,recordCount);link.textContent=(evidence==='estimated'?'Página aprox. ':'Página PDF ')+page;link.title=evidence==='estimated'?'Ubicación estimada entre dos artículos de la misma página':evidence==='corroborated'?'Coincidencia textual corroborada por el orden':'Coincidencia textual directa';link.href=pdfUrl+'#page='+page;}
-  else link.removeAttribute('href');
+  if(page!==null){const evidence=pageEvidence(pageBundle.index,selected,recordCount);link.textContent=(evidence==='estimated'?'Página aprox. ':'Página PDF ')+page;link.title=evidence==='estimated'?'Ubicación estimada entre dos artículos de la misma página':evidence==='corroborated'?'Coincidencia textual corroborada por el orden':'Coincidencia textual directa';link.dataset.page=String(page);}
+  else delete link.dataset.page;
 }
 function applyPageBundle(bundle){
   if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=null;pageBundle=null;
@@ -304,22 +307,36 @@ function applyPageBundle(bundle){
   }else $('page-status').textContent='Sin índice local';
   $('remove-pages').hidden=!pageBundle;renderPageLink();
 }
-function setPageBusy(on){pageBusy=on;$('import-pages').disabled=on;$('remove-pages').disabled=on;}
+function setPageBusy(on){pageBusy=on;$('import-pages').disabled=on;$('remove-pages').disabled=on;$('cancel-pages').hidden=!pageJob;}
 $('import-pages').addEventListener('click',()=>$('page-files').click());
+$('local-page').addEventListener('click',()=>pdfViewer.show(pageBundle,Number($('local-page').dataset.page),pdfUrl));
+$('cancel-pages').addEventListener('click',()=>pageJob?.abort());
 $('page-files').addEventListener('change',async()=>{
   const files=[...$('page-files').files];$('page-files').value='';
   if(!files.length||pageBusy)return;
-  setPageBusy(true);
+  const controller=new AbortController();pageJob=controller;setPageBusy(true);
   try{
     const pdf=files.find(f=>/\.pdf$/i.test(f.name)),json=files.find(f=>/\.json$/i.test(f.name));
-    if(files.length!==2||!pdf||!json||json.size>3*1024*1024)throw Error('Selecciona juntos el PDF de 2016 y su índice JSON.');
+    if(!pdf||files.length!==(json?2:1)||json?.size>3*1024*1024)throw Error('Selecciona el PDF 2016, solo o junto con su índice JSON.');
+    let index,bundle;
     $('page-status').textContent='Comprobando PDF…';
-    const index=validatePageIndex(JSON.parse(await json.text()));
-    if(recordCount&&index.pages.length!==recordCount)throw Error('El índice no coincide con el diccionario instalado.');
-    const bundle=await verifyPageBundle(index,pdf);
+    if(json){
+      index=validatePageIndex(JSON.parse(await json.text()));
+      if(recordCount&&index.pages.length!==recordCount)throw Error('El índice no coincide con el diccionario instalado.');
+      bundle=await verifyPageBundle(index,pdf);
+    }else{
+      if(!installed)throw Error('Descarga o importa primero el diccionario.');
+      const texts=await extractPdfPages(pdf,{signal:controller.signal,
+        onDownload:(n,total)=>{$('page-status').textContent='Visor PDF · '+Math.round(100*n/total)+' %';},
+        onProgress:(n,total)=>{$('page-status').textContent='Leyendo páginas · '+n+'/'+total;}});
+      controller.signal.throwIfAborted();$('page-status').textContent='Cotejando las entradas…';
+      index=await dict('indexPages',{texts});controller.signal.throwIfAborted();
+      bundle={index,pdf:pdf.type==='application/pdf'?pdf:pdf.slice(0,pdf.size,'application/pdf')};
+    }
+    controller.signal.throwIfAborted();
     await savePageBundle(bundle);applyPageBundle(bundle);status('PDF e índice locales instalados.');
-  }catch(error){$('page-status').textContent=pageBundle?'Se conserva el índice anterior.':'Sin índice local';status(String(error.message??error));}
-  finally{setPageBusy(false);}
+  }catch(error){$('page-status').textContent=pageBundle?'Se conserva el índice anterior.':'Sin índice local';status(controller.signal.aborted?'Indexación cancelada.':String(error.message??error));}
+  finally{if(pageJob===controller)pageJob=null;setPageBusy(false);}
 });
 $('remove-pages').addEventListener('click',async()=>{
   if(pageBusy)return;setPageBusy(true);

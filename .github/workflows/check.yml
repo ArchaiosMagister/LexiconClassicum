@@ -21,6 +21,7 @@ jobs:
           node --check bergamot.mjs
           node --check page-index.mjs
           node --check pdf-runtime.mjs
+          node --check pdf-viewer.mjs
           node --check scripts/index-pages.mjs
           node --check scripts/probe-pdf.mjs
           node --check scripts/prepare-bergamot.mjs

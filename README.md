@@ -1,6 +1,6 @@
 # MagisterGaffiot
 
-PWA de consulta personal del Gaffiot 2016, sin servidor ni registro. Versión de desarrollo: 0.1.13.
+PWA de consulta personal del Gaffiot 2016, sin servidor ni registro. Versión candidata: 0.2.0.
 
 ## Consulta
 - PDF 2016 e índice locales opcionales: enlace a la página física mediante coincidencia textual única, con PDF verificado por SHA-256 y asociación al JSON original. No se asignan páginas a las entradas sin evidencia suficiente.
@@ -18,7 +18,7 @@ PWA de consulta personal del Gaffiot 2016, sin servidor ni registro. Versión de
 
 Para probar: servir el directorio por HTTP local (p. ej. `python3 -m http.server 8000`) o HTTPS. Abrir la raíz. `node --test` ejecuta las pruebas del núcleo. No necesita npm para la aplicación.
 
-## Límites de 0.1.13
+## Límites de 0.2.0
 No constituye una edición nueva ni certificada del diccionario. La vista estructurada usa marcas explícitas y una regla conservadora de presentación, examinada en cinco muestras de 60 registros del JSON original; no certifica todas las correspondencias. Las pruebas unitarias son sintéticas y no reproducen las entradas originales. Pendientes: revisión filológica de las correspondencias candidatas y de las macros menos frecuentes, pruebas en iPad/iPhone reales del motor de traducción local, generación y auditoría del índice con el PDF real y pruebas WebKit/iPad de rendimiento y almacenamiento. No se ofrece número de página ficticio. El enlace de 1934 busca el lema en un servicio externo y no certifica la ubicación exacta de cada homógrafo; el enlace de 2016 abre el documento completo salvo que se haya importado un PDF con su índice local; el enlace local es una coincidencia automática, no una cita certificada.
 
 ## Fuentes
@@ -63,3 +63,6 @@ A partir de 0.1.13 no se requiere instalación de Collatinus. El historial conse
 La versión 0.1.13 muestra la cobertura del índice importado (entradas con página / total), incluye un enlace a una copia alternativa del PDF y añade el flujo diagnóstico Gaffiot 2016 PDF source probe. El flujo comprueba que la copia candidata tenga evidencia textual de la edición Komarov de 2016, recuento de páginas coherente, huella y coincidencias con el JSON fijado; imprime sólo estadísticas agregadas. Una coincidencia textual automática no certifica por sí sola el ejemplar ni su paginación impresa. No se publica el PDF ni un índice derivado en las acciones. Puede repetirse con `node scripts/probe-pdf.mjs /ruta/al/Gaffiot2016.pdf`.
 
 La copia Komarov 2016 localizada en Alesia Jura tiene 44.366.323 bytes y 1.440 páginas físicas. El SHA-256 queda fijado en `VERIFIED_PDF`. El primer cotejo dio 33.057 coincidencias directas sin inversiones. El índice v2 conserva las coincidencias fuertes, busca anclas breves dentro de intervalos de hasta tres páginas delimitados por ellas y distingue las ubicaciones estimadas entre dos coincidencias fuertes de la misma página. Las estimadas no se presentan como exactas. Se conservan los índices v1 importados. El enlace del PDF completo apunta ahora a la copia verificada, no a la URL antigua que devolvió HTTP 404. La comprobación de la edición y las coincidencias textuales no equivalen a certificar todos los folios impresos.
+
+## Visor e indexación en la PWA (0.2.0)
+Preparar el sitio completo con `node scripts/build-release.mjs site`. El PDF Komarov fijado puede importarse solo, sin índice previo: SHA-256, extracción por páginas, cotejo en el worker del diccionario y almacenamiento local. Se conserva la importación PDF + JSON generada con Poppler. El visor interno muestra una página física en canvas, con salto, navegación y zoom, y conserva la alternativa de abrir el PDF original. El motor y sus recursos se descargan expresamente al importar o abrir un PDF; se verifican y guardan aparte de la caché principal. PDF.js 6.0.227 (Apache-2.0), https://github.com/mozilla/pdf.js; el paquete incluye la licencia original. La cobertura real de PDF.js debe medirse por separado de Poppler. El paquete de publicación no contiene el Gaffiot ni su PDF ni un índice derivado.

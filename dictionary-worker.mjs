@@ -1,4 +1,5 @@
 import {SOURCE,gitHash,inspect,buildIndex} from './core.mjs';
+import {matchPagesDetailed,VERIFIED_PDF,PAGE_SCHEMA,PAGE_METHOD_V2,validatePageIndex} from './page-index.mjs';
 let index=null, tail=Promise.resolve();
 const DB='magistergaffiot-dictionary-v1';
 function open(){
@@ -26,7 +27,7 @@ async function load(){
   if(!value)throw Error('Descarga o importa primero el Gaffiot.');
   if(!index||index.revision!==value.revision){
     const rows=JSON.parse(new TextDecoder().decode(value.bytes));
-    index={revision:value.revision,engine:buildIndex(rows)};
+    index={revision:value.revision,engine:buildIndex(rows),rows};
   }
   return index.engine;
 }
@@ -35,7 +36,7 @@ async function install(bytes){
   const rows=JSON.parse(new TextDecoder().decode(bytes));const count=inspect(rows);
   const next=buildIndex(rows),revision=crypto.randomUUID();
   await write({bytes,count,revision});
-  index={revision,engine:next};return {installed:true,count};
+  index={revision,engine:next,rows};return {installed:true,count};
 }
 async function handle(method,args){
   if(method==='status'){const value=await read('metadata')??await read();return value?{installed:true,count:value.count}:{installed:false};}
@@ -50,6 +51,16 @@ async function handle(method,args){
   }
   if(method==='search')return (await load()).search(args.query,args.candidates,70,{exactOnly:args.exactOnly===true});
   if(method==='entry')return (await load()).entry(args.ordinal);
+  if(method==='indexPages'){
+    const texts=args.texts;
+    if(!Array.isArray(texts)||texts.length!==VERIFIED_PDF.pageCount||texts.some(t=>typeof t!=='string')||texts.reduce((n,t)=>n+t.length,0)>45_000_000)throw Error('Capa de texto del PDF inválida.');
+    await load();
+    const {pages,evidence,ordered}=matchPagesDetailed(index.rows,texts);
+    if(!ordered)throw Error('Las coincidencias no respetan el orden del diccionario.');
+    if(!pages.some((p,i)=>p!==null&&evidence[i]!=='estimated'))throw Error('No se encontraron anclas textuales.');
+    return validatePageIndex({schema:PAGE_SCHEMA,method:PAGE_METHOD_V2,dictionarySha:SOURCE.sha,
+      pdfSha256:VERIFIED_PDF.sha256,pdfBytes:VERIFIED_PDF.bytes,pageCount:VERIFIED_PDF.pageCount,pages,evidence});
+  }
   throw Error('Operación no reconocida.');
 }
 self.addEventListener('message',({data:{id,method,args={}}})=>{
