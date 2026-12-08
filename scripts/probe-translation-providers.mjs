@@ -1,7 +1,13 @@
 // Public provider diagnostic: synthetic French only, no Gaffiot data.
 const source='La ville est grande.';
 const ap='https://www.apertium.org/apy/translate';
+const beta='https://beta.apertium.org/apy/translate';
 const tests=[
+ ['apertium beta fr-es',beta+'?'+new URLSearchParams({q:source,langpair:'fra|spa',format:'txt'}),{}],
+ ['apertium beta fr-cat',beta+'?'+new URLSearchParams({q:source,langpair:'fra|cat',format:'txt'}),{}],
+ ['apertium beta cat-es',beta+'?'+new URLSearchParams({q:'La ciutat és gran.',langpair:'cat|spa',format:'txt'}),{}],
+ ['apertium stable fr-cat',ap+'?'+new URLSearchParams({q:source,langpair:'fra|cat',format:'txt'}),{}],
+ ['apertium stable cat-es',ap+'?'+new URLSearchParams({q:'La ciutat és gran.',langpair:'cat|spa',format:'txt'}),{}],
  ['apertium GET default',ap+'?'+new URLSearchParams({q:source,langpair:'fra|spa'}),{}],
  ['apertium GET txt',ap+'?'+new URLSearchParams({q:source,langpair:'fra|spa',format:'txt'}),{}],
  ['apertium POST default',ap,{method:'POST',body:new URLSearchParams({q:source,langpair:'fra|spa'})}],
