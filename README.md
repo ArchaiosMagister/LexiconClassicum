@@ -1,6 +1,6 @@
 # MagisterGaffiot
 
-PWA de consulta personal del Gaffiot 2016, sin servidor ni registro. Primera base de desarrollo: 0.1.10.
+PWA de consulta personal del Gaffiot 2016, sin servidor ni registro. Versión de desarrollo: 0.1.11.
 
 ## Consulta
 - PDF 2016 e índice locales opcionales: enlace a la página física mediante coincidencia textual única, con PDF verificado por SHA-256 y asociación al JSON original. No se asignan páginas a las entradas sin evidencia suficiente.
@@ -10,7 +10,7 @@ PWA de consulta personal del Gaffiot 2016, sin servidor ni registro. Primera bas
 - Descarga expresa del JSON original (o importación del mismo archivo), comprobando tamaño y huella Git.
 - Búsqueda directa, normalización gráfica y homógrafos; búsqueda por prefijo.
 - Marcado TeX interpretado sin ejecutar TeX ni HTML. Vista estructurada por marcas editoriales, e íntegra y fuente literal.
-- Motor morfológico opcional: descarga local de los cuatro recursos fijados de Scrinium/Examinator, sin copiar esos recursos a este repositorio. Se conservan todos los candidatos de Collatinus para consultas de una sola palabra.
+- Collatinus únicamente a petición: el botón independiente solicita el análisis de una palabra latina. Los cuatro recursos fijados de Scrinium/Examinator se descargan en la primera consulta de la sesión, se verifican y se mantienen en memoria; no se instalan ni se guardan en IndexedDB. El análisis se ejecuta en el dispositivo y no envía la consulta al proveedor. La búsqueda normal del Gaffiot no inicia Collatinus.
 - Almacenamiento local IndexedDB, caché de aplicación independiente y tema adaptable.
 - Tipografía de consulta seleccionable: Palatino (predeterminada, con alternativas del sistema) o Gentium Plus. Preferencia persistente; Gentium incluye las cuatro variantes originales, disponibles offline tras almacenar la aplicación. La fuente literal conserva su tipografía monoespaciada.
 - En la vista por acepciones, los separadores y saltos explícitos delimitan bloques visuales. Se presenta la cita clásica marcada por `cl`, sus referencias y el texto francés inmediato cuando una referencia numerada acaba en coma y la continuación tiene un límite inequívoco. Casos dudosos, referencias cruzadas y glosas con marcado mezclado conservan el flujo original. No se altera ni se redistribuye el JSON.
@@ -18,8 +18,8 @@ PWA de consulta personal del Gaffiot 2016, sin servidor ni registro. Primera bas
 
 Para probar: servir el directorio por HTTP local (p. ej. `python3 -m http.server 8000`) o HTTPS. Abrir la raíz. `node --test` ejecuta las pruebas del núcleo. No necesita npm para la aplicación.
 
-## Límites de 0.1.10
-No constituye una edición nueva ni certificada del diccionario. La vista estructurada usa marcas explícitas y una regla conservadora de presentación, examinada en cinco muestras de 60 registros del JSON original; no certifica todas las correspondencias. Las pruebas unitarias son sintéticas y no reproducen las entradas originales. Pendientes: auditoría exhaustiva de macros y ampliación de las correspondencias verificadas, análisis de grupos (p. ej. perfectos deponentes), motor de traducción local compatible con iPad/iPhone, generación y auditoría del índice con el PDF real y pruebas WebKit/iPad de rendimiento y almacenamiento. No se ofrece número de página ficticio. El enlace de 1934 busca el lema en un servicio externo y no certifica la ubicación exacta de cada homógrafo; el enlace de 2016 abre el documento completo salvo que se haya importado un PDF con su índice local; el enlace local es una coincidencia automática, no una cita certificada.
+## Límites de 0.1.11
+No constituye una edición nueva ni certificada del diccionario. La vista estructurada usa marcas explícitas y una regla conservadora de presentación, examinada en cinco muestras de 60 registros del JSON original; no certifica todas las correspondencias. Las pruebas unitarias son sintéticas y no reproducen las entradas originales. Pendientes: revisión filológica de las correspondencias candidatas y de las macros menos frecuentes, pruebas en iPad/iPhone reales del motor de traducción local, generación y auditoría del índice con el PDF real y pruebas WebKit/iPad de rendimiento y almacenamiento. No se ofrece número de página ficticio. El enlace de 1934 busca el lema en un servicio externo y no certifica la ubicación exacta de cada homógrafo; el enlace de 2016 abre el documento completo salvo que se haya importado un PDF con su índice local; el enlace local es una coincidencia automática, no una cita certificada.
 
 ## Fuentes
 Gaffiot 2016, komarov-1.1 (2 de mayo de 2016), Gérard Gréco, Mark De Wilde, Bernard Maréchal y Katsuhiko Ôkubo. © Gérard Gréco 2015–2016; fuente consultada 23.10.2017; conversión JSON: https://github.com/Gaffiot/digital-gaffiot-json. Última versión de la fuente: http://gerardgreco.free.fr/spip.php?article47. CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/. El archivo no se redistribuye ni modifica: la presentación se deriva localmente para consulta personal. No exportar ni difundir adaptaciones de la fuente sin autorización.
@@ -56,4 +56,6 @@ Las remisiones `latv` que contienen un solo lema abren una búsqueda exacta, sin
 La auditoría inicial de 0.1.9 verificó 72.163 de 72.163 registros, 7.647 de 7.880 remisiones simples y 42.230 agrupaciones de citas, de las cuales 38.794 contienen una glosa candidata. Son cifras estructurales, no una certificación filológica individual. En 0.1.10 se distingue la tipografía de cabeceras, género gramatical, étimos griegos y remisiones numeradas.
 La prueba WebKit bloquea todo el origen HTTP tras la instalación, con una navegación nueva sin acceso a los recursos del servidor. Chromium mantiene además el modo offline emulado. No se equipara la prueba de WebKit en Linux a la de un iPad real.
 
-La auditoría de 0.1.10 resolvió 8.008 de 8.257 remisiones candidatas. El flujo Real dictionary browser smoke comprueba, con el JSON original y el motor de Collatinus, la instalación, homógrafos, ligaduras, navegación a una remisión numerada, retorno, preferencia tipográfica y consulta flexionada tras dejar de servir el origen HTTP. El flujo se ejecuta en Chromium y WebKit; resultados sujetos al estado de las acciones.
+La auditoría de 0.1.10 resolvió 8.008 de 8.257 remisiones candidatas. El flujo Real dictionary browser smoke comprueba, con el JSON original y el motor de Collatinus, la instalación, homógrafos, ligaduras, navegación a una remisión numerada, retorno, preferencia tipográfica y consulta flexionada explícita mediante Collatinus antes de dejar de servir el origen HTTP; la búsqueda directa se prueba offline. El flujo se ejecuta en Chromium y WebKit; resultados sujetos al estado de las acciones.
+
+A partir de 0.1.11 no se requiere instalación de Collatinus. El historial conserva los candidatos de un análisis ya solicitado para regresar a ese resultado sin repetirlo. La primera consulta requiere conexión y descarga aproximadamente 11,3 MB de recursos. Los datos del diccionario, el PDF y el traductor se mantienen independientes. La antigua caché morfológica de las versiones de desarrollo ya no se utiliza.

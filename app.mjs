@@ -15,17 +15,18 @@ function rpc(worker){
   });
 }
 const dict=rpc(new Worker('./dictionary-worker.mjs',{type:'module'}));
-const morph=rpc(new Worker('./morph-worker.js'));
-let installed=false,morphInstalled=false,busy=false,searchSeq=0,entrySeq=0,entry=null,selected=null,view='structured';
+let morphClient=null,morphPending=false;
+let installed=false,busy=false,searchSeq=0,entrySeq=0,entry=null,selected=null,view='structured';
 let translationRequest=null,translationPlan=null,selectedFrench='',registration=null,reloading=false;
 let pageBundle=null,pdfUrl=null,pageBusy=false,recordCount=0;
 let bergamotReady=false,bergamotPartial=false,bergamotInstall=null;
 const previousSearches=[];let currentSearch=null;
 function setSettings(open){$('settings').hidden=!open;$('settings-toggle').setAttribute('aria-expanded',String(open));}
 function status(text){$('status').textContent=text;}
-function setBusy(on){busy=on;updateBack();$('update-app').disabled=on;for(const id of ['download','file','import-button','morph-install','search'])$(id).disabled=on; if(!on){$('download').disabled=installed;$('morph-install').disabled=morphInstalled;}}
+function updateMorphButton(){$('search-morph').disabled=busy||morphPending;}
+function setBusy(on){busy=on;updateBack();updateMorphButton();$('update-app').disabled=on;for(const id of ['download','file','import-button','search'])$(id).disabled=on;if(!on)$('download').disabled=installed;}
 function dictionaryState(state){installed=state.installed;recordCount=state.count??0;renderPageLink();$('welcome-text').textContent=installed?'Escribe un término latino en el buscador.':'Descarga o importa el Gaffiot 2016 para comenzar.';$('setup').hidden=installed;$('dictionary-status').textContent=installed?state.count.toLocaleString('es-ES')+' entradas · offline':'Sin instalar';$('download').disabled=installed;}
-function morphologyState(state){morphInstalled=state.installed;$('morph-status').textContent=morphInstalled?'Disponible offline':'Opcional · 11,3 MB';$('morph-install').disabled=morphInstalled;}
+
 function node(tag,text,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;}
 function appendTokens(parent,tokens,full=false){
   for(const t of tokens){
@@ -123,29 +124,44 @@ async function followReference(target){
     $('search-form').scrollIntoView({block:'start'});
   }catch(error){if(snapshot===searchSeq)status(error.message);}
 }
-async function search({exactOnly=false,back=false,restoreOrdinal=null}={}){
+async function analyzeOnDemand(query){
+  if(!morphClient){
+    const worker=new Worker('./morph-worker.js');
+    morphClient={worker,call:rpc(worker)};
+  }
+  const client=morphClient;
+  try{return await client.call('analyze',{query});}
+  catch(error){client.worker.terminate();if(morphClient===client)morphClient=null;throw error;}
+}
+async function search({exactOnly=false,back=false,restoreOrdinal=null,useMorph=false,savedCandidates=null}={}){
   if(busy)return;
   const query=$('query').value.trim();
   if(!query){status('Escribe un término latino.');return;}
   if(!installed){setSettings(true);status('Descarga o importa el diccionario.');return;}
   if(query.length>120){status('La consulta es demasiado larga.');return;}
-  if(!back&&currentSearch&&(currentSearch.query!==query||currentSearch.exactOnly!==exactOnly)){
+  if(useMorph&&!back&&(!/^\p{L}[\p{L}\p{M}]*$/u.test(query)||morphPending)){if(!morphPending)status('Collatinus analiza una sola palabra latina.');return;}
+  if(useMorph&&!back&&navigator.onLine===false&&!morphClient){status('Collatinus requiere conexión en la primera consulta.');return;}
+  if(!back&&currentSearch&&(currentSearch.query!==query||currentSearch.exactOnly!==exactOnly||currentSearch.useMorph!==useMorph)){
     previousSearches.push({...currentSearch,ordinal:selected});
     if(previousSearches.length>40)previousSearches.shift();
   }
-  currentSearch={query,exactOnly};updateBack();
+  currentSearch={query,exactOnly,useMorph,candidates:[]};updateBack();
   const token=++searchSeq;++entrySeq;
   clearTranslation();status('Buscando…');$('results').replaceChildren();$('results-panel').hidden=true;$('reading').hidden=true;$('welcome').hidden=true;entry=null;selected=null;
-  let candidates=[],morphError='';
-  if(!exactOnly&&morphInstalled&&/^\p{L}[\p{L}\p{M}]*$/u.test(query)){
-    try{candidates=await morph('analyze',{query});}catch(error){morphError=' · Collatinus no disponible: '+error.message;}
+  let candidates=savedCandidates??[],morphError='';
+  if(useMorph&&!back&&!exactOnly){
+    morphPending=true;updateMorphButton();status('Consultando Collatinus…');
+    try{candidates=await analyzeOnDemand(query);}
+    catch(error){morphError=' · Collatinus no disponible: '+error.message;}
+    finally{morphPending=false;updateMorphButton();}
   }
   if(token!==searchSeq)return;
+  currentSearch.candidates=candidates;
   try{
     const result=await dict('search',{query,candidates,exactOnly});if(token!==searchSeq)return;
     const {hits,unmatched,truncated}=result;
     const text=hits.length?(hits.length===1?'1 resultado':hits.length+' resultados'):'Sin coincidencias';
-    status(text+(truncated?' · Afina la búsqueda':'')+(exactOnly||morphInstalled?'':' · Búsqueda por lema; instala Collatinus para formas flexionadas')+morphError+(unmatched.length?' · Lemas sin entrada: '+[...new Set(unmatched.map(c=>c.lemma))].join(', '):''));
+    status(text+(truncated?' · Afina la búsqueda':'')+(useMorph&&!morphError?' · Collatinus':!exactOnly&&!hits.length&&!useMorph?' · Prueba Collatinus para formas flexionadas':'')+morphError+(unmatched.length?' · Lemas sin entrada: '+[...new Set(unmatched.map(c=>c.lemma))].join(', '):''));
     $('result-count').textContent=String(hits.length);$('results-panel').hidden=!hits.length;
     for(const hit of hits){
       const btn=node('button');btn.type='button';btn.dataset.ordinal=hit.ordinal;
@@ -161,10 +177,9 @@ async function search({exactOnly=false,back=false,restoreOrdinal=null}={}){
 }
 async function install(kind,file){
   if(busy)return;clearTranslation();setBusy(true);++searchSeq;++entrySeq;
-  status(kind==='morph'?'Preparando Collatinus…':'Verificando el Gaffiot original…');
+  status('Verificando el Gaffiot original…');
   try{
-    if(kind==='morph'){morphologyState(await morph('install'));status('Collatinus instalado.');}
-    else{dictionaryState(await dict(kind,file?{file}:{}));status('Diccionario instalado.');$('welcome').hidden=false;$('reading').hidden=true;$('results-panel').hidden=true;entry=null;}
+    dictionaryState(await dict(kind,file?{file}:{}));status('Diccionario instalado.');$('welcome').hidden=false;$('reading').hidden=true;$('results-panel').hidden=true;entry=null;selected=null;currentSearch=null;previousSearches.length=0;updateBack();
   }catch(error){status(error.message);}finally{setBusy(false);}
 }
 function clearTranslation(){
@@ -315,9 +330,9 @@ $('setup').addEventListener('click',()=>setSettings(true));
 $('download').addEventListener('click',()=>install('download'));
 $('import-button').addEventListener('click',()=>$('file').click());
 $('file').addEventListener('change',()=>{const file=$('file').files[0];$('file').value='';if(file)install('import',file);});
-$('morph-install').addEventListener('click',()=>install('morph'));
+$('search-morph').addEventListener('click',()=>search({useMorph:true}));
 $('search-form').addEventListener('submit',event=>{event.preventDefault();search();});
-$('search-back').addEventListener('click',()=>{if(busy)return;const previous=previousSearches.pop();if(!previous)return;$('query').value=previous.query;updateBack();search({exactOnly:previous.exactOnly,back:true,restoreOrdinal:previous.ordinal});});
+$('search-back').addEventListener('click',()=>{if(busy)return;const previous=previousSearches.pop();if(!previous)return;$('query').value=previous.query;updateBack();search({exactOnly:previous.exactOnly,useMorph:previous.useMorph,savedCandidates:previous.candidates,back:true,restoreOrdinal:previous.ordinal});});
 for(const b of document.querySelectorAll('[data-view]'))b.addEventListener('click',()=>{view=b.dataset.view;render();});
 $('collapse').addEventListener('click',()=>{const nodes=[...$('article').querySelectorAll('details.sense')],open=nodes.every(n=>!n.open);for(const n of nodes)n.open=open;$('collapse').textContent=open?'Contraer':'Expandir';});
 function preference(key,value){try{if(value===undefined)return localStorage.getItem('magistergaffiot:'+key);localStorage.setItem('magistergaffiot:'+key,value);}catch{}}
@@ -335,14 +350,12 @@ let zoom=Number(preference('zoom')??1);if(!Number.isFinite(zoom))zoom=1;zoom=Mat
 function setZoom(next){zoom=Math.max(.85,Math.min(1.7,next));document.documentElement.style.setProperty('--zoom',zoom);preference('zoom',String(zoom));}
 setZoom(zoom);$('zoom-out').addEventListener('click',()=>setZoom(zoom-.1));$('zoom-in').addEventListener('click',()=>setZoom(zoom+.1));
 setBusy(true);
-Promise.allSettled([dict('status'),morph('status')]).then(([d,m])=>{
-  if(d.status==='fulfilled')dictionaryState(d.value);else{status(d.reason.message);$('dictionary-status').textContent='No disponible';}
-  if(m.status==='fulfilled')morphologyState(m.value);else $('morph-status').textContent='No disponible';
+dict('status').then(dictionaryState).catch(error=>{status(error.message);$('dictionary-status').textContent='No disponible';}).finally(()=>{
   if(!installed)setSettings(true);setBusy(false);
 });
 function showUpdate(){if(registration?.waiting&&navigator.serviceWorker.controller)$('update-app').textContent='Actualizar ahora';}
 $('update-app').addEventListener('click',async()=>{
-  if(busy||pageBusy||translationRequest||bergamotInstall){status('Termina la operación en curso antes de actualizar.');return;}
+  if(busy||pageBusy||translationRequest||bergamotInstall||morphPending){status('Termina la operación en curso antes de actualizar.');return;}
   if(!registration){status('La actualización requiere HTTPS y un navegador compatible.');return;}
   $('update-app').disabled=true;
   try{

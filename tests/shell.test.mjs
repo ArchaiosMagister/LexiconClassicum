@@ -31,3 +31,15 @@ test('font selection references every bundled face and matching preference',()=>
   assert.ok(app.includes("preference('font',font)"));
   assert.ok(app.includes("setReadingFont(preference('font'))"));
 });
+
+test('Collatinus is started lazily by explicit analysis, not a stored installation',()=>{
+  const app=text('app.mjs'),html=text('index.html'),worker=text('morph-worker.js');
+  assert.match(html,/type="button" id="search-morph"/);
+  assert.ok(!html.includes('morph-install'));
+  assert.ok(!app.includes("morph('status')"));
+  assert.ok(!app.includes('morphInstalled'));
+  assert.match(app, /search\(\{useMorph:true\}\)/);
+  assert.match(app, /if\(useMorph&&!back&&!exactOnly\)/);
+  assert.ok(!worker.includes('indexedDB'));
+  assert.match(worker,/await loadOnline\(\)/);
+});
