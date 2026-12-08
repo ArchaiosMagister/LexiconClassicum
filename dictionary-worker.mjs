@@ -9,17 +9,19 @@ function open(){
     req.onsuccess=()=>{req.result.onversionchange=()=>req.result.close();resolve(req.result);};
   });
 }
-async function read(){
+async function read(key='original'){
   const db=await open();
-  try{return await new Promise((resolve,reject)=>{const req=db.transaction('data','readonly').objectStore('data').get('original');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}finally{db.close();}
+  try{return await new Promise((resolve,reject)=>{const req=db.transaction('data','readonly').objectStore('data').get(key);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}finally{db.close();}
 }
 async function write(value){
   const db=await open();
   try{await new Promise((resolve,reject)=>{
-    const tx=db.transaction('data','readwrite');tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error??Error('No se pudo guardar el archivo.'));tx.objectStore('data').put(value,'original');
+    const tx=db.transaction('data','readwrite');tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error??Error('No se pudo guardar el archivo.'));const store=tx.objectStore('data');store.put(value,'original');store.put({revision:value.revision,count:value.count},'metadata');
   });}finally{db.close();}
 }
 async function load(){
+  const metadata=await read('metadata');
+  if(metadata&&index?.revision===metadata.revision)return index.engine;
   const value=await read();
   if(!value)throw Error('Descarga o importa primero el Gaffiot.');
   if(!index||index.revision!==value.revision){
@@ -36,7 +38,7 @@ async function install(bytes){
   index={revision,engine:next};return {installed:true,count};
 }
 async function handle(method,args){
-  if(method==='status'){const value=await read();return value?{installed:true,count:value.count}:{installed:false};}
+  if(method==='status'){const value=await read('metadata')??await read();return value?{installed:true,count:value.count}:{installed:false};}
   if(method==='download'){
     const response=await fetch(SOURCE.url,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(120000)});
     if(!response.ok)throw Error('No se pudo descargar el diccionario (HTTP '+response.status+').');

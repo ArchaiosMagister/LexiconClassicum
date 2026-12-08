@@ -1,17 +1,17 @@
 # MagisterGaffiot
 
-PWA de consulta personal del Gaffiot 2016, sin servidor ni registro. Primera base de desarrollo: 0.1.0.
+PWA de consulta personal del Gaffiot 2016, sin servidor ni registro. Primera base de desarrollo: 0.1.1.
 
 ## Consulta
 - Descarga expresa del JSON original (o importación del mismo archivo), comprobando tamaño y huella Git.
-- Búsqueda directa, normalización gráfica y homógrafos; autocompletado por prefijo.
+- Búsqueda directa, normalización gráfica y homógrafos; búsqueda por prefijo.
 - Marcado TeX interpretado sin ejecutar TeX ni HTML. Vista estructurada por marcas editoriales, e íntegra y fuente literal.
 - Motor morfológico opcional: descarga local de los cuatro recursos fijados de Scrinium/Examinator, sin copiar esos recursos a este repositorio. Se conservan todos los candidatos de Collatinus para consultas de una sola palabra.
 - Almacenamiento local IndexedDB, caché de aplicación independiente y tema adaptable.
 
 Para probar: servir el directorio por HTTP local (p. ej. `python3 -m http.server 8000`) o HTTPS. Abrir la raíz. `node --test` ejecuta las pruebas del núcleo. No necesita npm para la aplicación.
 
-## Límites de 0.1.0
+## Límites de 0.1.1
 No constituye una edición nueva ni certificada del diccionario. La vista estructurada usa marcas explícitas; no infiere nuevas acepciones ni asociaciones ejemplo-traducción. Pendientes: auditoría exhaustiva de macros con el corpus real, emparejamiento de ejemplos con traducción mediante evidencia explícita, análisis de grupos (p. ej. perfectos deponentes), traducción local francés-castellano, índice de páginas cotejado contra el PDF y pruebas WebKit/iPad de rendimiento y almacenamiento. No se ofrece traducción ni número de página ficticios.
 
 ## Fuentes

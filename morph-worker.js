@@ -14,8 +14,8 @@ function open(){return new Promise((resolve,reject)=>{
   req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('Cierra otras pestañas.'));
   req.onsuccess=()=>{req.result.onversionchange=()=>req.result.close();resolve(req.result);};
 });}
-async function stored(){const db=await open();try{return await new Promise((resolve,reject)=>{const r=db.transaction('data').objectStore('data').get('engine');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}finally{db.close();}}
-async function save(value){const db=await open();try{await new Promise((resolve,reject)=>{const tx=db.transaction('data','readwrite');tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error??Error('No se pudo guardar el motor.'));tx.objectStore('data').put(value,'engine');});}finally{db.close();}}
+async function stored(key='engine'){const db=await open();try{return await new Promise((resolve,reject)=>{const r=db.transaction('data').objectStore('data').get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}finally{db.close();}}
+async function save(value){const db=await open();try{await new Promise((resolve,reject)=>{const tx=db.transaction('data','readwrite');tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error??Error('No se pudo guardar el motor.'));const store=tx.objectStore('data');store.put(value,'engine');store.put({version:value.version},'metadata');});}finally{db.close();}}
 async function hash(bytes){
   const p=new TextEncoder().encode('blob '+bytes.byteLength+'\0'),a=new Uint8Array(p.length+bytes.byteLength);
   a.set(p);a.set(new Uint8Array(bytes),p.length);
@@ -35,7 +35,7 @@ async function boot(files){
   finally{urls.forEach(url=>URL.revokeObjectURL(url));}
 }
 async function handle(method,args){
-  if(method==='status'){const value=await stored();return {installed:value?.version===version};}
+  if(method==='status'){const value=await stored('metadata')??await stored();return {installed:value?.version===version};}
   if(method==='install'){
     const previous=await stored();
     if(previous?.version===version){await boot(previous.files);return {installed:true};}

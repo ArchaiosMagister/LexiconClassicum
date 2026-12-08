@@ -16,8 +16,8 @@ const morph=rpc(new Worker('./morph-worker.js'));
 let installed=false,morphInstalled=false,busy=false,searchSeq=0,entrySeq=0,entry=null,selected=null,view='structured';
 function setSettings(open){$('settings').hidden=!open;$('settings-toggle').setAttribute('aria-expanded',String(open));}
 function status(text){$('status').textContent=text;}
-function setBusy(on){busy=on;for(const id of ['download','file','morph-install','search'])$(id).disabled=on; if(!on){$('download').disabled=installed;$('morph-install').disabled=morphInstalled;}}
-function dictionaryState(state){installed=state.installed;$('dictionary-status').textContent=installed?state.count.toLocaleString('es-ES')+' entradas · offline':'Sin instalar';$('download').disabled=installed;}
+function setBusy(on){busy=on;for(const id of ['download','file','import-button','morph-install','search'])$(id).disabled=on; if(!on){$('download').disabled=installed;$('morph-install').disabled=morphInstalled;}}
+function dictionaryState(state){installed=state.installed;$('welcome-text').textContent=installed?'Escribe un término latino en el buscador.':'Descarga o importa el Gaffiot 2016 para comenzar.';$('setup').hidden=installed;$('dictionary-status').textContent=installed?state.count.toLocaleString('es-ES')+' entradas · offline':'Sin instalar';$('download').disabled=installed;}
 function morphologyState(state){morphInstalled=state.installed;$('morph-status').textContent=morphInstalled?'Disponible offline':'Opcional · 11,3 MB';$('morph-install').disabled=morphInstalled;}
 function node(tag,text,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;}
 const latin=new Set(['lat','latv','latc','latpf','latdim','latp','latpl','freq','cl','des','desv','el','es','etyml']);
@@ -27,7 +27,7 @@ function appendTokens(parent,tokens,full=false){
   for(const t of tokens){
     if(t.type==='text')parent.append(document.createTextNode(t.value));
     else if(t.type==='break')parent.append(node('br'));
-    else if(t.type==='separator')parent.append(node('span',' ‖ ','separator'));
+    else if(t.type==='separator'){parent.append(node('span',' ‖ ','separator'));if(!full)parent.append(node('br'));}
     else if(t.type==='marker')parent.append(node('span',t.value,'marker'));
     else if(t.type==='command'){
       const tag=latin.has(t.name)||t.name==='ital'||t.name==='oeuv'?'i':bold.has(t.name)?'strong':t.name==='up'?'sup':'span';
@@ -103,12 +103,13 @@ async function install(kind,file){
   status(kind==='morph'?'Preparando Collatinus…':'Verificando el Gaffiot original…');
   try{
     if(kind==='morph'){morphologyState(await morph('install'));status('Collatinus instalado.');}
-    else{dictionaryState(await dict(kind,file?{file}:{}));status('Diccionario instalado.');$('welcome').hidden=true;$('reading').hidden=true;$('results-panel').hidden=true;entry=null;}
+    else{dictionaryState(await dict(kind,file?{file}:{}));status('Diccionario instalado.');$('welcome').hidden=false;$('reading').hidden=true;$('results-panel').hidden=true;entry=null;}
   }catch(error){status(error.message);}finally{setBusy(false);}
 }
 $('settings-toggle').addEventListener('click',()=>setSettings($('settings').hidden));
 $('setup').addEventListener('click',()=>setSettings(true));
 $('download').addEventListener('click',()=>install('download'));
+$('import-button').addEventListener('click',()=>$('file').click());
 $('file').addEventListener('change',()=>{const file=$('file').files[0];$('file').value='';if(file)install('import',file);});
 $('morph-install').addEventListener('click',()=>install('morph'));
 $('search-form').addEventListener('submit',event=>{event.preventDefault();search();});
@@ -124,6 +125,6 @@ setBusy(true);
 Promise.allSettled([dict('status'),morph('status')]).then(([d,m])=>{
   if(d.status==='fulfilled')dictionaryState(d.value);else{status(d.reason.message);$('dictionary-status').textContent='No disponible';}
   if(m.status==='fulfilled')morphologyState(m.value);else $('morph-status').textContent='No disponible';
-  if(!installed)setSettings(true);else $('welcome').hidden=true;setBusy(false);
+  if(!installed)setSettings(true);setBusy(false);
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
