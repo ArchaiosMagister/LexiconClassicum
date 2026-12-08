@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {SOURCE} from '../core.mjs';
-import {PAGE_SCHEMA,PAGE_METHOD,articleAnchor,matchPages,validatePageIndex,pageFor,verifyPageBundle} from '../page-index.mjs';
+import {PAGE_SCHEMA,PAGE_METHOD,articleAnchor,matchPages,validatePageIndex,pageFor,pageCoverage,verifyPageBundle} from '../page-index.mjs';
 const row=(latin,french)=>({latin,french});
 const r1=row('1 lĕgo,','lire attentivement les mots de ce passage dans le livre ancien');
 const r2=row('2 lĕgo,','envoyer une personne pour une mission officielle au nom du sénat');
@@ -33,4 +33,9 @@ test('index rejects wrong dictionary, impossible pages and incorrect PDF hash',a
   assert.equal((await verifyPageBundle(index,pdf)).pdf,pdf);
   await assert.rejects(verifyPageBundle({...index,pdfSha256:'0'.repeat(64)},pdf),/huella/);
   await assert.rejects(verifyPageBundle(index,new Blob(['other'])),/no coincide/);
+});
+
+test('coverage uses actual matched ordinals rather than guessed pages',()=>{
+  assert.deepEqual(pageCoverage(index),{matched:1,total:2,percent:50});
+  assert.deepEqual(pageCoverage({...index,pages:[null,null]}),{matched:0,total:2,percent:0});
 });

@@ -2,6 +2,11 @@ import {SOURCE,fold,plain,parseGaffiotMarkup} from './core.mjs';
 export const PAGE_SCHEMA='magistergaffiot-pages-v1';
 export const PAGE_METHOD='unique-text-anchor-v1';
 export const MAX_PDF_SIZE=256*1024*1024;
+export const PDF_SOURCES=Object.freeze([
+  'http://gerardgreco.free.fr/IMG/pdf/Gaffiot_2016_-_komarov.pdf',
+  'https://www.alesiajura.fr/Dico_latin_franc_Gaffiot%202016.pdf',
+  'https://archive.org/download/Gaffiot2016/Gaffiot%20-%202016.pdf'
+]);
 const MAX_RECORDS=150000;
 const words=text=>fold(text).replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(/\s+/u).filter(Boolean);
 const prefix=(list,n)=>list.slice(0,n).join(' ');
@@ -55,6 +60,11 @@ export function validatePageIndex(value){
     value.pages.some(n=>n!==null&&(!Number.isInteger(n)||n<1||n>value.pageCount)))
     throw Error('Índice de páginas incompatible o dañado.');
   return value;
+}
+export function pageCoverage(index){
+  validatePageIndex(index);
+  const matched=index.pages.filter(p=>p!==null).length;
+  return {matched,total:index.pages.length,percent:100*matched/index.pages.length};
 }
 export function pageFor(index,ordinal,recordCount){
   if(!index||index.pages.length!==recordCount||!Number.isInteger(ordinal)||ordinal<0||ordinal>=index.pages.length)return null;

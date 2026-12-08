@@ -1,7 +1,7 @@
 import {parseGaffiotMarkup,makeSections,splitEditorialBlocks,splitCitations,scan1934Url,crossReferenceTarget,tokenPresentation} from './core.mjs';
 import {translateLocal,translationBatch} from './translation.mjs';
 import {bergamotSupported,bergamotInstalled,installBergamot,hasBergamotResources,removeBergamot,createBergamotApi} from './bergamot.mjs';
-import {validatePageIndex,verifyPageBundle,pageFor,readPageBundle,savePageBundle} from './page-index.mjs';
+import {validatePageIndex,verifyPageBundle,pageFor,pageCoverage,readPageBundle,savePageBundle} from './page-index.mjs';
 const $=id=>document.getElementById(id);
 function rpc(worker){
   let seq=0,dead=false;const pending=new Map();
@@ -298,7 +298,10 @@ function applyPageBundle(bundle){
     if(!(bundle.pdf instanceof Blob)||bundle.pdf.size!==bundle.index.pdfBytes)throw Error('Copia local incompleta.');
     pdfUrl=URL.createObjectURL(bundle.pdf);pageBundle=bundle;
   }
-  $('page-status').textContent=pageBundle?pageBundle.index.pages.filter(p=>p!==null).length.toLocaleString('es-ES')+' coincidencias textuales · offline':'Sin índice local';
+  if(pageBundle){
+    const c=pageCoverage(pageBundle.index);
+    $('page-status').textContent=c.matched.toLocaleString('es-ES')+'/'+c.total.toLocaleString('es-ES')+' entradas · '+c.percent.toLocaleString('es-ES',{maximumFractionDigits:1})+' %';
+  }else $('page-status').textContent='Sin índice local';
   $('remove-pages').hidden=!pageBundle;renderPageLink();
 }
 function setPageBusy(on){pageBusy=on;$('import-pages').disabled=on;$('remove-pages').disabled=on;}

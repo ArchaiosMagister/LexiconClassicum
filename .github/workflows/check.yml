@@ -21,6 +21,7 @@ jobs:
           node --check bergamot.mjs
           node --check page-index.mjs
           node --check scripts/index-pages.mjs
+          node --check scripts/probe-pdf.mjs
           node --check scripts/prepare-bergamot.mjs
           node --check scripts/model-download.mjs
           node --check scripts/publish-assets.mjs
