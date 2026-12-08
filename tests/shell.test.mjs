@@ -51,6 +51,7 @@ test('installable manifest includes genuine PNG icons with the declared dimensio
     assert.ok(manifest.icons.some(i=>i.src==='./'+path&&i.sizes===n+'x'+n&&i.type==='image/png'));
     assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
     assert.equal(bytes.readUInt32BE(16),n);assert.equal(bytes.readUInt32BE(20),n);
+    assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),n===192?'aee07a35a5874380128beb4c116e9838302d71e3':'f28b2f34d4a0480e8a50ffc3dcb0b1d9900624d5');
     assert.ok(text('sw.js').includes('./'+path));
   }
   assert.ok(text('index.html').includes('rel="apple-touch-icon"'));

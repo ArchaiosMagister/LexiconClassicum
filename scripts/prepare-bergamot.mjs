@@ -47,6 +47,8 @@ try{
   await writeFile(join(staging,'assets.json'),JSON.stringify({version:spec.packageVersion,pivot:'en',modelCommit:spec.modelCommit,entries},null,2));
   const license=await readFile(new URL('../experimental/BERGAMOT-NOTICE.md',import.meta.url));
   await writeFile(join(staging,'NOTICE.md'),license);
+  const mpl=await readFile(new URL('../experimental/BERGAMOT-LICENSE.txt',import.meta.url));
+  await writeFile(join(staging,'LICENSE'),mpl);
   await publishAssets(staging,out);
   console.log('Prepared '+entries.length+' verified resources in '+out+'; model bytes: '+entries.filter(e=>e.path.startsWith('models/')).reduce((n,e)=>n+e.bytes,0));
 }finally{await rm(temp,{recursive:true,force:true});}
