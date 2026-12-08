@@ -20,6 +20,7 @@ test('alternate download is allowed only if its digest matches',async()=>{
   }});
   assert.deepEqual(result,raw);
   assert.equal(urls.length,3);
+  assert.equal(urls[0],'https://storage.googleapis.com/bergamot-models-sandbox/0.3.4/fren/model.fren.intgemm.alphas.bin');
   assert.ok(urls.every(u=>u.startsWith('https://storage.googleapis.com/')));
 });
 test('all missing or corrupt sources fail explicitly',async()=>{

@@ -22,7 +22,8 @@ export async function downloadModel(model,spec,{fetcher=fetch,localDirectory}={}
   const bucket='https://storage.googleapis.com/bergamot-models-sandbox/'+spec.legacyRegistryVersion+'/';
   const lfs='https://media.githubusercontent.com/media/mozilla/firefox-translations-models/';
   const path='/models/tiny/'+model.pair+'/'+model.name;
-  const urls=[bucket+model.legacyName,bucket+'prod/'+model.legacyName,bucket+model.pair+'/'+model.legacyName,
+  // This is the exact URL construction used by Firefox Translations' backgroundScript.js.
+  const urls=[bucket+model.pair+'/'+model.legacyName,bucket+model.legacyName,bucket+'prod/'+model.legacyName,
     lfs+spec.modelCommit+path,lfs+'main'+path];
   const errors=[];
   for(const url of urls){
