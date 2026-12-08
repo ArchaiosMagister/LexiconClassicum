@@ -1,9 +1,11 @@
-import {parseGaffiotMarkup,makeSections,splitEditorialBlocks,splitCitations,scan1934Url,crossReferenceTarget,tokenPresentation} from './core.mjs';
+import {parseGaffiotMarkup,makeSections,splitEditorialBlocks,splitCitations,scan1934Url,crossReferenceTarget,tokenPresentation,plain} from './core.mjs';
 import {translateLocal,translationBatch,candidateFrenchText,partitionTranslation} from './translation.mjs';
 import {bergamotSupported,bergamotInstalled,installBergamot,hasBergamotResources,removeBergamot,createBergamotApi} from './bergamot.mjs';
 import {validatePageIndex,verifyPageBundle,pageFor,pageCoverage,pageEvidence,pageRange,detailedCoverage,readPageBundle,savePageBundle} from './page-index.mjs';
 import {extractPdfPages} from './pdf-runtime.mjs';
 import {createPdfViewer} from './pdf-viewer.mjs';
+import {createReaderTools} from './reader-ui.mjs';
+import {stripQuantity} from './reading-tools.mjs';
 const $=id=>document.getElementById(id);
 function rpc(worker){
   let seq=0,dead=false;const pending=new Map();
@@ -24,6 +26,7 @@ let pageBundle=null,pdfUrl=null,pageBusy=false,recordCount=0,pageJob=null;
 const pdfViewer=createPdfViewer($('pdf-dialog'));
 let bergamotReady=false,bergamotPartial=false,bergamotInstall=null;
 const previousSearches=[];let currentSearch=null;
+const readerTools=createReaderTools({status,openOrdinal,translate:translateForCopy,canTranslate:canTranslateTo,preference,getPageContext:()=>({index:pageBundle?.index,count:recordCount}),rerender:render});
 function setSettings(open){$('settings').hidden=!open;$('settings-toggle').setAttribute('aria-expanded',String(open));}
 function status(text){$('status').textContent=text;}
 function updateMorphButton(){$('search-morph').disabled=busy||morphPending;}
@@ -34,8 +37,9 @@ function node(tag,text,className){const el=document.createElement(tag);if(text!=
 function appendTokens(parent,tokens,full=false,markFrench=false){
   for(const t of tokens){
     if(t.type==='text'){
-      if(markFrench&&candidateFrenchText(t.value)){const span=node('span',t.value,'fr-fragment');span.lang='fr';parent.append(span);}
-      else parent.append(document.createTextNode(t.value));
+      const value=!readerTools.quantity()&&parent.closest('[lang="la"]')&&!parent.closest('[lang="el"]')?stripQuantity(t.value):t.value;
+      if(markFrench&&candidateFrenchText(value)){const span=node('span',value,'fr-fragment');span.lang='fr';parent.append(span);}
+      else parent.append(document.createTextNode(value));
     }
     else if(t.type==='break')parent.append(node('br'));
     else if(t.type==='separator'){parent.append(node('span',' ‖ ','separator'));if(!full)parent.append(node('br'));}
@@ -68,7 +72,9 @@ function renderCitations(parent,tokens){
       const gloss=node('div',undefined,'citation-gloss');gloss.lang='fr';
       appendTokens(gloss,run.gloss);block.append(gloss);
     }
-    parent.append(block);
+    const copy=node('button','Copiar ejemplo','citation-copy');copy.type='button';
+    copy.addEventListener('click',()=>readerTools.showExample(plain(run.quote).trim(),plain(run.gloss).trim(),plain(run.refs).trim()));
+    block.append(copy);parent.append(block);
   }
 }
 function renderSection(parent,section){
@@ -100,11 +106,11 @@ function render(){
   if(scan)$('scan-1934').href=scan;else $('scan-1934').removeAttribute('href');
   for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===view));
   $('collapse').hidden=true;
-  if(view==='source'){article.append(node('pre',entry.latin+'\n\n'+entry.french));return;}
+  if(view==='source'){article.append(node('pre',entry.latin+'\n\n'+entry.french));readerTools.articleRendered();return;}
   const tokens=parseGaffiotMarkup(entry.french);
-  if(view==='full'){appendTokens(article,tokens,true,true);return;}
+  if(view==='full'){appendTokens(article,tokens,true,true);readerTools.articleRendered();return;}
   const sections=makeSections(tokens);renderSection(article,sections);
-  $('collapse').hidden=sections.children.length===0;$('collapse').textContent='Contraer';
+  $('collapse').hidden=sections.children.length===0;$('collapse').textContent='Contraer';readerTools.articleRendered();
 }
 async function choose(hit){
   const token=++entrySeq;
@@ -112,10 +118,20 @@ async function choose(hit){
     const next=await dict('entry',{ordinal:hit.ordinal});if(token!==entrySeq)return;
     selected=hit.ordinal;
     for(const btn of $('results').querySelectorAll('button'))btn.setAttribute('aria-current',String(Number(btn.dataset.ordinal)===selected));
-    entry=next;$('reading').hidden=false;$('welcome').hidden=true;
-    $('reading-label').textContent=hit.readings.length?hit.readings.map(c=>[c.lemma,...c.morphos].join(' · ')).join(' / '):hit.kind==='prefijo'?'Coincidencia por prefijo':'Gaffiot 2016';
+    entry=next;$('reading').hidden=false;$('welcome').hidden=true;readerTools.setEntry(next,selected,recordCount);
+    $('reading-label').textContent=hit.readings.length?(currentSearch?.query??'')+' → '+hit.readings.map(c=>[c.lemma,...(c.morphos??[])].join(' · ')).join(' / '):hit.kind==='prefijo'?'Coincidencia por prefijo':'Gaffiot 2016';
     render();
   }catch(error){if(token===entrySeq)status(error.message);}
+}
+async function openOrdinal(ordinal){
+  if(busy||!installed||!Number.isInteger(ordinal)||ordinal<0||ordinal>=recordCount)return;
+  const snapshot=searchSeq,chosen=entrySeq;
+  try{
+    const row=await dict('entry',{ordinal});
+    if(snapshot!==searchSeq||chosen!==entrySeq||busy)return;
+    $('query').value=row.latin_raw;await search({exactOnly:true,restoreOrdinal:ordinal});
+    if(selected===ordinal)$('reading').scrollIntoView({block:'start'});
+  }catch(error){if(snapshot===searchSeq)status(error.message);}
 }
 function updateBack(){ $('search-back').hidden=!previousSearches.length;$('search-back').disabled=busy; }
 async function followReference(target){
@@ -193,6 +209,7 @@ function clearTranslation(){
   $('translation-panel').hidden=true;$('translate-open').setAttribute('aria-expanded','false');$('translation-status').textContent='';
   $('translation-text').value='';$('translation-output').textContent='';
   for(const n of $('article').querySelectorAll('.machine-gloss'))n.remove();
+  for(const pair of $('article').querySelectorAll('.translation-pair'))pair.replaceWith(...pair.childNodes);
   refreshTranslationControls();
 }
 function currentSelection(){
@@ -202,7 +219,12 @@ function currentSelection(){
   if(!article.contains(selection.anchorNode)||!article.contains(selection.focusNode))return '';
   return selection.toString().trim();
 }
-function translationApi(){return globalThis.Translator?.create?globalThis.Translator:bergamotReady?createBergamotApi():null;}
+function translationApi(target='es'){return globalThis.Translator?.create?globalThis.Translator:target==='es'&&bergamotReady?createBergamotApi():null;}
+function canTranslateTo(language){return ['es','ca','en'].includes(language)&&!!translationApi(language);}
+async function translateForCopy(texts,targetLanguage,signal){
+  const api=translationApi(targetLanguage);if(!api)throw Error('Traducción local no disponible para este idioma.');
+  return translateLocal(api,texts,{targetLanguage,signal});
+}
 function refreshTranslationControls(){
   $('translate-run').disabled=!translationPlan?.texts.length||!!translationRequest||!translationApi();
   $('translation-scope').disabled=!!translationRequest;
@@ -286,7 +308,9 @@ async function runTranslation(forceExperimental=false){
         if(target.nextElementSibling?.classList.contains('machine-gloss'))target.nextElementSibling.remove();
         const inline=target.classList.contains('fr-fragment');
         const result=node(inline?'span':'div',out[i],inline?'machine-gloss machine-gloss-inline':'machine-gloss');result.lang='es';
-        target.after(result);
+        const existing=target.parentElement?.classList.contains('translation-pair')?target.parentElement:null;
+        if(existing)existing.append(result);
+        else{const pair=node(inline?'span':'div',undefined,'translation-pair'+(inline?' translation-pair-inline':''));target.replaceWith(pair);pair.append(target,result);}
       });
     }else $('translation-output').textContent=out[0];
     $('translation-status').textContent=experimental?'Traducción experimental vía inglés · no revisada.':'Traducción automática no revisada.';
@@ -418,7 +442,7 @@ dict('status').then(dictionaryState).catch(error=>{status(error.message);$('dict
 });
 function showUpdate(){if(registration?.waiting&&navigator.serviceWorker.controller)$('update-app').textContent='Actualizar ahora';}
 $('update-app').addEventListener('click',async()=>{
-  if(busy||pageBusy||translationRequest||bergamotInstall||morphPending){status('Termina la operación en curso antes de actualizar.');return;}
+  if(busy||pageBusy||translationRequest||bergamotInstall||morphPending||readerTools.isCopyBusy()){status('Termina la operación en curso antes de actualizar.');return;}
   if(!registration){status('La actualización requiere HTTPS y un navegador compatible.');return;}
   $('update-app').disabled=true;
   try{

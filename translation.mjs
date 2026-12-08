@@ -9,12 +9,12 @@ export function translationBatch(texts){
     throw Error('Selecciona un fragmento más breve.');
   return cleaned;
 }
-export async function translateLocal(api,texts,{signal,onProgress=()=>{},onDownload=()=>{}}={}){
+export async function translateLocal(api,texts,{signal,targetLanguage='es',onProgress=()=>{},onDownload=()=>{}}={}){
   const batch=translationBatch(texts);
   if(!api||typeof api.create!=='function')throw Error('Este navegador no dispone de traducción local.');
   signal?.throwIfAborted();
   // Call create directly from the user gesture, before awaiting availability.
-  const engine=await api.create({...LANGUAGES,signal,monitor(m){m.addEventListener('downloadprogress',e=>onDownload(e.loaded));}});
+  const engine=await api.create({...LANGUAGES,targetLanguage,signal,monitor(m){m.addEventListener('downloadprogress',e=>onDownload(e.loaded));}});
   try{
     const out=[];
     const memo=new Map();
