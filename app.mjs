@@ -1,4 +1,4 @@
-import {parseGaffiotMarkup,makeSections,splitEditorialBlocks} from './core.mjs';
+import {parseGaffiotMarkup,makeSections,splitEditorialBlocks,splitCitations,scan1934Url} from './core.mjs';
 const $=id=>document.getElementById(id);
 function rpc(worker){
   let seq=0,dead=false;const pending=new Map();
@@ -39,6 +39,21 @@ function appendTokens(parent,tokens,full=false){
     }
   }
 }
+function renderCitations(parent,tokens){
+  for(const run of splitCitations(tokens)){
+    if(run.kind==='inline'){appendTokens(parent,run.tokens);continue;}
+    const block=node('div',undefined,'citation');
+    const line=node('div',undefined,'citation-line');
+    appendTokens(line,run.quote);
+    const refs=node('span',undefined,'citation-source');
+    appendTokens(refs,run.refs);line.append(refs);block.append(line);
+    if(run.gloss.length){
+      const gloss=node('div',undefined,'citation-gloss');gloss.lang='fr';
+      appendTokens(gloss,run.gloss);block.append(gloss);
+    }
+    parent.append(block);
+  }
+}
 function renderSection(parent,section){
   const body=node('div',undefined,section.heading?'sense-body':'entry-intro');
   for(const block of splitEditorialBlocks(section.tokens)){
@@ -48,7 +63,7 @@ function renderSection(parent,section){
       element.classList.add('has-separator');
       element.append(node('span','‖ ','separator'));
     }
-    appendTokens(element,block.tokens);
+    renderCitations(element,block.tokens);
     body.append(element);
   }
   for(const child of section.children){
@@ -61,6 +76,8 @@ function renderSection(parent,section){
 function render(){
   const article=$('article');article.replaceChildren();if(!entry)return;
   $('lemma').replaceChildren();appendTokens($('lemma'),parseGaffiotMarkup(entry.latin));
+  const scan=scan1934Url(entry.latin_raw);$('scan-1934').hidden=!scan;
+  if(scan)$('scan-1934').href=scan;else $('scan-1934').removeAttribute('href');
   for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===view));
   $('collapse').hidden=true;
   if(view==='source'){article.append(node('pre',entry.latin+'\n\n'+entry.french));return;}
@@ -71,10 +88,10 @@ function render(){
 }
 async function choose(hit){
   const token=++entrySeq;
-  selected=hit.ordinal;
-  for(const btn of $('results').querySelectorAll('button'))btn.setAttribute('aria-current',String(Number(btn.dataset.ordinal)===selected));
   try{
     const next=await dict('entry',{ordinal:hit.ordinal});if(token!==entrySeq)return;
+    selected=hit.ordinal;
+    for(const btn of $('results').querySelectorAll('button'))btn.setAttribute('aria-current',String(Number(btn.dataset.ordinal)===selected));
     entry=next;$('reading').hidden=false;$('welcome').hidden=true;
     $('reading-label').textContent=hit.readings.length?hit.readings.map(c=>[c.lemma,...c.morphos].join(' · ')).join(' / '):hit.kind==='prefijo'?'Coincidencia por prefijo':'Gaffiot 2016';
     render();

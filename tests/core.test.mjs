@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {fold,key,buildIndex,inspect,parseGaffiotMarkup,makeSections,flattenSections,plain,splitEditorialBlocks} from '../core.mjs';
+import {fold,key,buildIndex,inspect,parseGaffiotMarkup,makeSections,flattenSections,plain,splitEditorialBlocks,splitCitations,scan1934Url} from '../core.mjs';
 const row=(id,head)=>({id,latin_raw:head,latin:head,french:'synthetic'});
 const data=[row(1,'1 lĕgo'),row(1,'2 lĕgo'),row(3,'lēx'),row(4,'prœlium'),row(5,'? praefero')];
 test('normalization preserves source; homographs and duplicate IDs survive',()=>{
@@ -42,4 +42,45 @@ test('visual blocks preserve explicit boundaries, order and nested markup',()=>{
   assert.deepEqual(blocks.flatMap(b=>b.boundary?[b.boundary,...b.tokens]:b.tokens),tokens);
   assert.equal(plain(blocks[0].tokens),'exemplum  ‖  aliud: glose ');
   assert.deepEqual(splitEditorialBlocks([]),[{boundary:null,tokens:[]}]);
+});
+
+test('classical quotation, reference and clear French continuation are grouped losslessly',()=>{
+  const tokens=parseGaffiotMarkup('Sens : \\cl{ad urbem venire}\n\\aut{Cic.} \\oeuv{Fam.} \\refch{1, 2,}\nvenir à la ville ; \\cl{domum redire}\n\\aut{Liv.}');
+  const runs=splitCitations(tokens);
+  assert.deepEqual(runs.map(r=>r.kind),['inline','citation','citation']);
+  assert.equal(plain(runs[1].quote),'ad urbem venire');
+  assert.equal(plain(runs[1].gloss).trim(),'venir à la ville ;');
+  assert.equal(runs[2].gloss.length,0);
+  assert.deepEqual(runs.flatMap(r=>r.tokens),tokens);
+});
+test('ambiguous continuations, bare Latin macros and unknown markup stay inline',()=>{
+  for(const raw of [
+    '\\cl{arma}\\aut{Cic.}\\refch{1} et abs.',
+    '\\cl{arma}\\refch{1,} cf. \\aut{Liv.}',
+    '\\cl{arma}\\refch{1,} sens avec \\lat{aliud}',
+    '\\cl{arma}\\refch{1,} [note] sens',
+    '\\lat{arma}\\refch{1,} armes',
+    '\\cl{arma}\\future{citation} armes',
+    '\\cl{arma}\\refch{1,} sens, v. \\latv{armum}'
+  ]){
+    const tokens=parseGaffiotMarkup(raw),runs=splitCitations(tokens);
+    assert.ok(runs.every(r=>r.kind==='inline'),raw);
+    assert.deepEqual(runs.flatMap(r=>r.tokens),tokens);
+  }
+});
+test('several references precede one French continuation; nested markup remains intact',()=>{
+  const tokens=parseGaffiotMarkup('\\cl{ad \\ital{urbem}} \\aut{Cic.} \\refch{1 ;} \\refch{2,} aller en ville || suite');
+  const runs=splitCitations(tokens);
+  assert.equal(runs[0].kind,'citation');
+  assert.equal(plain(runs[0].quote),'ad urbem');
+  assert.equal(plain(runs[0].gloss),' aller en ville ');
+  assert.deepEqual(runs.flatMap(r=>r.tokens),tokens);
+});
+test('historical facsimile lookup preserves Latin spelling and never invents 2016 pages',()=>{
+  const url=new URL(scan1934Url(' 2 jūvĕnis '));
+  assert.equal(url.origin,'https://www.lexilogos.com');
+  assert.equal(url.searchParams.get('q'),'juvenis');
+  assert.equal(new URL(scan1934Url('? prœlium')).searchParams.get('q'),'proelium');
+  assert.equal(new URL(scan1934Url('a & b')).searchParams.get('q'),'a & b');
+  assert.equal(scan1934Url('??'),null);
 });

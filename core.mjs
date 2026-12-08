@@ -199,3 +199,53 @@ export function splitEditorialBlocks(tokens){
   }
   return blocks;
 }
+
+// \cl explicitly marks a classical quotation. Separate a French continuation only
+// after a numbered reference ending in a comma and at an unambiguous token boundary.
+const citationRefs=new Set(['aut','autz','autp','oeuv','refch','refchp','pc','pca']);
+const isRef=t=>t?.type==='command'&&citationRefs.has(t.name);
+const isQuote=t=>t?.type==='command'&&t.name==='cl';
+const isSpace=t=>t?.type==='text'&&!t.value.trim();
+const isBoundary=t=>!t||isQuote(t)||t.type==='separator'||t.type==='break';
+const hasFrenchContinuation=t=>{
+  if(t?.type!=='text'||!/^\s+/u.test(t.value))return false;
+  const s=t.value.trim();
+  return /^[\p{L}«“"('’]/u.test(s)&&!/(?:^|[\s,;])(?:cf|v|comp|voy|etc|souv)\./iu.test(s)
+    && !/[,:]\s*$/u.test(s);
+};
+export function splitCitations(tokens){
+  const runs=[];
+  let inline=[];
+  const flush=()=>{if(inline.length){runs.push({kind:'inline',tokens:inline});inline=[];}};
+  for(let i=0;i<tokens.length;){
+    const t=tokens[i];
+    if(!isQuote(t)){inline.push(t);i++;continue;}
+    let end=i+1,lastRef=null;
+    while(end<tokens.length){
+      let j=end;
+      while(isSpace(tokens[j]))j++;
+      if(!isRef(tokens[j]))break;
+      lastRef=tokens[j];end=j+1;
+    }
+    const next=tokens[end];
+    const hasGloss=lastRef&&['refch','refchp'].includes(lastRef.name)&&plain(lastRef.children).trimEnd().endsWith(',')
+      &&hasFrenchContinuation(next)&&isBoundary(tokens[end+1]);
+    const noGloss=lastRef&&(isBoundary(next)||(isSpace(next)&&isBoundary(tokens[end+1])));
+    if(!hasGloss&&!noGloss){inline.push(t);i++;continue;}
+    flush();
+    const stop=hasGloss?end+1:end;
+    runs.push({kind:'citation',tokens:tokens.slice(i,stop),quote:[t],refs:tokens.slice(i+1,end),gloss:hasGloss?[next]:[]});
+    i=stop;
+  }
+  flush();return runs;
+}
+
+// External lookup in the historical edition, not a page number in the 2016 PDF.
+export function scan1934Url(head){
+  const q=String(head??'').normalize('NFD').replace(/\p{M}/gu,'')
+    .replaceAll('æ','ae').replaceAll('Æ','Ae').replaceAll('œ','oe').replaceAll('Œ','Oe')
+    .replace(/^\s*\d+\s+/u,'').replace(/^[?*\s]+/u,'').replace(/[\s!?*.,;:]+$/u,'');
+  if(!q||!/\p{L}/u.test(q))return null;
+  const url=new URL('https://www.lexilogos.com/document/gaffiot.htm');
+  url.searchParams.set('q',q);return url.href;
+}

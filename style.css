@@ -7,3 +7,9 @@ html[data-font=gentium]{--reading-font:"Gentium Plus","Palatino Linotype",Palati
 #reading-font{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:.5rem .7rem;max-width:100%}#reading-font:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .editorial-block+.editorial-block{margin-top:.45rem}.editorial-block.has-separator{padding-top:.55rem;border-top:1px solid var(--line)}.editorial-block .separator{font-weight:600}.editorial-block:empty{display:none}
 .workspace:has(#results-panel[hidden]){grid-template-columns:minmax(0,1fr)}
+
+.edition-links{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.6rem;font: .78rem/1.5 system-ui,sans-serif}
+.edition-links a{text-decoration:none;border-bottom:1px solid var(--line)}.edition-links a:hover{border-color:var(--accent)}
+.citation{margin:.5rem 0;padding:.3rem .6rem;border-inline-start:2px solid var(--line);border-radius:0 5px 5px 0}
+.citation-line{line-height:1.45}.citation-source{white-space:normal;margin-inline-start:.35em;color:var(--muted)}
+.citation-gloss{margin-top:.12rem;color:var(--fg);font-style:normal}
