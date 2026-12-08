@@ -55,3 +55,5 @@ Las remisiones `latv` que contienen un solo lema abren una búsqueda exacta, sin
 
 La auditoría inicial de 0.1.9 verificó 72.163 de 72.163 registros, 7.647 de 7.880 remisiones simples y 42.230 agrupaciones de citas, de las cuales 38.794 contienen una glosa candidata. Son cifras estructurales, no una certificación filológica individual. En 0.1.10 se distingue la tipografía de cabeceras, género gramatical, étimos griegos y remisiones numeradas.
 La prueba WebKit bloquea todo el origen HTTP tras la instalación, con una navegación nueva sin acceso a los recursos del servidor. Chromium mantiene además el modo offline emulado. No se equipara la prueba de WebKit en Linux a la de un iPad real.
+
+La auditoría de 0.1.10 resolvió 8.008 de 8.257 remisiones candidatas. El flujo Real dictionary browser smoke comprueba, con el JSON original y el motor de Collatinus, la instalación, homógrafos, ligaduras, navegación a una remisión numerada, retorno, preferencia tipográfica y consulta flexionada tras dejar de servir el origen HTTP. El flujo se ejecuta en Chromium y WebKit; resultados sujetos al estado de las acciones.
