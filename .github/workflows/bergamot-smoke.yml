@@ -10,6 +10,7 @@ on:
       - 'index.html'
       - 'bergamot.mjs'
       - 'translation.mjs'
+      - 'online-translation.mjs'
       - 'sw.js'
       - 'scripts/prepare-bergamot.mjs'
       - 'scripts/model-download.mjs'

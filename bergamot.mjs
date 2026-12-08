@@ -132,6 +132,8 @@ export function createBergamotApi(){
         const model=await get(files.model),shortlist=await get(files.lex),vocab=await get(files.vocab);
         await rpc.call('loadTranslationModel',[pair,{model,shortlist,vocabs:[vocab]}],[model,shortlist,vocab]);
       }
+      const sample=await translatePivot((...args)=>{signal?.throwIfAborted();return rpc.call(...args);},'La ville est grande.');
+      if(!sample||!/ciudad/i.test(sample)||!/grand/i.test(sample))throw Error('El motor local no ha superado la prueba de funcionamiento.');
       return {async translate(text){
         signal?.throwIfAborted();
         return translatePivot((...args)=>{signal?.throwIfAborted();return rpc.call(...args);},text);

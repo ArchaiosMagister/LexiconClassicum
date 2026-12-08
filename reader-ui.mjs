@@ -23,7 +23,7 @@ export async function writeClipboard(payload){
   }
   return 'manual';
 }
-export function createReaderTools({status,openOrdinal,translate,canTranslate,needsDownload=()=>false,preference,getPageContext,rerender}){
+export function createReaderTools({status,openOrdinal,translate,translateOnline,onlineLanguage=()=>false,canTranslate,needsDownload=()=>false,preference,getPageContext,rerender}){
   let entry=null,ordinal=null,recordCount=0,candidates=[],enunciation=null;
   let quantity=preference('quantity')!=='off',format=preference('copy-format')==='teacher'?'teacher':'original';
   let library;
@@ -98,7 +98,9 @@ export function createReaderTools({status,openOrdinal,translate,canTranslate,nee
     $('copy-confirm').disabled=!!copyRequest||(!composer.headOnly&&!meaning&&!composer.allowEmpty);
     $('copy-translate').hidden=composer.headOnly||language==='fr'||language==='other';
     $('copy-translate').disabled=!!copyRequest||!canTranslate(language)||!chosenFrench().length;
-    $('copy-translate').textContent=copyRequest?'Traduciendo…':needsDownload(language)?'Descargar y traducir':'Traducir selección';
+    $('copy-online').hidden=composer.headOnly||!onlineLanguage(language);
+    $('copy-online').disabled=!!copyRequest||!chosenFrench().length;
+    $('copy-translate').textContent=needsDownload(language)?'Descargar motor local':'Sin conexión';
     $('copy-language').disabled=!!copyRequest;
     $('copy-meaning').readOnly=!!copyRequest;
     for(const input of $('copy-meanings').querySelectorAll('input'))input.disabled=!!copyRequest;
@@ -162,14 +164,14 @@ export function createReaderTools({status,openOrdinal,translate,canTranslate,nee
     for(const label of $('copy-meanings').querySelectorAll('label'))label.hidden=!!query&&!searchFold(label.textContent).includes(query);
   });
   $('copy-meaning').addEventListener('input',updatePreview);
-  $('copy-translate').addEventListener('click',async()=>{
+  async function translateSelection(online=false){
     if(!composer||copyRequest)return;
     const language=$('copy-language').value,texts=chosenFrench();
-    if(!canTranslate(language)||!texts.length)return;
+    if(!(online?onlineLanguage(language):canTranslate(language))||!texts.length)return;
     const controller=new AbortController(),seq=++copySeq,own=composer;copyRequest=controller;
-    $('copy-status').textContent='Traduciendo localmente…';updatePreview();
+    $('copy-status').textContent=online?'Consultando Apertium…':'Traduciendo localmente…';updatePreview();
     try{
-      const result=await translate(texts,language,controller.signal,message=>{if(seq===copySeq&&own===composer)$('copy-status').textContent=message;});
+      const result=await (online?translateOnline:translate)(texts,language,controller.signal,message=>{if(seq===copySeq&&own===composer)$('copy-status').textContent=message;});
       if(seq!==copySeq||own!==composer||controller.signal.aborted)return;
       const translated=result.filter(value=>typeof value==='string'&&value.trim());
       const missing=result.length-translated.length;
@@ -177,7 +179,9 @@ export function createReaderTools({status,openOrdinal,translate,canTranslate,nee
       $('copy-status').textContent=!translated.length?'No se pudo traducir la selección. Puedes escribir el significado.':missing?'Traducción parcial: '+translated.length+'/'+result.length+' fragmentos. Completa o revisa el significado antes de copiar.':'Traducción automática no revisada; puedes corregirla.';
     }catch(error){if(seq===copySeq&&own===composer&&!controller.signal.aborted)$('copy-status').textContent=String(error.message??error)+' Puedes escribir el significado.';}
     finally{if(seq===copySeq){copyRequest=null;updatePreview();}}
-  });
+  }
+  $('copy-translate').addEventListener('click',()=>translateSelection());
+  $('copy-online').addEventListener('click',()=>translateSelection(true));
   $('copy-confirm').addEventListener('click',async()=>{
     const own=composer,payload=updatePreview();if(!payload||$('copy-confirm').disabled)return;
     const result=await writeClipboard(payload);
