@@ -1,4 +1,4 @@
-// Real browser test of the optional engine, not a mock. No Gaffiot data required.
+// Test the real translation UI, installation, copy dialog and offline reuse.
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFile,stat} from 'node:fs/promises';
@@ -9,11 +9,15 @@ const browserType={chromium,webkit}[browserName];
 if(!browserType)throw Error('Unknown browser: '+browserName);
 const root=resolve('.');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.wasm':'application/wasm','.svg':'image/svg+xml','.ttf':'font/ttf','.txt':'text/plain; charset=utf-8'};
-let originUnavailable=false,blockedRequests=0;
+let originUnavailable=false,blockedRequests=0,denyManifestOnce=true,downloads=0;
 const server=createServer(async(req,res)=>{
   if(originUnavailable){blockedRequests++;res.writeHead(503,{'Cache-Control':'no-store'});res.end('Origin unavailable');return;}
   try{
-    const pathname=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
+    const requestUrl=new URL(req.url,'http://127.0.0.1');
+    const pathname=decodeURIComponent(requestUrl.pathname);
+    if(pathname.endsWith('/build/bergamot/assets.json')&&requestUrl.searchParams.has('install')){
+      downloads++;if(denyManifestOnce){denyManifestOnce=false;res.writeHead(503,{'Cache-Control':'no-store'});res.end('Temporary test failure');return;}
+    }
     if(!pathname.startsWith('/MagisterGaffiot/')){res.writeHead(404);res.end();return;}
     const relative=pathname.slice('/MagisterGaffiot/'.length)||'index.html';
     const file=resolve(root,relative);
@@ -27,18 +31,47 @@ const url='http://127.0.0.1:'+server.address().port+'/MagisterGaffiot/';
 let browser;
 try{
   browser=await browserType.launch({headless:true});
-  const context=await browser.newContext();
+  const context=await browser.newContext({viewport:{width:820,height:1180}});
+  await context.addInitScript(()=>{Object.defineProperty(globalThis,'Translator',{value:undefined,configurable:true});});
   const page=await context.newPage();
   const errors=[];
   page.on('pageerror',error=>errors.push(String(error)));
   await page.goto(url);
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:60000});
-  const installed=await page.evaluate(async()=>{
-    const api=await import('./bergamot.mjs');
-    await api.installBergamot();
-    return api.bergamotInstalled();
-  });
-  assert.equal(installed,true);
+  await page.locator('#download').click();
+  await page.waitForFunction(()=>document.querySelector('#dictionary-status').textContent.includes('72.163'),{}, {timeout:240000});
+  const search=async()=>{
+    await page.locator('#query').fill('proelium');await page.locator('#search').click();
+    await page.locator('#lemma').waitFor({state:'visible',timeout:120000});
+    await page.waitForFunction(()=>document.querySelector('#article .fr-fragment')?.textContent.includes('combat'),{}, {timeout:60000});
+  };
+  await search();
+  assert.equal(await page.locator('#settings').isVisible(),false);
+  assert.equal(await page.locator('#results-panel').isVisible(),false);
+  assert.equal(await page.locator('.lemma-card').count(),0);
+  await page.locator('#translate-open').click();
+  assert.equal(await page.locator('#translate-run').isEnabled(),true,'First-use translation must not be disabled');
+  assert.match(await page.locator('#translate-run').textContent(),/Descargar y traducir/);
+  await page.locator('#translate-run').click();
+  await page.waitForFunction(()=>document.querySelector('#translation-status').textContent.includes('No se pudo traducir'),{}, {timeout:60000});
+  assert.equal(await page.locator('#translate-run').isEnabled(),true,'Retry must stay enabled after failed download');
+  await page.locator('#translate-run').click();
+  await page.waitForFunction(()=>document.querySelector('#article .machine-gloss')?.textContent.trim(),{}, {timeout:180000});
+  const translated=await page.locator('#article .machine-gloss').first().textContent();
+  assert.match(translated,/combate|batalla|lucha/i,translated);
+  await page.waitForFunction(()=>document.querySelector('#translation-status').textContent.includes('Traducción automática'),{}, {timeout:240000});
+  assert.equal(downloads,2,'Only the failed and successful explicit requests download the manifest');
+  assert.equal(await page.evaluate(async()=>{const api=await import('./bergamot.mjs');return api.bergamotInstalled();}),true);
+  assert.ok((await page.locator('#article').textContent()).includes('combat, bataille'),'French original must remain');
+  await page.locator('#translate-close').click();
+  await page.locator('#copy-with-meaning').click();
+  await page.locator('#copy-language').selectOption('es');
+  assert.equal(await page.locator('#copy-translate').isEnabled(),true);
+  await page.locator('#copy-translate').click();
+  await page.waitForFunction(()=>document.querySelector('#copy-meaning').value.trim(),{}, {timeout:180000});
+  assert.match(await page.locator('#copy-meaning').inputValue(),/combate|batalla|lucha/i);
+  await page.locator('#copy-close').click();
+  console.log(browserName+': first-use translation, failed download retry, inline meaning and copy dialog passed.');
   // No origin response can supply an application asset from this point.
   // WebKit's emulated offline reload has an internal error in Playwright 1.51.
   // A fresh navigation with the entire origin unavailable tests the SW cache
@@ -48,6 +81,14 @@ try{
   await page.goto(url+'?offline-check=1',{waitUntil:'domcontentloaded'});
   assert.equal(await page.title(),'MagisterGaffiot');
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:60000});
+  await page.waitForFunction(()=>document.querySelector('#bergamot-status').textContent==='Disponible sin conexión',{}, {timeout:60000});
+  await page.waitForFunction(()=>document.querySelector('#dictionary-status').textContent.includes('72.163'),{}, {timeout:60000});
+  await search();
+  await page.locator('#translate-open').click();
+  await page.waitForFunction(()=>document.querySelector('#article .machine-gloss')?.textContent.trim(),{}, {timeout:180000});
+  assert.match(await page.locator('#article .machine-gloss').first().textContent(),/combate|batalla|lucha/i);
+  await page.locator('#translate-close').click();
+  assert.equal(downloads,2,'Offline reopen must not redownload model manifest');
   const output=await page.evaluate(async()=>{
     const api=await import('./bergamot.mjs');
     const {translateLocal}=await import('./translation.mjs');

@@ -116,6 +116,7 @@ async function choose(hit){
   const token=++entrySeq;
   try{
     const next=await dict('entry',{ordinal:hit.ordinal});if(token!==entrySeq)return;
+    if(selected!==hit.ordinal)document.querySelector('.entry-more').open=false;
     selected=hit.ordinal;
     for(const btn of $('results').querySelectorAll('button'))btn.setAttribute('aria-current',String(Number(btn.dataset.ordinal)===selected));
     entry=next;$('reading').hidden=false;$('welcome').hidden=true;readerTools.setEntry(next,selected,recordCount);
@@ -169,7 +170,7 @@ async function search({exactOnly=false,back=false,restoreOrdinal=null,useMorph=f
     previousSearches.push({...currentSearch,ordinal:selected});
     if(previousSearches.length>40)previousSearches.shift();
   }
-  currentSearch={query,exactOnly,useMorph,candidates:[]};updateBack();
+  setSettings(false);currentSearch={query,exactOnly,useMorph,candidates:[]};updateBack();
   const token=++searchSeq;++entrySeq;
   clearTranslation();status('Buscando…');$('results').replaceChildren();$('results-panel').hidden=true;$('reading').hidden=true;$('welcome').hidden=true;entry=null;selected=null;
   let candidates=savedCandidates??[],morphError='';

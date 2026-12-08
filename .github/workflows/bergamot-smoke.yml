@@ -5,6 +5,9 @@ on:
     branches:
       - dev/lexicon-core
     paths:
+      - 'app.mjs'
+      - 'reader-ui.mjs'
+      - 'index.html'
       - 'bergamot.mjs'
       - 'translation.mjs'
       - 'sw.js'
@@ -44,5 +47,5 @@ jobs:
       - name: Prepare verified model assets
         run: node scripts/prepare-bergamot.mjs build/bergamot
       - uses: ./.github/actions/browser-setup
-      - name: Translate without network
+      - name: Verify translation from the article and copy dialog, then offline
         run: node scripts/bergamot-browser-smoke.mjs ${{ matrix.browser }}

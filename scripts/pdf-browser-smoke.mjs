@@ -66,7 +66,7 @@ try{
     const heads=await page.locator('#results .result-lemma').allTextContents();
     const i=heads.findIndex(h=>key(h)===term);
     if(i<0)continue;
-    await page.locator('#results button').nth(i).click();
+    if(await page.locator('#results button').nth(i).isVisible())await page.locator('#results button').nth(i).click();
     await page.waitForFunction(()=>!document.querySelector('#reading').hidden&&document.querySelector('#lemma').textContent.trim(),{}, {timeout:60000});
     if(await page.locator('#local-page').isVisible()){found=term;break;}
   }
@@ -94,7 +94,7 @@ try{
   await page.locator('#query').fill(found);await page.locator('#search').click();
   await page.waitForFunction(()=>document.querySelector('#status').textContent!=='Buscando…',{}, {timeout:60000});
   const heads=await page.locator('#results .result-lemma').allTextContents(),i=heads.findIndex(h=>key(h)===found);
-  assert.ok(i>=0);await page.locator('#results button').nth(i).click();
+  assert.ok(i>=0);if(await page.locator('#results button').nth(i).isVisible())await page.locator('#results button').nth(i).click();
   await page.locator('#local-page').waitFor({state:'visible'});
   assert.equal(Number(await page.locator('#local-page').getAttribute('data-page')),expected);
   await page.locator('#local-page').click();
