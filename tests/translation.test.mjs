@@ -132,3 +132,13 @@ test('dictionary abbreviations are expanded only in translator input',async()=>{
   assert.equal(input,'prendre quelque chose');
   assert.deepEqual(result,['tomar algo']);assert.equal(source,'prendre qqch.');
 });
+
+import {externalTranslationUrl} from '../translation.mjs';
+test('external translation fallback is a bounded explicit link to the unresolved French text',()=>{
+  assert.equal(externalTranslationUrl([]),null);
+  const url=new URL(externalTranslationUrl(['prendre à soi, prendre','autre']));
+  assert.equal(url.origin,'https://translate.google.com');
+  assert.equal(url.searchParams.get('sl'),'fr');assert.equal(url.searchParams.get('tl'),'es');
+  assert.equal(url.searchParams.get('text'),'prendre à soi, prendre');
+  assert.ok(new URL(externalTranslationUrl(['a'.repeat(4000)])).searchParams.get('text').length<=1800);
+});

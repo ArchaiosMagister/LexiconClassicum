@@ -146,3 +146,19 @@ export async function translateWithFallback(texts,{nativeApi=null,localApi=null,
   if(!attempted&&!engines.size)throw lastError??Error('Traductor no disponible para este idioma.');
   return {engine:engines.size>1?'mixed':engines.values().next().value??lastEngine,output};
 }
+
+// Explicit external fallback for a single unresolved fragment. Constructing
+// a URL is local; no text is transmitted unless the user opens the link.
+export function externalTranslationUrl(texts){
+  const first=Array.isArray(texts)?texts.find(x=>typeof x==='string'&&x.trim()):null;
+  if(!first)return null;
+  let text=first.trim();
+  if(text.length>1800){
+    text=text.slice(0,1800);
+    const space=text.lastIndexOf(' ');
+    if(space>1400)text=text.slice(0,space);
+  }
+  const url=new URL('https://translate.google.com/');
+  url.search=new URLSearchParams({sl:'fr',tl:'es',text,op:'translate'}).toString();
+  return url.href;
+}
