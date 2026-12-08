@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
+import {mkdtemp,readFile,writeFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {verifiedModelBytes,downloadModel} from '../scripts/model-download.mjs';
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const raw=Buffer.from('synthetic model fixture only'),gz=gzipSync(raw);
@@ -25,4 +28,24 @@ test('alternate download is allowed only if its digest matches',async()=>{
 });
 test('all missing or corrupt sources fail explicitly',async()=>{
   await assert.rejects(downloadModel(model,spec,{fetcher:async()=>new Response('wrong')}),/No se pudo obtener/);
+});
+
+test('verified model cache avoids repeat downloads and repairs corrupt entries',async()=>{
+  const cacheDirectory=await mkdtemp(join(tmpdir(),'gaffiot-model-cache-'));
+  try{
+    let requests=0;
+    const fetcher=async()=>{requests++;return new Response(gz);};
+    assert.deepEqual(await downloadModel(model,spec,{fetcher,cacheDirectory}),raw);
+    assert.equal(requests,1);
+    const path=join(cacheDirectory,model.rawSha256);
+    assert.deepEqual(await readFile(path),raw);
+    assert.deepEqual(await downloadModel(model,spec,{fetcher,cacheDirectory}),raw);
+    assert.equal(requests,1);
+    await writeFile(path,'invalid');
+    assert.deepEqual(await downloadModel(model,spec,{fetcher,cacheDirectory}),raw);
+    assert.equal(requests,2);
+    assert.deepEqual(await readFile(path),raw);
+    await assert.rejects(downloadModel(model,spec,{fetcher,cacheDirectory,localDirectory:join(cacheDirectory,'missing')}),/copia local válida/);
+    assert.equal(requests,2);
+  }finally{await rm(cacheDirectory,{recursive:true,force:true});}
 });

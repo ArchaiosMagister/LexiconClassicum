@@ -32,7 +32,7 @@ try{
   }
   const registry={};
   for(const model of spec.models){
-    const bytes=await downloadModel(model,spec,{localDirectory:process.env.BERGAMOT_MODELS_DIR});
+    const bytes=await downloadModel(model,spec,{localDirectory:process.env.BERGAMOT_MODELS_DIR,cacheDirectory:process.env.BERGAMOT_MODEL_CACHE});
     const path='models/'+model.name.replace(/\.gz$/,'');
     await mkdir(dirname(join(staging,path)),{recursive:true});
     await writeFile(join(staging,path),bytes);

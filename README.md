@@ -44,3 +44,6 @@ El formato docente incluye los doce modelos verbales comprobados en el JSON (amo
 El flujo de prueba del diccionario comprueba también el contrato HTML/texto del portapapeles con un adaptador de prueba, el diálogo de significado, las preferencias, el historial y favoritos persistentes, la búsqueda interna y el ancho móvil. El cotejo del corpus comprueba los 12 modelos docentes contra la fuente real y la construcción de enunciados de todas las entradas. El pegado enriquecido real en Word/Pages de iPad debe probarse físicamente.
 
 El diálogo incluye vista previa enriquecida seleccionable, alternativa de texto plano plegada, filtro para artículos largos y atributo de idioma en el HTML copiado. Si el navegador no admite HTML en el portapapeles, se informa explícitamente y se conserva la vista previa con cursivas.
+
+## Infraestructura de validación
+Las pruebas Chromium y WebKit usan la imagen oficial de Playwright 1.51.1 sobre Ubuntu Noble, con navegadores y dependencias del sistema preinstalados. No ejecutan apt ni reinstalan navegadores en cada prueba. Las acciones conservan una caché npm y, para Bergamot, una caché direccionada por SHA-256; cada modelo recuperado se comprueba de nuevo y se descarga otra vez si no coincide. No se cachean el diccionario ni el PDF original. Estas cachés quedan fuera del paquete estático de publicación.
