@@ -1,6 +1,6 @@
 # MagisterGaffiot
 
-Diccionario latino de consulta personal basado en Gaffiot 2016. Versión candidata **0.3.7**.
+Diccionario latino de consulta personal basado en Gaffiot 2016. Versión candidata **0.3.9**.
 
 ## Uso
 
@@ -57,3 +57,7 @@ La traducción reintenta las respuestas vacías con normalización tipográfica 
 La consulta Traducir procesa el artículo completo en una sesión del motor, excepto artículos excepcionalmente extensos (límite de 600 fragmentos o 160.000 caracteres por parte). Una selección de texto es una opción explícita, no sustituye al artículo por defecto. Se expanden las abreviaturas francesas inequívocas qqn y qqch sólo en la entrada al motor; el original permanece intacto. Las traducciones se distinguen con ES y se comprueba el artículo real SUMO, incluidas las acepciones iniciales y tardías, en una pantalla móvil de Chromium y WebKit.
 
 Si el traductor nativo no devuelve todos los resultados, la siguiente consulta ofrece la descarga explícita del motor local en vez de insistir con el mismo motor. Para fragmentos que no se logran traducir se ofrece un enlace explícito a Google Translate; no se transmite nada automáticamente. El enlace contiene un único fragmento pendiente (máximo 1.800 caracteres). La traducción automática vía inglés puede confundir el infinitivo con el imperativo; no es una traducción lexicográfica revisada.
+
+La traducción en línea es una acción explícita dentro del artículo y el diálogo de copia, mediante la API pública Apertium (fra→spa y fra→cat). No se envían consultas al abrir un artículo ni de forma automática. Sólo se envían los fragmentos franceses solicitados, en lotes acotados, sin credenciales ni datos de usuario. El servicio público puede fallar o limitar el uso; se mantiene el motor local y la alternativa web. La traducción local realiza una prueba de funcionamiento al iniciar el modelo, antes de anunciar resultados. La prueba en un dispositivo iOS real sigue pendiente.
+
+La API de Apertium usa el servidor principal y, ante un error temporal, su servidor beta del mismo proveedor. Las sondas externas comprobaron traducciones reales de francés a castellano y catalán, con CORS. La prueba de interfaz con respuestas deterministas es independiente de la sonda real; no equivale a certificar el servicio externo ni el hardware iOS.

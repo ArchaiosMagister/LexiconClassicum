@@ -46,32 +46,41 @@ try{
     await page.waitForFunction(()=>document.querySelector('#article .fr-fragment')?.textContent.includes('combat'),{}, {timeout:60000});
   };
   await search();
+  const live=await page.evaluate(async()=>{
+    const {translateOnline}=await import('./online-translation.mjs');
+    try{return await translateOnline(['La ville est grande.','Le livre est sur la table.'],{timeout:12000});}
+    catch(error){return {error:String(error.message??error)};}
+  });
+  if(live.error)console.warn(browserName+': Apertium live probe unavailable: '+live.error);
+  else{assert.match(live.output[0]??'',/ciudad/i);assert.match(live.output[1]??'',/libro/i);console.log(browserName+': Apertium live CORS and direct fr-es translation passed.');}
   // Regression: a native engine returning empty text for one fragment must
   // not stop other fragments or mislabel the French original as Spanish.
   await page.evaluate(()=>{
     Object.defineProperty(globalThis,'Translator',{configurable:true,value:{async create(){return {async translate(s){return /lacune/i.test(s)?'':'es:'+s;}};}}});
+    window.__originalCaches=globalThis.caches;Object.defineProperty(globalThis,'caches',{configurable:true,value:undefined});
     const article=document.querySelector('#article');
     for(const text of ['lacune','venir ensuite']){
       const span=document.createElement('span');span.className='fr-fragment';span.lang='fr';span.textContent=text;article.append(span);
     }
   });
   await page.locator('#translate-open').click();
+  await page.locator('#translate-run').click();
+  // Native-only response is injected and must not silently download a model.
   await page.waitForFunction(()=>document.querySelector('#translation-status').textContent.includes('sin traducir'),{}, {timeout:60000});
   assert.ok((await page.locator('#article .machine-gloss').allTextContents()).some(t=>t.includes('venir ensuite')));
   assert.ok(!(await page.locator('#article .machine-gloss').allTextContents()).some(t=>t.includes('lacune')));
   assert.ok((await page.locator('#article').textContent()).includes('lacune'));
   assert.ok(await page.locator('#translate-web').isVisible());
   assert.equal(new URL(await page.locator('#translate-web').getAttribute('href')).searchParams.get('text'),'lacune');
-  assert.match(await page.locator('#translate-run').textContent(),/Descargar y traducir/);
   await page.locator('#translate-close').click();
-  await page.evaluate(()=>Object.defineProperty(globalThis,'Translator',{value:undefined,configurable:true}));
+  await page.evaluate(()=>{Object.defineProperty(globalThis,'Translator',{value:undefined,configurable:true});Object.defineProperty(globalThis,'caches',{value:window.__originalCaches,configurable:true});delete window.__originalCaches;});
   await search();
   assert.equal(await page.locator('#settings').isVisible(),false);
   assert.equal(await page.locator('#results-panel').isVisible(),false);
   assert.equal(await page.locator('.lemma-card').count(),0);
   await page.locator('#translate-open').click();
   assert.equal(await page.locator('#translate-run').isEnabled(),true,'First-use translation must not be disabled');
-  assert.match(await page.locator('#translate-run').textContent(),/Descargar y traducir/);
+  assert.match(await page.locator('#translate-run').textContent(),/Descargar motor local/);
   await page.locator('#translate-run').click();
   await page.waitForFunction(()=>document.querySelector('#translation-status').textContent.includes('No se pudo traducir'),{}, {timeout:60000});
   assert.equal(await page.locator('#translate-run').isEnabled(),true,'Retry must stay enabled after failed download');
@@ -102,6 +111,13 @@ try{
     first:!![...article.querySelectorAll('.fr-fragment')].find(n=>n.textContent.includes('prendre à soi'))
   }));
   assert.ok(sumoBefore.count>12&&sumoBefore.first,JSON.stringify(sumoBefore));
+  const liveSumo=await page.evaluate(async()=>{
+    const {translateOnline}=await import('./online-translation.mjs');
+    const target=[...document.querySelectorAll('#article .fr-fragment')].find(n=>n.textContent.includes('prendre à soi'));
+    try{return await translateOnline([target.textContent.trim()],{timeout:10000});}catch(error){return {error:String(error.message??error)};}
+  });
+  if(liveSumo.error)console.warn(browserName+': live SUMO gloss unavailable: '+liveSumo.error);
+  else{assert.ok(liveSumo.output[0]&&/tomar|coger|apoder|agarr|asum|prender/i.test(liveSumo.output[0]),'Unexpected live SUMO translation: '+liveSumo.output[0]);console.log(browserName+': live SUMO first gloss translated by Apertium.');}
   // A stale selection must not silently reduce the request to one fragment.
   await page.evaluate(()=>{
     const target=[...document.querySelectorAll('#article .fr-fragment')].find(n=>n.textContent.includes('prendre à soi'));
@@ -109,6 +125,7 @@ try{
     const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
   });
   await page.locator('#translate-open').click();
+  await page.locator('#translate-run').click();
   await page.waitForFunction(()=>document.querySelector('#article .machine-gloss')?.textContent.trim(),{}, {timeout:180000});
   await page.waitForFunction(()=>document.querySelector('#translation-status').textContent.includes('Traducción automática')&&document.querySelector('#translate-run').disabled===false,{}, {timeout:360000});
   const sumo=await page.locator('#article').evaluate(article=>{
@@ -137,6 +154,44 @@ try{
   await page.waitForFunction(()=>document.querySelector('#copy-meaning').value.trim(),{}, {timeout:180000});
   assert.match((await page.locator('#copy-meaning').inputValue()).normalize('NFD').replace(/\p{M}/gu,''),/tom[ae]|cog|apoder|agarr|asum/i);
   await page.locator('#copy-close').click();
+  // WebKit's SW interception bypasses Playwright's cross-origin route in
+  // some versions. Inject a deterministic fetch transport for contract
+  // checks separately from the real CORS probe above. Disable both local
+  // engines, so success cannot depend on the machine that runs the test.
+  await page.evaluate(()=>{
+    window.__fetchOriginal=globalThis.fetch;
+    window.__onlineRequests=0;window.__onlineFragments=0;
+    window.__cachesOriginal=globalThis.caches;
+    Object.defineProperty(globalThis,'caches',{configurable:true,value:undefined});
+    globalThis.fetch=async (url,options)=>{
+      if(!['https://www.apertium.org/apy/translate','https://beta.apertium.org/apy/translate'].includes(String(url)))return window.__fetchOriginal(url,options);
+      if(options.method!=='POST'||options.body.get('langpair')!=='fra|spa')throw Error('Incorrect online request');
+      const parts=options.body.get('q').split('\n\n');
+      window.__onlineRequests++;window.__onlineFragments+=parts.length;
+      return new Response(JSON.stringify({responseStatus:200,responseData:{translatedText:parts.map((_,i)=>'traducción '+i).join('\n\n')}}));
+    };
+  });
+  await page.locator('#translate-open').click();
+  assert.equal(await page.evaluate(()=>window.__onlineRequests),0,'Opening the article must not send text');
+  await page.locator('#translate-online').click();
+  await page.waitForFunction(()=>document.querySelector('#translation-status').textContent.includes('Traducción automática · Apertium')&&document.querySelector('#translate-online').disabled===false,{}, {timeout:60000});
+  assert.equal(await page.locator('#article .machine-gloss').count(),53);
+  assert.equal(await page.evaluate(()=>window.__onlineFragments),53);
+  assert.ok(await page.evaluate(()=>window.__onlineRequests)<=6);
+  await page.locator('#translate-close').click();
+  await page.locator('#copy-with-meaning').click();
+  await page.locator('#copy-language').selectOption('es');
+  const beforeCopy=await page.evaluate(()=>window.__onlineRequests);
+  await page.locator('#copy-online').click();
+  await page.waitForFunction(()=>document.querySelector('#copy-meaning').value.includes('traducción'),{}, {timeout:60000});
+  assert.equal(await page.evaluate(()=>window.__onlineRequests),beforeCopy+1);
+  await page.locator('#copy-close').click();
+  await page.evaluate(()=>{
+    globalThis.fetch=window.__fetchOriginal;
+    Object.defineProperty(globalThis,'caches',{configurable:true,value:window.__cachesOriginal});
+    delete window.__fetchOriginal;delete window.__cachesOriginal;
+  });
+  console.log(browserName+': Apertium UI contract, all 53 SUMO fragments, no local engine, explicit consent and copy passed.');
   // No origin response can supply an application asset from this point.
   // WebKit's emulated offline reload has an internal error in Playwright 1.51.
   // A fresh navigation with the entire origin unavailable tests the SW cache
@@ -150,6 +205,7 @@ try{
   await page.waitForFunction(()=>document.querySelector('#dictionary-status').textContent.includes('72.163'),{}, {timeout:60000});
   await search();
   await page.locator('#translate-open').click();
+  await page.locator('#translate-run').click();
   await page.waitForFunction(()=>document.querySelector('#article .machine-gloss')?.textContent.trim(),{}, {timeout:180000});
   assert.match(await page.locator('#article .machine-gloss').first().textContent(),/combate|batalla|lucha/i);
   await page.locator('#translate-close').click();
@@ -157,6 +213,7 @@ try{
   await page.locator('#query').fill('sumo');await page.locator('#search').click();
   await page.waitForFunction(()=>document.querySelector('#lemma').textContent.normalize('NFD').replace(/\p{M}/gu,'').trim().startsWith('sumo'),{}, {timeout:60000});
   await page.locator('#translate-open').click();
+  await page.locator('#translate-run').click();
   await page.waitForFunction(()=>document.querySelector('#translation-status').textContent.includes('Traducción automática')&&document.querySelector('#translate-run').disabled===false,{}, {timeout:360000});
   assert.ok(await page.locator('#article .machine-gloss').count()>12,'SUMO must also translate offline');
   assert.equal(downloads,2);
