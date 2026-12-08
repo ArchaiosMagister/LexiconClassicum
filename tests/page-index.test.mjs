@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {SOURCE} from '../core.mjs';
-import {PAGE_SCHEMA,PAGE_METHOD,articleAnchor,matchPages,validatePageIndex,pageFor,pageCoverage,verifyPageBundle} from '../page-index.mjs';
+import {PAGE_SCHEMA,PAGE_METHOD,PAGE_METHOD_V2,articleAnchor,matchPages,matchPagesDetailed,validatePageIndex,pageFor,pageCoverage,pageEvidence,detailedCoverage,verifyPageBundle} from '../page-index.mjs';
 const row=(latin,french)=>({latin,french});
 const r1=row('1 lĕgo,','lire attentivement les mots de ce passage dans le livre ancien');
 const r2=row('2 lĕgo,','envoyer une personne pour une mission officielle au nom du sénat');
@@ -38,4 +38,27 @@ test('index rejects wrong dictionary, impossible pages and incorrect PDF hash',a
 test('coverage uses actual matched ordinals rather than guessed pages',()=>{
   assert.deepEqual(pageCoverage(index),{matched:1,total:2,percent:50});
   assert.deepEqual(pageCoverage({...index,pages:[null,null]}),{matched:0,total:2,percent:0});
+});
+
+test('short anchors are corroborated; same-page interpolation is explicitly estimated',()=>{
+  const rows=[r1,row('nox','la nuit'),row('xyz','absent'),r2];
+  const text='1 lego lire attentivement les mots de ce passage dans le livre ancien nox la nuit 2 lego envoyer une personne pour une mission officielle au nom du sénat';
+  const detail=matchPagesDetailed(rows,[text]);
+  assert.deepEqual(detail.pages,[1,1,1,1]);
+  assert.deepEqual(detail.evidence,['direct','corroborated','estimated','direct']);
+  const mixed={...index,method:PAGE_METHOD_V2,pages:detail.pages,evidence:detail.evidence};
+  assert.deepEqual(detailedCoverage(mixed),{direct:2,corroborated:1,estimated:1,unmatched:0,total:4});
+  assert.equal(pageEvidence(mixed,2,4),'estimated');
+  assert.throws(()=>validatePageIndex({...mixed,evidence:['direct']}));
+});
+test('ambiguous short references across pages remain unresolved',()=>{
+  const rows=[r1,row('nox','la nuit'),r2];
+  const detail=matchPagesDetailed(rows,['1 lego lire attentivement les mots de ce passage dans le livre ancien nox la nuit','nox la nuit 2 lego envoyer une personne pour une mission officielle au nom du sénat']);
+  assert.deepEqual(detail.pages,[1,null,2]);
+  assert.deepEqual(detail.evidence,['direct',null,'direct']);
+});
+test('inversions in direct anchors disable contextual estimates',()=>{
+  const detail=matchPagesDetailed([r1,row('nox','la nuit'),r2],['2 lego envoyer une personne pour une mission officielle au nom du sénat','1 lego lire attentivement les mots de ce passage dans le livre ancien']);
+  assert.equal(detail.ordered,false);
+  assert.deepEqual(detail.pages,[2,null,1]);
 });

@@ -6,7 +6,7 @@ import {spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {SOURCE,inspect} from '../core.mjs';
-import {PDF_SOURCES,MAX_PDF_SIZE,matchPages,pageCoverage,PAGE_SCHEMA,PAGE_METHOD} from '../page-index.mjs';
+import {PDF_SOURCES,VERIFIED_PDF,MAX_PDF_SIZE,matchPagesDetailed,pageCoverage,detailedCoverage,PAGE_SCHEMA,PAGE_METHOD_V2} from '../page-index.mjs';
 const tmp=await mkdtemp(join(tmpdir(),'gaffiot-pdf-probe-'));
 const run=(cmd,args,maxBuffer=256*1024*1024)=>{
   const result=spawnSync(cmd,args,{encoding:'utf8',maxBuffer,timeout:180000});
@@ -51,12 +51,15 @@ try{
       const pageTexts=pagesOf(run('pdftotext',['-enc','UTF-8','-raw',path,'-']));
       if(pageTexts.length!==pageCount)throw Error('Extracted page count differs from PDF');
       if(!pageTexts.some(p=>p.trim()))throw Error('No extractable text');
-      const pages=matchPages(rows,pageTexts);
-      const index={schema:PAGE_SCHEMA,method:PAGE_METHOD,dictionarySha:SOURCE.sha,pdfSha256:createHash('sha256').update(pdf).digest('hex'),pdfBytes:pdf.length,pageCount,pages};
+      const sha256=createHash('sha256').update(pdf).digest('hex');
+      if(source===VERIFIED_PDF.url&&(sha256!==VERIFIED_PDF.sha256||pdf.length!==VERIFIED_PDF.bytes||pageCount!==VERIFIED_PDF.pageCount))throw Error('Pinned PDF has changed');
+      const {pages,evidence:locations,ordered}=matchPagesDetailed(rows,pageTexts);
+      if(!ordered)throw Error('Direct matches violate dictionary order');
+      const index={schema:PAGE_SCHEMA,method:PAGE_METHOD_V2,dictionarySha:SOURCE.sha,pdfSha256:sha256,pdfBytes:pdf.length,pageCount,pages,evidence:locations};
       const coverage=pageCoverage(index);
       let descending=0,previous=0;
       for(const page of pages){if(page===null)continue;if(page<previous)descending++;previous=page;}
-      best={source:process.argv[2]?'local PDF':source,sha256:index.pdfSha256,bytes:pdf.length,pageCount,evidence,coverage,descending};
+      best={source:process.argv[2]?'local PDF':source,sha256:index.pdfSha256,bytes:pdf.length,pageCount,evidence,coverage,detail:detailedCoverage(index),descending};
       console.log(JSON.stringify(best,null,2));
       if(!coverage.matched)throw Error('No textual anchors found');
       // Record only metadata and diagnostics; do not emit derived dictionary data.

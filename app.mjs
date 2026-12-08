@@ -1,7 +1,7 @@
 import {parseGaffiotMarkup,makeSections,splitEditorialBlocks,splitCitations,scan1934Url,crossReferenceTarget,tokenPresentation} from './core.mjs';
 import {translateLocal,translationBatch} from './translation.mjs';
 import {bergamotSupported,bergamotInstalled,installBergamot,hasBergamotResources,removeBergamot,createBergamotApi} from './bergamot.mjs';
-import {validatePageIndex,verifyPageBundle,pageFor,pageCoverage,readPageBundle,savePageBundle} from './page-index.mjs';
+import {validatePageIndex,verifyPageBundle,pageFor,pageCoverage,pageEvidence,detailedCoverage,readPageBundle,savePageBundle} from './page-index.mjs';
 const $=id=>document.getElementById(id);
 function rpc(worker){
   let seq=0,dead=false;const pending=new Map();
@@ -288,7 +288,7 @@ function renderPageLink(){
   const link=$('local-page');
   const page=entry&&pdfUrl?pageFor(pageBundle?.index,selected,recordCount):null;
   link.hidden=page===null;
-  if(page!==null){link.textContent='Página PDF '+page;link.href=pdfUrl+'#page='+page;}
+  if(page!==null){const evidence=pageEvidence(pageBundle.index,selected,recordCount);link.textContent=(evidence==='estimated'?'Página aprox. ':'Página PDF ')+page;link.title=evidence==='estimated'?'Ubicación estimada entre dos artículos de la misma página':evidence==='corroborated'?'Coincidencia textual corroborada por el orden':'Coincidencia textual directa';link.href=pdfUrl+'#page='+page;}
   else link.removeAttribute('href');
 }
 function applyPageBundle(bundle){
@@ -299,8 +299,8 @@ function applyPageBundle(bundle){
     pdfUrl=URL.createObjectURL(bundle.pdf);pageBundle=bundle;
   }
   if(pageBundle){
-    const c=pageCoverage(pageBundle.index);
-    $('page-status').textContent=c.matched.toLocaleString('es-ES')+'/'+c.total.toLocaleString('es-ES')+' entradas · '+c.percent.toLocaleString('es-ES',{maximumFractionDigits:1})+' %';
+    const c=pageCoverage(pageBundle.index),detail=detailedCoverage(pageBundle.index);
+    $('page-status').textContent=(detail.direct+detail.corroborated).toLocaleString('es-ES')+' textuales · '+detail.estimated.toLocaleString('es-ES')+' estimadas · '+c.percent.toLocaleString('es-ES',{maximumFractionDigits:1})+' %';
   }else $('page-status').textContent='Sin índice local';
   $('remove-pages').hidden=!pageBundle;renderPageLink();
 }

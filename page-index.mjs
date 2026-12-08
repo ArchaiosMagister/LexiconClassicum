@@ -1,10 +1,11 @@
 import {SOURCE,fold,plain,parseGaffiotMarkup} from './core.mjs';
 export const PAGE_SCHEMA='magistergaffiot-pages-v1';
 export const PAGE_METHOD='unique-text-anchor-v1';
+export const PAGE_METHOD_V2='corroborated-text-anchor-v2';
+export const VERIFIED_PDF=Object.freeze({url:'https://www.alesiajura.fr/Dico_latin_franc_Gaffiot%202016.pdf',sha256:'20b59aee5c322423474e7f33d7737a05fed7ab9a8b06c8b6deb50fb4c7fa8b47',bytes:44366323,pageCount:1440});
 export const MAX_PDF_SIZE=256*1024*1024;
 export const PDF_SOURCES=Object.freeze([
-  'http://gerardgreco.free.fr/IMG/pdf/Gaffiot_2016_-_komarov.pdf',
-  'https://www.alesiajura.fr/Dico_latin_franc_Gaffiot%202016.pdf',
+  VERIFIED_PDF.url,
   'https://archive.org/download/Gaffiot2016/Gaffiot%20-%202016.pdf'
 ]);
 const MAX_RECORDS=150000;
@@ -51,15 +52,91 @@ export function matchPages(rows,pageTexts){
   for(const a of signatures.values())if(!a.duplicate&&!a.ambiguous&&a.page!==null)pages[a.ordinal]=a.page;
   return pages;
 }
+// Nearest strong matches constrain where a brief heading may occur. No page
+// is assigned merely from its alphabetical position; a textual match is needed.
+export function matchPagesDetailed(rows,pageTexts){
+  const pages=matchPages(rows,pageTexts);
+  const evidence=pages.map(p=>p===null?null:'direct');
+  const bounds=Array(rows.length).fill(null),after=Array(rows.length).fill(null);
+  let prev=null,ordered=true;
+  for(let i=0;i<pages.length;i++){
+    bounds[i]=prev;
+    if(pages[i]!==null){if(prev!==null&&pages[i]<prev)ordered=false;prev=pages[i];}
+  }
+  if(!ordered)return {pages,evidence,ordered:false};
+  prev=null;
+  for(let i=pages.length-1;i>=0;i--){after[i]=prev;if(pages[i]!==null)prev=pages[i];}
+  const signatures=new Map(),prefixes=new Map();
+  for(let i=0;i<rows.length;i++){
+    // Count duplicate signatures even when another occurrence already has a
+    // strong match. Duplicate short anchors cannot identify separate articles.
+    const head=words(plain(parseGaffiotMarkup(rows[i].latin)));
+    const body=words(plain(parseGaffiotMarkup(rows[i].french)));
+    if(!head.length||head.length>12||!body.length)continue;
+    const anchor=[...head,...body.slice(0,Math.min(5,body.length))];
+    if(anchor.length<2||anchor.join('').length<8)continue;
+    const signature=anchor.join(' ');
+    const known=signatures.get(signature);
+    if(known){known.duplicate=true;continue;}
+    const a={ordinal:i,anchor,duplicate:false,page:null,ambiguous:false};
+    signatures.set(signature,a);
+    if(pages[i]!==null||bounds[i]===null||after[i]===null||after[i]-bounds[i]>2)continue;
+    const p=prefix(anchor,2);
+    if(!prefixes.has(p))prefixes.set(p,[]);
+    prefixes.get(p).push(a);
+  }
+  for(let page=0;page<pageTexts.length;page++){
+    const tokens=words(pageTexts[page]),physical=page+1;
+    for(let i=0;i+2<=tokens.length;i++){
+      const candidates=prefixes.get(tokens.slice(i,i+2).join(' '));
+      if(!candidates)continue;
+      for(const a of candidates){
+        if(a.duplicate||a.ambiguous||physical<bounds[a.ordinal]||physical>after[a.ordinal]||i+a.anchor.length>tokens.length)continue;
+        if(!a.anchor.every((w,j)=>w===tokens[i+j]))continue;
+        if(a.page!==null&&a.page!==physical)a.ambiguous=true;
+        else a.page=physical;
+      }
+    }
+  }
+  for(const a of signatures.values())if(!a.duplicate&&!a.ambiguous&&a.page!==null){pages[a.ordinal]=a.page;evidence[a.ordinal]='corroborated';}
+  // Reject the entire second pass if even one new inversion occurs.
+  prev=null;
+  for(let i=0;i<pages.length;i++)if(pages[i]!==null){
+    if(prev!==null&&pages[i]<prev){
+      for(let j=0;j<pages.length;j++)if(evidence[j]==='corroborated'){pages[j]=null;evidence[j]=null;}
+      break;
+    }
+    prev=pages[i];
+  }
+  // An article bracketed by two strong matches on the same page can be
+  // suggested, but never asserted as a verified textual match.
+  for(let i=0;i<pages.length;i++)if(pages[i]===null&&bounds[i]!==null&&bounds[i]===after[i]){
+    pages[i]=bounds[i];evidence[i]='estimated';
+  }
+  return {pages,evidence,ordered:true};
+}
 export function validatePageIndex(value){
-  if(!value||value.schema!==PAGE_SCHEMA||value.method!==PAGE_METHOD||value.dictionarySha!==SOURCE.sha||
+  if(!value||value.schema!==PAGE_SCHEMA||![PAGE_METHOD,PAGE_METHOD_V2].includes(value.method)||value.dictionarySha!==SOURCE.sha||
     typeof value.pdfSha256!=='string'||!/^[a-f0-9]{64}$/u.test(value.pdfSha256)||
     !Number.isInteger(value.pdfBytes)||value.pdfBytes<5||value.pdfBytes>MAX_PDF_SIZE||
     !Number.isInteger(value.pageCount)||value.pageCount<1||value.pageCount>10000||
     !Array.isArray(value.pages)||!value.pages.length||value.pages.length>MAX_RECORDS||
     value.pages.some(n=>n!==null&&(!Number.isInteger(n)||n<1||n>value.pageCount)))
     throw Error('Índice de páginas incompatible o dañado.');
+  if(value.method===PAGE_METHOD_V2&&(!Array.isArray(value.evidence)||value.evidence.length!==value.pages.length||
+    value.evidence.some((e,i)=>value.pages[i]===null?e!==null:!['direct','corroborated','estimated'].includes(e))))
+    throw Error('Evidencias del índice incompatibles.');
   return value;
+}
+export function pageEvidence(index,ordinal,recordCount){
+  const page=pageFor(index,ordinal,recordCount);
+  return page===null?null:index.method===PAGE_METHOD_V2?index.evidence[ordinal]:'direct';
+}
+export function detailedCoverage(index){
+  validatePageIndex(index);
+  const coverage={direct:0,corroborated:0,estimated:0,unmatched:0,total:index.pages.length};
+  for(let i=0;i<index.pages.length;i++)coverage[pageEvidence(index,i,index.pages.length)??'unmatched']++;
+  return coverage;
 }
 export function pageCoverage(index){
   validatePageIndex(index);

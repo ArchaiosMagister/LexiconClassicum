@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {resolve} from 'node:path';
 import {SOURCE,inspect} from '../core.mjs';
-import {PAGE_SCHEMA,PAGE_METHOD,MAX_PDF_SIZE,matchPages,validatePageIndex} from '../page-index.mjs';
+import {PAGE_SCHEMA,PAGE_METHOD_V2,MAX_PDF_SIZE,matchPagesDetailed,validatePageIndex,detailedCoverage} from '../page-index.mjs';
 const [jsonPath,pdfPath,outPath]=process.argv.slice(2);
 if(!jsonPath||!pdfPath||!outPath)throw Error('Uso: node scripts/index-pages.mjs gaffiot.json Gaffiot2016.pdf paginas.json');
 if([resolve(jsonPath),resolve(pdfPath)].includes(resolve(outPath)))throw Error('La salida no puede sobrescribir los originales.');
@@ -22,10 +22,12 @@ if(processResult.status!==0)throw Error('pdftotext no pudo extraer el documento:
 const pageTexts=processResult.stdout.split('\f');
 if(pageTexts.at(-1)?.trim()==='')pageTexts.pop();
 if(!pageTexts.length||!pageTexts.some(p=>p.trim()))throw Error('El PDF no tiene texto extraíble.');
-const pages=matchPages(rows,pageTexts);
+const {pages,evidence,ordered}=matchPagesDetailed(rows,pageTexts);
+if(!ordered)throw Error('El PDF no respeta el orden de las coincidencias fuertes.');
 const matched=pages.filter(p=>p!==null).length;
 if(!matched)throw Error('No se obtuvieron coincidencias; comprueba la edición y la extracción.');
-const index=validatePageIndex({schema:PAGE_SCHEMA,method:PAGE_METHOD,dictionarySha:SOURCE.sha,
-  pdfSha256:createHash('sha256').update(pdf).digest('hex'),pdfBytes:pdf.length,pageCount:pageTexts.length,pages});
+const index=validatePageIndex({schema:PAGE_SCHEMA,method:PAGE_METHOD_V2,dictionarySha:SOURCE.sha,
+  pdfSha256:createHash('sha256').update(pdf).digest('hex'),pdfBytes:pdf.length,pageCount:pageTexts.length,pages,evidence});
 writeFileSync(outPath,JSON.stringify(index),{flag:'wx'});
-console.log('Coincidencias textuales únicas: '+matched+'/'+rows.length+'. Páginas físicas: '+pageTexts.length+'. Revisar antes de citar.');
+console.log(JSON.stringify({pageCount:pageTexts.length,coverage:detailedCoverage(index)},null,2));
+console.log('Las ubicaciones estimadas no son coincidencias textuales. Revisar antes de citar.');
