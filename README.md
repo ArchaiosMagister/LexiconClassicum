@@ -36,3 +36,12 @@ node scripts/index-pages.mjs gaffiot.json Gaffiot2016.pdf paginas.json
 ```
 
 Importar juntos el PDF y paginas.json en Ajustes. El índice contiene únicamente ordinales y números de página, huellas y metadatos, sin reproducir el texto del diccionario. Las páginas son las posiciones físicas del archivo, no necesariamente los números impresos. El generador exige coincidencia única de cabecera y comienzo del artículo; omite entradas ambiguas, cortadas o con diferencias de extracción. No se ha ejecutado todavía sobre el PDF auténtico. La apertura por #page depende del visor del navegador, especialmente en iOS. Conservar y utilizar estas copias localmente.
+
+## Traducción experimental multiplataforma
+Se ha preparado un generador independiente de los recursos de Bergamot y los seis ficheros de modelos tiny franceses/ingleses/españoles con huellas verificables. Para probar la preparación (Node 22, npm, tar, conexión):
+
+```sh
+node scripts/prepare-bergamot.mjs build/bergamot
+```
+
+La descarga de los modelos comprimidos suma 32.6 MB, sin contar el motor. Todavía no está conectado al botón Traducir; hace falta comprobar la ejecución real del motor, el caché offline y WebKit. No se envían artículos a un servicio de traducción.
