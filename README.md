@@ -1,6 +1,6 @@
 # MagisterGaffiot
 
-Diccionario latino de consulta personal basado en Gaffiot 2016. Versión candidata **0.3.3**.
+Diccionario latino de consulta personal basado en Gaffiot 2016. Versión candidata **0.3.4**.
 
 ## Uso
 
@@ -47,3 +47,5 @@ El diálogo incluye vista previa enriquecida seleccionable, alternativa de texto
 
 ## Infraestructura de validación
 Las pruebas Chromium y WebKit usan la imagen oficial de Playwright 1.51.1 sobre Ubuntu Noble, con navegadores y dependencias del sistema preinstalados. No ejecutan apt ni reinstalan navegadores en cada prueba. Las acciones conservan una caché npm y, para Bergamot, una caché direccionada por SHA-256; cada modelo recuperado se comprueba de nuevo y se descarga otra vez si no coincide. No se cachean el diccionario ni el PDF original. Estas cachés quedan fuera del paquete estático de publicación.
+
+La 0.3.4 elimina las tarjetas y organiza la consulta como diccionario: buscador, lista plana y artículo continuo. Traducción desde el artículo o el diálogo de copia: si no hay motor compatible instalado, se puede descargar el motor castellano directamente desde la consulta (unos 50 MB); después funciona offline. Se prefiere Bergamot instalado y se gestiona el fallo del traductor nativo. Los artículos se traducen en grupos más cortos, con resultados incrementales.
