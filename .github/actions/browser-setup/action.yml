@@ -1,0 +1,11 @@
+name: Use preinstalled Playwright browsers
+description: Install only the pinned JavaScript client, not Ubuntu libraries or browsers.
+runs:
+  using: composite
+  steps:
+    - name: Install Playwright 1.51.1
+      shell: bash
+      run: |
+        test "$PLAYWRIGHT_BROWSERS_PATH" = /ms-playwright
+        npm install --no-save --no-package-lock --ignore-scripts --omit=optional --no-audit --no-fund playwright@1.51.1
+        node --input-type=module -e 'import {chromium,webkit} from "playwright"; import {existsSync} from "node:fs"; for (const browser of [chromium,webkit]) { const path=browser.executablePath(); if (!existsSync(path)) throw Error("Missing preinstalled browser: "+path); }'

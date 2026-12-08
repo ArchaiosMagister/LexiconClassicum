@@ -1,0 +1,46 @@
+name: Release package preview
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - dev/lexicon-core
+    paths:
+      - 'app.mjs'
+      - 'index.html'
+      - 'sw.js'
+      - 'pdf-runtime.mjs'
+      - 'scripts/build-release.mjs'
+      - 'scripts/prepare-pdfjs.mjs'
+      - 'scripts/prepare-bergamot.mjs'
+      - 'scripts/model-download.mjs'
+      - '.github/actions/cache-dependencies/action.yml'
+      - '.github/workflows/release-preview.yml'
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    env:
+      npm_config_cache: .ci-cache/npm
+      npm_config_prefer_offline: 'true'
+      npm_config_fetch_retries: '2'
+      npm_config_fetch_timeout: '60000'
+      BERGAMOT_MODEL_CACHE: .ci-cache/models
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: ./.github/actions/cache-dependencies
+        with:
+          suite: release
+          models: 'true'
+      - run: node --test
+      - run: node scripts/build-release.mjs site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: magistergaffiot-preview
+          path: site/
+          if-no-files-found: error
+          retention-days: 7

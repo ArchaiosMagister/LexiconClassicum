@@ -1,0 +1,48 @@
+name: Bergamot real-browser smoke
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - dev/lexicon-core
+    paths:
+      - 'bergamot.mjs'
+      - 'translation.mjs'
+      - 'sw.js'
+      - 'scripts/prepare-bergamot.mjs'
+      - 'scripts/model-download.mjs'
+      - 'scripts/publish-assets.mjs'
+      - 'scripts/bergamot-browser-smoke.mjs'
+      - 'experimental/bergamot-models.json'
+      - '.github/actions/browser-setup/action.yml'
+      - '.github/actions/cache-dependencies/action.yml'
+      - '.github/workflows/bergamot-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.51.1-noble
+      options: --ipc=host
+    env:
+      npm_config_cache: .ci-cache/npm
+      npm_config_prefer_offline: 'true'
+      npm_config_fetch_retries: '2'
+      npm_config_fetch_timeout: '60000'
+      BERGAMOT_MODEL_CACHE: .ci-cache/models
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/cache-dependencies
+        with:
+          suite: bergamot
+          models: 'true'
+      - name: Prepare verified model assets
+        run: node scripts/prepare-bergamot.mjs build/bergamot
+      - uses: ./.github/actions/browser-setup
+      - name: Translate without network
+        run: node scripts/bergamot-browser-smoke.mjs ${{ matrix.browser }}

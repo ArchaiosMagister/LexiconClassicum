@@ -1,0 +1,46 @@
+name: Real PDF browser smoke
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - dev/lexicon-core
+    paths:
+      - 'app.mjs'
+      - 'index.html'
+      - 'page-index.mjs'
+      - 'pdf-runtime.mjs'
+      - 'pdf-viewer.mjs'
+      - 'dictionary-worker.mjs'
+      - 'scripts/prepare-pdfjs.mjs'
+      - 'scripts/pdf-browser-smoke.mjs'
+      - '.github/actions/browser-setup/action.yml'
+      - '.github/actions/cache-dependencies/action.yml'
+      - '.github/workflows/pdf-browser-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.51.1-noble
+      options: --ipc=host
+    env:
+      npm_config_cache: .ci-cache/npm
+      npm_config_prefer_offline: 'true'
+      npm_config_fetch_retries: '2'
+      npm_config_fetch_timeout: '60000'
+      BERGAMOT_MODEL_CACHE: .ci-cache/models
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/cache-dependencies
+        with:
+          suite: pdf
+          models: 'false'
+      - run: node scripts/prepare-pdfjs.mjs build/pdfjs
+      - uses: ./.github/actions/browser-setup
+      - run: node scripts/pdf-browser-smoke.mjs ${{ matrix.browser }}

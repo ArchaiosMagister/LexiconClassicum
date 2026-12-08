@@ -1,0 +1,40 @@
+name: Check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test
+      - run: |
+          node --check app.mjs
+          node --check core.mjs
+          node --check reading-tools.mjs
+          node --check reader-ui.mjs
+          node --check scripts/audit-gaffiot.mjs
+          node --check translation.mjs
+          node --check bergamot.mjs
+          node --check page-index.mjs
+          node --check pdf-runtime.mjs
+          node --check pdf-viewer.mjs
+          node --check scripts/index-pages.mjs
+          node --check scripts/probe-pdf.mjs
+          node --check scripts/prepare-bergamot.mjs
+          node --check scripts/prepare-pdfjs.mjs
+          node --check scripts/build-release.mjs
+          node --check scripts/model-download.mjs
+          node --check scripts/publish-assets.mjs
+          node --check scripts/bergamot-browser-smoke.mjs
+          node --check scripts/dictionary-browser-smoke.mjs
+          node --check scripts/pdf-browser-smoke.mjs
+          node --check dictionary-worker.mjs
+          node --check morph-worker.js
+          node --check sw.js
+          node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"

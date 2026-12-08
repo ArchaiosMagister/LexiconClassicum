@@ -1,0 +1,27 @@
+name: Gaffiot 2016 PDF source probe
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - dev/lexicon-core
+    paths:
+      - 'page-index.mjs'
+      - 'scripts/probe-pdf.mjs'
+      - '.github/workflows/pdf-probe.yml'
+permissions:
+  contents: read
+jobs:
+  source-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Poppler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+      - name: Compare original dictionary with PDF candidate
+        run: node scripts/probe-pdf.mjs
