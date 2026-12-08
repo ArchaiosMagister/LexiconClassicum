@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {SOURCE} from '../core.mjs';
-import {PAGE_SCHEMA,PAGE_METHOD,PAGE_METHOD_V2,articleAnchor,matchPages,matchPagesDetailed,validatePageIndex,pageFor,pageCoverage,pageEvidence,detailedCoverage,verifyPageBundle} from '../page-index.mjs';
+import {PAGE_SCHEMA,PAGE_METHOD,PAGE_METHOD_V2,articleAnchor,matchPages,matchPagesDetailed,validatePageIndex,pageFor,pageCoverage,pageEvidence,detailedCoverage,verifyPageBundle,splitPdfBytes,rebuildPdf,PDF_CHUNK_BYTES} from '../page-index.mjs';
 const row=(latin,french)=>({latin,french});
 const r1=row('1 lĕgo,','lire attentivement les mots de ce passage dans le livre ancien');
 const r2=row('2 lĕgo,','envoyer une personne pour une mission officielle au nom du sénat');
@@ -61,4 +61,18 @@ test('inversions in direct anchors disable contextual estimates',()=>{
   const detail=matchPagesDetailed([r1,row('nox','la nuit'),r2],['2 lego envoyer une personne pour une mission officielle au nom du sénat','1 lego lire attentivement les mots de ce passage dans le livre ancien']);
   assert.equal(detail.ordered,false);
   assert.deepEqual(detail.pages,[2,null,1]);
+});
+
+test('PDF persistence splits and restores byte-identical data without storing File or Blob',async()=>{
+  const first=new Uint8Array(PDF_CHUNK_BYTES);first.set(new TextEncoder().encode('%PDF-'));
+  first[first.length-1]=91;
+  const source=new Blob([first,new Uint8Array([5,6,7])],{type:'application/pdf'});
+  const meta={...index,pdfBytes:source.size,pdfSha256:createHash('sha256').update(new Uint8Array(await source.arrayBuffer())).digest('hex')};
+  const chunks=await splitPdfBytes(source);
+  assert.deepEqual(chunks.map(x=>x.byteLength),[PDF_CHUNK_BYTES,3]);
+  const restored=rebuildPdf(meta,chunks);
+  assert.equal(restored.size,source.size);
+  assert.equal(createHash('sha256').update(new Uint8Array(await restored.arrayBuffer())).digest('hex'),meta.pdfSha256);
+  assert.throws(()=>rebuildPdf(meta,chunks.slice(0,1)));
+  assert.throws(()=>rebuildPdf(meta,[chunks[0],new ArrayBuffer(4)]));
 });

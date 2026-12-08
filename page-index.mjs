@@ -165,18 +165,71 @@ function database(){
     req.onsuccess=()=>{req.result.onversionchange=()=>req.result.close();resolve(req.result);};
   });
 }
+// File/Blob persistence is unreliable in some WebKit contexts. Store verified
+// PDF bytes as fixed-size ArrayBuffers in a single transaction instead.
+export const PDF_CHUNK_BYTES=4*1024*1024;
+const STORE_FORMAT='arraybuffer-chunks-v2';
+export async function splitPdfBytes(pdf){
+  if(!(pdf instanceof Blob)||pdf.size<5||pdf.size>MAX_PDF_SIZE)throw Error('PDF fuera de los límites locales.');
+  const chunks=[];
+  for(let offset=0;offset<pdf.size;offset+=PDF_CHUNK_BYTES)chunks.push(await pdf.slice(offset,offset+PDF_CHUNK_BYTES).arrayBuffer());
+  return chunks;
+}
+export function rebuildPdf(index,chunks){
+  validatePageIndex(index);
+  const count=Math.ceil(index.pdfBytes/PDF_CHUNK_BYTES);
+  if(!Array.isArray(chunks)||chunks.length!==count)throw Error('Copia PDF local incompleta.');
+  for(let i=0;i<chunks.length;i++){
+    const length=Math.min(PDF_CHUNK_BYTES,index.pdfBytes-i*PDF_CHUNK_BYTES);
+    if(!(chunks[i] instanceof ArrayBuffer)||chunks[i].byteLength!==length)throw Error('Bloque PDF local dañado.');
+  }
+  return new Blob(chunks,{type:'application/pdf'});
+}
 export async function readPageBundle(){
   const db=await database();
   try{return await new Promise((resolve,reject)=>{
-    const req=db.transaction('local').objectStore('local').get('bundle');
-    req.onsuccess=()=>resolve(req.result??null);req.onerror=()=>reject(req.error);
+    const tx=db.transaction('local','readonly'),store=tx.objectStore('local'),req=store.get('bundle');
+    let result=null,failed=false;
+    const fail=error=>{failed=true;reject(error??Error('No se pudo leer el PDF local.'));};
+    req.onerror=()=>fail(req.error);tx.onabort=()=>fail(tx.error);
+    tx.oncomplete=()=>{if(!failed)resolve(result);};
+    req.onsuccess=()=>{
+      const record=req.result;
+      if(!record)return;
+      if(record.format!==STORE_FORMAT){result=record;return;} // older Blob records
+      try{
+        validatePageIndex(record.index);
+        const count=Math.ceil(record.index.pdfBytes/PDF_CHUNK_BYTES);
+        if(record.count!==count)throw Error('Copia PDF local incompleta.');
+        const chunks=Array(count);let remaining=count;
+        for(let i=0;i<count;i++){
+          const chunk=store.get('pdf:'+i);
+          chunk.onerror=()=>fail(chunk.error);
+          chunk.onsuccess=()=>{
+            chunks[i]=chunk.result;
+            if(--remaining===0)try{result={index:record.index,pdf:rebuildPdf(record.index,chunks)};}catch(error){fail(error);}
+          };
+        }
+      }catch(error){fail(error);}
+    };
   });}finally{db.close();}
 }
 export async function savePageBundle(bundle){
+  let chunks=null;
+  if(bundle!==null){
+    validatePageIndex(bundle.index);
+    if(!(bundle.pdf instanceof Blob)||bundle.pdf.size!==bundle.index.pdfBytes)throw Error('PDF e índice incompatibles.');
+    chunks=await splitPdfBytes(bundle.pdf);
+  }
   const db=await database();
   try{await new Promise((resolve,reject)=>{
     const tx=db.transaction('local','readwrite');tx.oncomplete=resolve;
     tx.onabort=()=>reject(tx.error??Error('No se pudo guardar el PDF.'));
-    const store=tx.objectStore('local');if(bundle===null)store.delete('bundle');else store.put(bundle,'bundle');
+    const store=tx.objectStore('local');
+    store.clear();
+    if(bundle!==null){
+      store.put({format:STORE_FORMAT,index:bundle.index,count:chunks.length},'bundle');
+      for(let i=0;i<chunks.length;i++)store.put(chunks[i],'pdf:'+i);
+    }
   });}finally{db.close();}
 }
