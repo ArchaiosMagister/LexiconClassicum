@@ -1,6 +1,6 @@
 # MagisterGaffiot
 
-PWA de consulta personal del Gaffiot 2016, sin servidor ni registro. Primera base de desarrollo: 0.1.9.
+PWA de consulta personal del Gaffiot 2016, sin servidor ni registro. Primera base de desarrollo: 0.1.10.
 
 ## Consulta
 - PDF 2016 e índice locales opcionales: enlace a la página física mediante coincidencia textual única, con PDF verificado por SHA-256 y asociación al JSON original. No se asignan páginas a las entradas sin evidencia suficiente.
@@ -18,7 +18,7 @@ PWA de consulta personal del Gaffiot 2016, sin servidor ni registro. Primera bas
 
 Para probar: servir el directorio por HTTP local (p. ej. `python3 -m http.server 8000`) o HTTPS. Abrir la raíz. `node --test` ejecuta las pruebas del núcleo. No necesita npm para la aplicación.
 
-## Límites de 0.1.9
+## Límites de 0.1.10
 No constituye una edición nueva ni certificada del diccionario. La vista estructurada usa marcas explícitas y una regla conservadora de presentación, examinada en cinco muestras de 60 registros del JSON original; no certifica todas las correspondencias. Las pruebas unitarias son sintéticas y no reproducen las entradas originales. Pendientes: auditoría exhaustiva de macros y ampliación de las correspondencias verificadas, análisis de grupos (p. ej. perfectos deponentes), motor de traducción local compatible con iPad/iPhone, generación y auditoría del índice con el PDF real y pruebas WebKit/iPad de rendimiento y almacenamiento. No se ofrece número de página ficticio. El enlace de 1934 busca el lema en un servicio externo y no certifica la ubicación exacta de cada homógrafo; el enlace de 2016 abre el documento completo salvo que se haya importado un PDF con su índice local; el enlace local es una coincidencia automática, no una cita certificada.
 
 ## Fuentes
@@ -51,4 +51,7 @@ La instalación parcial puede reanudarse o eliminarse desde Ajustes. El paquete 
 Si el origen Git LFS no entrega los binarios, el preparador intenta el registro histórico 0.3.4 de Firefox Translations. Los seis tamaños comprimidos coinciden entre ambos registros y se verifican también las huellas SHA-256 de los ficheros descomprimidos. Es posible preparar los recursos desde una carpeta local con `BERGAMOT_MODELS_DIR=/ruta/a/modelos node scripts/prepare-bergamot.mjs build/bergamot`. La disponibilidad de las descargas se comprueba por separado en la prueba real de navegador.
 
 ## Navegación y auditoría del corpus
-Las remisiones `latv` que contienen un solo lema abren una búsqueda exacta, sin aproximaciones por prefijo; las numeradas, listas y expresiones ambiguas conservan el texto. El botón Atrás recupera la consulta y el homógrafo seleccionado. La búsqueda por prefijo utiliza un límite de 70 y avisa si hay más resultados. El flujo Real Gaffiot corpus audit descarga el original verificado, recorre todas las entradas y comprueba la conservación de tokens, los ordinales y las remisiones; sólo imprime estadísticas agregadas, no texto del diccionario.
+Las remisiones `latv` que contienen un solo lema abren una búsqueda exacta, sin aproximaciones por prefijo; las numeradas simples como `a 3` seleccionan sólo el homógrafo 3; las listas y expresiones ambiguas conservan el texto. El botón Atrás recupera la consulta y el homógrafo seleccionado. La búsqueda por prefijo utiliza un límite de 70 y avisa si hay más resultados. El flujo Real Gaffiot corpus audit descarga el original verificado, recorre todas las entradas y comprueba la conservación de tokens, los ordinales y las remisiones; sólo imprime estadísticas agregadas, no texto del diccionario.
+
+La auditoría inicial de 0.1.9 verificó 72.163 de 72.163 registros, 7.647 de 7.880 remisiones simples y 42.230 agrupaciones de citas, de las cuales 38.794 contienen una glosa candidata. Son cifras estructurales, no una certificación filológica individual. En 0.1.10 se distingue la tipografía de cabeceras, género gramatical, étimos griegos y remisiones numeradas.
+La prueba WebKit bloquea todo el origen HTTP tras la instalación, con una navegación nueva sin acceso a los recursos del servidor. Chromium mantiene además el modo offline emulado. No se equipara la prueba de WebKit en Linux a la de un iPad real.

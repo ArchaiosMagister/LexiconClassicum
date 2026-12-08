@@ -1,4 +1,4 @@
-import {parseGaffiotMarkup,makeSections,splitEditorialBlocks,splitCitations,scan1934Url,crossReferenceTarget} from './core.mjs';
+import {parseGaffiotMarkup,makeSections,splitEditorialBlocks,splitCitations,scan1934Url,crossReferenceTarget,tokenPresentation} from './core.mjs';
 import {translateLocal,translationBatch} from './translation.mjs';
 import {bergamotSupported,bergamotInstalled,installBergamot,hasBergamotResources,removeBergamot,createBergamotApi} from './bergamot.mjs';
 import {validatePageIndex,verifyPageBundle,pageFor,readPageBundle,savePageBundle} from './page-index.mjs';
@@ -27,9 +27,6 @@ function setBusy(on){busy=on;updateBack();$('update-app').disabled=on;for(const 
 function dictionaryState(state){installed=state.installed;recordCount=state.count??0;renderPageLink();$('welcome-text').textContent=installed?'Escribe un término latino en el buscador.':'Descarga o importa el Gaffiot 2016 para comenzar.';$('setup').hidden=installed;$('dictionary-status').textContent=installed?state.count.toLocaleString('es-ES')+' entradas · offline':'Sin instalar';$('download').disabled=installed;}
 function morphologyState(state){morphInstalled=state.installed;$('morph-status').textContent=morphInstalled?'Disponible offline':'Opcional · 11,3 MB';$('morph-install').disabled=morphInstalled;}
 function node(tag,text,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;}
-const latin=new Set(['lat','latv','latc','latpf','latdim','latp','latpl','freq','cl','des','desv','el','es','etyml']);
-const references=new Set(['aut','autz','autp','pca','pc','oeuv','refch','refchp','comm']);
-const bold=new Set(['gras','rub','pp','qq','kkz','es']);
 function appendTokens(parent,tokens,full=false){
   for(const t of tokens){
     if(t.type==='text')parent.append(document.createTextNode(t.value));
@@ -43,12 +40,12 @@ function appendTokens(parent,tokens,full=false){
         link.title='Consultar '+target;appendTokens(link,t.children,full);
         link.addEventListener('click',()=>followReference(target));parent.append(link);continue;
       }
-      const tag=latin.has(t.name)||t.name==='ital'||t.name==='oeuv'?'i':bold.has(t.name)?'strong':t.name==='up'?'sup':'span';
-      const n=node(tag,undefined,latin.has(t.name)?'example':references.has(t.name)?'reference':'');
-      if(latin.has(t.name))n.lang='la';if(t.name==='grec')n.lang='el';
+      const presentation=tokenPresentation(t.name);
+      const n=node(presentation.tag,undefined,presentation.className);
+      if(presentation.lang)n.lang=presentation.lang;
       if(full&&['rub','pp','qq','kkz'].includes(t.name)&&parent.lastChild)parent.append(node('br'));
       if(t.name==='S')n.append(document.createTextNode('§'));
-      n.title='\\'+t.name;appendTokens(n,t.children,full);parent.append(n);
+      appendTokens(n,t.children,full);parent.append(n);
     }
   }
 }

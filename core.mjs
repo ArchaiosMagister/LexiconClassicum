@@ -40,7 +40,11 @@ export function buildIndex(rows){
   function search(query,candidates=[],limit=70,{exactOnly=false}={}){
     const q=key(query), hits=new Map(),unmatched=[];
     if(!q)return {hits:[],unmatched:[],exactCount:0,truncated:false};
-    for(const i of exact.get(q)??[])hits.set(i,describe(i,'lema'));
+    const requestedNumber=exactOnly?String(query).trim().match(/^(\d+)\s+(?=\p{L})/u)?.[1]:null;
+    for(const i of exact.get(q)??[]){
+      if(requestedNumber&&rows[i].latin_raw.trim().match(/^(\d+)\s+/u)?.[1]!==requestedNumber)continue;
+      hits.set(i,describe(i,'lema'));
+    }
     for(const candidate of exactOnly?[]:candidates){
       if(typeof candidate?.lemma!=='string')continue;
       const lemma=key(candidate.lemma.split(/[,;(]/u)[0]);
@@ -252,10 +256,28 @@ export function scan1934Url(head){
   url.searchParams.set('q',q);return url.href;
 }
 
-// Only links from the explicit \latv cross-reference macro. A numeral or
-// multiword list is not silently discarded: those remain ordinary text.
+// Only links from the explicit \latv cross-reference macro. A final homograph
+// number is moved to the dictionary's leading-number syntax; complex references stay literal.
 export function crossReferenceTarget(token){
   if(token?.type!=='command'||token.name!=='latv'||token.children.some(t=>t.type!=='text'))return null;
   const target=plain(token.children).trim().replace(/[,.:;]\s*$/u,'').trim();
+  const numbered=target.match(/^(\p{L}[\p{L}\p{M}]*)\s+([1-9]\d*)$/u);
+  if(numbered)return numbered[2]+' '+numbered[1];
   return /^\p{L}[\p{L}\p{M}]*$/u.test(target)?target:null;
+}
+
+// Presentation is separated from the source markup. Unknown macros retain their children.
+const latinCommands=new Set(['lat','latv','latc','latpf','latdim','latp','latpl','latgen','freq','cl','des','desv','el','es','etyml']);
+const greekCommands=new Set(['grec','etymgr']);
+const referenceCommands=new Set(['aut','autz','autp','pca','pc','oeuv','refch','refchp','comm','refgaf']);
+const boldCommands=new Set(['gras','rub','pp','qq','kkz','es']);
+export function tokenPresentation(name){
+  const latin=latinCommands.has(name),greek=greekCommands.has(name),reference=referenceCommands.has(name);
+  const classes=[];
+  if(latin)classes.push('example');
+  if(greek)classes.push('greek');
+  if(reference)classes.push('reference');
+  if(name==='gen'||name==='romain'||greek)classes.push('roman');
+  if(name==='overline')classes.push('overline');
+  return {tag:name==='up'?'sup':boldCommands.has(name)?'strong':(latin||['ital','italp','oeuv'].includes(name))?'i':'span',lang:latin?'la':greek?'el':null,className:classes.join(' ')};
 }

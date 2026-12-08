@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {fold,key,buildIndex,inspect,parseGaffiotMarkup,makeSections,flattenSections,plain,splitEditorialBlocks,splitCitations,scan1934Url,crossReferenceTarget} from '../core.mjs';
+import {fold,key,buildIndex,inspect,parseGaffiotMarkup,makeSections,flattenSections,plain,splitEditorialBlocks,splitCitations,scan1934Url,crossReferenceTarget,tokenPresentation} from '../core.mjs';
 const row=(id,head)=>({id,latin_raw:head,latin:head,french:'synthetic'});
 const data=[row(1,'1 lĕgo'),row(1,'2 lĕgo'),row(3,'lēx'),row(4,'prœlium'),row(5,'? praefero')];
 test('normalization preserves source; homographs and duplicate IDs survive',()=>{
@@ -88,7 +88,8 @@ test('historical facsimile lookup preserves Latin spelling and never invents 201
 test('explicit cross-reference only links single lexical units and retains punctuation',()=>{
   const t=parseGaffiotMarkup('\\latv{prœlium :}')[0];
   assert.equal(crossReferenceTarget(t),'prœlium');
-  for(const raw of ['\\latv{a 3}','\\latv{arma, bellum}','\\latv{semi-}','\\latv{ad urbem}','\\latv{jacio \\F}','\\lat{jacio}']){
+  assert.equal(crossReferenceTarget(parseGaffiotMarkup('\\latv{a 3}')[0]),'3 a');
+  for(const raw of ['\\latv{arma, bellum}','\\latv{semi-}','\\latv{ad urbem}','\\latv{jacio \\F}','\\lat{jacio}']){
     assert.equal(crossReferenceTarget(parseGaffiotMarkup(raw)[0]),null,raw);
   }
   assert.equal(plain([t]),'prœlium :');
@@ -100,4 +101,25 @@ test('exact reference lookup does not use prefix fallback or unrelated morpholog
   assert.equal(idx.search('leg',[],1).truncated,true);
   assert.equal(idx.search('leg',[],2).truncated,false);
   assert.equal(idx.search('zz',[],1).truncated,false);
+});
+
+test('numbered references select the specified homograph, never an approximate one',()=>{
+  const idx=buildIndex(data);
+  assert.deepEqual(idx.search('2 lego',[],70,{exactOnly:true}).hits.map(x=>x.ordinal),[1]);
+  assert.deepEqual(idx.search('3 lego',[],70,{exactOnly:true}).hits,[]);
+  assert.deepEqual(idx.search('2 lego').hits.map(x=>x.ordinal),[0,1]);
+});
+test('editorial typography keeps Greek and grammatical gender upright',()=>{
+  assert.equal(tokenPresentation('grec').lang,'el');
+  assert.equal(tokenPresentation('etymgr').lang,'el');
+  assert.ok(tokenPresentation('etymgr').className.includes('roman'));
+  assert.equal(tokenPresentation('gen').tag,'span');
+  assert.ok(tokenPresentation('gen').className.includes('roman'));
+  assert.equal(tokenPresentation('es').tag,'strong');
+  assert.equal(tokenPresentation('es').lang,'la');
+  assert.equal(tokenPresentation('latgen').tag,'i');
+  assert.equal(tokenPresentation('italp').tag,'i');
+  assert.equal(tokenPresentation('refgaf').className,'reference');
+  assert.equal(tokenPresentation('overline').className,'overline');
+  assert.deepEqual(tokenPresentation('unknown'),{tag:'span',lang:null,className:''});
 });
