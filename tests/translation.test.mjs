@@ -108,3 +108,37 @@ test('all missing results are honest, and a late failure preserves successful fr
   await assert.rejects(translateWithFallback(['aimer'],{localApi:aborting,nativeApi:{async create(){fallback=true;}},signal:cancelled.signal}),{name:'AbortError'});
   assert.equal(fallback,false);
 });
+
+import {partitionArticle,frenchTranslationInput,MAX_ARTICLE_GLOSSES} from '../translation.mjs';
+test('article translation uses one engine and never stops at twelve fragments',async()=>{
+  const texts=Array.from({length:75},(_,i)=>'sens '+i);
+  assert.throws(()=>translationBatch(texts));
+  assert.deepEqual(partitionArticle(texts),[texts.map((_,i)=>i)]);
+  let creations=0,destructions=0;
+  const api={async create(){creations++;return {async translate(s){return 'es:'+s;},destroy(){destructions++;}};}};
+  const result=await translateWithFallback(texts,{article:true,localApi:api});
+  assert.equal(result.output.length,75);
+  assert.equal(result.output.at(-1),'es:sens 74');
+  assert.equal(creations,1);assert.equal(destructions,1);
+  assert.deepEqual(partitionArticle(Array(MAX_ARTICLE_GLOSSES+1).fill('sens')).map(g=>g.length),[MAX_ARTICLE_GLOSSES,1]);
+});
+test('dictionary abbreviations are expanded only in translator input',async()=>{
+  assert.equal(frenchTranslationInput("prendre qqch. des mains de qqn ;"),"prendre quelque chose des mains de quelqu’un ;");
+  assert.equal(frenchTranslationInput("prendre, cf."),"prendre");
+  assert.equal(frenchTranslationInput("Cicéron, quelque chose"),"Cicéron, quelque chose");
+  const source='prendre qqch.';
+  let input;
+  const result=await translateLocal({async create(){return {async translate(s){input=s;return 'tomar algo';}};}},[source]);
+  assert.equal(input,'prendre quelque chose');
+  assert.deepEqual(result,['tomar algo']);assert.equal(source,'prendre qqch.');
+});
+
+import {externalTranslationUrl} from '../translation.mjs';
+test('external translation fallback is a bounded explicit link to the unresolved French text',()=>{
+  assert.equal(externalTranslationUrl([]),null);
+  const url=new URL(externalTranslationUrl(['prendre à soi, prendre','autre']));
+  assert.equal(url.origin,'https://translate.google.com');
+  assert.equal(url.searchParams.get('sl'),'fr');assert.equal(url.searchParams.get('tl'),'es');
+  assert.equal(url.searchParams.get('text'),'prendre à soi, prendre');
+  assert.ok(new URL(externalTranslationUrl(['a'.repeat(4000)])).searchParams.get('text').length<=1800);
+});

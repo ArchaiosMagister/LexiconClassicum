@@ -60,6 +60,9 @@ try{
   assert.ok((await page.locator('#article .machine-gloss').allTextContents()).some(t=>t.includes('venir ensuite')));
   assert.ok(!(await page.locator('#article .machine-gloss').allTextContents()).some(t=>t.includes('lacune')));
   assert.ok((await page.locator('#article').textContent()).includes('lacune'));
+  assert.ok(await page.locator('#translate-web').isVisible());
+  assert.equal(new URL(await page.locator('#translate-web').getAttribute('href')).searchParams.get('text'),'lacune');
+  assert.match(await page.locator('#translate-run').textContent(),/Descargar y traducir/);
   await page.locator('#translate-close').click();
   await page.evaluate(()=>Object.defineProperty(globalThis,'Translator',{value:undefined,configurable:true}));
   await search();
@@ -89,6 +92,51 @@ try{
   assert.match(await page.locator('#copy-meaning').inputValue(),/combate|batalla|lucha/i);
   await page.locator('#copy-close').click();
   console.log(browserName+': first-use translation, failed download retry, inline meaning and copy dialog passed.');
+  // Regression reported on iPad: translate the actual SUMO article from the
+  // pinned Gaffiot, through the visible UI, not a synthetic gloss.
+  await page.setViewportSize({width:390,height:844});
+  await page.locator('#query').fill('sumo');await page.locator('#search').click();
+  await page.waitForFunction(()=>document.querySelector('#lemma').textContent.normalize('NFD').replace(/\p{M}/gu,'').trim().startsWith('sumo'),{}, {timeout:60000});
+  const sumoBefore=await page.locator('#article').evaluate(article=>({
+    count:article.querySelectorAll('.fr-fragment,.citation-gloss').length,
+    first:!![...article.querySelectorAll('.fr-fragment')].find(n=>n.textContent.includes('prendre à soi'))
+  }));
+  assert.ok(sumoBefore.count>12&&sumoBefore.first,JSON.stringify(sumoBefore));
+  // A stale selection must not silently reduce the request to one fragment.
+  await page.evaluate(()=>{
+    const target=[...document.querySelectorAll('#article .fr-fragment')].find(n=>n.textContent.includes('prendre à soi'));
+    const range=document.createRange();range.selectNodeContents(target);
+    const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+  });
+  await page.locator('#translate-open').click();
+  await page.waitForFunction(()=>document.querySelector('#article .machine-gloss')?.textContent.trim(),{}, {timeout:180000});
+  await page.waitForFunction(()=>document.querySelector('#translation-status').textContent.includes('Traducción automática')&&document.querySelector('#translate-run').disabled===false,{}, {timeout:360000});
+  const sumo=await page.locator('#article').evaluate(article=>{
+    const translationFor=n=>n?.parentElement?.classList.contains('translation-pair')?n.parentElement.querySelector(':scope > .machine-gloss')?.textContent.trim()??'':'';
+    const targets=[...article.querySelectorAll('.fr-fragment,.citation-gloss')];
+    const main=targets.filter(n=>/prendre à soi|rendre pour soi|choisir pour une argumentation|s'arroger, s'attribuer|poser en principe/.test(n.textContent));
+    return {
+      total:targets.length,translated:article.querySelectorAll('.machine-gloss').length,
+      first:translationFor(targets.find(n=>n.textContent.includes('prendre à soi'))),
+      main:main.length,mainTranslated:main.filter(n=>translationFor(n)).length,
+      sections:[...article.querySelectorAll(':scope > .entry-intro > details.sense')].map(n=>n.querySelectorAll('.machine-gloss').length),
+      last:targets.slice(-8).some(n=>translationFor(n))
+    };
+  });
+  assert.ok(sumo.translated>12,'SUMO still stops after first block: '+JSON.stringify(sumo));
+  // The pivot sometimes renders a dictionary infinitive as an imperative.
+  // Verify genuine Spanish output here, not a human-certified lexicographic translation.
+  assert.match(sumo.first.normalize('NFD').replace(/\p{M}/gu,''),/tom[ae]|cog|apoder|agarr|asum/i,sumo.first);
+  assert.ok(sumo.main>=4&&sumo.mainTranslated===sumo.main&&sumo.last,JSON.stringify(sumo));
+  assert.equal(sumo.sections.length,5,JSON.stringify(sumo));assert.ok(sumo.sections.every(n=>n>0),JSON.stringify(sumo));
+  console.log(browserName+': actual SUMO article: '+sumo.translated+'/'+sumo.total+' displayed translations; '+sumo.mainTranslated+'/'+sumo.main+' main meanings; five sections '+sumo.sections.join('/')+'; late example rendered.');
+  await page.locator('#translate-close').click();
+  await page.locator('#copy-with-meaning').click();
+  await page.locator('#copy-language').selectOption('es');
+  await page.locator('#copy-translate').click();
+  await page.waitForFunction(()=>document.querySelector('#copy-meaning').value.trim(),{}, {timeout:180000});
+  assert.match((await page.locator('#copy-meaning').inputValue()).normalize('NFD').replace(/\p{M}/gu,''),/tom[ae]|cog|apoder|agarr|asum/i);
+  await page.locator('#copy-close').click();
   // No origin response can supply an application asset from this point.
   // WebKit's emulated offline reload has an internal error in Playwright 1.51.
   // A fresh navigation with the entire origin unavailable tests the SW cache
@@ -106,6 +154,13 @@ try{
   assert.match(await page.locator('#article .machine-gloss').first().textContent(),/combate|batalla|lucha/i);
   await page.locator('#translate-close').click();
   assert.equal(downloads,2,'Offline reopen must not redownload model manifest');
+  await page.locator('#query').fill('sumo');await page.locator('#search').click();
+  await page.waitForFunction(()=>document.querySelector('#lemma').textContent.normalize('NFD').replace(/\p{M}/gu,'').trim().startsWith('sumo'),{}, {timeout:60000});
+  await page.locator('#translate-open').click();
+  await page.waitForFunction(()=>document.querySelector('#translation-status').textContent.includes('Traducción automática')&&document.querySelector('#translate-run').disabled===false,{}, {timeout:360000});
+  assert.ok(await page.locator('#article .machine-gloss').count()>12,'SUMO must also translate offline');
+  assert.equal(downloads,2);
+  await page.locator('#translate-close').click();
   // Real engine: dictionary-like fragments and short words, not only a
   // grammatical sentence. Verify result alignment and report only counts.
   const short=await page.evaluate(async()=>{

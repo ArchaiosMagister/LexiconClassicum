@@ -1,6 +1,6 @@
 # MagisterGaffiot
 
-Diccionario latino de consulta personal basado en Gaffiot 2016. Versión candidata **0.3.5**.
+Diccionario latino de consulta personal basado en Gaffiot 2016. Versión candidata **0.3.7**.
 
 ## Uso
 
@@ -53,3 +53,7 @@ La 0.3.4 elimina las tarjetas y organiza la consulta como diccionario: buscador,
 La prueba integral de traducción ahora instala el diccionario original, pulsa Traducir sin motor nativo, provoca un error temporal de descarga y verifica el reintento, traduce el significado del artículo y el diálogo de copia, y repite la traducción sin conexión. Una búsqueda con un único resultado muestra directamente el artículo; el enunciado de copia se consulta en Más para evitar duplicarlo.
 
 La traducción reintenta las respuestas vacías con normalización tipográfica y, en Bergamot, con las dos etapas por separado. Los fragmentos no traducidos se conservan en francés, no interrumpen los demás ni se presentan como una traducción. El otro motor disponible recibe únicamente los fragmentos pendientes. Se indica si la traducción es parcial, también al copiar significados. Las pruebas incluyen respuestas vacías deterministas y glosas cortas con el motor real.
+
+La consulta Traducir procesa el artículo completo en una sesión del motor, excepto artículos excepcionalmente extensos (límite de 600 fragmentos o 160.000 caracteres por parte). Una selección de texto es una opción explícita, no sustituye al artículo por defecto. Se expanden las abreviaturas francesas inequívocas qqn y qqch sólo en la entrada al motor; el original permanece intacto. Las traducciones se distinguen con ES y se comprueba el artículo real SUMO, incluidas las acepciones iniciales y tardías, en una pantalla móvil de Chromium y WebKit.
+
+Si el traductor nativo no devuelve todos los resultados, la siguiente consulta ofrece la descarga explícita del motor local en vez de insistir con el mismo motor. Para fragmentos que no se logran traducir se ofrece un enlace explícito a Google Translate; no se transmite nada automáticamente. El enlace contiene un único fragmento pendiente (máximo 1.800 caracteres). La traducción automática vía inglés puede confundir el infinitivo con el imperativo; no es una traducción lexicográfica revisada.
