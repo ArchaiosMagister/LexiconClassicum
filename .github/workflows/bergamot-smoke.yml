@@ -18,7 +18,8 @@ permissions:
   contents: read
 jobs:
   browser-smoke:
-    runs-on: ubuntu-latest
+    # Playwright 1.51.1 supports Ubuntu 24.04, not the current ubuntu-latest image.
+    runs-on: ubuntu-24.04
     timeout-minutes: 18
     strategy:
       fail-fast: false
