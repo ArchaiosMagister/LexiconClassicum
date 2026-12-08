@@ -1,0 +1,289 @@
+import {makeEnunciation,copyPayload,lexicalUnits,meaningCandidates,stripQuantity,citationReference,LIBRARY_KEY,validateLibrary,rememberEntry,toggleFavorite,matchSpans} from './reading-tools.mjs';
+const $=id=>document.getElementById(id);
+const node=(tag,text,className)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(className)n.className=className;return n;};
+const langNames={fr:'Francés',es:'Castellano',ca:'Valenciano / catalán',en:'Inglés',other:'Otro (manual)'};
+function renderForm(container,form){
+  container.replaceChildren(node('i',form.latin));
+  if(form.meta)container.append(document.createTextNode(' '),node('span',form.meta,'grammar-meta'));
+}
+export async function writeClipboard(payload){
+  // The actual write is invoked synchronously in the click handler's turn.
+  // Some WebKit versions reject HTML clipboard writes; retain honest fallback.
+  if(navigator.clipboard?.write&&typeof ClipboardItem==='function'){
+    try{
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html':new Blob([payload.html],{type:'text/html'}),
+        'text/plain':new Blob([payload.text],{type:'text/plain'})
+      })]);
+      return 'rich';
+    }catch{}
+  }
+  if(navigator.clipboard?.writeText){
+    try{await navigator.clipboard.writeText(payload.text);return 'plain';}catch{}
+  }
+  return 'manual';
+}
+export function createReaderTools({status,openOrdinal,translate,canTranslate,preference,getPageContext,rerender}){
+  let entry=null,ordinal=null,recordCount=0,candidates=[],enunciation=null;
+  let quantity=preference('quantity')!=='off',format=preference('copy-format')==='teacher'?'teacher':'original';
+  let library;
+  try{library=validateLibrary(JSON.parse(localStorage.getItem(LIBRARY_KEY)??'null'));}
+  catch{library=validateLibrary(null);}
+  let composer=null,copyRequest=null,copySeq=0,marks=[],activeMark=-1;
+  const dialog=$('copy-dialog');
+  function persist(){
+    try{localStorage.setItem(LIBRARY_KEY,JSON.stringify(library));}
+    catch{status('No se pudo guardar el historial local.');}
+    $('favorite').setAttribute('aria-pressed',String(library.favorites.some(x=>x.ordinal===ordinal)));
+    $('favorite').textContent=library.favorites.some(x=>x.ordinal===ordinal)?'★':'☆';
+    $('favorite').title=library.favorites.some(x=>x.ordinal===ordinal)?'Quitar de favoritos':'Añadir a favoritos';
+  }
+  function refreshHead(){
+    if(!entry)return;
+    enunciation=makeEnunciation(entry,{quantity,format});
+    renderForm($('entry-enunciation'),enunciation.selected);
+    $('copy-format-note').textContent=enunciation.fallback?'Formato original · paradigma no verificado':enunciation.selected.format==='teacher'?'Formato docente verificado':'Enunciado Gaffiot';
+    $('copy-format').value=format;
+    const candidate=candidates.find(x=>x.kind==='definition')??candidates[0];
+    $('entry-preview').hidden=!candidate;
+    $('entry-preview').textContent=candidate?.text??'';
+    $('entry-preview').title=candidate?'Primer fragmento francés identificado · no es un resumen exhaustivo':'';
+    $('entry-prev').disabled=ordinal<=0;
+    $('entry-next').disabled=ordinal>=recordCount-1;
+    persist();
+  }
+  function setEntry(row,index,count,{remember=true}={}){
+    const changed=ordinal!==index||entry!==row;
+    entry=row;ordinal=index;recordCount=count;
+    if(changed){
+      candidates=meaningCandidates(row);
+      if(remember)library=rememberEntry(library,{ordinal:index,head:row.latin_raw});
+    }
+    refreshHead();
+  }
+  function selectedForm(){return enunciation?.selected;}
+  function referenceForCurrent(){
+    const {index,count}=getPageContext();
+    return citationReference(entry.latin_raw,index,ordinal,count);
+  }
+  function announceCopy(result,local=false){
+    const msg=result==='rich'?'Copiado con cursivas.':result==='plain'?'Copiado como texto plano (el navegador no admite el formato enriquecido).':'Selecciona y copia el texto mostrado.';
+    if(local)$('copy-status').textContent=msg;else status(msg);
+  }
+  async function copyHead(){
+    const form=selectedForm();if(!form)return;
+    const snapshot=ordinal,payload=copyPayload(form);
+    const result=await writeClipboard(payload);
+    if(snapshot!==ordinal)return;
+    if(result==='manual'){
+      showComposer({form,items:[],units:lexicalUnits(entry.latin_raw),headOnly:true});
+      $('copy-status').textContent='El navegador no ha permitido copiar. Usa el texto de la vista previa.';
+      $('copy-preview').focus();$('copy-preview').select();
+    }else announceCopy(result);
+  }
+  function chosenFrench(){
+    if(!composer)return [];
+    return [...$('copy-meanings').querySelectorAll('input:checked')].map(n=>composer.items[Number(n.value)]?.text).filter(Boolean);
+  }
+  function setMeaning(text){$('copy-meaning').value=text;updatePreview();}
+  function updatePreview(){
+    if(!composer)return;
+    const language=$('copy-language').value;
+    const meaning=composer.headOnly?'':$('copy-meaning').value.trim();
+    const payload=copyPayload(composer.form,{meaning,units:composer.units,reference:composer.reference??''});
+    $('copy-preview').value=payload.text;
+    $('copy-confirm').disabled=!composer.headOnly&&!meaning&&!composer.allowEmpty;
+    $('copy-translate').hidden=composer.headOnly||language==='fr'||language==='other';
+    $('copy-translate').disabled=!!copyRequest||!canTranslate(language)||!chosenFrench().length;
+    $('copy-language').disabled=!!copyRequest;
+    $('copy-meaning').readOnly=!!copyRequest;
+    for(const input of $('copy-meanings').querySelectorAll('input'))input.disabled=!!copyRequest;
+    return payload;
+  }
+  function cancelCopyTranslation(){
+    ++copySeq;copyRequest?.abort();copyRequest=null;
+  }
+  function setLanguage(){
+    cancelCopyTranslation();
+    const language=$('copy-language').value;
+    preference('copy-language',language);
+    $('copy-meaning').value=language==='fr'?chosenFrench().join('; '):'';
+    $('copy-status').textContent=language==='fr'?'':language==='other'?'Escribe o pega el significado en el idioma deseado.':canTranslate(language)?'Traduce la selección o escribe el significado.':'Traducción local no disponible para este idioma; puedes escribirla o pegarla.';
+    updatePreview();
+  }
+  function selectedChanged(){
+    cancelCopyTranslation();
+    if($('copy-language').value==='fr')setMeaning(chosenFrench().join('; '));
+    else{$('copy-meaning').value='';$('copy-status').textContent='Selección modificada. Traduce de nuevo o escribe el significado.';updatePreview();}
+  }
+  function showComposer({form,items,units,reference='',headOnly=false,allowEmpty=false}){
+    cancelCopyTranslation();
+    composer={form,items,units,reference,headOnly,allowEmpty};
+    renderForm($('copy-heading'),form);
+    $('copy-title').textContent=headOnly?'Copiar enunciado':reference?'Copiar ejemplo':'Enunciado + significado';
+    $('copy-language-wrap').hidden=headOnly;
+    $('copy-meanings').replaceChildren();
+    $('copy-meanings-wrap').hidden=headOnly||!items.length;
+    $('copy-meaning-wrap').hidden=headOnly;
+    // The user explicitly selects the intended meaning. Select the first
+    // candidate definition by default, not all the article's citations.
+    const first=Math.max(0,items.findIndex(x=>x.kind==='definition'));
+    items.forEach((item,i)=>{
+      const label=node('label',undefined,'meaning-option');
+      const check=node('input');check.type='checkbox';check.value=String(i);check.checked=i===first;
+      const body=node('span');
+      if(item.label||item.kind==='gloss')body.append(node('small',[item.label,item.kind==='gloss'?'Ejemplo':''].filter(Boolean).join(' · ')));
+      body.append(node('span',item.text));
+      label.append(check,body);check.addEventListener('change',selectedChanged);$('copy-meanings').append(label);
+    });
+    const preferred=preference('copy-language')??'fr';
+    $('copy-language').value=Object.hasOwn(langNames,preferred)?preferred:'fr';
+    if(headOnly){$('copy-meaning').value='';$('copy-status').textContent='';updatePreview();}
+    else setLanguage();
+    if(!dialog.open)dialog.showModal();
+  }
+  function showMeaning(){
+    if(!entry||!selectedForm())return;
+    showComposer({form:selectedForm(),items:candidates,units:lexicalUnits(entry.latin_raw)});
+  }
+  function showExample(quote,gloss,reference){
+    showComposer({form:{latin:quantity?quote:stripQuantity(quote),meta:''},items:gloss?[{text:gloss,kind:'gloss',label:'Traducción del ejemplo'}]:[],units:lexicalUnits(quote),reference,allowEmpty:true});
+  }
+  $('copy-head').addEventListener('click',copyHead);
+  $('copy-with-meaning').addEventListener('click',showMeaning);
+  $('copy-language').addEventListener('change',setLanguage);
+  $('copy-meaning').addEventListener('input',updatePreview);
+  $('copy-translate').addEventListener('click',async()=>{
+    if(!composer||copyRequest)return;
+    const language=$('copy-language').value,texts=chosenFrench();
+    if(!canTranslate(language)||!texts.length)return;
+    const controller=new AbortController(),seq=++copySeq,own=composer;copyRequest=controller;
+    $('copy-status').textContent='Traduciendo localmente…';updatePreview();
+    try{
+      const result=await translate(texts,language,controller.signal);
+      if(seq!==copySeq||own!==composer||controller.signal.aborted)return;
+      setMeaning(result.join('; '));$('copy-status').textContent='Traducción automática no revisada; puedes corregirla.';
+    }catch(error){if(seq===copySeq&&own===composer&&!controller.signal.aborted)$('copy-status').textContent=String(error.message??error)+' Puedes escribir el significado.';}
+    finally{if(seq===copySeq){copyRequest=null;updatePreview();}}
+  });
+  $('copy-confirm').addEventListener('click',async()=>{
+    const own=composer,payload=updatePreview();if(!payload||$('copy-confirm').disabled)return;
+    const result=await writeClipboard(payload);
+    if(own!==composer)return;
+    announceCopy(result,true);
+    if(result==='manual'){$('copy-preview').focus();$('copy-preview').select();}
+  });
+  $('copy-close').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>{cancelCopyTranslation();composer=null;$('copy-preview').value='';$('copy-meaning').value='';$('copy-meanings').replaceChildren();});
+  $('copy-reference').addEventListener('click',async()=>{
+    if(!entry)return;
+    const ref=referenceForCurrent(),snapshot=ordinal;
+    const result=await writeClipboard({text:ref,html:node('span',ref).outerHTML});
+    if(snapshot!==ordinal)return;
+    if(result==='manual'){showComposer({form:{latin:entry.latin_raw,meta:''},items:[],units:1,reference:ref,headOnly:true});$('copy-preview').value=ref;$('copy-preview').focus();$('copy-preview').select();}
+    else announceCopy(result);
+  });
+  $('favorite').addEventListener('click',()=>{
+    if(!entry)return;library=toggleFavorite(library,{ordinal,head:entry.latin_raw});persist();
+  });
+  $('entry-prev').addEventListener('click',()=>{if(entry&&ordinal>0)openOrdinal(ordinal-1);});
+  $('entry-next').addEventListener('click',()=>{if(entry&&ordinal<recordCount-1)openOrdinal(ordinal+1);});
+  $('copy-format').addEventListener('change',()=>{
+    format=$('copy-format').value==='teacher'?'teacher':'original';preference('copy-format',format);refreshHead();
+  });
+  $('quantity-toggle').checked=quantity;
+  $('quantity-toggle').addEventListener('change',()=>{
+    quantity=$('quantity-toggle').checked;preference('quantity',quantity?'on':'off');refreshHead();rerender();
+  });
+  $('bilingual-toggle').checked=preference('bilingual')!=='stacked';
+  function bilingual(){document.documentElement.dataset.bilingual=$('bilingual-toggle').checked?'parallel':'stacked';}
+  $('bilingual-toggle').addEventListener('change',()=>{bilingual();preference('bilingual',$('bilingual-toggle').checked?'parallel':'stacked');});bilingual();
+
+  // Local library: ordinals, not Gaffiot IDs or normalized strings, distinguish homographs.
+  const libraryDialog=$('library-dialog');
+  function renderLibrary(){
+    const type=$('library-mode').value==='recent'?'recent':'favorites',list=$('library-list');list.replaceChildren();
+    const entries=library[type];
+    if(!entries.length){list.append(node('p',type==='recent'?'Aún no hay consultas.':'Aún no hay favoritos.','empty-library'));return;}
+    for(const item of entries){
+      const row=node('div',undefined,'library-row'),button=node('button',item.head,'library-entry');button.type='button';button.lang='la';
+      button.addEventListener('click',()=>{libraryDialog.close();openOrdinal(item.ordinal);});
+      row.append(button);
+      if(type==='favorites'){
+        const remove=node('button','×','library-remove');remove.type='button';remove.setAttribute('aria-label','Quitar '+item.head+' de favoritos');
+        remove.addEventListener('click',()=>{library=toggleFavorite(library,item);persist();renderLibrary();});row.append(remove);
+      }
+      list.append(row);
+    }
+  }
+  $('library-open').addEventListener('click',()=>{renderLibrary();libraryDialog.showModal();});
+  $('library-mode').addEventListener('change',renderLibrary);
+  $('library-close').addEventListener('click',()=>libraryDialog.close());
+  $('library-clear').addEventListener('click',()=>{
+    if($('library-mode').value!=='recent'){$('library-mode').value='recent';renderLibrary();return;}
+    if(confirm('¿Borrar el historial de consultas? Los favoritos se conservarán.')){library={...library,recent:[]};persist();renderLibrary();}
+  });
+  // Navigation and highlighting preserve DOM nodes and event listeners.
+  function openAncestors(el){for(let p=el.parentElement;p&&p!==$('article');p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;}
+  function resetMarks(){
+    for(const mark of $('article').querySelectorAll('mark.article-hit')){
+      const parent=mark.parentNode;mark.replaceWith(document.createTextNode(mark.textContent));parent?.normalize();
+    }
+    marks=[];activeMark=-1;$('find-count').textContent='';$('find-prev').disabled=true;$('find-next').disabled=true;
+  }
+  function focusMark(i){
+    if(!marks.length)return;
+    marks[activeMark]?.classList.remove('current-hit');
+    activeMark=(i+marks.length)%marks.length;const mark=marks[activeMark];mark.classList.add('current-hit');openAncestors(mark);
+    mark.scrollIntoView({block:'center',inline:'nearest'});
+    $('find-count').textContent=(activeMark+1)+'/'+marks.length;
+  }
+  function findArticle(){
+    resetMarks();
+    const query=$('article-find').value.trim();
+    if(!query||query.length>150)return;
+    const root=$('article'),walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
+      acceptNode(n){return n.parentElement?.closest('button,textarea,select,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}
+    });
+    const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+    let limited=false;
+    for(const n of nodes){
+      if(marks.length>=1000){limited=true;break;}
+      const text=n.data,spans=matchSpans(text,query).slice(0,1000-marks.length);if(!spans.length)continue;
+      const fragment=document.createDocumentFragment();let pos=0;
+      for(const [a,b] of spans){
+        if(a>pos)fragment.append(document.createTextNode(text.slice(pos,a)));
+        const mark=node('mark',text.slice(a,b),'article-hit');marks.push(mark);fragment.append(mark);pos=b;
+      }
+      if(pos<text.length)fragment.append(document.createTextNode(text.slice(pos)));
+      n.replaceWith(fragment);
+    }
+    $('find-prev').disabled=!marks.length;$('find-next').disabled=!marks.length;
+    if(marks.length){focusMark(0);if(limited)$('find-count').textContent+='+';}
+    else $('find-count').textContent='0';
+  }
+  $('find-toggle').addEventListener('click',()=>{
+    const open=$('find-panel').hidden;$('find-panel').hidden=!open;$('find-toggle').setAttribute('aria-expanded',String(open));
+    if(open)$('article-find').focus();else{resetMarks();$('article-find').value='';}
+  });
+  $('article-find').addEventListener('input',findArticle);
+  $('find-prev').addEventListener('click',()=>focusMark(activeMark-1));
+  $('find-next').addEventListener('click',()=>focusMark(activeMark+1));
+  $('article-find').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();focusMark(activeMark+(event.shiftKey?-1:1));}});
+  $('sense-jump').addEventListener('change',()=>{
+    const target=document.getElementById($('sense-jump').value);if(!target)return;
+    openAncestors(target);target.open=true;target.scrollIntoView({block:'start'});target.querySelector('summary')?.focus();$('sense-jump').value='';
+  });
+  function articleRendered(){
+    marks=[];activeMark=-1;$('article-find').value='';$('find-count').textContent='';$('find-prev').disabled=true;$('find-next').disabled=true;
+    const jump=$('sense-jump');jump.replaceChildren();const initial=node('option','Ir a acepción…');initial.value='';jump.append(initial);
+    const senses=[...$('article').querySelectorAll('details.sense')];
+    senses.forEach((sense,i)=>{
+      sense.id='sense-'+i;let depth=0;for(let p=sense.parentElement;p&&p!==$('article');p=p.parentElement)if(p.matches('details.sense'))depth++;
+      const label=sense.querySelector(':scope > summary')?.textContent.trim()??String(i+1);
+      const option=node('option','— '.repeat(depth)+label);option.value=sense.id;jump.append(option);
+    });
+    jump.hidden=!senses.length;
+  }
+  return {setEntry,articleRendered,showExample,quantity:()=>quantity,isCopyBusy:()=>!!copyRequest};
+}
