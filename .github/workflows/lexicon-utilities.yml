@@ -1,0 +1,32 @@
+name: Local lexical utilities qualification
+on:
+  push:
+    paths:
+      - 'greek-query.mjs'
+      - 'scripts/prepare-greek-conversion.mjs'
+      - 'scripts/qualify-greek-conversion.mjs'
+      - 'scripts/qualify-morpheus.mjs'
+      - 'tests/greek-query.test.mjs'
+      - '.github/workflows/lexicon-utilities.yml'
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/greek-query.test.mjs
+      - run: node scripts/prepare-greek-conversion.mjs
+      - run: node scripts/qualify-greek-conversion.mjs
+      - name: Install local Morpheus audit engine and data (not retained)
+        run: |
+          mkdir -p .lexicon-local/morpheus
+          cd .lexicon-local/morpheus
+          npm install --ignore-scripts --no-audit --no-fund --save-exact @libmorpheus/node@0.4.0
+          ./node_modules/.bin/libmorpheus-setup --dataset perseids
+      - run: node scripts/qualify-morpheus.mjs
