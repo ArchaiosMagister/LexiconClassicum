@@ -85,11 +85,13 @@ function greekLookupKeys(head){
   const exact=String(head??'').normalize('NFC').trim();
   const caseKey=exact.toLowerCase().normalize('NFC');
   const relaxed=caseKey.normalize('NFD').replace(/[\u0300\u0301\u0342\u0313\u0314]/gu,'').replaceAll('ς','σ').normalize('NFC');
-  return {exact,caseKey,relaxed};
+  const typographic=caseKey.replaceAll('ϐ','β').replaceAll('ϲ','σ').replaceAll('ς','σ');
+  const editorial=typographic.normalize('NFD').replace(/[\u0300\u0301\u0304\u0306\u0342\u0313\u0314]/gu,'').normalize('NFC');
+  return {exact,caseKey,typographic,relaxed,editorial};
 }
 
 function buildGreekLookup(entries,synonyms=[]){
-  const maps={exact:new Map(),caseKey:new Map(),relaxed:new Map()};
+  const maps={exact:new Map(),caseKey:new Map(),typographic:new Map(),relaxed:new Map(),editorial:new Map()};
   const byOrdinal=new Map();
   function add(head,ordinal){
     const keys=greekLookupKeys(head);
@@ -109,7 +111,7 @@ function buildGreekLookup(entries,synonyms=[]){
   }
   return {search(query){
     const keys=greekLookupKeys(query);
-    for(const kind of ['exact','caseKey','relaxed']){
+    for(const kind of ['exact','caseKey','typographic','relaxed','editorial']){
       const matches=maps[kind].get(keys[kind]);
       if(matches?.size)return {kind,entries:[...matches].sort((a,b)=>a-b).map(n=>byOrdinal.get(n))};
     }

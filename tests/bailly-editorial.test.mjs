@@ -39,3 +39,13 @@ test('malformed leading block is not interpreted; later colored examples do not 
   assert.deepEqual(parseBaillyArticle(entry('x','<font color="darkgreen">broken')).headers,[]);
   assert.deepEqual(parseBaillyArticle(entry('x','definition <b style="color:red">ου (ὁ)</b>')).headers,[]);
 });
+
+test('standard beta and sigma recover typographic variants without altering the source',()=>{
+  const rows=[entry('ἐπιϐάλλω','',0),entry('ϲοφία','',1),entry('ῥυθμός','',2),entry('ᾠδή','',3)];
+  const index=buildBaillyLookup(rows);
+  assert.equal(index.search('ἐπιβάλλω').entries[0].head,'ἐπιϐάλλω');
+  assert.equal(index.search('σοφία').entries[0].head,'ϲοφία');
+  assert.equal(index.search('επιβαλλω').entries[0].ordinal,0);
+  assert.equal(index.search('ωδη').entries.length,0);
+  assert.equal(index.search('ῥυθμός').kind,'exact');
+});

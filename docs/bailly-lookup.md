@@ -1,0 +1,3 @@
+# Editorial Greek search normalization
+
+Exact source head and NFC/case are primary. A separate typographic index folds medial beta ϐ, lunate sigma ϲ and final sigma ς without dropping accents; more relaxed fallbacks remove accent/breathing and finally quantity marks. Diaeresis and iota subscript remain significant. Only search keys change. Full corpus local test: 110646 entries, zero exact/base failures, 6209 variant-letter headwords all recovered using standard beta/sigma with zero collisions losing the original ordinal. Test command: node scripts/audit-bailly-lookup.mjs /private/bailly.json. Corpus not uploaded.

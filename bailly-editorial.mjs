@@ -7,7 +7,7 @@ export function splitBaillyHead(value){
   return {raw,base:m?raw.slice(0,m.index):raw,number:m?[...m[1]].map(c=>SUP.indexOf(c)).join(''):null};
 }
 export function buildBaillyLookup(entries,synonyms=[]){
-  const maps={exact:new Map(),caseKey:new Map(),relaxed:new Map()};
+  const maps={exact:new Map(),caseKey:new Map(),typographic:new Map(),relaxed:new Map(),editorial:new Map()};
   const byOrdinal=new Map();
   function add(head,ordinal){
     const h=splitBaillyHead(head);
