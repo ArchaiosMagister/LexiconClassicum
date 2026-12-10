@@ -8,3 +8,7 @@ https://github.com/defense-humanites/libmorpheus/tree/9e36597af66192ef6de40c436e
 
 ## Scope
 No app integration, no release, no repo rename, no third-party engine/data in the public build. Use local prepared assets on future integration, with explicit provenance and license review. No copy of Bailly.app AGPL application code. 
+
+
+### Numbered lemma identity
+The observed native results for `sunt` and `fueramus` are `sum#1`, not `sum`. The qualification fixtures therefore require that exact lemma; do not strip homograph identifiers globally. The initial raw-label comparison found 10/10 Greek and 8/10 Latin matches, with both Latin differences explained by this identifier. No private Bailly data is sent to CI.
