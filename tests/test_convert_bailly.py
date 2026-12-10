@@ -98,4 +98,44 @@ class ConverterTest(unittest.TestCase):
         self.assertEqual(r['entries'][0]['sha256'],r['entries'][1]['sha256'])
 
 
+    def test_real_layout_two_dictionaries_and_license(self):
+        ifo, idx, data, syn = fixture()
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / 'bundle.zip'
+            license_raw = 'CC BY-NC-ND 4.0\r\n© Example'.encode()
+            with zipfile.ZipFile(p, 'w') as z:
+                for stem, book in [('Bailly.4.8',b'Bailly'),('biblio.2020',b'biblio.2020')]:
+                    for suffix,value in [('.ifo',ifo.replace(b'bookname=Fixture',b'bookname='+book)),('.idx',idx),('.dict.dz',gzip.compress(data)),('.syn',syn)]:
+                        z.writestr('bailly/'+stem+suffix,value)
+                z.writestr('bailly/Bailly LICENCE.txt',license_raw)
+            r=c.read_bundle(p)
+            self.assertEqual(r['metadata']['bookname'],'Bailly')
+            self.assertEqual(r['bibliography']['metadata']['bookname'],'biblio.2020')
+            self.assertEqual(r['bibliography']['language'],'und')
+            self.assertEqual(r['license_files'][0]['text'].encode(),license_raw)
+            self.assertEqual(r['archive_sha256'],c.digest(p.read_bytes()))
+
+    def test_numbered_homographs_remain_distinct(self):
+        ifo, idx, data, syn = fixture(synonyms=False)
+        old='λόγος'.encode()+b'\0'
+        end=idx.index(b'\0')+9
+        idx=idx[:end]+('λόγος ²'.encode()+b'\0')+idx[end+len(old):]
+        ifo=ifo.replace(f'idxfilesize={len(fixture(synonyms=False)[1])}'.encode(),f'idxfilesize={len(idx)}'.encode())
+        r=c.convert(ifo,idx,data,syn)
+        self.assertEqual(r['audit']['unique_heads'],2)
+        self.assertEqual(r['audit']['superscript_marked_heads'],1)
+        self.assertEqual(r['audit']['numbered_base_groups'],1)
+        self.assertEqual(r['audit']['numbered_base_records'],2)
+        self.assertEqual(r['entries'][1]['head'],'λόγος ²')
+
+    def test_unknown_second_dictionary_is_rejected(self):
+        ifo, idx, data, syn=fixture()
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'bundle.zip'
+            with zipfile.ZipFile(p,'w') as z:
+                z.writestr('one.ifo',ifo)
+                z.writestr('two.ifo',ifo.replace(b'Fixture',b'Unknown'))
+            with self.assertRaises(ValueError): c.read_bundle(p)
+
+
 if __name__ == '__main__': unittest.main()
