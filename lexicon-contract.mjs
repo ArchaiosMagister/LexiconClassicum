@@ -1,3 +1,4 @@
+import {decodeGreekTag} from './lexicon-greek-tags.mjs';
 // Lexicon Core public contract v1. All readings and source identities survive.
 export const CORE_VERSION='0.1.0';
 export const CORE_SCHEMA='lexicon-core/1';
@@ -42,11 +43,11 @@ export function parseMorphology(raw,dialect=''){
 const string=(v)=>typeof v==='string'?v:'';
 function sourceNumber(value){return string(value).match(/^\s*(\d+)\s+/u)?.[1]??string(value).match(/#(\d+)\s*$/u)?.[1]??null;}
 export function dictionaryLemma(value,language){
-  if(language==='la')return string(value).trim().split(/[,;(]/u)[0].replace(/^\d+\s+/u,'').replace(/#\d+$/u,'').trim();
+  if(language==='la')return string(value).trim().split(/[,;(]/u)[0].replace(/^\d+\s+/u,'').replace(/#\d+$/u,'').normalize('NFD').replace(/([aAeEiIoOuUyYæÆœŒ])[\u0304\u0306]+/gu,'$1').normalize('NFC').trim();
   return string(value).replace(/\s+[⁰¹²³⁴⁵⁶⁷⁸⁹]+$/u,'').trim();
 }
-function reading(raw,surface,exact,dialect=''){
-  return {...parseMorphology(raw,dialect),surface:surface??null,exact:typeof exact==='boolean'?exact:null};
+function reading(raw,surface,exact,dialect='',tag=null,tagId=null){
+  return {...parseMorphology(raw,dialect),...(typeof tag==='string'&&tag?decodeGreekTag(tag):{}),sourceTag:typeof tag==='string'?tag:null,sourceTagId:Number.isInteger(tagId)?tagId:null,surface:surface??null,exact:typeof exact==='boolean'?exact:null};
 }
 export function normalizeEngineCandidates(language,rows){
   requireLanguage(language);if(!Array.isArray(rows))throw TypeError('Invalid engine result');
@@ -57,7 +58,7 @@ export function normalizeEngineCandidates(language,rows){
     const sourceId=r.sourceId===null||r.sourceId===undefined?null:String(r.sourceId);
     const homograph=language==='grc'?(r.homograph?String(r.homograph):null):sourceNumber(rawLemma);
     const decomposed=prefixes.length>0||rawLemma.includes(' + ');
-    const readings=language==='la'?(r.morphos??[]).map(m=>reading(m,null,null)):(r.readings??[]).map(m=>reading(m.morpho,m.forme,m.exact,m.dial));
+    const readings=language==='la'?(r.morphos??[]).map(m=>reading(m,null,null)):(r.readings??[]).map(m=>reading(m.morpho,m.forme,m.exact,m.dial,m.tag,m.tagId));
     return {id:source+':'+(sourceId??'unidentified')+':'+i,source,sourceId,homograph,rawLemma,lemma:decomposed?null:base,baseLemma:base,prefixes,lemmaStatus:decomposed?'decomposed':'engine-attested',posRaw:string(r.pos),categoriesRaw:Array.isArray(r.categories)?[...r.categories]:[],exact:typeof r.exact==='boolean'?r.exact:null,caseMatch:typeof r.caseMatch==='boolean'?r.caseMatch:null,readings,dictionaryMatches:[],dictionaryStatus:'not-requested'};
   });
 }

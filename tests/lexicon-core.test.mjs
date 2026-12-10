@@ -81,3 +81,14 @@ test('engine failure differs from no analysis',async()=>{
  const b=createLexiconCore({workerFactory:mockFactory(()=>[],[])});
  assert.equal((await b.analyze('amo')).status,'not-found');b.close();
 });
+
+test('Greek raw tag preserves morphology hidden by translated rendering',()=>{
+ const rows=[{lemma:'ἐγώ',base:'ἐγώ',sourceId:'1',readings:[{forme:'ἐμοῦ',morpho:'genitivo singular',dial:'',tagId:4,tag:'masc/fem gen 1st sg'}]}];
+ const r=normalizeEngineCandidates('grc',rows)[0].readings[0];
+ assert.deepEqual(r.genders,['masculine','feminine']);assert.deepEqual(r.persons,[1]);assert.deepEqual(r.grammaticalCases,['genitive']);
+ assert.equal(r.sourceTagId,4);assert.equal(r.sourceTag,rows[0].readings[0].tag);
+ const raw=normalizeEngineCandidates('grc',[{lemma:'λύω',readings:[{morpho:'futuro perfecto de indicativo activo, singular',tag:'futperf ind act masc voc sg (doric aeolic)',tagId:10}]}])[0].readings[0];
+ assert.deepEqual(raw.genders,['masculine']);assert.deepEqual(raw.grammaticalCases,['vocative']);assert.deepEqual(raw.dialects,['doric','aeolic']);
+ assert.deepEqual(raw.tenses,['future-perfect']);assert.deepEqual(raw.moods,['indicative']);
+ assert.equal(normalizeEngineCandidates('la',[{lemma:'ādfĭcĭo',sourceId:'x',morphos:[]}])[0].lemma,'adficio');
+});

@@ -38,7 +38,7 @@ try{
  assert.equal((await page.evaluate(()=>core.installMorphology('la'))).installed,true);
  await page.locator('#file').setInputFiles(resolve('.lexicon-local/eulexis-local.json'));
  assert.equal((await page.evaluate(()=>core.installMorphology('grc',{file:document.querySelector('#file').files[0]}))).lemmas,98518);
- const lat=[['amem','amo','present','subjunctive'],['monerem','moneo','imperfect','subjunctive'],['afficerentur','afficio','imperfect','subjunctive'],['mittam','mitto','present','subjunctive'],['sunt','sum','present','indicative'],['tulerunt','fero','perfect','indicative'],['ceperam','capio','pluperfect','indicative'],['amaverunt','amo','perfect','indicative'],['fueramus','sum','pluperfect','indicative'],['profectus','proficiscor','perfect','participle']];
+ const lat=[['amem','amo','present','subjunctive'],['monerem','moneo','imperfect','subjunctive'],['afficerentur','adficio','imperfect','subjunctive'],['mittam','mitto','present','subjunctive'],['sunt','sum','present','indicative'],['tulerunt','fero','perfect','indicative'],['ceperam','capio','pluperfect','indicative'],['amaverunt','amo','perfect','indicative'],['fueramus','sum','pluperfect','indicative'],['profectus','proficiscor','perfect','participle']];
  const grc=[['ἐπέβαλον','ἐπιβάλλω','aorist','indicative'],['ἀπέλαβον','ἀπολαμβάνω','aorist','indicative'],['κατέστη','καθίστημι','aorist','indicative'],['συνέβαλον','συμβάλλω','aorist','indicative'],['ἐξῆλθον','ἐξέρχομαι','aorist','indicative'],['προσῆλθον','προσέρχομαι','aorist','indicative'],['ἀφίκετο','ἀφικνέομαι','aorist','indicative'],['συγγράφει','συγγράφω','present','indicative'],['διήνεγκεν','διαφέρω','aorist','indicative'],['μετέσχον','μετέχω','aorist','indicative'],['λέγοι','λέγω','present','optative'],['ἐλύθησαν','λύω','aorist','indicative']];
  const report={browser:name,cases:{}};
  for(const [language,fixtures] of [['la',lat],['grc',grc]]){
@@ -56,12 +56,17 @@ try{
    assert.ok(traits,word+' expected tense/mood absent');
    assert.ok(candidates.every(c=>c.sourceId!==null),word+' missing source identity');
   }
+  if(language==='grc')assert.ok(results.every(r=>r.candidates.every(c=>c.readings.every(a=>typeof a.sourceTag==='string'&&Number.isInteger(a.sourceTagId)))));
   report.cases[language]={tested:fixtures.length,lemmaMatches,traitMatches};
  }
  const ambiguity=await page.evaluate(()=>core.analyze('ἐπέβαλον',{language:'grc'}));
  assert.ok(ambiguity.ambiguous&&ambiguity.candidates.some(c=>c.readings.some(r=>r.persons.includes(1)&&r.numbers.includes('singular'))&&c.readings.some(r=>r.persons.includes(3)&&r.numbers.includes('plural'))));
  const passive=await page.evaluate(()=>core.analyze('afficerentur'));
  assert.ok(passive.candidates.some(c=>c.readings.some(r=>r.voices.includes('passive')&&r.persons.includes(3)&&r.numbers.includes('plural'))));
+ const variants=await page.evaluate(()=>core.analyzeMany(['afficio','adficio','afficerentur']));
+ const primary=variants[2].candidates.find(c=>key(c.lemma)==='adficio');assert.ok(primary);
+ assert.ok(variants[0].candidates.some(c=>c.sourceId===primary.sourceId),'Assimilated afficio must retain adficio source identity');
+ assert.ok(variants[1].candidates.some(c=>c.sourceId===primary.sourceId),'Unassimilated adficio must retain source identity');
  const optional=await page.evaluate(()=>core.analyze('amem',{resolveDictionary:true}));assert.ok(optional.candidates.every(c=>c.dictionaryStatus==='not-installed'));
  const other=await context.newPage();await other.goto(url+'other/');await other.waitForFunction(()=>window.ready);
  const isolated=await other.evaluate(()=>Promise.all([core.status('la'),core.status('grc')]));assert.ok(isolated.every(s=>!s.morphology.installed&&!s.lexicon.installed));await other.close();

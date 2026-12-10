@@ -1,4 +1,4 @@
-import './vendor/eulexis/greek.js';
+import './vendor/eulexis/greek-tagged.js';
 import {prepareEulexisData} from './eulexis-data.mjs';
 import {storageName} from './lexicon-storage.mjs';
 const DB=storageName('lexicon-classicum-eulexis-v1',self.location.href);

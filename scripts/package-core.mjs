@@ -8,11 +8,11 @@ import {copyCollatinus,COLL_PINNED} from './collatinus-assets.mjs';
 import {CORE_VERSION,CORE_SCHEMA} from '../lexicon-contract.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 export const RUNTIME=Object.freeze([
- 'lexicon-core.mjs','lexicon-contract.mjs','lexicon-compounds.mjs','lexicon-entry-evidence.mjs','lexicon-storage.mjs',
+ 'lexicon-core.mjs','lexicon-contract.mjs','lexicon-greek-tags.mjs','lexicon-compounds.mjs','lexicon-entry-evidence.mjs','lexicon-storage.mjs',
  'morph-worker.js','eulexis-worker.mjs','dictionary-worker.mjs','bailly-worker.mjs',
  'core.mjs','reading-tools.mjs','translation.mjs','page-index.mjs','lexicon-normalizers.mjs','latin-family-candidates.mjs',
  'bailly-install.mjs','bailly-store.mjs','bailly-editorial.mjs','bailly-candidates.mjs',
- 'eulexis-data.mjs','eulexis-pack-pin.mjs','vendor/eulexis/greek.js'
+ 'eulexis-data.mjs','eulexis-pack-pin.mjs','vendor/eulexis/greek.js','vendor/eulexis/greek-tagged.js'
 ]);
 export const AUXILIARY=Object.freeze(['vendor/eulexis/GPL-3.txt','vendor/eulexis/PROVENANCE.md','vendor/eulexis/source-manifest.json','vendor/eulexis/worker.js','scripts/prepare-eulexis.mjs','scripts/pack-eulexis.mjs','docs/lexicon-core.md']);
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
