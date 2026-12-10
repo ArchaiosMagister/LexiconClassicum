@@ -1,0 +1,24 @@
+{
+  "tags": 10133,
+  "rawDecoded": 10133,
+  "translatedLossRows": 139,
+  "translatedDifferences": {
+    "persons": 74,
+    "genders": 65,
+    "grammaticalCases": 65,
+    "tenses": 2,
+    "voices": 2
+  },
+  "unknownTokens": {},
+  "sourceTraitCounts": {
+    "genders": 5120,
+    "grammaticalCases": 5258,
+    "numbers": 9751,
+    "persons": 4553,
+    "tenses": 8347,
+    "moods": 8355,
+    "voices": 8352,
+    "degrees": 379
+  },
+  "sourceRun": 48584362356
+}

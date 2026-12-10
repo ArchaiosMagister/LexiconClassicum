@@ -56,7 +56,7 @@ try{
    assert.ok(traits,word+' expected tense/mood absent');
    assert.ok(candidates.every(c=>c.sourceId!==null),word+' missing source identity');
   }
-  if(language==='grc')assert.ok(results.every(r=>r.candidates.every(c=>c.readings.every(a=>typeof a.sourceTag==='string'&&Number.isInteger(a.sourceTagId)))));
+  assert.ok(results.every(r=>r.candidates.every(c=>c.readings.every(a=>typeof a.sourceTag==='string'&&Number.isInteger(a.sourceTagId)))));
   report.cases[language]={tested:fixtures.length,lemmaMatches,traitMatches};
  }
  const ambiguity=await page.evaluate(()=>core.analyze('ἐπέβαλον',{language:'grc'}));

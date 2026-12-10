@@ -30,7 +30,13 @@ async function boot(files){
   const needle="indexedDB.open('examinator', 1)";
   if(shim.split(needle).length!==2)throw Error('Unexpected Collatinus shim');
   const isolated=shim.replace(needle,()=>"indexedDB.open("+JSON.stringify('lexicon-collatinus-fs:'+scope)+", 1)");
-  const urls=files.map((bytes,i)=>URL.createObjectURL(new Blob([i===2?isolated:bytes],{type:'text/javascript'})));
+  // Preserve the pinned motor's actual per-form identifier, quantity-marked
+  // surface and raw English tag alongside its existing Spanish description.
+  const motor=new TextDecoder('utf-8',{fatal:true}).decode(files[3]);
+  const tagNeedle='morphos, proper:';
+  if(motor.split(tagNeedle).length!==2)throw Error('Unexpected Collatinus morphology adapter');
+  const tagged=motor.replace(tagNeedle,()=> "morphos, readings: a.formes.map(f=>({morpho:f.morpho,forme:f.forme,enclitic:f.enclitique,tagId:f.m,tag:c.morphosEn[f.m-1]||''})), proper:");
+  const urls=files.map((bytes,i)=>URL.createObjectURL(new Blob([i===2?isolated:i===3?tagged:bytes],{type:'text/javascript'})));
   try{importScripts(...urls);await self.api.call('warm');engineReady=true;}
   finally{urls.forEach(url=>URL.revokeObjectURL(url));}
 }
@@ -69,7 +75,7 @@ async function analyzeWord(query){
     await loadLocal();
     const tokens=await self.api.call('analyze',{text,noModel:true});
     if(!Array.isArray(tokens)||tokens.length!==1)return [];
-    return (tokens[0].cands??[]).filter(c=>typeof c.lemma==='string').map(c=>({lemma:c.lemma,sourceId:c.lid??null,morphos:c.morphos??[],pos:c.pos??'',categories:c.cats??[]}));
+    return (tokens[0].cands??[]).filter(c=>typeof c.lemma==='string').map(c=>({lemma:c.lemma,sourceId:c.lid??null,morphos:c.morphos??[],readings:c.readings??[],pos:c.pos??'',categories:c.cats??[]}));
 }
 async function status(){
   try{

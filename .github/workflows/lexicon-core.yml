@@ -20,6 +20,7 @@ jobs:
           node-version: '22'
       - run: node --test tests/lexicon-core.test.mjs tests/lexicon-core-package.test.mjs tests/lexicon-greek-tags.test.mjs
       - run: node scripts/package-core.mjs
+      - run: node scripts/audit-core-latin-tags.mjs
   browser:
     runs-on: ubuntu-24.04
     container:
@@ -39,3 +40,19 @@ jobs:
       - name: Acquire pinned public Gaffiot for transient browser test
         run: node --input-type=module -e "import {SOURCE} from './core.mjs';import {writeFile} from 'node:fs/promises';const r=await fetch(SOURCE.url);if(!r.ok)throw Error(r.status);await writeFile('.lexicon-local/gaffiot.json',Buffer.from(await r.arrayBuffer()));"
       - run: node scripts/lexicon-core-browser-smoke.mjs ${{ matrix.browser }}
+  verified-package:
+    needs: [package, browser]
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/package-core.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-core-0.1.0
+          path: build/lexicon-core/
+          if-no-files-found: error
+          retention-days: 14

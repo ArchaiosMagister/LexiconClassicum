@@ -92,3 +92,10 @@ test('Greek raw tag preserves morphology hidden by translated rendering',()=>{
  assert.deepEqual(raw.tenses,['future-perfect']);assert.deepEqual(raw.moods,['indicative']);
  assert.equal(normalizeEngineCandidates('la',[{lemma:'ādfĭcĭo',sourceId:'x',morphos:[]}])[0].lemma,'adficio');
 });
+
+test('Latin engine source form, enclitic and numeric morphology ID remain available',()=>{
+ const r=normalizeEngineCandidates('la',[{lemma:'ādfĭcĭo',sourceId:'7',readings:[{morpho:'imperfecto de subjuntivo pasivo, 3ª pers. plural',forme:'affĭcerentur',enclitic:'',tag:'imperfect subjunctive passive 3 plural',tagId:276}]}])[0].readings[0];
+ assert.equal(r.surface,'affĭcerentur');assert.equal(r.sourceTagId,276);
+ assert.equal(r.sourceTag,'imperfect subjunctive passive 3 plural');
+ assert.deepEqual(r.tenses,['imperfect']);assert.deepEqual(r.moods,['subjunctive']);assert.deepEqual(r.voices,['passive']);assert.deepEqual(r.persons,[3]);
+});
