@@ -1,5 +1,13 @@
 name: Release package preview
 on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'sw.js'
+      - 'lexicon-classicum.mjs'
+      - 'scripts/build-release.mjs'
+      - 'scripts/prepare-*.mjs'
+      - '.github/workflows/release-preview.yml'
   workflow_dispatch:
   push:
     branches:

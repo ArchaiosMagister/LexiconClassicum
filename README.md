@@ -1,6 +1,6 @@
 # Lexicon Classicum
 
-Diccionario de consulta personal con Gaffiot 2016 para latín y Bailly 4.8 para griego. Versión candidata **1.0.0-rc.1**.
+Diccionario de consulta personal con Gaffiot 2016 para latín y Bailly 4.8 para griego. Versión **1.0.0**.
 
 ## Uso
 
@@ -14,7 +14,7 @@ La edición personal se prepara con `node scripts/build-release.mjs build/rc-sit
 4. Copiar el enunciado o añadir un significado. La traducción automática castellana funciona tras instalar Bergamot desde el mismo sitio. El valenciano/catalán depende del traductor local del navegador o de una consulta explícita a Apertium. En griego se elige una acepción del Bailly, con el francés disponible al lado del artículo íntegro.
 5. Se puede importar el PDF Komarov 2016 de Gaffiot como recurso independiente. El visor lo verifica e indexa localmente.
 
-Tras instalar los recursos, la PWA funciona sin conexión. Ajustes permite solicitar almacenamiento persistente. Eulexis y Morpheus se preparan localmente con sus archivos verificados. Las descargas iniciales y la opción explícita de traducción en línea necesitan conexión. [Motor reutilizable y contrato de integración](docs/lexicon-classicum.md).
+Tras instalar los recursos, la PWA funciona sin conexión. Ajustes permite solicitar almacenamiento persistente. Eulexis y Morpheus se preparan localmente con sus archivos verificados. Las descargas iniciales y la opción explícita de traducción en línea necesitan conexión. [Motor reutilizable y contrato de integración](docs/lexicon-classicum.md). [Conservación y restauración privadas](docs/conservacion.md).
 
 ## Paginación y límites
 
@@ -26,7 +26,7 @@ La agrupación de citas y los fragmentos franceses son interpretaciones locales 
 
 ## Preparación y validación
 
-Node.js 22. `node --test` ejecuta las pruebas unitarias. `node scripts/build-release.mjs site` prepara el paquete estático completo con PDF.js y Bergamot verificados; servir `site/` por HTTPS o localhost. El flujo Release package preview genera el paquete sin publicar. Publish stable Pages se ejecuta al actualizar main o manualmente en esa rama, y requiere configurar GitHub Pages para Actions. No se despliega desde la rama de desarrollo.
+Node.js 22. `node --test` ejecuta las pruebas unitarias. `node scripts/build-release.mjs site` prepara el paquete estático completo con PDF.js y Bergamot verificados; servir `site/` por HTTPS o localhost. El flujo Release package preview genera el paquete sin publicar. Publish Lexicon Classicum Pages se ejecuta al actualizar main o manualmente en esa rama, y requiere configurar GitHub Pages para Actions. No se despliega desde la rama de desarrollo.
 
 `node scripts/package-core.mjs build/lexicon-core --complete` genera el motor combinado para otras webapps. La cualificación privada se ejecuta con `node scripts/classicum-local-smoke.mjs chromium` y `node scripts/classicum-local-smoke.mjs webkit`, con los recursos verificados en `.lexicon-local/` y Bergamot preparado en `build/bergamot/`.
 

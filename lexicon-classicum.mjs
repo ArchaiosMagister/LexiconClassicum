@@ -9,7 +9,7 @@ import {translateSpanishValencianOnline} from './online-translation.mjs';
 import {entryGlosses,translateGlosses} from './portable-glosses.mjs';
 import {bergamotLocations,bergamotInstalled,installBergamot,removeBergamot,createBergamotApi} from './bergamot.mjs';
 
-export const LEXICON_VERSION = '1.0.0-rc.11';
+export const LEXICON_VERSION = '1.0.0';
 export const LEXICON_SCHEMA = 'lexicon-classicum/1';
 
 export function createLexiconClassicum(options = {}) {
