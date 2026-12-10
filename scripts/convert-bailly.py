@@ -139,7 +139,10 @@ def convert(ifo, idx, data, syn=None):
     marked = 0
     base_counts = collections.Counter()
     for head, _, _ in rows:
-        m = re.search(r'\s+([' + SUPERSCRIPTS + r']+) len(entries), 'unique_heads': len(counts), 'homograph_groups': sum(n > 1 for n in counts.values()),
+        m = re.search(r'\s+([' + SUPERSCRIPTS + r']+)$', head)
+        marked += bool(m)
+        base_counts[unicodedata.normalize('NFC', head[:m.start()] if m else head)] += 1
+    report = {'entries': len(entries), 'unique_heads': len(counts), 'homograph_groups': sum(n > 1 for n in counts.values()),
               'homograph_records': sum(n for n in counts.values() if n > 1), 'superscript_marked_heads': marked,
               'numbered_base_groups': sum(n > 1 for n in base_counts.values()),
               'numbered_base_records': sum(n for n in base_counts.values() if n > 1), 'synonyms': len(aliases),
@@ -219,71 +222,6 @@ def main():
     if 'bibliography' in result:
         report['bibliography'] = result['bibliography']['audit']
     print(json.dumps(report, ensure_ascii=False, indent=2))
-
-
-if __name__ == '__main__':
-    main()
-, head)
-        marked += bool(m)
-        base_counts[unicodedata.normalize('NFC', head[:m.start()] if m else head)] += 1
-    report = {'entries': len(entries), 'unique_heads': len(counts), 'homograph_groups': sum(n > 1 for n in counts.values()),
-              'homograph_records': sum(n for n in counts.values() if n > 1), 'synonyms': len(aliases),
-              'dictionary_bytes': len(data), 'covered_bytes': covered, 'roundtrip_entries': len(entries),
-              'field_types': dict(types), 'empty_articles': sum(not e['size'] for e in entries)}
-    sources = {'ifo': ifo, 'idx': idx, 'dict': data}
-    if syn is not None:
-        sources['syn'] = syn
-    return {'schema': 'lexicon-classicum/stardict-1', 'language': 'grc', 'source_url': SOURCE,
-            'ifo_text': ifo.decode('utf-8'), 'metadata': meta,
-            'source_files': {k: {'size': len(v), 'sha256': digest(v)} for k, v in sources.items()},
-            'entries': entries, 'synonyms': [{'head': h, 'ordinal': n} for h, n in aliases], 'audit': report}
-
-
-def read_bundle(path):
-    def load(names, read):
-        ifos = [n for n in names if n.lower().endswith('.ifo') and not PurePosixPath(n).name.startswith('._')]
-        require(len(ifos) == 1, 'Expected one IFO, found: ' + str(ifos))
-        ifo = ifos[0]; stem = ifo[:-4]
-        def pick(suffixes, optional=False):
-            found = [stem + s for s in suffixes if stem + s in names]
-            if optional and not found:
-                return None
-            require(len(found) == 1, 'Missing or ambiguous file: ' + str(suffixes))
-            raw = read(found[0])
-            return gzip.decompress(raw) if found[0].endswith(('.gz', '.dz')) else raw
-        return convert(read(ifo), pick(('.idx', '.idx.gz')), pick(('.dict', '.dict.dz', '.dict.gz')), pick(('.syn', '.syn.gz'), True))
-    if path.is_file() and zipfile.is_zipfile(path):
-        with zipfile.ZipFile(path) as archive:
-            names = [f.filename for f in archive.infolist() if not f.is_dir()]
-            require(len(set(names)) == len(names), 'Duplicate archive member')
-            result = load(names, archive.read)
-            result['archive_members'] = [{'path': f.filename, 'size': f.file_size, 'crc32': f'{f.CRC:08x}'} for f in archive.infolist() if not f.is_dir()]
-            return result
-    require(path.is_dir(), 'Supply a ZIP or directory containing the StarDict files')
-    names = [p.relative_to(path).as_posix() for p in path.rglob('*') if p.is_file()]
-    return load(names, lambda name: (path / name).read_bytes())
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('source', type=Path)
-    parser.add_argument('output', type=Path, help='Private local bailly.json; never commit or distribute')
-    args = parser.parse_args()
-    require(not args.output.exists(), 'Refusing to overwrite existing output')
-    result = read_bundle(args.source)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    tmp = None
-    try:
-        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=args.output.parent, delete=False) as handle:
-            tmp = Path(handle.name)
-            json.dump(result, handle, ensure_ascii=False, separators=(',', ':'))
-            handle.write('\n')
-        # Atomic publication without overwriting an existing file.
-        os.link(tmp, args.output)
-    finally:
-        if tmp is not None:
-            tmp.unlink(missing_ok=True)
-    print(json.dumps(result['audit'], ensure_ascii=False, indent=2))
 
 
 if __name__ == '__main__':
