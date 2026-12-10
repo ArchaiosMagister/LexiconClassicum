@@ -1,5 +1,5 @@
-/* Collatinus on explicit request. Pinned assets are downloaded once per session, not installed. */
-const base='https://raw.githubusercontent.com/ArchaiosMagister/ThesaurusScriptorumLatinorum/8061def707690189f1d3b5aa2f2c3cf1326ea182/vendor/examinator/js/';
+/* Collatinus on explicit request. Pinned same-origin assets are loaded once per session, not installed. */
+const base=new URL('./morph-assets/',self.location.href).href;
 const assets=[
   ['datos.js',9206101,'377828e406db28d3defd9a578a74aaec49c5c0dc'],
   ['incluidos.js',2058669,'911518ebdc1a3a236bdb6a548d497e5a9a4048c7'],

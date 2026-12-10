@@ -1,0 +1,25 @@
+{
+  "source": "https://github.com/ArchaiosMagister/ThesaurusScriptorumLatinorum/tree/8061def707690189f1d3b5aa2f2c3cf1326ea182/vendor/examinator/js",
+  "files": [
+    {
+      "name": "datos.js",
+      "bytes": 9206101,
+      "gitBlobSha1": "377828e406db28d3defd9a578a74aaec49c5c0dc"
+    },
+    {
+      "name": "incluidos.js",
+      "bytes": 2058669,
+      "gitBlobSha1": "911518ebdc1a3a236bdb6a548d497e5a9a4048c7"
+    },
+    {
+      "name": "shim.js",
+      "bytes": 7741,
+      "gitBlobSha1": "23c94d691337d50a420e8cf5d3c5b64a5bc8139d"
+    },
+    {
+      "name": "motor.js",
+      "bytes": 75456,
+      "gitBlobSha1": "7985143ca8cc5480ebac752db6ab1df9aa1e85ea"
+    }
+  ]
+}

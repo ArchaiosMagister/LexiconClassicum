@@ -5,7 +5,7 @@ Diccionario latino de consulta personal basado en Gaffiot 2016. Versión candida
 ## Uso
 
 1. Descargar o importar el JSON original desde Ajustes. Se comprueba su huella y se almacena localmente.
-2. Buscar un lema; pulsar Collatinus sólo para analizar una forma flexionada. La primera consulta de Collatinus de cada sesión requiere conexión; no se instala permanentemente.
+2. Buscar un lema; pulsar Collatinus sólo para analizar una forma flexionada. La primera consulta de Collatinus de cada sesión requiere conexión con MagisterGaffiot; sus recursos están incluidos en la propia publicación y no requieren que exista ningún otro repositorio docente. No se instala permanentemente.
 3. Elegir Palatino o Gentium Plus, tema y zoom. La vista Acepciones organiza las marcas editoriales; Íntegra y Fuente conservan otras formas de consulta.
 4. Opcionalmente, obtener e importar el PDF Komarov 2016 de 44,4 MB desde Ajustes. La aplicación verifica el ejemplar, extrae el texto, genera el índice y lo almacena localmente. Puede abrir una página física en el visor interno, navegar y ampliar.
 5. Traducir definiciones o glosas francesas, o un fragmento seleccionado. Se conserva el original. Si no está disponible el traductor nativo del navegador, instalar el motor experimental Bergamot. Su traducción pasa por el inglés y no está revisada.
@@ -31,7 +31,7 @@ Para generar un índice local alternativo con Poppler: `node scripts/index-pages
 ## Fuentes y licencias
 
 - Gaffiot 2016, komarov-1.1 (2 de mayo de 2016), Gérard Gréco, Mark De Wilde, Bernard Maréchal y Katsuhiko Ôkubo. © Gérard Gréco 2015–2016; fuente consultada 23.10.2017. [Edición original](http://gerardgreco.free.fr/spip.php?article47), [conversión JSON](https://github.com/Gaffiot/digital-gaffiot-json), [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). El archivo original no se modifica ni redistribuye; la presentación se deriva localmente para consulta personal. No exportar ni difundir adaptaciones de la fuente sin autorización.
-- Collatinus/Examinator, recursos fijados de [Scrinium](https://github.com/ArchaiosMagister/ThesaurusScriptorumLatinorum/tree/8061def707690189f1d3b5aa2f2c3cf1326ea182), GPL v3 según el código de Examinator. Se obtienen del repositorio de origen únicamente bajo petición.
+- Collatinus/Examinator, recursos fijados de [Scrinium](https://github.com/ArchaiosMagister/ThesaurusScriptorumLatinorum/tree/8061def707690189f1d3b5aa2f2c3cf1326ea182), GPL v3 según el código de Examinator. Se conservan copias exactas verificadas en `morph-assets/` y se cargan desde el propio sitio únicamente bajo petición. Se preserva el código fuente y su procedencia.
 - Gentium Plus: [Google Fonts](https://github.com/google/fonts/tree/main/ofl/gentiumplus), SIL Open Font License 1.1, `fonts/OFL.txt`.
 - PDF.js 6.0.227: [Mozilla PDF.js](https://github.com/mozilla/pdf.js), Apache 2.0, licencia en el paquete opcional.
 - Bergamot 0.4.9 y modelos Firefox Translations: [fuentes y licencia](experimental/BERGAMOT-NOTICE.md); licencia MPL 2.0 completa en el paquete opcional. Los recursos se verifican antes de prepararlos y almacenarlos. No se envían consultas a un servicio remoto de traducción.

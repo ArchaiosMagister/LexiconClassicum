@@ -42,6 +42,17 @@ test('Collatinus is started lazily by explicit analysis, not a stored installati
   assert.match(app, /if\(useMorph&&!back&&!exactOnly\)/);
   assert.ok(!worker.includes('indexedDB'));
   assert.match(worker,/await loadOnline\(\)/);
+  assert.ok(worker.includes("new URL('./morph-assets/',self.location.href)"));
+  assert.ok(!worker.includes('raw.githubusercontent.com'));
+  const manifest=JSON.parse(text('morph-assets/manifest.json'));
+  const expected=[["datos.js",9206101,"377828e406db28d3defd9a578a74aaec49c5c0dc"],["incluidos.js",2058669,"911518ebdc1a3a236bdb6a548d497e5a9a4048c7"],["shim.js",7741,"23c94d691337d50a420e8cf5d3c5b64a5bc8139d"],["motor.js",75456,"7985143ca8cc5480ebac752db6ab1df9aa1e85ea"]];
+  assert.deepEqual(manifest.files.map(f=>[f.name,f.bytes,f.gitBlobSha1]),expected);
+  for(const [name,size,sha] of expected){
+    const bytes=read('morph-assets/'+name);
+    assert.equal(bytes.length,size);
+    assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),sha);
+  }
+  assert.ok(!text('sw.js').match(/const SHELL=(\[[^\]]+\])/)[1].includes('morph-assets/'));
 });
 
 test('installable manifest includes genuine PNG icons with the declared dimensions',()=>{
