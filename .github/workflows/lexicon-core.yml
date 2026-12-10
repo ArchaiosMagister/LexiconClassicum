@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'lexicon-*.mjs'
+      - 'portable-*.mjs'
+      - 'online-translation.mjs'
+      - 'tests/portable-consumer.test.mjs'
       - '*-worker.*'
       - 'scripts/package-core.mjs'
       - 'scripts/lexicon-core-browser-smoke.mjs'
@@ -52,7 +55,7 @@ jobs:
       - run: node scripts/package-core.mjs build/lexicon-core --complete
       - uses: actions/upload-artifact@v4
         with:
-          name: lexicon-classicum-1.0.0-rc.1
+          name: lexicon-classicum-1.0.0-rc.2
           path: build/lexicon-core/
           if-no-files-found: error
           retention-days: 14

@@ -11,7 +11,7 @@ const root=resolve(process.argv[3]??'build/lexicon-core'),manifest=JSON.parse(aw
 const shell=manifest.shell.map(p=>'./lexicon-core/'+p);
 const worker='const SHELL='+JSON.stringify(shell)+
 ';const CACHE="test-core:"+self.registration.scope;self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));self.addEventListener("fetch",e=>{if(e.request.method==="GET"&&SHELL.some(p=>new URL(p,self.registration.scope).href===e.request.url))e.respondWith(caches.open(CACHE).then(c=>c.match(e.request).then(r=>r||fetch(e.request))))});';
-const html='<!doctype html><meta charset="utf-8"><input type="file" id="file"><script type="module">import {createLexiconCore} from "./lexicon-core/lexicon-core.mjs";window.createCore=createLexiconCore;window.core=createLexiconCore();window.ready=true;</script>';
+const html=manifest.entry==='lexicon-classicum.mjs'?`<!doctype html><meta charset="utf-8"><input type="file" id="file"><script type="module">import {createLexiconClassicum} from './lexicon-core/lexicon-classicum.mjs';window.lexicon=createLexiconClassicum();window.core=lexicon.core;window.ready=true;</script>`:'<!doctype html><meta charset="utf-8"><input type="file" id="file"><script type="module">import {createLexiconCore} from "./lexicon-core/lexicon-core.mjs";window.createCore=createLexiconCore;window.core=createLexiconCore();window.ready=true;</script>';
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.txt':'text/plain; charset=utf-8','.md':'text/plain; charset=utf-8'};
 let unavailable=false;let denied=0;
 const server=createServer(async(req,res)=>{
@@ -67,6 +67,13 @@ try{
  const primary=variants[2].candidates.find(c=>key(c.lemma)==='adficio');assert.ok(primary);
  assert.ok(variants[0].candidates.some(c=>c.sourceId===primary.sourceId),'Assimilated afficio must retain adficio source identity');
  assert.ok(variants[1].candidates.some(c=>c.sourceId===primary.sourceId),'Unassimilated adficio must retain source identity');
+ if(manifest.entry==='lexicon-classicum.mjs'){
+   const result=await page.evaluate(()=>lexicon.analyzeWords(['amem','!', 'amem','tulerunt']));
+   assert.deepEqual(result.map(r=>r.status),['ok','invalid-input','ok','ok']);
+   assert.deepEqual(result[0],result[2]);
+   const p=await page.evaluate(async()=>{const r=await lexicon.search('amem');const c=r.analysis.candidates.find(x=>x.lemma==='amo');return lexicon.forCandidate(c);});
+   assert.equal(p.original.status,'ok');assert.equal(p.original.certified,false);
+ }
  const optional=await page.evaluate(()=>core.analyze('amem',{resolveDictionary:true}));assert.ok(optional.candidates.every(c=>c.dictionaryStatus==='not-installed'));
  const other=await context.newPage();await other.goto(url+'other/');await other.waitForFunction(()=>window.ready);
  const isolated=await other.evaluate(()=>Promise.all([core.status('la'),core.status('grc')]));assert.ok(isolated.every(s=>!s.morphology.installed&&!s.lexicon.installed));await other.close();
@@ -76,6 +83,15 @@ try{
  const candidate=resolved.candidates.find(c=>c.dictionaryMatches.some(d=>d.head==='amo'));assert.ok(candidate);
  const ordinal=candidate.dictionaryMatches.find(d=>d.head==='amo').ordinal;
  const entry=await page.evaluate(n=>core.entry(n,{meanings:true}),ordinal);assert.equal(entry.teacher.latin,'amo, amavi, amatum');assert.equal(entry.authority,'Gaffiot 2016');assert.ok(entry.meanings.length);
+ if(manifest.entry==='lexicon-classicum.mjs'){
+   const gloss=await page.evaluate(async ordinal=>{
+     const records=(await lexicon.glosses(ordinal)).slice(0,1);
+     return lexicon.translateGlosses(records,{targetLanguage:'es',nativeApi:{async create(){return {async translate(){return 'propuesta de traducción'},destroy(){}}}}});
+   },ordinal);
+   assert.equal(gloss.items.length,1);assert.equal(gloss.items[0].status,'candidate');
+   assert.equal(gloss.items[0].verified,false);assert.equal(gloss.items[0].ordinal,ordinal);
+ }
+
  await page.evaluate(()=>{core.close();window.core=createCore();});unavailable=true;
  if(name==='chromium')await context.setOffline(true);
  const off=await page.evaluate(()=>Promise.all([core.analyze('amem',{resolveDictionary:true}),core.analyze('ἐπέβαλον',{language:'grc'})]));

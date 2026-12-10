@@ -1,4 +1,4 @@
-# Lexicon Classicum 1.0.0-rc.1
+# Lexicon Classicum portable 1.0.0-rc.2
 
 El paquete integra Lexicon Core 0.2.0, Lexicon Paradigms y el lector de Morpheus. Su contrato es `lexicon-classicum/1`. Cada aplicación instala y conserva sus propios recursos, sirve el código en su propio origen y puede funcionar con el diccionario, los motores o ambos.
 
@@ -27,3 +27,12 @@ lexicon.close();
 - `close()` termina los workers de la instancia. Las aplicaciones pueden mantener una sola instancia activa y compartir el worker latino entre análisis y generación de formas.
 
 Los datos de las instalaciones anteriores se conservan. La PWA usa las mismas bases IndexedDB y cachés verificadas. Las copias portátiles se aíslan por la ruta `lexicon-core` de cada aplicación.
+
+## Contrato de integración añadido en rc.2
+
+- `analyzeWords(words,options)` conserva el orden y las repeticiones y aísla los tokens inválidos (`invalid-input`), sin perder las demás lecturas. El método estricto `core.analyzeMany` no cambia. No segmenta textos ni interpreta perífrasis.
+- `search` sigue devolviendo análisis morfológico si falla el diccionario instalado; el error se conserva en `dictionary.error` y no se confunde con una búsqueda sin coincidencias.
+- `glosses(ordinal,{language,includeExampleGlosses:false})` extrae candidatos franceses identificados por fuente, ordinal e índice, con rutas/tramos cuando existen. Excluye las glosas de ejemplos de Gaffiot por defecto.
+- `translateGlosses(records,{targetLanguage:'es'|'ca'|'ca-ES-valencia',mode:'local'|'online',nativeApi,localApi,onlineConsent:false,signal})` procesa hasta 120 acepciones por llamada. El host proporciona un motor local compatible ya disponible (p. ej. Bergamot o Translator). No descarga modelos ni envía datos por defecto; `mode:'online'` requiere `onlineConsent:true` y usa Apertium con solo las glosas seleccionadas. No traduce lemas, frases de examen ni artículos completos. Devuelve cada propuesta con fuente, proveedor, estado `candidate`, `partial`, `unchanged` o `unavailable`, y `verified:false`. No guardar automáticamente los estados no resueltos como traducciones. `ca-ES-valencia` usa el proveedor catalán y marca necesidad de revisión valenciana: no promete adaptación normativa automática.
+
+La traducción local necesita la instalación y la integración de caché del proveedor en cada host; el paquete no incluye modelos. La capa de traducción no modifica las preferencias ni las traducciones del profesor. Véase `docs/consumer-compatibility.md` antes de sustituir un lector existente.

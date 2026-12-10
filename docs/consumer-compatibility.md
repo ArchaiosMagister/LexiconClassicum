@@ -1,0 +1,22 @@
+# Garantías de integración: no perder funciones docentes
+
+Revisión de 10/12/2026. El paquete portable no sustituye automáticamente la lógica de GeneradorExamenes ni Scrinium. La versión rc.2 incorpora ayudas conservadoras para lotes y glosas, no un nuevo motor sintáctico.
+
+| Función actual | Situación y condición para sustituir |
+|---|---|
+| Generador: índice docente y progresión por UD | Mantenerlo íntegro, con prioridad de enunciado/traducción del profesor. Lexicon no decide admisión ni sorteo. |
+| Generador: análisis contextual Collatinus y desambiguación | Mantener morphology-engine.js y morphology-readers.js; la nueva fachada no expone el etiquetador contextual equivalente. Comparar por contexto, no solo por palabra. |
+| Generador: perífrasis, deponentes y auxiliar sum/eimí; palabras intercaladas, noli + infinitivo, supino + iri | Mantener lector de pares y su detección; analyzeWords solo analiza palabras. Validar estos casos y todas las opciones de edición antes de retirar código. |
+| Generador: citas escolares sin diccionario (incluidos defectivos, impersonales, irregulares, género, genitivo, conjugación mixta) | Mantener collatinusSchoolCitation y las fichas del profesor. Las propuestas Lexicon se muestran con evidencia y no sustituyen por defecto. |
+| Generador: offline.html bajo file:// | Mantener lectores incrustados. El motor portable requiere origen adecuado y workers; probar PWA y HTML autónomo por separado. |
+| Scrinium: lematización por texto, expresiones pluriverbales y nombres compuestos, vocabulario separado, cantidades y formato breve/ampliado | Mantener reconocimiento y proyección de Scrinium; integrar solo consultas complementarias a Lexicon. |
+| Scrinium: edición y restauración de significado/enunciado | Conservar almacenamiento y claves propias; no guardar glosas automáticas encima de preferencias ni congelar el formato verbal al editar una traducción. Mantener homógrafos separados. |
+| Ambos: diccionario opcional, traducción local/online | Motor morfológico sin Gaffiot/Bailly; traducción sin sobrescribir preferencias. Castellano local si el host instala un proveedor; catalán como propuesta valenciana, revisar norma. |
+| Ambos: modo sin conexión, caché y datos | Usar manifiesto, copia local, instalar datos en cada aplicación, no mezclar namespaces. No activar migración ni purgar almacenamiento automáticamente. |
+| Ambos: exportaciones y bancos cerrados | Comparar Word/XML, PDF y edición bidireccional; bancos de ejercicios y criterios académicos invariantes. |
+
+Referencias inspeccionadas: GeneradorExamenes main, morphology-engine.js, morphology-readers.js, offline-lemmas.js, docs/control-evidencia-academica.md; piloto pilot/lexicon-core-20261210. Scrinium (ThesaurusScriptorumLatinorum) main, scripts/vocabulary-corrections.mjs, scripts/scrinium-lexico/recognizer.mjs y docs/scrinium-lexico.md (los dos últimos se deben volver a cotejar al integrar). La prueba de navegador portable se amplía para consumir la fachada completa y comprobar la traducción simulada y los lotes tolerantes. No sustituye a la regresión del editor real de cada aplicación ni a la prueba en iPad físico.
+
+## Criterio de aceptación
+
+Integrar primero en modo consulta/fallback sin cambios persistentes. Comparar resultados de la versión antigua y nueva por forma, contexto, identificador y procedencia, incluyendo ausencia de datos y ambigüedad. No equiparar identificadores entre distintas fuentes o versiones. Aplicar solo resultados inequívocos que no contradigan una decisión docente; revisar discrepancias. Exigir pruebas reales Chromium/WebKit, exportaciones, caché, copias de seguridad y PWA. Los recursos y modelos privados se prueban localmente. Antes de retirar código, demostrar paridad por función en cada aplicación y mantener una reversión.

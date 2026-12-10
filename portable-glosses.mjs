@@ -1,0 +1,78 @@
+// Portable lexical translation. Host-owned data and provider choice stay separate.
+import {partitionTranslation,translateWithFallback,frenchTranslationInput,MAX_TRANSLATION_CHARS} from './translation.mjs';
+import {translateOnline} from './online-translation.mjs';
+
+export const GLOSS_SCHEMA='lexicon-glosses/1';
+const targets=Object.freeze({'es':'es','ca':'ca','ca-ES-valencia':'ca'});
+const maxRecords=120;
+const canonical=value=>String(value??'').normalize('NFC').trim().toLowerCase().replace(/[\s.,;:!?]+/gu,' ').trim();
+
+// No guessed senses, no translation of the headword, and no citation examples by default.
+export function entryGlosses(entry,{includeExampleGlosses=false}={}){
+  if(!['la','grc'].includes(entry?.language)||!Number.isInteger(entry.ordinal)||entry.ordinal<0||
+     !['Gaffiot 2016','Bailly 2020 4.8'].includes(entry.authority)||!Array.isArray(entry.meanings))
+    throw TypeError('Expected source-backed dictionary entry with meanings');
+  return entry.meanings.flatMap((sense,index)=>{
+    const source=typeof sense?.text==='string'?sense.text.trim():'';
+    if(!source||source.length>MAX_TRANSLATION_CHARS||/[\p{Script=Greek}]/u.test(source)||
+       (!includeExampleGlosses&&sense.kind==='gloss'))return [];
+    return [{language:entry.language,authority:entry.authority,ordinal:entry.ordinal,index,
+      senseId:typeof sense.id==='string'?sense.id:null,
+      source,qualifier:typeof sense.qualifier==='string'?sense.qualifier:'',
+      label:typeof sense.label==='string'?sense.label:'',
+      path:Array.isArray(sense.path)?[...sense.path]:[],
+      span:Array.isArray(sense.span)?[...sense.span]:null,kind:sense.kind??'source-extract'}];
+  });
+}
+function validate(records){
+  if(!Array.isArray(records)||records.length>maxRecords)throw TypeError('Select at most 120 dictionary senses');
+  for(const record of records){
+    if(!['la','grc'].includes(record?.language)||!['Gaffiot 2016','Bailly 2020 4.8'].includes(record.authority)||
+       (record.language==='la')!==(record.authority==='Gaffiot 2016')||
+       !Number.isInteger(record.ordinal)||record.ordinal<0||!Number.isInteger(record.index)||record.index<0||
+       typeof record.source!=='string'||!record.source.trim()||record.source.length>MAX_TRANSLATION_CHARS||
+       /[\p{Script=Greek}]/u.test(record.source))
+      throw TypeError('Invalid source-backed dictionary sense');
+  }
+}
+function outcome(record,value,provider){
+  const translated=typeof value==='string'?value.trim():'';
+  let status='unavailable';
+  if(translated&&/[\p{L}\p{N}]/u.test(translated)){
+    if(/(?:^|[\s([{,;])\*[\p{L}]/u.test(translated))status='partial';
+    else if(canonical(translated)===canonical(record.source)||canonical(translated)===canonical(frenchTranslationInput(record.source)))status='unchanged';
+    else status='candidate';
+  }
+  return {...record,translated:status==='unavailable'?null:translated,provider:provider??null,status,verified:false};
+}
+
+// A local provider is passed by the host. No implicit downloads or online fallback.
+// "ca-ES-valencia" requests Catalan output as a proposal; Valencian normative
+// adaptation must be reviewed or supplied by a host-qualified provider.
+export async function translateGlosses(records,{targetLanguage='es',mode='local',nativeApi=null,localApi=null,
+  onlineConsent=false,signal,fetcher,timeout}={}){
+  validate(records);
+  if(!Object.hasOwn(targets,targetLanguage)||!['local','online'].includes(mode))throw TypeError('Unsupported translation option');
+  if(mode==='online'&&onlineConsent!==true)throw Error('Online translation requires explicit consent');
+  signal?.throwIfAborted();
+  const actualTarget=targets[targetLanguage],providerResults=Array(records.length).fill(null),errors=[];
+  const groups=partitionTranslation(records.map(r=>r.source));
+  for(const indices of groups){
+    signal?.throwIfAborted();
+    const texts=indices.map(i=>records[i].source);
+    let provider=null;
+    const save=(value,index,name)=>{providerResults[indices[index]]=outcome(records[indices[index]],value,name);};
+    try{
+      if(mode==='online'){
+        await translateOnline(texts,{targetLanguage:actualTarget,signal,fetcher,timeout,onResult:(value,i)=>save(value,i,'apertium')});
+      }else{
+        await translateWithFallback(texts,{targetLanguage:actualTarget,nativeApi,localApi,signal,
+          onEngine:name=>{provider=name;},onResult:(value,i)=>save(value,i,provider)});
+      }
+    }catch(error){signal?.throwIfAborted();errors.push(String(error?.message??error));}
+  }
+  signal?.throwIfAborted();
+  return {schema:GLOSS_SCHEMA,targetLanguage,providerTarget:actualTarget,
+    localeReviewRequired:targetLanguage==='ca-ES-valencia',mode,errors,
+    items:records.map((r,i)=>providerResults[i]??outcome(r,null,null))};
+}
