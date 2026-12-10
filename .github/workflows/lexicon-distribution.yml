@@ -11,6 +11,10 @@ on:
       - 'latin-*.mjs'
       - 'scripts/stage-rc-editor-fixture.mjs'
       - 'scripts/portable-bergamot-smoke.mjs'
+      - 'scripts/lexical-gloss-fixtures.mjs'
+      - 'scripts/stage-scrinium-fixture.mjs'
+      - 'scripts/scrinium-portable-probe.mjs'
+      - '.github/workflows/scrinium-rc-parity.yml'
       - 'scripts/audit-latin-school-citations.mjs'
       - 'scripts/paradigms-browser-smoke.mjs'
       - 'tests/portable-consumer.test.mjs'
@@ -98,9 +102,11 @@ jobs:
     uses: ./.github/workflows/generador-rc-parity.yml
   local-translation:
     uses: ./.github/workflows/portable-bergamot.yml
+  scrinium-parity:
+    uses: ./.github/workflows/scrinium-rc-parity.yml
   release:
     if: github.event_name == 'push' && github.ref_type == 'tag' && startsWith(github.ref_name, 'lexicon-v')
-    needs: [package, browser, host-parity, local-translation]
+    needs: [package, browser, host-parity, local-translation, scrinium-parity]
     runs-on: ubuntu-24.04
     permissions:
       contents: write

@@ -1,5 +1,5 @@
 // Portable lexical translation. Host-owned data and provider choice stay separate.
-import {partitionTranslation,translateWithFallback,frenchTranslationInput,MAX_TRANSLATION_CHARS} from './translation.mjs';
+import {partitionTranslation,translateWithFallback,translateLocal,frenchTranslationInput,MAX_TRANSLATION_CHARS} from './translation.mjs';
 import {translateOnline} from './online-translation.mjs';
 
 export const GLOSS_SCHEMA='lexicon-glosses/1';
@@ -56,23 +56,41 @@ export async function translateGlosses(records,{targetLanguage='es',mode='local'
   if(mode==='online'&&onlineConsent!==true)throw Error('Online translation requires explicit consent');
   signal?.throwIfAborted();
   const actualTarget=targets[targetLanguage],providerResults=Array(records.length).fill(null),errors=[];
+  const attempts=records.map(()=>[]);
   const groups=partitionTranslation(records.map(r=>r.source));
   for(const indices of groups){
     signal?.throwIfAborted();
     const texts=indices.map(i=>records[i].source);
     let provider=null;
-    const save=(value,index,name)=>{providerResults[indices[index]]=outcome(records[indices[index]],value,name);};
+    const save=(value,index,name)=>{
+      const i=indices[index],next=outcome(records[i],value,name);
+      attempts[i].push({translated:next.translated,provider:next.provider,status:next.status});
+      const previous=providerResults[i];
+      if(!previous||next.status==='candidate'||previous.status==='unavailable')providerResults[i]=next;
+    };
     try{
       if(mode==='online'){
         await translateOnline(texts,{targetLanguage:actualTarget,signal,fetcher,timeout,onResult:(value,i)=>save(value,i,'apertium')});
       }else{
         await translateWithFallback(texts,{targetLanguage:actualTarget,nativeApi,localApi,signal,
           onEngine:name=>{provider=name;},onResult:(value,i)=>save(value,i,provider)});
+        // Retry untranslated or partial lexical fragments with the other
+        // explicitly supplied local provider; retain all evidence.
+        if(actualTarget==='es'&&localApi?.create&&nativeApi?.create){
+          const retry=indices.flatMap((index,i)=>{
+            const item=providerResults[index];
+            return item?.provider==='bergamot'&&['partial','unchanged'].includes(item.status)?[i]:[];
+          });
+          if(retry.length){
+            await translateLocal(nativeApi,retry.map(i=>texts[i]),{targetLanguage:actualTarget,signal,allowPartial:true,
+              onResult:(value,j)=>save(value,retry[j],'native')});
+          }
+        }
       }
     }catch(error){signal?.throwIfAborted();errors.push(String(error?.message??error));}
   }
   signal?.throwIfAborted();
   return {schema:GLOSS_SCHEMA,targetLanguage,providerTarget:actualTarget,
     localeReviewRequired:targetLanguage==='ca-ES-valencia',mode,errors,
-    items:records.map((r,i)=>providerResults[i]??outcome(r,null,null))};
+    items:records.map((r,i)=>({... (providerResults[i]??outcome(r,null,null)),attempts:attempts[i]}))};
 }

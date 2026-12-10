@@ -55,7 +55,7 @@ jobs:
       - run: node scripts/package-core.mjs build/lexicon-core --complete
       - uses: actions/upload-artifact@v4
         with:
-          name: lexicon-classicum-1.0.0-rc.5
+          name: lexicon-classicum-1.0.0-rc.6
           path: build/lexicon-core/
           if-no-files-found: error
           retention-days: 14

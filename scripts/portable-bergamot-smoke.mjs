@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {resolve,extname,join} from 'node:path';
 import assert from 'node:assert/strict';
 import {chromium,webkit} from 'playwright';
+import {glossFixtures,diagnoseGlosses} from './lexical-gloss-fixtures.mjs';
 const name=process.argv[2]??'chromium',type={chromium,webkit}[name];
 if(!type)throw Error('Unknown browser');
 const root=resolve('build/lexicon-core'),models=resolve('build/bergamot');
@@ -75,6 +76,10 @@ try{
  if(name==='chromium')await ctx.setOffline(true);
  const c=await start('a');
  const second=await translate(c);assert.equal(second.items[0].status,'candidate',JSON.stringify(second));assert.match(second.items[0].translated,/combate|batalla|lucha/i);
+ const translated=await c.evaluate(rows=>lexicon.translateGlosses(rows.map((fr,index)=>({language:'la',authority:'Gaffiot 2016',ordinal:0,index,source:fr})),{targetLanguage:'es',localApi:lexicon.localTranslation.createApi()}),glossFixtures.map(f=>f.fr));
+ assert.equal(translated.items.length,glossFixtures.length);
+ assert(translated.items.every((r,i)=>r.source===glossFixtures[i].fr&&!r.verified&&Array.isArray(r.attempts)));
+ console.log('LEXICAL_TRANSLATION_DIAGNOSTIC '+JSON.stringify(diagnoseGlosses(glossFixtures,translated.items)));
  assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
  assert.deepEqual(denied.filter(p=>!p.endsWith('/sw.js')),[]);
  console.log(JSON.stringify({browser:name,realBergamot:true,offline:true,isolatedCaches:true,translation:second.items[0].translated,externalRequests:outside.length}));

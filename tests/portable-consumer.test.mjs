@@ -81,3 +81,13 @@ test('root webapp precaches every new imported portable module',async()=>{
  const shell=await readFile(new URL('../sw.js',import.meta.url),'utf8');
  for(const name of ['portable-analysis.mjs','portable-glosses.mjs','online-translation.mjs'])assert(shell.includes("'./"+name+"'"),name);
 });
+
+test('lexical fallback compares only non-candidate results and preserves attempts',async()=>{
+ const localCalls=[],nativeCalls=[];
+ const api=(calls,outputs)=>({async create(){return {async translate(text){calls.push(text);return outputs[text]??null;},destroy(){}}}});
+ const r=await translateGlosses(records,{localApi:api(localCalls,{'prendre quelque chose':'tomar algo','animal':'animal','inconnu':'*inconnu palabra','partir':'partir'}),nativeApi:api(nativeCalls,{'animal':'animal','inconnu':'desconocido','partir':'partir'})});
+ assert(!nativeCalls.includes('prendre quelque chose'));assert.equal(r.items[0].translated,'tomar algo');
+ assert.equal(r.items[1].status,'unchanged');assert.equal(r.items[2].translated,'desconocido');
+ assert.equal(r.items[2].provider,'native');assert.deepEqual(r.items[2].attempts.map(x=>x.status),['partial','candidate']);
+ assert.equal(r.items[3].status,'unchanged');assert(r.items.every(x=>x.verified===false));
+});

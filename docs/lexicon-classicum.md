@@ -1,4 +1,4 @@
-# Lexicon Classicum portable 1.0.0-rc.5
+# Lexicon Classicum portable 1.0.0-rc.6
 
 El paquete integra Lexicon Core 0.2.0, Lexicon Paradigms y el lector de Morpheus. Su contrato es `lexicon-classicum/1`. Cada aplicación instala y conserva sus propios recursos, sirve el código en su propio origen y puede funcionar con el diccionario, los motores o ambos.
 
@@ -81,3 +81,9 @@ Adaptar el path de importación si se usa vendor. No hace falta convertir un SW 
 La fachada no importa el script global de Eulexis en el hilo del host. Los workers conservan sus propios lectores; `window.GreekCore` y `window.GreekUtil` de otras aplicaciones no se sustituyen. `search` devuelve en cada coincidencia `language`, `source` e `identity` (igual a `identity.dictionaryKey(hit)`), tanto directa como flexionada. La API anterior del Core se conserva.
 
 `suggest(queries,{language,limit})` ofrece sugerencias por prefijo del diccionario local con las mismas claves de identidad. Devuelve `{language,source,status,hits,dictionary}`; distingue `ok`, `not-found`, `not-installed`, `unavailable` y `empty`. No activa el motor morfológico ni descarga recursos. Es la vía propuesta para un buscador de vocabulario exigible: el host conserva la selección de unidad, la revisión de homógrafos y la confirmación explícita de altas. El resultado no es un banco ni contiene autorización docente.
+
+## Calidad de traducción y conservación del host (rc.6)
+
+Para castellano, si el host ofrece ambos proveedores locales, las respuestas parciales o idénticas al francés de Bergamot se contrastan con el proveedor nativo suministrado por el host. Se conservan en `attempts` todos los resultados recibidos; una propuesta alternativa no equivale a verificación. Si no mejora el estado, se mantiene la anterior. No se realiza petición online por este mecanismo. El host debe suministrar únicamente un proveedor local que esté listo y autorizado (no uno que descargue modelos sin autorización). Las traducciones legítimamente iguales en ambas lenguas, como `animal`, permanecen marcadas para revisión, no se califican como erróneas. El host sigue dando prioridad a la traducción docente. La salida catalana para valenciano continúa identificada como propuesta pendiente de revisión normativa.
+
+La prueba de Bergamot incorpora 24 glosas francesas breves redactadas para el ensayo, con alternativas castellanas/valencianas de referencia. Se publican diagnósticos por caso y coincidencias orientativas, no exactitud filológica certificada. Los modelos reales se ejecutan sin conexión; los resultados no se incorporan al vocabulario. El ensayo no contiene artículos de los diccionarios originales.
