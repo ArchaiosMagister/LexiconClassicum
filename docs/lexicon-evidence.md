@@ -1,0 +1,8 @@
+# Normalización lexicográfica: primera auditoría, no integrada
+El texto fuente permanece intacto. Los normalizadores operan sobre evidencias explícitas, devuelven procedencia y alternativas, y nunca completan un paradigma por analogía cuando faltan datos. En el Gaffiot se reutiliza el analizador de macros y la extracción de cabecera existente (único cambio en reading-tools.mjs: export de leadingGrammar). Se conservan des/gen y sus conectores. Los candidatos se limitan a sufijos regulares inequívocos; variantes de perfecto se mantienen separadas, los paradigmas parciales no reciben una raya inventada y no se aplican reglas automáticas a compuestos irregulares ni se fusionan homógrafos. Los resultados nuevos deben cotejarse antes de incorporarlos a la interfaz.
+
+Para griego se distingue la forma original, la clave NFC, la clave sin distinciones de mayúscula y el respaldo sin acento/espíritu; iota suscrita y diéresis se conservan. Se mantienen los ordinales y las remisiones .syn. Los campos gramaticales griegos requieren coordenadas exactas en un campo textual de StarDict; no se interpretan todavía las marcas HTML del Bailly 4.8, que no se ha podido obtener. La vista de presente y ampliada son estructuras de datos y no cambios de interfaz. No se inventan los tiempos ausentes.
+
+Auditoría del corpus latino fijado (solo informe agregado; SHA y tamaño verificados):
+    node scripts/audit-lexicon-evidence.mjs /ruta/privada/gaffiot.json
+Sin ruta se descarga temporalmente la fuente pública ya fijada por el proyecto. El workflow independiente ejecuta esta auditoría sin subir el corpus ni artefactos derivados. Se comparan candidatos nuevos con el formato docente vigente. No se publica.

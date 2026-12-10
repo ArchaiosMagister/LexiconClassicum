@@ -1,0 +1,24 @@
+name: Lexical evidence corpus audit
+on:
+  push:
+    branches:
+      - audit/lexicon-normalizers-20261210
+  pull_request:
+    paths:
+      - 'lexicon-normalizers.mjs'
+      - 'scripts/audit-lexicon-evidence.mjs'
+      - 'tests/lexicon-normalizers.test.mjs'
+      - '.github/workflows/lexicon-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/lexicon-normalizers.test.mjs
+      - run: node scripts/audit-lexicon-evidence.mjs
