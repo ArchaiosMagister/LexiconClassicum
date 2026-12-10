@@ -3,6 +3,7 @@ import {readFile,mkdir,copyFile} from 'node:fs/promises';
 import {resolve,join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
+import {copyCollatinus} from './collatinus-assets.mjs';
 const root=fileURLToPath(new URL('..',import.meta.url));
 const out=resolve(process.argv[2]??'site');
 const shell=await readFile(join(root,'sw.js'),'utf8');
@@ -16,6 +17,7 @@ for(const path of [...new Set([...paths,'sw.js'])]){
   await mkdir(dirname(join(out,path)),{recursive:true});
   await copyFile(join(root,path),join(out,path));
 }
+await copyCollatinus(root,out);
 await mkdir(join(out,'build'));
 for(const [script,dir] of [['prepare-bergamot.mjs','bergamot'],['prepare-pdfjs.mjs','pdfjs']]){
   execFileSync(process.execPath,[join(root,'scripts',script),join(out,'build',dir)],{cwd:root,stdio:'inherit',timeout:600000});

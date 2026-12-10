@@ -1,6 +1,13 @@
 name: Real dictionary browser smoke
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'morph-worker.js'
+      - 'vendor/collatinus/**'
+      - 'scripts/collatinus-assets.mjs'
+      - 'scripts/dictionary-browser-smoke.mjs'
+      - '.github/workflows/dictionary-smoke.yml'
   push:
     branches:
       - dev/lexicon-core

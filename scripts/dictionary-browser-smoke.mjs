@@ -27,6 +27,8 @@ let browser;
 try{
   browser=await type.launch({headless:true});
   const context=await browser.newContext({viewport:{width:820,height:1180}});
+  // The old application repository must not be needed even for the first analysis.
+  await context.route('https://raw.githubusercontent.com/ArchaiosMagister/ThesaurusScriptorumLatinorum/**',route=>route.abort());
   const page=await context.newPage(),errors=[],morphWorkers=[];
   page.on('worker',worker=>{if(worker.url().endsWith('/morph-worker.js'))morphWorkers.push(worker.url());});
   page.on('pageerror',error=>errors.push(String(error)));
