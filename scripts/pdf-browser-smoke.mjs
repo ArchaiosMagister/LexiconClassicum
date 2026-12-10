@@ -62,7 +62,7 @@ try{
   // Try known lemmas only; no dictionary content is printed.
   let found=null;
   for(const term of ['ab','amo','mitto','lex','proelium','audio']){
-    await page.locator('#query').fill(term);await page.locator('#search').click();
+    await page.locator('#query').fill(term);await page.locator('#search-gaffiot').click();
     await page.waitForFunction(()=>document.querySelector('#status').textContent!=='Buscando…',{}, {timeout:60000});
     const heads=await page.locator('#results .result-lemma').allTextContents();
     const i=heads.findIndex(h=>key(h)===term);
@@ -92,7 +92,7 @@ try{
   if(name==='chromium')await context.setOffline(true);
   await page.goto(url+'?offline-pdf=1',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelector('#dictionary-status').textContent.includes('72.163'),{}, {timeout:60000});
-  await page.locator('#query').fill(found);await page.locator('#search').click();
+  await page.locator('#query').fill(found);await page.locator('#search-gaffiot').click();
   await page.waitForFunction(()=>document.querySelector('#status').textContent!=='Buscando…',{}, {timeout:60000});
   const heads=await page.locator('#results .result-lemma').allTextContents(),i=heads.findIndex(h=>key(h)===found);
   assert.ok(i>=0);if(await page.locator('#results button').nth(i).isVisible())await page.locator('#results button').nth(i).click();

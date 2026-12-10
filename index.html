@@ -17,7 +17,7 @@
 <main>
 <div class="lex-language-switch segments" role="group" aria-label="Lengua"><button id="language-la" type="button" aria-pressed="true">Latín</button><button id="language-grc" type="button" aria-pressed="false">Griego</button></div>
 <p id="local-resource-status" role="status" hidden></p>
-<form id="search-form" class="lex-search" role="search"><button id="search-back" type="button" aria-label="Volver a la consulta anterior" title="Consulta anterior" hidden>←</button><label class="sr-only" for="query">Término latino</label><div class="lex-query"><input role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="query-suggestions" id="query" type="search" placeholder="Lema o forma latina" autocomplete="off" autocapitalize="off" spellcheck="false"><ul id="query-suggestions" class="lex-suggestions" role="listbox" aria-label="Sugerencias de lemas" hidden></ul></div><button type="submit" id="search">Buscar</button><button type="button" id="search-morph" title="Analizar una forma latina con Collatinus (la primera instalación requiere conexión)">Collatinus</button></form>
+<form id="search-form" class="lex-search" role="search"><button id="search-back" type="button" aria-label="Volver a la consulta anterior" title="Consulta anterior" hidden>←</button><label class="sr-only" for="query">Término latino</label><div class="lex-query"><input role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="query-suggestions" id="query" type="search" placeholder="Lema o forma latina" autocomplete="off" autocapitalize="off" spellcheck="false"><ul id="query-suggestions" class="lex-suggestions" role="listbox" aria-label="Sugerencias de lemas" hidden></ul></div><button type="submit" id="search">Buscar</button><button type="button" id="search-gaffiot" title="Consultar el diccionario Gaffiot">Gaffiot</button></form>
 <section id="settings" hidden aria-label="Ajustes">
 <div class="setting-row"><div><strong>Gaffiot 2016</strong><small id="dictionary-status">Comprobando…</small></div><button id="download" type="button">Descargar</button><button id="import-button" type="button">Importar JSON</button><input id="file" type="file" accept=".json,application/json" hidden></div>
 <div class="setting-row"><div><strong>PDF e índice de páginas 2016</strong><small id="page-status">Sin índice local</small></div><a class="pdf-download" href="https://www.alesiajura.fr/Dico_latin_franc_Gaffiot%202016.pdf" target="_blank" rel="noopener noreferrer">Obtener PDF</a><button id="import-pages" type="button">Importar PDF</button><button id="cancel-pages" type="button" hidden>Cancelar</button><button id="remove-pages" type="button" hidden>Quitar</button><input id="page-files" type="file" accept=".pdf,.json,application/pdf,application/json" multiple hidden></div>
@@ -31,6 +31,7 @@
 </details>
 </section>
 <p id="status" role="status" aria-live="polite"></p>
+<section id="collatinus-glosses" hidden aria-label="Glosas de Collatinus"></section>
 <div class="workspace"><aside id="results-panel" hidden><div class="aside-head"><strong>Resultados</strong><small id="result-count"></small></div><div id="results"></div></aside>
 <section id="reading" hidden aria-label="Artículo">
 <div class="entry-head">

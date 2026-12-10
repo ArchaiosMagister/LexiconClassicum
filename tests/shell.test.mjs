@@ -34,12 +34,12 @@ test('font selection references every bundled face and matching preference',()=>
 
 test('Collatinus is lazy, automatically falls back, and caches verified resources',()=>{
   const app=text('app.mjs'),html=text('index.html'),worker=text('morph-worker.js');
-  assert.match(html,/type="button" id="search-morph"/);
+  assert.match(html,/type="button" id="search-gaffiot"/);
   assert.ok(!html.includes('morph-install'));
   assert.ok(!app.includes("morph('status')"));
   assert.ok(!app.includes('morphInstalled'));
-  assert.match(app, /search\(\{useMorph:true\}\)/);
-  assert.match(app, /if\(!back&&!exactOnly&&word&&\(useMorph\|\|result\.exactCount===0\)\)/);
+  assert.match(app, /search\(\{dictionary:true/);
+  assert.match(app, /if\(!morphUsed&&!back&&!exactOnly&&word&&result\.exactCount===0\)/);
   assert.match(worker,/lexicon-collatinus-fs:/);
   assert.match(worker,/shim\.split\(needle\)\.length!==2/);
   assert.match(worker,/const isolated=shim\.replace/);

@@ -4,6 +4,9 @@ on:
     paths:
       - 'lexicon-*.mjs'
       - 'portable-*.mjs'
+      - 'collatinus-gloss.js'
+      - 'scripts/collatinus-gloss-catalogue.mjs'
+      - 'tests/collatinus-gloss.test.mjs'
       - 'bergamot.mjs'
       - 'translation.mjs'
       - 'online-translation.mjs'

@@ -39,7 +39,7 @@ try{
   await page.waitForFunction(()=>document.querySelector('#dictionary-status').textContent.includes('72.163'),{}, {timeout:240000});
   const query=async term=>{
     await page.locator('#query').fill(term);
-    await page.locator('#search').click();
+    await page.locator('#search-gaffiot').click();
     await page.waitForFunction(()=>!['Buscando…','Consultando Collatinus…'].includes(document.querySelector('#status').textContent),{}, {timeout:180000});
     const heads=await page.locator('#results .result-lemma').allTextContents();
     assert.ok(heads.length, 'No results for '+term);
@@ -62,13 +62,21 @@ try{
   assert.equal(morphWorkers.length,0,'Ordinary dictionary queries must not start Collatinus');
   await page.locator('#query').fill('amaverat');
   await page.locator('#search').click();
-  await page.waitForFunction(()=>!document.querySelector('#search-morph').disabled&&document.querySelector('#status').textContent.includes('Collatinus')&&document.querySelector('#results').children.length>0,{}, {timeout:180000});
-  const inflected=await page.locator('#results .result-lemma').allTextContents();
-  assert.ok(inflected.some(h=>key(h)==='amo'),'Collatinus did not resolve amaverat');
-  assert.equal(morphWorkers.length,1,'Automatic fallback must start the engine once');
-  await page.locator('#search-morph').click();
-  await page.waitForFunction(()=>!document.querySelector('#search-morph').disabled&&document.querySelector('#status').textContent.includes('Collatinus')&&document.querySelector('#results').children.length>0,{}, {timeout:180000});
-  assert.equal(morphWorkers.length,1,'Manual analysis must reuse the engine');
+  const native=page.locator('#collatinus-glosses .collatinus-record').filter({hasText:'amar'}).first();
+  await native.waitFor({timeout:180000});
+  assert.equal(await page.locator('#reading').isVisible(),false);
+  assert.equal(morphWorkers.length,1,'Collatinus must start only once');
+  await native.locator('summary').click();
+  await native.locator('input').fill('querer con afecto');
+  await native.getByRole('button',{name:'Guardar',exact:true}).click();
+  await page.locator('#collatinus-glosses summary').filter({hasText:'querer con afecto'}).waitFor();
+  const corrected=page.locator('#collatinus-glosses .collatinus-record').filter({hasText:'querer con afecto'}).first();
+  await corrected.locator('summary').click();
+  await corrected.getByRole('button',{name:'Restablecer'}).click();
+  await native.waitFor();
+  await page.locator('#search-gaffiot').click();
+  await page.waitForFunction(()=>[...document.querySelectorAll('#results .result-lemma')].some(n=>n.textContent.toLowerCase().includes('amo')),{}, {timeout:180000});
+  assert.equal(morphWorkers.length,1,'The alternative reuses the analyzed candidates');
   const normal=await query('proelium');
   assert.ok(normal.some(h=>key(h)==='proelium'));
   await page.locator('#search-back').click();

@@ -1,4 +1,4 @@
-# Lexicon Classicum portable 1.0.0-rc.10
+# Lexicon Classicum portable 1.0.0-rc.11
 
 El paquete integra Lexicon Core 0.2.0, Lexicon Paradigms y el lector de Morpheus. Su contrato es `lexicon-classicum/1`. Cada aplicación instala y conserva sus propios recursos, sirve el código en su propio origen y puede funcionar con el diccionario, los motores o ambos.
 
@@ -105,3 +105,24 @@ La rc.8 superó las seis pruebas de coexistencia de Scrinium por navegador (Exam
 ## Disponibilidad del modo valenciano (rc.10)
 
 El diagnóstico 48631361015 obtuvo 21/24 coincidencias orientativas en castellano directo de Apertium (21 propuestas, una igual al original y dos parciales), frente a 14/24 con Bergamot local. No es una tasa de exactitud. La ruta valenciana volvió a sufrir HTTP 500 tras anunciar sus pares. Se corrige el fallo: si un lote completo queda sin salida por error del proveedor, se puede intentar el otro servidor oficial de Apertium tras verificar allí ambos pares exactos. Ambas etapas se ejecutan en el mismo servidor; nunca se combina el intermedio de un servidor con el resultado de otro. Se preserva un lote con salida parcial, no se reenvía entero. Si ambos fallan se conservan, cuando existen, los intermedios sin etiquetarlos como valenciano. `pivot.endpoint` y `pivot.attemptedEndpoints` son evidencia adicional de la consulta, `errors` conserva los fallos incluso si se recuperan. No se convierte en dependencia del motor local. Se recomienda, por ahora, Apertium directo como opción online para propuestas castellanas breves y Bergamot como respaldo offline, siempre con revisión y prioridad docente. La recomendación depende de este ensayo reducido y no sustituye una evaluación filológica de entradas reales.
+
+## Glosas de Collatinus (rc.11)
+
+Los candidatos latinos incluyen `gloss` con la identidad y el código de la
+fuente, el texto íntegro del lema, las remisiones con sus identidades, el texto
+resuelto, la abreviación escolar y su nota. `scrinium` reproduce la glosa de
+`vocabEntries` con su abreviación exacta. La versión escolar resuelve una
+remisión textual antes de abreviar para evitar presentar dos idiomas como uno.
+El código `ia` se conserva sin atribuirle idioma. El griego mantiene su
+contrato anterior sin glosas fabricadas.
+
+El catálogo `collatinus-school-glosses.json` del paquete completo contiene
+solo glosas inequívocas de idioma declarado `es`, con su texto íntegro y
+breve. La clave combina la clave de origen, el modelo y la cabecera con
+cantidad. El catálogo deriva del mismo motor y datos fijados y sirve para
+consumidores con un lector contextual propio, incluida la edición HTML
+autónoma. Se distribuye con las fuentes y licencia GPL de Collatinus.
+
+La API opcional `translateSpanishValencianOnline` requiere consentimiento
+explícito, comprueba el par `spa|cat_valencia` y devuelve una propuesta sin
+verificar. Se conserva la API local y online para Gaffiot y Bailly.

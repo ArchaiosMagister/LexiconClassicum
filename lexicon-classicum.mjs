@@ -5,10 +5,11 @@ import {normalizeWord,requireLanguage} from './lexicon-contract.mjs';
 import {analyzeWords} from './portable-analysis.mjs';
 import {candidateKey,dictionaryKey,glossKey} from './portable-identity.mjs';
 import {greekCitationEvidence} from './portable-greek-citation.mjs';
+import {translateSpanishValencianOnline} from './online-translation.mjs';
 import {entryGlosses,translateGlosses} from './portable-glosses.mjs';
 import {bergamotLocations,bergamotInstalled,installBergamot,removeBergamot,createBergamotApi} from './bergamot.mjs';
 
-export const LEXICON_VERSION = '1.0.0-rc.10';
+export const LEXICON_VERSION = '1.0.0-rc.11';
 export const LEXICON_SCHEMA = 'lexicon-classicum/1';
 
 export function createLexiconClassicum(options = {}) {
@@ -127,7 +128,7 @@ export function createLexiconClassicum(options = {}) {
     return entryGlosses(entry,{includeExampleGlosses});
   }
   const localTranslation=Object.freeze({locations:bergamotLocations(),status:bergamotInstalled,install:installBergamot,remove:removeBergamot,createApi:createBergamotApi});
-  return Object.freeze({version:LEXICON_VERSION,schema:LEXICON_SCHEMA,core,paradigms,morpheus,search,suggest,forCandidate,schoolCitation,schoolCitations,greekCitation,identity:Object.freeze({candidateKey,dictionaryKey,glossKey}),glosses,translateGlosses,localTranslation,
+  return Object.freeze({version:LEXICON_VERSION,schema:LEXICON_SCHEMA,core,paradigms,morpheus,search,suggest,forCandidate,schoolCitation,schoolCitations,greekCitation,identity:Object.freeze({candidateKey,dictionaryKey,glossKey}),glosses,translateGlosses,translateSpanishValencianOnline,localTranslation,
     analyzeWords:(words,opts)=>analyzeWords(core,words,opts),
     close(){core.close();paradigms.close();morpheus.close();}});
 }

@@ -22,7 +22,7 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
     await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-lexicon-start')&&!!navigator.serviceWorker.controller);
     await page.waitForFunction(()=>document.getElementById('dictionary-status').textContent.includes('72.163'));
     await page.locator('#query').fill('amaverat');
-    await page.locator('#search').click();
+    await page.locator('#search-gaffiot').click();
     await page.waitForFunction(()=>!document.getElementById('reading').hidden&&document.getElementById('status').textContent.includes('Collatinus'));
     assert.match((await page.locator('#lemma').textContent()).normalize('NFD').replace(/\p{M}/gu,''),/amo/u);
     await page.locator('#theme').click();
