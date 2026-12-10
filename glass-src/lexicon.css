@@ -1,0 +1,42 @@
+@import './styles.css';
+/* Preserve the native search field, text and article layout. */
+.lexicon-glass-setting select{
+ font:inherit;min-height:44px;max-width:100%;padding:.4rem .7rem;
+ border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);
+}
+html[data-lexicon-style=glass] [data-schola-glass-active]{
+ --glass-face:var(--surface);--glass-rim:var(--line);--glass-radius:999px;
+ --glass-selected:#d9eadc;--glass-selected-ink:#223c2b;
+}
+html[data-lexicon-style=glass] body[data-language=grc] [data-schola-glass-active]{
+ --glass-selected:#dce9f8;--glass-selected-ink:#203b58;
+}
+html[data-theme=dark][data-lexicon-style=glass] [data-schola-glass-active]{
+ --glass-face:#171a18;--glass-selected:#c8e3cf;--glass-selected-ink:#183827;
+}
+html[data-theme=dark][data-lexicon-style=glass] body[data-language=grc] [data-schola-glass-active]{
+ --glass-selected:#c8defb;--glass-selected-ink:#163555;
+}
+@media(prefers-color-scheme:dark){
+ html:not([data-theme])[data-lexicon-style=glass] [data-schola-glass-active]{--glass-face:#171a18;--glass-selected:#c8e3cf;--glass-selected-ink:#183827;}
+ html:not([data-theme])[data-lexicon-style=glass] body[data-language=grc] [data-schola-glass-active]{--glass-selected:#c8defb;--glass-selected-ink:#163555;}
+}
+html[data-lexicon-style=glass] .lex-language-switch[data-schola-glass-active]{
+ width:fit-content;max-width:100%;padding:3px;gap:3px;
+}
+html[data-lexicon-style=glass] .lex-language-switch[data-schola-glass-active]>button{
+ min-height:44px;border-radius:999px;
+}
+html[data-lexicon-style=glass] .lex-language-switch[data-schola-glass-active]>button[aria-pressed=true]{
+ background:var(--glass-selected);color:var(--glass-selected-ink);box-shadow:none;
+}
+html[data-lexicon-style=glass] .lex-language-switch[data-schola-optics-ready=tabs]>button[aria-pressed=true]{
+ background:transparent!important;border-color:transparent!important;box-shadow:none!important;
+}
+html[data-lexicon-style=glass] .lex-language-switch[data-schola-tabs-moving]>button[aria-pressed=true]{color:inherit!important;}
+html[data-lexicon-style=glass] header>button[data-schola-glass-active]{
+ border-radius:999px;background:var(--glass-selected);color:var(--glass-selected-ink);
+}
+html[data-lexicon-style=glass] header>button[data-schola-optics-ready=surface]{
+ background:transparent!important;border-color:transparent!important;box-shadow:none!important;
+}

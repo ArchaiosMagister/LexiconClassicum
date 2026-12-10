@@ -1,0 +1,92 @@
+// Test the real bilingual shell without downloading any copyrighted dictionaries.
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {mkdtemp,readFile,writeFile,rm,mkdir,copyFile,stat} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join,resolve,dirname,extname,sep} from 'node:path';
+import {chromium,webkit} from 'playwright';
+import {buildLexiconGlass} from './build-lexicon-glass.mjs';
+const engine=process.argv[2]||'chromium',type={chromium,webkit}[engine];
+assert.ok(type);
+const root=resolve('.'),work=await mkdtemp(join(tmpdir(),'lexicon-glass-browser-'));
+const prefix='/LexiconClassicum/';
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.ttf':'font/ttf','.txt':'text/plain; charset=utf-8','.png':'image/png'};
+let server,browser,context;
+try{
+ const original=await readFile(join(root,'sw.js'),'utf8'),list=original.match(/const SHELL=(\[[^\]]+\])/)[1];
+ const paths=[...list.matchAll(/'\.\/([^']+)'/g)].map(m=>m[1]).filter(Boolean);
+ for(const file of [...new Set([...paths,'sw.js'])]){
+  await mkdir(dirname(join(work,file)),{recursive:true});await copyFile(join(root,file),join(work,file));
+ }
+ await buildLexiconGlass(work,root);
+ let offline=false,served=0;const offlineAttempts=[];
+ server=createServer(async(req,res)=>{
+  try{
+   const url=new URL(req.url,'http://127.0.0.1'),pathname=decodeURIComponent(url.pathname);
+   if(offline){offlineAttempts.push(pathname);res.destroy();return;}
+   if(!pathname.startsWith(prefix)){res.writeHead(404);res.end();return;}
+   const file=resolve(work,pathname.slice(prefix.length)||'index.html');
+   if(!file.startsWith(work+sep)||!(await stat(file)).isFile()){res.writeHead(404);res.end();return;}
+   served++;res.writeHead(200,{'Content-Type':mime[extname(file)]||'application/octet-stream','Cache-Control':'no-store'});res.end(await readFile(file));
+  }catch{res.writeHead(404);res.end();}
+ });
+ await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
+ const url='http://127.0.0.1:'+server.address().port+prefix;
+ browser=await type.launch({headless:true,...(engine==='chromium'?{args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']}: {})});
+ context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:'light'});
+ const page=await context.newPage(),errors=[];page.on('pageerror',err=>errors.push(err.message));
+ await page.goto(url);await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-lexicon-start')&&document.documentElement.dataset.lexiconStyle==='classic');
+ assert.equal(await page.locator('[data-schola-optics-canvas]').count(),0);
+ assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').some(e=>e.name.endsWith('/engine.js'))),false);
+ await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:120000});
+ if(!await page.locator('#settings').isVisible())await page.locator('#settings-toggle').tap();
+ await page.locator('#lexicon-glass-style').evaluate(el=>el.closest('details').open=true);
+ const latin=page.locator('#lexicon-glass-style'),greek=page.locator('#grc-glass-style');
+ assert.equal(await latin.inputValue(),'classic');
+ if(engine==='chromium'){offline=true;await context.setOffline(true);}
+ await latin.selectOption('glass');
+ await page.waitForFunction(()=>['webgl','fallback'].includes(document.documentElement.dataset.lexiconOptics),{},{timeout:30000});
+ const optical=await page.locator('html').getAttribute('data-lexicon-optics')==='webgl';
+ if(engine==='chromium')assert.equal(optical,true);
+ await page.locator('.lex-language-switch').scrollIntoViewIfNeeded();
+ if(optical){
+  await page.waitForFunction(()=>document.querySelector('.lex-language-switch').dataset.scholaOpticsReady==='tabs');
+  assert.ok(await page.locator('.lex-language-switch > canvas').evaluate(canvas=>canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.some((v,i)=>i%4===3&&v>12)));
+ }
+ // Preserve each native query, not a reconstruction of its text.
+ await page.locator('#query').fill('prœlium');
+ await page.locator('#language-grc').tap();
+ assert.equal(await page.locator('body').getAttribute('data-language'),'grc');
+ await page.locator('#grc-query').fill('λόγος');
+ assert.equal(await greek.inputValue(),'glass');
+ await page.locator('#language-la').tap();
+ assert.equal(await page.locator('#query').inputValue(),'prœlium');
+ await page.locator('#language-grc').tap();
+ assert.equal(await page.locator('#grc-query').inputValue(),'λόγος');
+ await page.locator('#language-la').tap();
+ assert.equal(await page.locator('#reading [data-schola-optics-canvas],#greek-ui [data-schola-optics-canvas],#search-form [data-schola-optics-canvas],#pdf-viewer [data-schola-optics-canvas]').count(),0);
+ await page.setViewportSize({width:320,height:760});
+ await page.locator('#theme').tap();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+ const count=served;
+ await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.lexiconStyleChoice==='glass'&&!document.documentElement.hasAttribute('data-lexicon-start'));
+ assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+ assert.equal(await greek.inputValue(),'glass');
+ assert.equal(await latin.inputValue(),'glass');
+ if(engine==='chromium'){assert.equal(served,count);assert.equal(await page.evaluate(()=>navigator.onLine),false);}
+ if(!await page.locator('#settings').isVisible())await page.locator('#settings-toggle').tap();
+ await latin.evaluate(el=>el.closest('details').open=true);
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.waitForFunction(()=>matchMedia('(prefers-reduced-motion: reduce)').matches&&document.querySelectorAll('[data-schola-optics-canvas]').length===0);
+ await latin.selectOption('auto');
+ await page.waitForFunction(()=>document.documentElement.dataset.lexiconStyleChoice==='auto'&&document.documentElement.dataset.lexiconStyle==='classic');
+ assert.equal(await greek.inputValue(),'auto');
+ await latin.selectOption('classic');
+ assert.equal(await page.locator('[data-schola-glass-active]').count(),0);
+ assert.deepEqual(errors,[]);
+ console.log(engine+': release shell, native bilingual inputs, optical pixels/fallback, theme, preferences and offline lazy import checked.');
+}finally{
+ await context?.close();await browser?.close();
+ if(server){server.closeAllConnections();await new Promise(ok=>server.close(ok));}
+ await rm(work,{recursive:true,force:true});
+}

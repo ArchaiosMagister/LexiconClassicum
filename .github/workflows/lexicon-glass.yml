@@ -1,0 +1,31 @@
+name: Lexicon optical shell
+on:
+  pull_request:
+    paths:
+      - 'glass-src/**'
+      - 'vendor/liquid-glass/**'
+      - 'scripts/*lexicon-glass*.mjs'
+      - 'scripts/compile-lexicon-optics.mjs'
+      - 'scripts/build-release.mjs'
+      - 'tests/glass-release.test.mjs'
+      - '.github/workflows/lexicon-glass.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/glass-release.test.mjs
+      - run: npm install --no-save --package-lock=false playwright@1.51.1
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node scripts/lexicon-glass-browser.mjs ${{ matrix.browser }}
