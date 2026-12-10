@@ -1,6 +1,6 @@
 // Portable lexical translation. Host-owned data and provider choice stay separate.
 import {partitionTranslation,translateWithFallback,translateLocal,frenchTranslationInput,MAX_TRANSLATION_CHARS} from './translation.mjs';
-import {translateOnline} from './online-translation.mjs';
+import {translateOnline,translateValencianOnline} from './online-translation.mjs';
 
 export const GLOSS_SCHEMA='lexicon-glosses/1';
 const targets=Object.freeze({'es':'es','ca':'ca','ca-ES-valencia':'ca'});
@@ -39,7 +39,7 @@ function outcome(record,value,provider){
   const translated=typeof value==='string'?value.trim():'';
   let status='unavailable';
   if(translated&&/[\p{L}\p{N}]/u.test(translated)){
-    if(/(?:^|[\s([{,;])\*[\p{L}]/u.test(translated))status='partial';
+    if(/(?:^|[\s([{,;])[*#][\p{L}]/u.test(translated))status='partial';
     else if(canonical(translated)===canonical(record.source)||canonical(translated)===canonical(frenchTranslationInput(record.source)))status='unchanged';
     else status='candidate';
   }
@@ -50,13 +50,14 @@ function outcome(record,value,provider){
 // "ca-ES-valencia" requests Catalan output as a proposal; Valencian normative
 // adaptation must be reviewed or supplied by a host-qualified provider.
 export async function translateGlosses(records,{targetLanguage='es',mode='local',nativeApi=null,localApi=null,
-  onlineConsent=false,signal,fetcher,timeout}={}){
+  onlineConsent=false,valencianPivot=false,signal,fetcher,timeout}={}){
   validate(records);
   if(!Object.hasOwn(targets,targetLanguage)||!['local','online'].includes(mode))throw TypeError('Unsupported translation option');
   if(mode==='online'&&onlineConsent!==true)throw Error('Online translation requires explicit consent');
+  if(typeof valencianPivot!=='boolean'||valencianPivot&&(targetLanguage!=='ca-ES-valencia'||mode!=='online'))throw TypeError('Valencian pivot requires online Valencian translation');
   signal?.throwIfAborted();
   const actualTarget=targets[targetLanguage],providerResults=Array(records.length).fill(null),errors=[];
-  const attempts=records.map(()=>[]);
+  const attempts=records.map(()=>[]),pivots=records.map(()=>null);
   const groups=partitionTranslation(records.map(r=>r.source));
   for(const indices of groups){
     signal?.throwIfAborted();
@@ -70,7 +71,14 @@ export async function translateGlosses(records,{targetLanguage='es',mode='local'
     };
     try{
       if(mode==='online'){
-        await translateOnline(texts,{targetLanguage:actualTarget,signal,fetcher,timeout,onResult:(value,i)=>save(value,i,'apertium')});
+        if(valencianPivot){
+          const result=await translateValencianOnline(texts,{signal,fetcher,timeout});
+          result.output.forEach((value,i)=>{
+            pivots[indices[i]]={pairs:result.pairs,intermediateSpanish:result.intermediate[i],status:result.states[i]};
+            if(value!==null)save(value,i,result.engine);
+          });
+          errors.push(...result.errors);
+        }else await translateOnline(texts,{targetLanguage:actualTarget,signal,fetcher,timeout,onResult:(value,i)=>save(value,i,'apertium')});
       }else{
         await translateWithFallback(texts,{targetLanguage:actualTarget,nativeApi,localApi,signal,
           onEngine:name=>{provider=name;},onResult:(value,i)=>save(value,i,provider)});
@@ -90,7 +98,7 @@ export async function translateGlosses(records,{targetLanguage='es',mode='local'
     }catch(error){signal?.throwIfAborted();errors.push(String(error?.message??error));}
   }
   signal?.throwIfAborted();
-  return {schema:GLOSS_SCHEMA,targetLanguage,providerTarget:actualTarget,
+  return {schema:GLOSS_SCHEMA,targetLanguage,providerTarget:valencianPivot?'cat_valencia':actualTarget,
     localeReviewRequired:targetLanguage==='ca-ES-valencia',mode,errors,
-    items:records.map((r,i)=>({... (providerResults[i]??outcome(r,null,null)),attempts:attempts[i]}))};
+    items:records.map((r,i)=>({... (providerResults[i]??outcome(r,null,null)),attempts:attempts[i],...(valencianPivot?{pivot:pivots[i]??{pairs:['fra|spa','spa|cat_valencia'],intermediateSpanish:null,status:'unavailable'}}:{})}))};
 }

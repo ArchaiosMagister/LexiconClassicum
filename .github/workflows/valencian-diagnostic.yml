@@ -1,0 +1,24 @@
+name: Valencian Apertium diagnostic
+on:
+  pull_request:
+    paths:
+      - 'portable-glosses.mjs'
+      - 'online-translation.mjs'
+      - 'scripts/lexical-gloss-fixtures.mjs'
+      - 'scripts/valencian-online-diagnostic.mjs'
+      - '.github/workflows/valencian-diagnostic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/valencian-online-diagnostic.mjs

@@ -91,3 +91,48 @@ test('lexical fallback compares only non-candidate results and preserves attempt
  assert.equal(r.items[2].provider,'native');assert.deepEqual(r.items[2].attempts.map(x=>x.status),['partial','candidate']);
  assert.equal(r.items[3].status,'unchanged');assert(r.items.every(x=>x.verified===false));
 });
+
+const pairInventory=()=>new Response(JSON.stringify({responseStatus:200,responseData:[{sourceLanguage:'fra',targetLanguage:'spa'},{sourceLanguage:'spa',targetLanguage:'cat_valencia'}]}));
+const apyText=text=>new Response(JSON.stringify({responseStatus:200,responseData:{translatedText:text}}));
+test('Valencian pivot is explicit, checks exact pairs, preserves intermediate and never silently falls back',async()=>{
+ const calls=[];
+ const fetcher=async(url,options)=>{
+   if(url.endsWith('/listPairs')){calls.push('list');return pairInventory();}
+   const pair=options.body.get('langpair'),q=options.body.get('q');calls.push([pair,q]);
+   if(pair==='fra|spa')return apyText('salir');
+   if(pair==='spa|cat_valencia')return apyText('eixir');
+   throw Error('Wrong pair');
+ };
+ const source=[{language:'la',authority:'Gaffiot 2016',ordinal:2,index:0,source:'sortir'}];
+ const opts={targetLanguage:'ca-ES-valencia',mode:'online',valencianPivot:true,fetcher};
+ await assert.rejects(translateGlosses(source,opts),/consent/);assert.deepEqual(calls,[]);
+ const result=await translateGlosses(source,{...opts,onlineConsent:true});
+ assert.deepEqual(calls,['list',['fra|spa','sortir'],['spa|cat_valencia','salir']]);
+ assert.equal(result.providerTarget,'cat_valencia');assert.equal(result.localeReviewRequired,true);
+ assert.equal(result.items[0].translated,'eixir');assert.equal(result.items[0].verified,false);
+ assert.equal(result.items[0].provider,'apertium-valencian-pivot');
+ assert.deepEqual(result.items[0].pivot,{pairs:['fra|spa','spa|cat_valencia'],intermediateSpanish:'salir',status:'candidate'});
+});
+test('Valencian pivot refuses generic-only inventory and does not send source text',async()=>{
+ let posts=0;
+ const fetcher=async(url,opts)=>{
+  if(opts.method==='POST')posts++;
+  return new Response(JSON.stringify({responseStatus:200,responseData:[{sourceLanguage:'fra',targetLanguage:'spa'},{sourceLanguage:'spa',targetLanguage:'cat'}]}));
+ };
+ const r=await translateGlosses(records.slice(0,1),{targetLanguage:'ca-ES-valencia',mode:'online',onlineConsent:true,valencianPivot:true,fetcher});
+ assert.equal(posts,0);assert.equal(r.items[0].translated,null);assert.equal(r.items[0].status,'unavailable');assert(r.errors.length);
+});
+test('unknown Spanish pivot is not sent onward; failed second leg is not a Valencian translation',async()=>{
+ let stage=0;
+ const fetcher=async(url,opts)=>{
+  if(url.endsWith('/listPairs'))return pairInventory();
+  const pair=opts.body.get('langpair');
+  if(pair==='fra|spa')return apyText('salir\n\n*inconnu palabra');
+  if(pair==='spa|cat_valencia'){stage++;assert.equal(opts.body.get('q'),'salir');return new Response('',{status:503});}
+  throw Error('Wrong pair');
+ };
+ const r=await translateGlosses(records.slice(0,2),{targetLanguage:'ca-ES-valencia',mode:'online',onlineConsent:true,valencianPivot:true,fetcher});
+ assert.equal(stage,1);assert(r.items.every(x=>x.translated===null&&x.status==='unavailable'));
+ assert.equal(r.items[0].pivot.intermediateSpanish,'salir');assert.equal(r.items[0].pivot.status,'valencian-unavailable');
+ assert.equal(r.items[1].pivot.status,'spanish-partial');assert(r.errors.length);
+});
