@@ -24,7 +24,7 @@ try{
       const key=lang==='grc'?convert(surface,'greek','beta-code'):surface;
       const analyses=await ctx.analyze(key,mod.MorpheusOption.StrictCase);
       const matching=analyses.filter(a=>lang==='grc'?foldGreekSearch(convert(a.lemma,'beta-code','greek'))===foldGreekSearch(expected):normLatin(a.lemma)===expected);
-      cases.push({surface,expected,analyses:analyses.length,matching:matching.length,distinctLemmas:new Set(analyses.map(a=>a.lemma)).size,hasMood:matching.some(a=>a.mood&&a.mood!=='unknown')});
+      cases.push({surface,expected,analyses:analyses.length,matching:matching.length,distinctLemmas:new Set(analyses.map(a=>a.lemma)).size,lemmas:[...new Set(analyses.map(a=>a.lemma))],hasMood:matching.some(a=>a.mood&&a.mood!=='unknown')});
     }
     report.languages[lang]={total:cases.length,matched:cases.filter(c=>c.matching).length,ambiguous:cases.filter(c=>c.distinctLemmas>1).length,cases};
     assert.ok(cases[0].matching>0&&cases[1].matching>0,'Basic '+lang+' analysis failed');
