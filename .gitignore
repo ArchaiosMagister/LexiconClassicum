@@ -2,3 +2,7 @@
 node_modules/
 build/
 site/
+.lexicon-local/
+bailly.json
+bailly.zip
+__pycache__/
