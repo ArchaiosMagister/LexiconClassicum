@@ -20,7 +20,7 @@ function rpc(worker){
   });
 }
 const dict=rpc(new Worker('./dictionary-worker.mjs',{type:'module'}));
-let morphClient=null,morphPending=false;
+let morphClient=null,morphPending=0;
 let installed=false,busy=false,searchSeq=0,entrySeq=0,entry=null,selected=null,view='structured';
 let translationRequest=null,translationPlan=null,translationGroups=[],selectedFrench='',registration=null,reloading=false,translationMode=null;
 let pageBundle=null,pdfUrl=null,pageBusy=false,recordCount=0,pageJob=null;
@@ -166,7 +166,6 @@ async function search({exactOnly=false,back=false,restoreOrdinal=null,useMorph=f
   if(!installed){setSettings(true);status('Descarga o importa el diccionario.');return;}
   if(query.length>120){status('La consulta es demasiado larga.');return;}
   if(useMorph&&!back&&(!/^\p{L}[\p{L}\p{M}]*$/u.test(query)||morphPending)){if(!morphPending)status('Collatinus analiza una sola palabra latina.');return;}
-  if(useMorph&&!back&&navigator.onLine===false&&!morphClient){status('Collatinus requiere conexión en la primera consulta.');return;}
   if(!back&&currentSearch&&(currentSearch.query!==query||currentSearch.exactOnly!==exactOnly||currentSearch.useMorph!==useMorph)){
     previousSearches.push({...currentSearch,ordinal:selected});
     if(previousSearches.length>40)previousSearches.shift();
@@ -174,20 +173,25 @@ async function search({exactOnly=false,back=false,restoreOrdinal=null,useMorph=f
   setSettings(false);currentSearch={query,exactOnly,useMorph,candidates:[]};updateBack();
   const token=++searchSeq;++entrySeq;
   clearTranslation();status('Buscando…');$('results').replaceChildren();$('results-panel').hidden=true;$('reading').hidden=true;$('welcome').hidden=true;entry=null;selected=null;
-  let candidates=savedCandidates??[],morphError='';
-  if(useMorph&&!back&&!exactOnly){
-    morphPending=true;updateMorphButton();status('Consultando Collatinus…');
-    try{candidates=await analyzeOnDemand(query);}
-    catch(error){morphError=' · Collatinus no disponible: '+error.message;}
-    finally{morphPending=false;updateMorphButton();}
-  }
-  if(token!==searchSeq)return;
-  currentSearch.candidates=candidates;
+  let candidates=savedCandidates??[],morphError='',morphUsed=back&&(useMorph||candidates.length>0);
   try{
-    const result=await dict('search',{query,candidates,exactOnly});if(token!==searchSeq)return;
+    let result=await dict('search',{query,candidates,exactOnly});if(token!==searchSeq)return;
+    // Exact dictionary hits have priority; suggestions by prefix alone are not a lemma match.
+    const word=/^\p{L}[\p{L}\p{M}]*$/u.test(query);
+    if(!back&&!exactOnly&&word&&(useMorph||result.exactCount===0)){
+      morphPending++;updateMorphButton();status('Consultando Collatinus…');
+      try{
+        candidates=await analyzeOnDemand(query);morphUsed=true;
+        if(token!==searchSeq)return;
+        if(candidates.length)result=await dict('search',{query,candidates,exactOnly});
+      }catch(error){morphError=' · Collatinus no disponible: '+error.message;}
+      finally{morphPending--;updateMorphButton();}
+    }
+    if(token!==searchSeq)return;
+    currentSearch.candidates=candidates;
     const {hits,unmatched,truncated}=result;
     const text=hits.length?(hits.length===1?'1 resultado':hits.length+' resultados'):'Sin coincidencias';
-    status(text+(truncated?' · Afina la búsqueda':'')+(useMorph&&!morphError?' · Collatinus':!exactOnly&&!hits.length&&!useMorph?' · Prueba Collatinus para formas flexionadas':'')+morphError+(unmatched.length?' · Lemas sin entrada: '+[...new Set(unmatched.map(c=>c.lemma))].join(', '):''));
+    status(text+(truncated?' · Afina la búsqueda':'')+(morphUsed&&!morphError?' · Collatinus':'')+morphError+(unmatched.length?' · Lemas sin entrada: '+[...new Set(unmatched.map(c=>c.lemma))].join(', '):''));
     $('result-count').textContent=String(hits.length);$('results-panel').hidden=!hits.length;document.querySelector('.workspace').classList.toggle('single-result',hits.length===1);
     for(const hit of hits){
       const btn=node('button');btn.type='button';btn.dataset.ordinal=hit.ordinal;

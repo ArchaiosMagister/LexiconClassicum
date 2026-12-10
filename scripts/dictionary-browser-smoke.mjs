@@ -39,7 +39,7 @@ try{
   const query=async term=>{
     await page.locator('#query').fill(term);
     await page.locator('#search').click();
-    await page.waitForFunction(()=>document.querySelector('#status').textContent!=='Buscando…',{}, {timeout:120000});
+    await page.waitForFunction(()=>!['Buscando…','Consultando Collatinus…'].includes(document.querySelector('#status').textContent),{}, {timeout:180000});
     const heads=await page.locator('#results .result-lemma').allTextContents();
     assert.ok(heads.length, 'No results for '+term);
     return heads;
@@ -60,13 +60,13 @@ try{
   assert.equal(morphWorkers.length,0,'Ordinary dictionary queries must not start Collatinus');
   await page.locator('#query').fill('amaverat');
   await page.locator('#search').click();
-  await page.waitForFunction(()=>document.querySelector('#status').textContent!=='Buscando…',{}, {timeout:60000});
-  assert.equal(morphWorkers.length,0,'An unmatched form must not start Collatinus automatically');
-  await page.locator('#search-morph').click();
   await page.waitForFunction(()=>!document.querySelector('#search-morph').disabled&&document.querySelector('#status').textContent.includes('Collatinus')&&document.querySelector('#results').children.length>0,{}, {timeout:180000});
   const inflected=await page.locator('#results .result-lemma').allTextContents();
   assert.ok(inflected.some(h=>key(h)==='amo'),'Collatinus did not resolve amaverat');
-  assert.equal(morphWorkers.length,1,'Explicit request must start the engine once');
+  assert.equal(morphWorkers.length,1,'Automatic fallback must start the engine once');
+  await page.locator('#search-morph').click();
+  await page.waitForFunction(()=>!document.querySelector('#search-morph').disabled&&document.querySelector('#status').textContent.includes('Collatinus')&&document.querySelector('#results').children.length>0,{}, {timeout:180000});
+  assert.equal(morphWorkers.length,1,'Manual analysis must reuse the engine');
   const normal=await query('proelium');
   assert.ok(normal.some(h=>key(h)==='proelium'));
   await page.locator('#search-back').click();
@@ -165,8 +165,11 @@ try{
   await page.locator('#library-mode').selectOption('recent');
   assert.ok((await page.locator('#library-list .library-entry').allTextContents()).some(t=>key(t)==='capio'));
   await page.locator('#library-close').click();
-  assert.equal(morphWorkers.length,1,'Offline dictionary should not create a Collatinus worker');
+  assert.equal(morphWorkers.length,1,'Offline exact dictionary lookup should not create a Collatinus worker');
+  const offlineMorph=await query('amaverunt');
+  assert.ok(offlineMorph.some(h=>key(h)==='amo'),'Cached Collatinus unavailable after offline reload');
+  assert.equal(morphWorkers.length,2,'A fresh offline worker must load the verified local cache');
   assert.deepEqual(errors,[]);
-  console.log(name+': verified dictionary, homographs, ligatures, exact cross-reference, history, Gentium preference, explicit Collatinus, rich clipboard contract, meaning selection, favorites, article find, navigation, mobile width and offline dictionary.');
+  console.log(name+': verified dictionary, homographs, ligatures, exact cross-reference, history, Gentium preference, automatic/manual offline Collatinus, rich clipboard contract, meaning selection, favorites, article find, navigation, mobile width and offline dictionary.');
   await context.close();
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}

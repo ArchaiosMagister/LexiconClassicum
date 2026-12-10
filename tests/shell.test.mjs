@@ -32,16 +32,18 @@ test('font selection references every bundled face and matching preference',()=>
   assert.ok(app.includes("setReadingFont(preference('font'))"));
 });
 
-test('Collatinus is started lazily by explicit analysis, not a stored installation',()=>{
+test('Collatinus is lazy, automatically falls back, and caches verified resources',()=>{
   const app=text('app.mjs'),html=text('index.html'),worker=text('morph-worker.js');
   assert.match(html,/type="button" id="search-morph"/);
   assert.ok(!html.includes('morph-install'));
   assert.ok(!app.includes("morph('status')"));
   assert.ok(!app.includes('morphInstalled'));
   assert.match(app, /search\(\{useMorph:true\}\)/);
-  assert.match(app, /if\(useMorph&&!back&&!exactOnly\)/);
+  assert.match(app, /if\(!back&&!exactOnly&&word&&\(useMorph\|\|result\.exactCount===0\)\)/);
   assert.ok(!worker.includes('indexedDB'));
-  assert.match(worker,/await loadOnline\(\)/);
+  assert.match(worker,/await loadLocal\(\)/);
+  assert.match(worker,/cache\.put\(marker/);
+  assert.match(worker,/await verified\(local\)/);
   assert.match(worker,/new URL\('\.\/vendor\/collatinus\/',self\.location\.href\)/);
   assert.doesNotMatch(worker,/raw\.githubusercontent|ThesaurusScriptorumLatinorum/);
   assert.doesNotMatch(text('sw.js'),/vendor\/collatinus\//);
