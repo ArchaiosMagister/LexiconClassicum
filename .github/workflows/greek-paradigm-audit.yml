@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'greek-paradigm-audit.mjs'
+      - 'greek-compound-audit.mjs'
+      - 'scripts/audit-eulexis-compounds.mjs'
+      - 'tests/greek-compound-audit.test.mjs'
       - 'scripts/audit-eulexis-paradigms.mjs'
       - 'scripts/audit-bailly-eulexis.mjs'
       - 'tests/greek-paradigm-audit.test.mjs'
@@ -20,7 +23,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/greek-paradigm-audit.test.mjs
+      - run: node --test tests/greek-paradigm-audit.test.mjs tests/greek-compound-audit.test.mjs
       - run: node scripts/prepare-eulexis.mjs .lexicon-local/eulexis
       - run: node scripts/pack-eulexis.mjs
       - run: node scripts/audit-eulexis-paradigms.mjs
+
+      - run: node scripts/audit-eulexis-compounds.mjs

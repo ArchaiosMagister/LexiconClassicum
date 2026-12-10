@@ -1,0 +1,110 @@
+{
+  "sourceCommit": "e3ca505b0e028af68a800673f5dc4565b0b05104",
+  "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9",
+  "lemmaIds": 98518,
+  "formShards": 128,
+  "formRows": 911519,
+  "encodedReadings": 1545928,
+  "duplicateEncodedReadings": 119271,
+  "orphanReadings": 0,
+  "compoundReadings": 82400,
+  "numberedLemmaIds": 325,
+  "principalReadingCounts": {
+    "present": 10755,
+    "future": 5464,
+    "perfectMiddlePassive": 1151,
+    "perfectActive": 1298,
+    "aorist": 6972,
+    "aoristPassive": 1325
+  },
+  "sourceTagUnknown": 0,
+  "compoundPrefixCounts": {
+    "su/n": 8867,
+    "kata/": 7090,
+    "pro/": 6239,
+    "e)n": 5966,
+    "e)pi/": 5273,
+    "a)po/": 4852,
+    "dia/": 4811,
+    "a)na/": 4155,
+    "pro/s": 4150,
+    "para/": 3812,
+    "e)k": 3514,
+    "a)nti/": 3211,
+    "u(po/": 2878,
+    "peri/": 2688,
+    "u(pe/r": 1604,
+    "meta/": 1151,
+    "ei)s": 829,
+    "a)mfi/": 573,
+    "e)n,a)po/": 481,
+    "su/n,kata/": 394,
+    "e)n,kata/": 290,
+    "su/n,a)po/": 224,
+    "a)na/,a)po/": 215,
+    "pro/,a)po/": 214,
+    "kata/,a)po/": 207,
+    "pro/,e)k": 194,
+    "para/,ei)s": 191,
+    "pro/,kata/": 185,
+    "e)pi/,a)na/": 184,
+    "su/n,a)na/": 172,
+    "su/n,dia/": 163,
+    "pro/s,e)pi/": 162,
+    "e)pi/,ei)s": 158,
+    "su/n,e)k": 157,
+    "pro/,a)na/": 151,
+    "pro/,dia/": 149,
+    "su/n,ei)s": 142,
+    "kata/,e)n": 135,
+    "dia/,e)k": 124,
+    "e)k,a)na/": 114
+  },
+  "coverage": {
+    "direct": {
+      "1": 3999,
+      "2": 1684,
+      "3": 1160,
+      "4": 639,
+      "5": 321,
+      "6": 230
+    },
+    "compound": {
+      "1": 1311,
+      "2": 100,
+      "3": 17,
+      "5": 2
+    }
+  },
+  "completeSix": {
+    "direct": 230,
+    "compound": 0
+  },
+  "slotsByIdentity": {
+    "direct": {
+      "present": 6489,
+      "future": 3595,
+      "aorist": 3436,
+      "perfectActive": 925,
+      "perfectMiddlePassive": 946,
+      "aoristPassive": 997
+    },
+    "compound": {
+      "present": 549,
+      "aorist": 632,
+      "aoristPassive": 77,
+      "perfectActive": 44,
+      "future": 194,
+      "perfectMiddlePassive": 76
+    }
+  },
+  "idsWithReadings": 98518,
+  "compoundIdentities": 19554,
+  "genitiveIdentities": {
+    "direct": 42308,
+    "compound": 1
+  },
+  "distinctPrefixSequences": 522,
+  "warning": "Morphological table evidence only. Six slots on one engine identity are not a Bailly paradigm; no candidate promoted.",
+  "sourceRun": 48586902162
+}

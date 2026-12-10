@@ -1,0 +1,42 @@
+name: GeneradorExamenes isolated pilot qualification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/generador-pilot.yml'
+permissions:
+  contents: read
+jobs:
+  compare-readers:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.51.1-noble
+      options: --ipc=host
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/browser-setup
+      - name: Fetch pinned host test fixture only, not a build or runtime dependency
+        uses: actions/checkout@v4
+        with:
+          repository: ArchaiosMagister/GeneradorExamenes
+          ref: 8e7331050e624033ed3905adb9852ab9eabce73f
+          path: host-fixture
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /pilots/lexicon-core/
+            /vendor/morphology/
+            /THIRD_PARTY_LICENSES/
+            /morphology-engine.js
+            /morphology-readers.js
+      - run: node scripts/package-core.mjs
+      - run: node scripts/prepare-eulexis.mjs .lexicon-local/eulexis
+      - run: node scripts/pack-eulexis.mjs
+      - run: node host-fixture/pilots/lexicon-core/stage.mjs "$PWD/build/lexicon-core" "$RUNNER_TEMP/lexicon-pilot-site"
+      - run: node host-fixture/pilots/lexicon-core/browser-smoke.mjs "$RUNNER_TEMP/lexicon-pilot-site" ${{ matrix.browser }} "$PWD/.lexicon-local/eulexis-local.json"
