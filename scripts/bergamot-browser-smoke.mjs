@@ -39,7 +39,10 @@ try{
   await page.goto(url);
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:60000});
   if(process.env.LEXICON_GAFFIOT_LOCAL)await page.locator('#file').setInputFiles(resolve(process.env.LEXICON_GAFFIOT_LOCAL));
-  else await page.locator('#download').click();
+  else {
+    if(!await page.locator('#settings').isVisible())await page.locator('#settings-toggle').click();
+    await page.locator('#download').click();
+  }
   await page.waitForFunction(()=>document.querySelector('#dictionary-status').textContent.includes('72.163'),{}, {timeout:240000});
   const search=async()=>{
     await page.locator('#query').fill('proelium');await page.locator('#search-gaffiot').click();
