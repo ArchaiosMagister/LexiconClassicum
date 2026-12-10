@@ -40,7 +40,9 @@ test('Collatinus is lazy, automatically falls back, and caches verified resource
   assert.ok(!app.includes('morphInstalled'));
   assert.match(app, /search\(\{useMorph:true\}\)/);
   assert.match(app, /if\(!back&&!exactOnly&&word&&\(useMorph\|\|result\.exactCount===0\)\)/);
-  assert.ok(!worker.includes('indexedDB'));
+  assert.match(worker,/lexicon-collatinus-fs:/);
+  assert.match(worker,/shim\.split\(needle\)\.length!==2/);
+  assert.match(worker,/const isolated=shim\.replace/);
   assert.match(worker,/await loadLocal\(\)/);
   assert.match(worker,/cache\.put\(marker/);
   assert.match(worker,/await verified\(local\)/);
