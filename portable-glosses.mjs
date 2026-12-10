@@ -50,18 +50,33 @@ function outcome(record,value,provider){
 // context only, never persisted as a dictionary source or a teacher meaning.
 export function verbGlossCarrier(source){
  const value=frenchTranslationInput(source).replace(/\.\s*$/u,'');
- if(!value||value.length>300||!/^\p{L}/u.test(value)||/[;!?:\n\r.]/u.test(value))return null;
+ if(!value||value.length>300||!/^\p{L}/u.test(value)||/[,;!?:\n\r.()\[\]«»"]/u.test(value))return null;
  return 'Il faut '+value+'.';
 }
+// Only a simple list of explicitly identified verb glosses is eligible.
+// Punctuation within quotations/parentheses or complex clauses is left intact
+// in the direct result. Never split the source record or its identity.
+export function verbGlossSegments(source){
+ if(typeof source!=='string')return [];
+ const value=frenchTranslationInput(source).replace(/\.\s*$/u,'');
+ if(!value||value.length>300||/[;!?:\n\r.()\[\]«»"]/u.test(value))return [];
+ const parts=value.split(',').map(p=>p.trim());
+ if(parts.length>6||parts.some(p=>!verbGlossCarrier(p)))return [];
+ return parts.map(fragment=>({fragment,carrier:verbGlossCarrier(fragment)}));
+}
+const obligation=/^(hay que|es necesario|es preciso|es menester|se debe|se necesita|debemos|debe|debes|tenemos que|tiene que|tienes que|se tiene que)\s+(.+?)\.?$/iu;
 export function extractVerbGloss(raw){
  if(typeof raw!=='string')return null;
- const match=raw.trim().match(/^(hay que|es necesario|es preciso|es menester|se debe|se necesita|debemos|debe|tenemos que|tiene que)\s+(.+?)\.?$/iu);
+ const match=raw.trim().match(obligation);
  if(!match)return null;
  const value=match[2].trim().replace(/\.\s*$/u,'');
- if(/[.!?;#*]/u.test(value))return null;
- // Only a presentation check, not a Spanish morphological certification.
- const first=value.split(/[\s,]+/u)[0];
- if(!/^(?:ir|\p{L}+(?:ar|er|ir|ír))(?:se|lo|la|los|las|le|les|me|te|nos|os)?$/iu.test(first))return null;
+ // Reject another clause or a repeated obligation, even if the first word
+ // looks like an infinitive. Personal clitics introduced by the carrier
+ // are not automatically normalized into a dictionary reflexive.
+ if(/[,.!?;#*]/u.test(value)||/\b(?:debo|debes|debe|debemos|deben|tengo|tienes|tiene|tenemos|tienen)\s+(?:que\s+)?\p{L}/iu.test(value))return null;
+ const first=value.split(/\s+/u)[0];
+ if(!/^(?:ir|\p{L}+(?:ar|er|ir|ír))(?:se|lo|la|los|las|le|les)?$/iu.test(first))return null;
+ if(/(?:ar|er|ir|ír)(?:me|te|nos|os)$/iu.test(first))return null;
  return {value,wrapper:match[1],method:'infinitive-carrier',verified:false};
 }
 
@@ -98,7 +113,10 @@ export async function translateGlosses(records,{targetLanguage='es',mode='local'
             if(value!==null)save(value,i,result.engine);
           });
           errors.push(...result.errors);
-        }else await translateOnline(texts,{targetLanguage:actualTarget,signal,fetcher,timeout,onResult:(value,i)=>save(value,i,'apertium')});
+        }else{
+          const result=await translateOnline(texts,{targetLanguage:actualTarget,signal,fetcher,timeout,onResult:(value,i)=>save(value,i,'apertium')});
+          errors.push(...(result.errors??[]));
+        }
       }else{
         await translateWithFallback(texts,{targetLanguage:actualTarget,nativeApi,localApi,signal,
           onEngine:name=>{provider=name;},onResult:(value,i)=>save(value,i,provider)});
@@ -117,10 +135,16 @@ export async function translateGlosses(records,{targetLanguage='es',mode='local'
       }
     }catch(error){signal?.throwIfAborted();errors.push(String(error?.message??error));}
     if(verbContext){
-      const selected=indices.flatMap(i=>{
-        const carrier=records[i].lexicalClass==='verb'?verbGlossCarrier(records[i].source):null;
-        return carrier?[{i,carrier}]:[];
-      });
+      const selected=[];
+      for(const i of indices){
+        if(records[i].lexicalClass!=='verb')continue;
+        const segments=verbGlossSegments(records[i].source);
+        if(!segments.length)continue;
+        contexts[i]={carrier:segments.length===1?segments[0].carrier:null,rawOutput:null,provider:null,
+          proposal:null,status:'unresolved',method:'infinitive-carrier',verified:false,
+          segments:segments.map(segment=>({...segment,rawOutput:null,provider:null,proposal:null,status:'unavailable'}))};
+        segments.forEach((s,j)=>selected.push({i,j,carrier:s.carrier}));
+      }
       if(selected.length){
         let contextualProvider=null;
         try{
@@ -128,11 +152,25 @@ export async function translateGlosses(records,{targetLanguage='es',mode='local'
             await translateWithFallback(group.map(j=>selected[j].carrier),{targetLanguage:'es',nativeApi,localApi,signal,
               onEngine:name=>{contextualProvider=name;},onResult:(raw,j)=>{
                 const row=selected[group[j]],parsed=extractVerbGloss(raw);
-                contexts[row.i]={carrier:row.carrier,rawOutput:raw,provider:contextualProvider,
-                  proposal:parsed?.value??null,status:parsed?'candidate':'unresolved',method:'infinitive-carrier',verified:false};
+                Object.assign(contexts[row.i].segments[row.j],{rawOutput:raw,provider:contextualProvider,
+                  proposal:parsed?.value??null,status:parsed?'candidate':'unresolved'});
               }});
           }
         }catch(error){signal?.throwIfAborted();errors.push(String(error?.message??error));}
+        for(const i of indices){
+          const c=contexts[i];if(!c)continue;
+          const providers=[...new Set(c.segments.map(s=>s.provider).filter(Boolean))];
+          c.provider=providers.length===1?providers[0]:providers.length?'mixed':null;
+          if(c.segments.length===1)c.rawOutput=c.segments[0].rawOutput;
+          if(c.segments.every(s=>s.status==='candidate')){
+            const proposals=c.segments.map(s=>s.proposal);
+            // Do not call a collapsed list complete if a model duplicates
+            // the same translation for different source alternatives.
+            if(new Set(proposals.map(canonical)).size===proposals.length){
+              c.proposal=proposals.join(', ');c.status='candidate';
+            }else c.status='ambiguous';
+          }else if(c.segments.some(s=>s.status==='candidate'))c.status='partial';
+        }
       }
     }
   }

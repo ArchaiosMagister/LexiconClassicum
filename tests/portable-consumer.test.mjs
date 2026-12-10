@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createLexiconClassicum} from '../lexicon-classicum.mjs';
-import {entryGlosses,translateGlosses,verbGlossCarrier,extractVerbGloss} from '../portable-glosses.mjs';
+import {entryGlosses,translateGlosses,verbGlossCarrier,verbGlossSegments,extractVerbGloss} from '../portable-glosses.mjs';
 import {analyzeWords} from '../portable-analysis.mjs';
 
 const records=entryGlosses({language:'la',authority:'Gaffiot 2016',ordinal:7,meanings:[
@@ -162,4 +162,40 @@ test('carrier extraction is conservative and never selects a sentence without a 
  assert.equal(extractVerbGloss('Toma algo'),null);
  assert.equal(extractVerbGloss('Hay que *mener.'),null);
  assert.equal(extractVerbGloss('Hay que enviar. Otra frase.'),null);
+});
+
+test('verb context keeps simple alternatives separate, rejects repeated obligation and personal clitics',async()=>{
+ assert.deepEqual(verbGlossSegments('conduire, mener').map(s=>s.carrier),['Il faut conduire.','Il faut mener.']);
+ assert.deepEqual(verbGlossSegments('aimer (qqn, qqch.)'),[]);
+ assert.deepEqual(verbGlossSegments('aller; venir'),[]);
+ assert.equal(extractVerbGloss('Tienes que obedecer a alguien.').value,'obedecer a alguien');
+ assert.equal(extractVerbGloss('Debemos arrepentirnos.'),null);
+ assert.equal(extractVerbGloss('Hay que recibir, debemos recibir.'),null);
+ const api={async create(){return {async translate(text){
+   if(text==='Il faut conduire.')return 'Hay que conducir.';
+   if(text==='Il faut mener.')return 'Tienes que guiar.';
+   if(text==='Il faut envoyer.')return 'Hay que enviar.';
+   if(text==='Il faut expédier.')return 'Debes enviar.';
+   if(text==='Il faut sortir.')return 'Hay que salir.';
+   if(text==='Il faut quitter un lieu.')return 'Texto sin construcción.';
+   return 'propuesta directa';
+ },destroy(){}}}};
+ const input=['conduire, mener','envoyer, expédier','sortir, quitter un lieu'].map((source,index)=>({...records[0],source,index,lexicalClass:'verb'}));
+ const result=await translateGlosses(input,{verbContext:true,localApi:api});
+ assert.equal(result.items[0].contextual.proposal,'conducir, guiar');
+ assert.equal(result.items[1].contextual.status,'ambiguous');
+ assert.equal(result.items[1].contextual.proposal,null);
+ assert.equal(result.items[2].contextual.status,'partial');
+ assert.equal(result.items[2].contextual.proposal,null);
+ assert.equal(result.items[2].contextual.segments[0].proposal,'salir');
+ assert(result.items.every(x=>x.translated==='propuesta directa'&&!x.verified));
+});
+
+test('portable online gloses retain partial provider errors and successful neighbors',async()=>{
+ const input=Array.from({length:13},(_,i)=>({...records[0],index:i,source:'gloss '+i}));
+ const r=await translateGlosses(input,{mode:'online',onlineConsent:true,fetcher:async(url,{body})=>{
+   const q=body.get('q');return q==='gloss 12'?new Response('',{status:503}):apyText(q.split('\n\n').map((_,i)=>'glosa '+i).join('\n\n'));
+ }});
+ assert.equal(r.items[11].translated,'glosa 11');assert.equal(r.items[12].status,'unavailable');
+ assert.match(r.errors.join(' '),/HTTP 503/);
 });

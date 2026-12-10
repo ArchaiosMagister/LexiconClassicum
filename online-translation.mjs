@@ -59,7 +59,9 @@ export async function translateOnline(texts,{targetLanguage='es',article=false,s
 }
 async function translatePair(texts,{pair,normalize=frenchTranslationInput,endpoints,article=false,signal,onResult=()=>{},onProgress=()=>{},fetcher=globalThis.fetch,timeout=20000}={}){
   const cleaned=translationBatch(texts,{article}),groups=onlineGroups(cleaned,normalize),output=Array(cleaned.length).fill(null);
+  const errors=[];
   let requests=0,done=cleaned.length-groups.reduce((n,g)=>n+g.length,0),lastError=null,consecutiveFailures=0;
+  if(done)errors.push('Hay fragmentos que superan los límites del proveedor o no tienen contenido.');
   async function run(group){
     signal?.throwIfAborted();
     if(++requests>maxRequests)throw Error('Límite de peticiones por artículo.');
@@ -68,7 +70,7 @@ async function translatePair(texts,{pair,normalize=frenchTranslationInput,endpoi
       response=await request(group.map(x=>x.input).join('\n\n'),pair,{signal,fetcher,timeout,endpoints});
       consecutiveFailures=0;
     }catch(error){
-      signal?.throwIfAborted();lastError=error;consecutiveFailures++;
+      signal?.throwIfAborted();lastError=error;errors.push(String(error?.message??error));consecutiveFailures++;
       done+=group.length;onProgress(done,cleaned.length);
       if(consecutiveFailures>=2)throw error;
       return;
@@ -84,17 +86,17 @@ async function translatePair(texts,{pair,normalize=frenchTranslationInput,endpoi
       const index=group[i].index,value=parts[i]??'';
       // Apertium marks unknown tokens with an asterisk. Preserve the mark
       // in mixed output, but don't label a wholly unknown string translated.
-      const lexical=value.match(/\*?[\p{L}\p{N}]+/gu)??[];
-      const usable=usableTranslation(value)&&lexical.some(word=>!word.startsWith('*'));
+      const lexical=value.match(/[*#]?[\p{L}\p{N}]+/gu)??[];
+      const usable=usableTranslation(value)&&lexical.some(word=>!/^\*|^#/u.test(word));
       if(usable){output[index]=value;onResult(value,index);}
       done++;onProgress(done,cleaned.length);
     }
   }
   try{for(const group of groups)await run(group);}
-  catch(error){signal?.throwIfAborted();lastError=error;}
+  catch(error){signal?.throwIfAborted();lastError=error;errors.push(String(error?.message??error));}
   signal?.throwIfAborted();
   if(!output.some(x=>x!==null)&&lastError)throw lastError;
-  return {engine:'apertium',output};
+  return {engine:'apertium',output,...(errors.length?{errors:[...new Set(errors)]}:{})};
 }
 
 
@@ -128,9 +130,10 @@ export async function translateValencianOnline(texts,{signal,fetcher=globalThis.
  const batch=translationBatch(texts);
  const endpoint=await exactValencianEndpoint({fetcher,signal,timeout});
  const options={signal,fetcher,timeout,endpoints:[endpoint]};
- const intermediate=(await translatePair(batch,{...options,pair:VALENCIAN_PAIRS[0]})).output;
+ const first=await translatePair(batch,{...options,pair:VALENCIAN_PAIRS[0]});
+ const intermediate=first.output;
  const indices=intermediate.flatMap((value,i)=>usableTranslation(value)&&!marked(value)?[i]:[]);
- const output=Array(batch.length).fill(null),errors=[];
+ const output=Array(batch.length).fill(null),errors=[...(first.errors??[])];
  if(indices.length){
    // A translated fragment can be longer than the input. Preserve limits
    // and split it into smaller requests without reordering the fragments.
@@ -141,6 +144,7 @@ export async function translateValencianOnline(texts,{signal,fetcher=globalThis.
      try{
        const result=await translatePair(group.map(p=>p.input),{...options,pair:VALENCIAN_PAIRS[1],normalize:normalizeSpanish});
        group.forEach((p,j)=>{output[indices[p.index]]=result.output[j]??null;});
+       errors.push(...(result.errors??[]));
      }catch(error){signal?.throwIfAborted();errors.push(String(error?.message??error));}
    }
  }
