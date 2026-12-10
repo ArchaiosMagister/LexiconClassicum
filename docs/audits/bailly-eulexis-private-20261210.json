@@ -1,0 +1,136 @@
+{
+  "sourcePin": "a23262413c51639d7550b105a36067f0034d22646c2b9624c592ee4a6ef5cbad",
+  "morphologyPin": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9",
+  "localAudit": {
+    "entries": 110646,
+    "candidateEntries": 37846,
+    "candidates": 41313,
+    "numberedEntries": 607,
+    "numberedCandidates": 696,
+    "byStatus": {
+      "not-found": 21825,
+      "direct-traits": 17454,
+      "other-lemma": 1705,
+      "direct-lemma-only": 279,
+      "compound-candidate-traits": 46,
+      "compound-candidate-only": 4
+    },
+    "byEvidenceAndStatus": {
+      "abbreviated-genitive": {
+        "not-found": 19060,
+        "direct-traits": 14265,
+        "other-lemma": 1481,
+        "direct-lemma-only": 231
+      },
+      "explicit-genitive": {
+        "not-found": 45,
+        "direct-traits": 57,
+        "other-lemma": 6,
+        "direct-lemma-only": 1
+      },
+      "abbreviated-future": {
+        "not-found": 288,
+        "direct-traits": 252,
+        "other-lemma": 2,
+        "direct-lemma-only": 2
+      },
+      "explicit-verb": {
+        "direct-traits": 2880,
+        "not-found": 2432,
+        "direct-lemma-only": 45,
+        "other-lemma": 216,
+        "compound-candidate-traits": 46,
+        "compound-candidate-only": 4
+      }
+    },
+    "compoundWithTraits": 46,
+    "compoundMultipleIdentities": 2,
+    "directMultipleIdentities": 1047,
+    "engineErrors": 0,
+    "entriesAllWithTraits": 15063,
+    "entriesPartiallyWithTraits": 758,
+    "entriesNoneWithTraits": 22025,
+    "candidateWitnesses": 453,
+    "qualifierCandidates": 156
+  },
+  "compounds": {
+    "formRows": 911519,
+    "compoundIdentities": 19554,
+    "compoundReadings": 82400,
+    "classification": {
+      "strict-head-candidate": 5005,
+      "no-bailly-head": 14464,
+      "relaxed-head-candidate": 38,
+      "no-proposal": 47
+    },
+    "uniqueArticleCandidates": 5002,
+    "multipleArticleCandidates": 41,
+    "numberedHitIdentities": 37,
+    "identitiesWithPrincipalSlots": 1430,
+    "identitiesWithMatchedPrincipalSlots": 511,
+    "explicitBaillyCompoundMatches": 48,
+    "identitiesWithExplicitBaillyCompoundMatches": 47,
+    "uniqueBaillyOrdinals": 4880,
+    "candidateHeadwordCount": 5088,
+    "certified": 0
+  },
+  "inverse": {
+    "rows": 911519,
+    "readings": 1426657,
+    "priorUnresolved": 23813,
+    "uncovered": {
+      "nominal": 1220,
+      "future": 610
+    },
+    "byMode": {
+      "existing": {
+        "no-source-head": 9280,
+        "editorial-head-form-or-ending": 314,
+        "head-without-relevant-traits": 11175,
+        "other-source-surface": 1243,
+        "strict-head-editorial-form-or-ending": 1800,
+        "compound-head-form-or-ending": 1
+      },
+      "suffix": {
+        "editorial-head-form-or-ending": 22,
+        "no-source-head": 581,
+        "head-without-relevant-traits": 571,
+        "strict-head-strict-form-or-ending": 566,
+        "other-source-surface": 79,
+        "strict-head-editorial-form-or-ending": 8,
+        "compound-head-form-or-ending": 3
+      }
+    },
+    "multipleMatchingIdentities": 104,
+    "numberedTargetsWithMatch": 53,
+    "certified": 0
+  },
+  "rho": {
+    "identities": 19554,
+    "changedProposals": 238,
+    "addedArticleCandidates": 72,
+    "identitiesNewHead": 70,
+    "identitiesAdditionalCandidates": 2,
+    "identitiesLostCandidates": 0,
+    "withStrictNewHead": 70,
+    "withEditorialNewHead": 0,
+    "numberedNewHeadIdentities": 0,
+    "proposalOverflow": 0,
+    "certified": 0
+  },
+  "evidenceFiles": "Detailed ordinal/span/tag ledgers and local execution scripts are held in the user's private continuity ZIP, never in GitHub.",
+  "sourceReconstruction": {
+    "hostCommit": "6b76b29426380e396341be294bc80dd941a3dd07",
+    "artifactId": 16422770159,
+    "verifiedHostTar": true,
+    "verifiedOriginalEulexisResources": true,
+    "exactRebuiltEulexisPackage": true
+  },
+  "codeHashes": {
+    "audit-private-20261210.mjs": "7b3af47098026d0d1a9b3315602e47b134556a5d19188973bf26e4b744ac50fc",
+    "audit-inverse-20261210.mjs": "8a4c7a9b349d571de10a0a62f65df65548e597f70eaaebbca2dc6c064b692656",
+    "audit-rho-compounds.mjs": "832915df45f57c61347138725265e2488f38a043a09e9eadae68d0af5dc96eff",
+    "lexicon-compounds-rho.mjs": "7fce44901369a56cdf45f678b730627bd7027f2f26e12abf991d4313c67b02a2"
+  },
+  "caveat": "Head and surface evidence are candidates, not cross-source homograph identity or certification. Inverse suffix matches require editorial review. Morpheus dual-engine private run remains pending."
+}
