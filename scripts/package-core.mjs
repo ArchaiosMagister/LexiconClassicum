@@ -30,6 +30,12 @@ export async function packCore(output){
        assert.equal(bytes.length,source.size);
        assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),source.gitSha);
      }
+     if(path==='vendor/eulexis/greek-tagged.js'){
+       const original=await readFile(join(root,'vendor/eulexis/greek.js'),'utf8');
+       const needle="g.formes.push({ forme: fu, exact, morpho: mm.morpho, dial: mm.dial });";
+       assert.equal(original.split(needle).length,2);
+       assert.equal(bytes.toString('utf8'),"/* Lexicon Core adaptation: preserve raw Eulexis morphology tag and ID. GPL v3; upstream attribution below. */\n"+original.replace(needle,"g.formes.push({ forme: fu, exact, morpho: mm.morpho, dial: mm.dial, tagId: m, tag: this.morphs[m] || '' });"));
+     }
      await mkdir(dirname(join(tmp,path)),{recursive:true});await writeFile(join(tmp,path),bytes);
    }
    await copyCollatinus(root,tmp);

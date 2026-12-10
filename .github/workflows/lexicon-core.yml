@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/lexicon-core.test.mjs tests/lexicon-core-package.test.mjs
+      - run: node --test tests/lexicon-core.test.mjs tests/lexicon-core-package.test.mjs tests/lexicon-greek-tags.test.mjs
       - run: node scripts/package-core.mjs
   browser:
     runs-on: ubuntu-24.04

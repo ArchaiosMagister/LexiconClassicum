@@ -29,3 +29,4 @@ jobs:
       - run: node scripts/prepare-eulexis.mjs .lexicon-local/eulexis
       - run: node scripts/audit-eulexis.mjs .lexicon-local/eulexis
       - run: node scripts/pack-eulexis.mjs
+      - run: node scripts/audit-core-greek-tags.mjs .lexicon-local/eulexis

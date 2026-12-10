@@ -10,3 +10,6 @@ Importación única, explícita, no parte del build:
     node scripts/audit-eulexis.mjs .lexicon-local/eulexis
 
 Se verifican tamaño y SHA Git de cada recurso del origen fijado. El directorio resultante es local y no se sube a GitHub ni se incluye en Pages. El motor y worker usan solo recursos de su propio directorio en tiempo de ejecución. Más adelante se empaquetará el conjunto morfológico autorizado como recurso instalable independiente; no integrar en la interfaz todavía. Esta fase prueba adquisición y análisis locales, no persistencia del navegador/iPad.
+
+## Adaptación de Lexicon Core
+`greek-tagged.js` deriva del `greek.js` original conservado sin cambios. Única modificación funcional: añade a cada análisis de forma el índice y la etiqueta morfológica originales, para no perder rasgos en la presentación castellana. Se mantiene GNU GPL v3 y la atribución upstream. El empaquetador y la prueba verifican esta diferencia exacta. La versión original sigue disponible para reproducir las auditorías y el importador.
