@@ -8,7 +8,7 @@ import {greekCitationEvidence} from './portable-greek-citation.mjs';
 import {entryGlosses,translateGlosses} from './portable-glosses.mjs';
 import {bergamotLocations,bergamotInstalled,installBergamot,removeBergamot,createBergamotApi} from './bergamot.mjs';
 
-export const LEXICON_VERSION = '1.0.0-rc.9';
+export const LEXICON_VERSION = '1.0.0-rc.10';
 export const LEXICON_SCHEMA = 'lexicon-classicum/1';
 
 export function createLexiconClassicum(options = {}) {

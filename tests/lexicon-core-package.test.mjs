@@ -30,7 +30,7 @@ test('combined distribution contains the facade, all workers and Morpheus notice
  try{
   await packCore(out,{complete:true});
   const manifest=JSON.parse(await readFile(join(out,'core-assets.json'),'utf8'));
-  assert.equal(manifest.schema,'lexicon-classicum/1');assert.equal(manifest.version,'1.0.0-rc.9');
+  assert.equal(manifest.schema,'lexicon-classicum/1');assert.equal(manifest.version,'1.0.0-rc.10');
   assert(manifest.shell.includes(manifest.entry));assert.equal(manifest.privateDataIncluded,false);
   for(const name of ['latin-paradigms-worker.js','greek-paradigms-worker.mjs','morpheus-worker.mjs','portable-analysis.mjs','portable-glosses.mjs','online-translation.mjs','bergamot.mjs','portable-identity.mjs','portable-greek-citation.mjs'])assert(manifest.shell.includes(name));
   for(const {path,sha256} of manifest.files){

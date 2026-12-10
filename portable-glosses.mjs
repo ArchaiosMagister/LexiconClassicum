@@ -109,7 +109,7 @@ export async function translateGlosses(records,{targetLanguage='es',mode='local'
         if(valencianPivot){
           const result=await translateValencianOnline(texts,{signal,fetcher,timeout});
           result.output.forEach((value,i)=>{
-            pivots[indices[i]]={pairs:result.pairs,intermediateSpanish:result.intermediate[i],status:result.states[i]};
+            pivots[indices[i]]={pairs:result.pairs,intermediateSpanish:result.intermediate[i],status:result.states[i],endpoint:result.endpoint,attemptedEndpoints:result.attemptedEndpoints};
             if(value!==null)save(value,i,result.engine);
           });
           errors.push(...result.errors);

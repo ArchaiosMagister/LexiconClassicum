@@ -111,7 +111,7 @@ test('Valencian pivot is explicit, checks exact pairs, preserves intermediate an
  assert.equal(result.providerTarget,'cat_valencia');assert.equal(result.localeReviewRequired,true);
  assert.equal(result.items[0].translated,'eixir');assert.equal(result.items[0].verified,false);
  assert.equal(result.items[0].provider,'apertium-valencian-pivot');
- assert.deepEqual(result.items[0].pivot,{pairs:['fra|spa','spa|cat_valencia'],intermediateSpanish:'salir',status:'candidate'});
+ assert.deepEqual(result.items[0].pivot,{pairs:['fra|spa','spa|cat_valencia'],intermediateSpanish:'salir',status:'candidate',endpoint:'https://www.apertium.org/apy/translate',attemptedEndpoints:['https://www.apertium.org/apy/translate']});
 });
 test('Valencian pivot refuses generic-only inventory and does not send source text',async()=>{
  let posts=0;
@@ -132,7 +132,7 @@ test('unknown Spanish pivot is not sent onward; failed second leg is not a Valen
   throw Error('Wrong pair');
  };
  const r=await translateGlosses(records.slice(0,2),{targetLanguage:'ca-ES-valencia',mode:'online',onlineConsent:true,valencianPivot:true,fetcher});
- assert.equal(stage,1);assert(r.items.every(x=>x.translated===null&&x.status==='unavailable'));
+ assert.equal(stage,2);assert(r.items.every(x=>x.translated===null&&x.status==='unavailable'));
  assert.equal(r.items[0].pivot.intermediateSpanish,'salir');assert.equal(r.items[0].pivot.status,'valencian-unavailable');
  assert.equal(r.items[1].pivot.status,'spanish-partial');assert(r.errors.length);
 });
@@ -198,4 +198,48 @@ test('portable online gloses retain partial provider errors and successful neigh
  }});
  assert.equal(r.items[11].translated,'glosa 11');assert.equal(r.items[12].status,'unavailable');
  assert.match(r.errors.join(' '),/HTTP 503/);
+});
+
+test('Valencian route retries a full failed batch only at a server advertising both pairs',async()=>{
+ const calls=[];
+ const fetcher=async(url,opts)=>{
+   const host=new URL(url).host;
+   if(url.endsWith('/listPairs')){calls.push([host,'list']);return pairInventory();}
+   const pair=opts.body.get('langpair');calls.push([host,pair]);
+   if(host==='www.apertium.org')return new Response('',{status:500});
+   return apyText(pair==='fra|spa'?'salir':'eixir');
+ };
+ const source=[{...records[0],source:'sortir'}];
+ const r=await translateGlosses(source,{targetLanguage:'ca-ES-valencia',mode:'online',onlineConsent:true,valencianPivot:true,fetcher});
+ assert.deepEqual(calls,[['www.apertium.org','list'],['www.apertium.org','fra|spa'],['beta.apertium.org','list'],['beta.apertium.org','fra|spa'],['beta.apertium.org','spa|cat_valencia']]);
+ assert.equal(r.items[0].translated,'eixir');
+ assert.equal(r.items[0].pivot.endpoint,'https://beta.apertium.org/apy/translate');
+ assert.equal(r.items[0].pivot.attemptedEndpoints.length,2);
+ assert.match(r.errors.join(' '),/HTTP 500/);
+});
+test('Valencian second-leg outage retries both legs, without reusing Spanish from another server',async()=>{
+ const calls=[];
+ const fetcher=async(url,opts)=>{
+   const host=new URL(url).host;
+   if(url.endsWith('/listPairs')){calls.push([host,'list']);return pairInventory();}
+   const pair=opts.body.get('langpair'),q=opts.body.get('q');calls.push([host,pair,q]);
+   if(pair==='fra|spa')return apyText(host==='www.apertium.org'?'salir':'partir');
+   if(host==='www.apertium.org')return new Response('',{status:503});
+   assert.equal(q,'partir');return apyText('partir');
+ };
+ const r=await translateGlosses([{...records[0],source:'sortir'}],{targetLanguage:'ca-ES-valencia',mode:'online',onlineConsent:true,valencianPivot:true,fetcher});
+ assert.equal(r.items[0].translated,'partir');assert.equal(r.items[0].pivot.intermediateSpanish,'partir');
+ assert.deepEqual(calls.map(x=>x.slice(0,2)),[['www.apertium.org','list'],['www.apertium.org','fra|spa'],['www.apertium.org','spa|cat_valencia'],['beta.apertium.org','list'],['beta.apertium.org','fra|spa'],['beta.apertium.org','spa|cat_valencia']]);
+});
+test('Valencian partial success is preserved without resending the whole batch',async()=>{
+ const calls=[];
+ const fetcher=async(url,opts)=>{
+   calls.push(url);
+   if(url.endsWith('/listPairs'))return pairInventory();
+   const pair=opts.body.get('langpair');
+   return apyText(pair==='fra|spa'?'salir\n\n*inconnu palabra':'eixir');
+ };
+ const r=await translateGlosses(records.slice(0,2),{targetLanguage:'ca-ES-valencia',mode:'online',onlineConsent:true,valencianPivot:true,fetcher});
+ assert.equal(r.items[0].translated,'eixir');assert.equal(r.items[1].translated,null);
+ assert(calls.every(url=>url.includes('www.apertium.org')));
 });

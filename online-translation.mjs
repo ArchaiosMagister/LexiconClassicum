@@ -106,29 +106,23 @@ async function translatePair(texts,{pair,normalize=frenchTranslationInput,endpoi
 const VALENCIAN_PAIRS=Object.freeze(['fra|spa','spa|cat_valencia']);
 const marked=text=>/(?:^|[\s([{,;])[*#][\p{L}]/u.test(text??'');
 const normalizeSpanish=value=>String(value??'').normalize('NFC').replace(/\s+/gu,' ').trim();
-async function exactValencianEndpoint({fetcher,signal,timeout}){
- let lastError;
- for(const endpoint of [APERTIUM_URL,APERTIUM_BETA_URL]){
-   signal?.throwIfAborted();
-   const controller=new AbortController(),cancel=()=>controller.abort(signal?.reason);
-   signal?.addEventListener('abort',cancel,{once:true});if(signal?.aborted)cancel();
-   const timer=setTimeout(()=>controller.abort(Error('No responde el inventario de lenguas.')),timeout);
-   try{
-     const response=await fetcher(endpoint.replace(/\/translate$/u,'/listPairs'),{credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,cache:'no-store'});
-     if(!response.ok)throw Error('Apertium: HTTP '+response.status+'.');
-     const data=await response.json();
-     if(Number(data?.responseStatus)!==200||!Array.isArray(data.responseData))throw Error('Inventario no válido.');
-     const pairs=new Set(data.responseData.map(p=>p.sourceLanguage+'|'+p.targetLanguage));
-     if(VALENCIAN_PAIRS.every(p=>pairs.has(p)))return endpoint;
-     lastError=Error('El modo valenciano exacto no está anunciado por Apertium.');
-   }catch(error){signal?.throwIfAborted();lastError=error;}
-   finally{clearTimeout(timer);signal?.removeEventListener('abort',cancel);}
- }
- throw lastError??Error('Modo valenciano no disponible.');
+async function verifyValencianEndpoint(endpoint,{fetcher,signal,timeout}){
+ signal?.throwIfAborted();
+ const controller=new AbortController(),cancel=()=>controller.abort(signal?.reason);
+ signal?.addEventListener('abort',cancel,{once:true});if(signal?.aborted)cancel();
+ const timer=setTimeout(()=>controller.abort(Error('No responde el inventario de lenguas.')),timeout);
+ try{
+   controller.signal.throwIfAborted();
+   const response=await fetcher(endpoint.replace(/\/translate$/u,'/listPairs'),{credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,cache:'no-store'});
+   if(!response.ok)throw Error('Apertium: HTTP '+response.status+'.');
+   const data=await response.json();
+   if(Number(data?.responseStatus)!==200||!Array.isArray(data.responseData))throw Error('Inventario no válido.');
+   const pairs=new Set(data.responseData.map(p=>p.sourceLanguage+'|'+p.targetLanguage));
+   if(!VALENCIAN_PAIRS.every(p=>pairs.has(p)))throw Error('El modo valenciano exacto no está anunciado por Apertium.');
+ }catch(error){signal?.throwIfAborted();throw error;}
+ finally{clearTimeout(timer);signal?.removeEventListener('abort',cancel);}
 }
-export async function translateValencianOnline(texts,{signal,fetcher=globalThis.fetch,timeout=20000}={}){
- const batch=translationBatch(texts);
- const endpoint=await exactValencianEndpoint({fetcher,signal,timeout});
+async function translateValencianAt(batch,endpoint,{signal,fetcher,timeout}){
  const options={signal,fetcher,timeout,endpoints:[endpoint]};
  const first=await translatePair(batch,{...options,pair:VALENCIAN_PAIRS[0]});
  const intermediate=first.output;
@@ -151,4 +145,35 @@ export async function translateValencianOnline(texts,{signal,fetcher=globalThis.
  signal?.throwIfAborted();
  const states=intermediate.map((value,i)=>!usableTranslation(value)?'spanish-unavailable':marked(value)?'spanish-partial':!output[i]?'valencian-unavailable':marked(output[i])?'valencian-partial':'candidate');
  return {engine:'apertium-valencian-pivot',pairs:[...VALENCIAN_PAIRS],endpoint,intermediate,output,states,errors};
+}
+
+
+// Some public endpoints advertise a pair but fail at execution. If a
+// complete batch fails at one endpoint, the other may be tried only after
+// verifying BOTH exact pairs there. Never combine legs across servers or
+// resend a batch that already returned usable Valencian output.
+export async function translateValencianOnline(texts,{signal,fetcher=globalThis.fetch,timeout=20000}={}){
+ const batch=translationBatch(texts),errors=[],attemptedEndpoints=[];
+ let best=null;
+ const options={signal,fetcher,timeout};
+ const coverage=result=>result.intermediate.filter(usableTranslation).length;
+ for(const endpoint of [APERTIUM_URL,APERTIUM_BETA_URL]){
+   signal?.throwIfAborted();
+   try{
+     await verifyValencianEndpoint(endpoint,options);
+     attemptedEndpoints.push(endpoint);
+     const result=await translateValencianAt(batch,endpoint,options);
+     errors.push(...result.errors.map(error=>new URL(endpoint).host+': '+error));
+     if(result.output.some(usableTranslation)||!result.errors.length){
+       return {...result,errors:[...new Set(errors)],attemptedEndpoints};
+     }
+     if(!best||coverage(result)>coverage(best))best=result;
+   }catch(error){
+     signal?.throwIfAborted();
+     errors.push(new URL(endpoint).host+': '+String(error?.message??error));
+   }
+ }
+ signal?.throwIfAborted();
+ if(best)return {...best,errors:[...new Set(errors)],attemptedEndpoints};
+ throw Error(errors.join(' | ')||'Modo valenciano no disponible.');
 }
