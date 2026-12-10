@@ -9,7 +9,7 @@ test('portable package copies only explicit code and verified assets; all import
  const root=await mkdtemp(join(tmpdir(),'lexicon-core-test-')),out=join(root,'lexicon-core');
  try{
   const result=await packCore(out),manifest=JSON.parse(await readFile(join(out,'core-assets.json'),'utf8'));
-  assert.equal(result.version,'0.1.0');assert.equal(manifest.privateDataIncluded,false);
+  assert.equal(result.version,'0.2.0');assert.equal(manifest.privateDataIncluded,false);
   const names=(await readdir(out,{recursive:true,withFileTypes:true})).filter(f=>f.isFile()).map(f=>join(f.parentPath,f.name).slice(out.length+1).replaceAll('\\','/')).sort();
   assert.deepEqual(names,[...manifest.files.map(f=>f.path),'core-assets.json'].sort());
   assert.deepEqual(manifest.shell,[...RUNTIME,'core-assets.json'].sort());
@@ -23,5 +23,21 @@ test('portable package copies only explicit code and verified assets; all import
   }
   await assert.rejects(packCore(out),/exists/);
   await assert.rejects(packCore(join(root,'wrong')),/named lexicon-core/);
+ }finally{await rm(root,{recursive:true,force:true});}
+});
+test('combined distribution contains the facade, all workers and Morpheus notices',async()=>{
+ const root=await mkdtemp(join(tmpdir(),'lexicon-classicum-test-')),out=join(root,'lexicon-core');
+ try{
+  await packCore(out,{complete:true});
+  const manifest=JSON.parse(await readFile(join(out,'core-assets.json'),'utf8'));
+  assert.equal(manifest.schema,'lexicon-classicum/1');assert.equal(manifest.version,'1.0.0-rc.1');
+  assert(manifest.shell.includes(manifest.entry));assert.equal(manifest.privateDataIncluded,false);
+  for(const name of ['latin-paradigms-worker.js','greek-paradigms-worker.mjs','morpheus-worker.mjs'])assert(manifest.shell.includes(name));
+  for(const {path,sha256} of manifest.files){
+   const bytes=await readFile(join(out,path));
+   assert.equal(createHash('sha256').update(bytes).digest('hex'),sha256);
+   assert.doesNotMatch(path,/\.lcmorph$|(?:bailly|gaffiot|eulexis-local)\.json$/u);
+  }
+  await readFile(join(out,'vendor/morpheus/libmorpheus-data-NOTICE'));
  }finally{await rm(root,{recursive:true,force:true});}
 });

@@ -7,7 +7,7 @@ import {chromium,webkit} from 'playwright';
 import {key} from '../core.mjs';
 const name=process.argv[2]??'chromium',type={chromium,webkit}[name];
 if(!type)throw Error('Unknown browser');
-const root=resolve('build/lexicon-core'),manifest=JSON.parse(await readFile(root+'/core-assets.json','utf8')),allowed=new Set([...manifest.files.map(f=>f.path),'core-assets.json']);
+const root=resolve(process.argv[3]??'build/lexicon-core'),manifest=JSON.parse(await readFile(root+'/core-assets.json','utf8')),allowed=new Set([...manifest.files.map(f=>f.path),'core-assets.json']);
 const shell=manifest.shell.map(p=>'./lexicon-core/'+p);
 const worker='const SHELL='+JSON.stringify(shell)+
 ';const CACHE="test-core:"+self.registration.scope;self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));self.addEventListener("fetch",e=>{if(e.request.method==="GET"&&SHELL.some(p=>new URL(p,self.registration.scope).href===e.request.url))e.respondWith(caches.open(CACHE).then(c=>c.match(e.request).then(r=>r||fetch(e.request))))});';

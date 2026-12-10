@@ -17,7 +17,7 @@ body[data-language=grc] #search-form,body[data-language=grc] #settings,body[data
 #grc-results button{display:block;width:100%;text-align:left;white-space:normal;border:0;border-bottom:1px solid var(--line);border-radius:0}
 #grc-results button[aria-current=true]{background:var(--soft);box-shadow:inset 3px 0 var(--accent)}
 #grc-results[hidden]+.grc-main{grid-column:1/-1}.grc-main{min-width:0}
-#grc-entry,#grc-analysis:not(:empty){border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:1rem;margin-bottom:.75rem;overflow-wrap:anywhere}
+#grc-entry,#grc-analysis:not(:empty){border-top:1px solid var(--line);padding:.75rem 0;margin-bottom:.75rem;overflow-wrap:anywhere}
 #grc-entry-head{font:600 calc(1.9rem * var(--zoom)) var(--reading-font);font-style:normal}
 #grc-entry-article{font:calc(1.09rem * var(--zoom))/1.6 var(--reading-font);margin-top:1rem;overflow-wrap:anywhere}
 #grc-entry-article p{margin:.5rem 0}
@@ -28,6 +28,14 @@ body[data-language=grc] #search-form,body[data-language=grc] #settings,body[data
 .bailly-quantity,.bailly-note{color:var(--muted)}
 #grc-entry-source{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}
 #grc-meaning{width:100%;resize:vertical;border:1px solid var(--line);border-radius:6px;padding:.5rem;background:var(--surface);color:var(--fg)}
+#grc-senses{list-style:none;margin:.4rem 0;padding:0}
+#grc-senses li{display:flex;flex-wrap:wrap;align-items:baseline;gap:.45rem;border-bottom:1px solid var(--line);padding:.18rem 0}
+#grc-senses button{border:0;background:transparent;white-space:normal;text-align:left;padding:.3rem 0;min-height:32px}
+.lex-sense-number{color:var(--accent);font-variant-numeric:tabular-nums}
+.lex-sense-qualifier,#grc-meaning-status{color:var(--muted)}
+#grc-sense{width:100%;max-width:min(100%,36rem)}
+#grc-copy-tools label{min-width:0}
+#grc-copy-preview{user-select:text}
 .lex-paradigm,.lex-generated,.lex-all-forms,#latin-paradigms,#grc-paradigm-details{border:1px solid var(--line);border-radius:8px;padding:.6rem .7rem;margin:.5rem 0}
 #latin-paradigms{margin:0 1.4rem .7rem}
 .lex-paradigm summary small{display:inline;margin-left:.5rem}

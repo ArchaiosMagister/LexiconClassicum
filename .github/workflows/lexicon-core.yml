@@ -49,10 +49,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/package-core.mjs
+      - run: node scripts/package-core.mjs build/lexicon-core --complete
       - uses: actions/upload-artifact@v4
         with:
-          name: lexicon-core-0.1.0
+          name: lexicon-classicum-1.0.0-rc.1
           path: build/lexicon-core/
           if-no-files-found: error
           retention-days: 14

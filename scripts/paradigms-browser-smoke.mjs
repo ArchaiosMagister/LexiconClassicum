@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';import {readFile} from 'node:fs/promises';import {resolve,extname} from 'node:path';import {chromium,webkit} from 'playwright';
 const name=process.argv[2]??'chromium',type={chromium,webkit}[name];if(!type)throw Error('Unknown browser');
-const root=resolve('build/lexicon-core'),overlay=resolve('build/paradigms-overlay'),m=JSON.parse(await readFile(root+'/core-assets.json')),p=JSON.parse(await readFile(overlay+'/paradigms-assets.json'));
+const root=resolve(process.argv[3]??'build/lexicon-core'),overlay=resolve(process.argv[4]??'build/paradigms-overlay'),m=JSON.parse(await readFile(root+'/core-assets.json')),p=JSON.parse(await readFile(overlay+'/paradigms-assets.json'));
 const coreAllowed=new Set([...m.files.map(f=>f.path),'core-assets.json']),addonAllowed=new Set([...p.files.map(f=>f.path),'paradigms-assets.json']);
 assert([...addonAllowed].every(x=>!coreAllowed.has(x)));
 const shell=['./',...m.shell.concat(p.shell).map(x=>'./lexicon-core/'+x)];

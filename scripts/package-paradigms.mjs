@@ -1,10 +1,12 @@
-// Non-destructive overlay; the exact Core 0.1.0 files stay byte-identical.
+// Non-destructive overlay for standalone Core installations.
 import {readFile,mkdir,mkdtemp,writeFile,rename,rm,access} from 'node:fs/promises';import {join,resolve,dirname} from 'node:path';import {createHash} from 'node:crypto';import {fileURLToPath} from 'node:url';
 import {adaptLatinWorker} from '../latin-paradigms-adapter.mjs';
 const [coreArg,outArg]=process.argv.slice(2);if(!coreArg||!outArg)throw Error('Usage: node scripts/package-paradigms.mjs /verified/core /new/overlay');
 const core=resolve(coreArg),out=resolve(outArg),root=fileURLToPath(new URL('../',import.meta.url)),digest=b=>createHash('sha256').update(b).digest('hex');
 if(await access(out).then(()=>true,()=>false))throw Error('Output exists');
-const manifestBytes=await readFile(join(core,'core-assets.json')),m=JSON.parse(manifestBytes),pin='3a53ec7a6a8627098927223a88947657898712dcaaef96adec3b5682a496d542';if(digest(manifestBytes)!==pin||m.version!=='0.1.0'||m.files.length!==37)throw Error('Wrong Core');
+const manifestBytes=await readFile(join(core,'core-assets.json')),m=JSON.parse(manifestBytes),pin=digest(manifestBytes);
+const legacy=m.version==='0.1.0'&&pin==='3a53ec7a6a8627098927223a88947657898712dcaaef96adec3b5682a496d542';
+if(m.schema!=='lexicon-core/1'||m.privateDataIncluded!==false||(!legacy&&m.version!=='0.2.0'))throw Error('Wrong Core');
 for(const f of m.files){const b=await readFile(join(core,f.path));if(b.length!==f.bytes||digest(b)!==f.sha256)throw Error('Core integrity: '+f.path);}
 await mkdir(dirname(out),{recursive:true});const tmp=await mkdtemp(join(dirname(out),'.paradigms-'));
 try{

@@ -1,4 +1,5 @@
-import {makeEnunciation,copyPayload,lexicalUnits,meaningCandidates,stripQuantity,normalizedHead,citationReference,LIBRARY_KEY,validateLibrary,rememberEntry,toggleFavorite,matchSpans,searchFold} from './reading-tools.mjs';
+import {copyPayload,lexicalUnits,meaningCandidates,stripQuantity,normalizedHead,citationReference,LIBRARY_KEY,validateLibrary,rememberEntry,toggleFavorite,matchSpans,searchFold} from './reading-tools.mjs';
+import {latinEnunciation} from './latin-enunciation.mjs';
 const $=id=>document.getElementById(id);
 const node=(tag,text,className)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(className)n.className=className;return n;};
 const langNames={fr:'Francés',es:'Castellano',ca:'Valenciano / catalán',en:'Inglés',other:'Otro (manual)'};
@@ -23,9 +24,9 @@ export async function writeClipboard(payload){
   }
   return 'manual';
 }
-export function createReaderTools({status,openOrdinal,translate,translateOnline,onlineLanguage=()=>false,canTranslate,needsDownload=()=>false,preference,getPageContext,rerender}){
-  let entry=null,ordinal=null,recordCount=0,candidates=[],enunciation=null;
-  let quantity=preference('quantity')!=='off',format=preference('copy-format')==='teacher'?'teacher':'original';
+export function createReaderTools({status,openOrdinal,translate,translateOnline,onlineLanguage=()=>false,canTranslate,needsDownload=()=>false,preference,getPageContext,rerender,witnessLatin}){
+  let entry=null,ordinal=null,recordCount=0,candidates=[],enunciation=null,witness=null;
+  let quantity=preference('quantity')!=='off',format=preference('copy-format')==='original'?'original':'teacher';
   let library;
   try{library=validateLibrary(JSON.parse(localStorage.getItem(LIBRARY_KEY)??'null'));}
   catch{library=validateLibrary(null);}
@@ -40,19 +41,27 @@ export function createReaderTools({status,openOrdinal,translate,translateOnline,
   }
   function refreshHead(){
     if(!entry)return;
-    enunciation=makeEnunciation(entry,{quantity,format});
+    enunciation=latinEnunciation(entry,{quantity,format,paradigms:witness?.tables??[]});
     renderForm($('entry-enunciation'),enunciation.selected);
-    $('copy-format-note').textContent=enunciation.fallback?'Formato original · paradigma no verificado':enunciation.selected.format==='teacher'?'Formato docente verificado · sin cantidades':'Enunciado Gaffiot';
+    $('copy-format-note').textContent=enunciation.fallback?'Gaffiot · formas conservadas tal como aparecen en la cabecera':enunciation.evidence==='source-corroborated'?'Gaffiot · abreviaturas cotejadas con Collatinus':'Enunciado Gaffiot';
     $('copy-format').value=format;
-    $('copy-format-note').hidden=!enunciation.fallback;
+    $('copy-format-note').hidden=!enunciation.fallback&&!(format==='teacher'&&enunciation.evidence==='source-corroborated');
     $('entry-prev').disabled=ordinal<=0;
     $('entry-next').disabled=ordinal>=recordCount-1;
     persist();
+    if(format==='teacher'&&enunciation.needsWitness&&witnessLatin&&!witness){
+      const request={};witness=request;
+      witnessLatin(normalizedHead(entry,false)).then(tables=>{
+        if(witness!==request)return;
+        request.tables=tables;refreshHead();
+      }).catch(()=>{if(witness===request)request.tables=[];});
+    }
   }
   function setEntry(row,index,count,{remember=true}={}){
     const changed=ordinal!==index||entry!==row;
     entry=row;ordinal=index;recordCount=count;
     if(changed){
+      witness=null;
       candidates=meaningCandidates(row);
       if(remember)library=rememberEntry(library,{ordinal:index,head:row.latin_raw});
     }

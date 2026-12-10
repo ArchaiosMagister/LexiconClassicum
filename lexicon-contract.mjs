@@ -1,6 +1,6 @@
 import {decodeGreekTag} from './lexicon-greek-tags.mjs';
 // Lexicon Core public contract v1. All readings and source identities survive.
-export const CORE_VERSION='0.1.0';
+export const CORE_VERSION='0.2.0';
 export const CORE_SCHEMA='lexicon-core/1';
 export const LANGUAGES=Object.freeze(['la','grc']);
 export function requireLanguage(language){if(!LANGUAGES.includes(language))throw TypeError('language must be la or grc');return language;}

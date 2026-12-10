@@ -7,29 +7,29 @@ import {extractPdfPages} from './pdf-runtime.mjs';
 import {createPdfViewer} from './pdf-viewer.mjs';
 import {createReaderTools} from './reader-ui.mjs';
 import {stripQuantity} from './reading-tools.mjs';
+import {lexicon} from './app-lexicon.mjs';
 const $=id=>document.getElementById(id);
-function rpc(worker){
-  let seq=0,dead=false;const pending=new Map();
-  worker.addEventListener('message',({data})=>{const p=pending.get(data.id);if(!p)return;pending.delete(data.id);clearTimeout(p.timer);data.error?p.reject(Error(data.error)):p.resolve(data.result);});
-  function fail(){dead=true;worker.terminate();for(const p of pending.values()){clearTimeout(p.timer);p.reject(Error('El motor no responde; vuelve a abrir la aplicación.'));}pending.clear();}
-  worker.addEventListener('error',fail);worker.addEventListener('messageerror',fail);
-  return (method,args={})=>new Promise((resolve,reject)=>{
-    if(dead){reject(Error('El motor no responde; vuelve a abrir la aplicación.'));return;}
-    const id=++seq,timer=setTimeout(fail,180000);pending.set(id,{resolve,reject,timer});
-    try{worker.postMessage({id,method,args});}catch(error){pending.delete(id);clearTimeout(timer);reject(error);}
-  });
-}
-const dict=rpc(new Worker('./dictionary-worker.mjs',{type:'module'}));
-let morphClient=null,morphPending=0;
+const {core}=lexicon;
+let morphPending=0;
 let installed=false,busy=false,searchSeq=0,entrySeq=0,entry=null,selected=null,view='structured';
 let translationRequest=null,translationPlan=null,translationGroups=[],selectedFrench='',registration=null,reloading=false,translationMode=null;
 let pageBundle=null,pdfUrl=null,pageBusy=false,recordCount=0,pageJob=null;
 const pdfViewer=createPdfViewer($('pdf-dialog'));
 let bergamotReady=false,bergamotPartial=false,bergamotInstall=null,bergamotInstallPromise=null,nativeUnreliable=false;
 const previousSearches=[];let currentSearch=null;
-const readerTools=createReaderTools({status,openOrdinal,translate:translateForCopy,translateOnline:translateOnlineForCopy,onlineLanguage,canTranslate:canTranslateTo,needsDownload:needsTranslationDownload,preference,getPageContext:()=>({index:pageBundle?.index,count:recordCount}),rerender:render});
+const readerTools=createReaderTools({status,openOrdinal,translate:translateForCopy,translateOnline:translateOnlineForCopy,onlineLanguage,canTranslate:canTranslateTo,needsDownload:needsTranslationDownload,preference,getPageContext:()=>({index:pageBundle?.index,count:recordCount}),rerender:render,witnessLatin});
+async function witnessLatin(head){
+  const word=head.replace(/^\d+\s+/u,'').replace(/[,;:]+$/u,'');
+  if(!/^\p{Script=Latin}[\p{Script=Latin}\p{M}]*$/u.test(word))return [];
+  if(!(await core.morphologyStatus('la')).installed)return [];
+  const {candidates}=await core.analyze(word);
+  const ids=[...new Set(candidates.filter(candidate=>candidate.sourceId&&candidate.lemma&&
+    candidate.readings.some(reading=>reading.persons.includes(1)&&reading.tenses.includes('present'))).map(candidate=>candidate.sourceId))];
+  return ids.length?lexicon.paradigms.latinMany(ids.slice(0,40)):[];
+}
 function setSettings(open){$('settings').hidden=!open;$('settings-toggle').setAttribute('aria-expanded',String(open));}
 function status(text){$('status').textContent=text;}
+function utilityStatus(text){if(document.body.dataset.language==='grc')$('grc-status').textContent=text;else status(text);}
 function updateMorphButton(){$('search-morph').disabled=busy||morphPending;}
 function setBusy(on){busy=on;updateBack();updateMorphButton();$('update-app').disabled=on;for(const id of ['download','file','import-button','search'])$(id).disabled=on;if(!on)$('download').disabled=installed;}
 function dictionaryState(state){installed=state.installed;recordCount=state.count??0;renderPageLink();$('welcome-text').textContent=installed?'Escribe un término latino en el buscador.':'Descarga o importa el Gaffiot 2016 para comenzar.';$('setup').hidden=installed;$('dictionary-status').textContent=installed?state.count.toLocaleString('es-ES')+' entradas · offline':'Sin instalar';$('download').disabled=installed;}
@@ -116,7 +116,7 @@ function render(){
 async function choose(hit){
   const token=++entrySeq;
   try{
-    const next=await dict('entry',{ordinal:hit.ordinal});if(token!==entrySeq)return;
+    const next=await core.readEntry(hit.ordinal);if(token!==entrySeq)return;
     if(selected!==hit.ordinal)document.querySelector('.entry-more').open=false;
     selected=hit.ordinal;
     for(const btn of $('results').querySelectorAll('button'))btn.setAttribute('aria-current',String(Number(btn.dataset.ordinal)===selected));
@@ -132,7 +132,7 @@ async function openOrdinal(ordinal){
   if(!Number.isInteger(ordinal)||ordinal<0||ordinal>=recordCount)return;
   const snapshot=searchSeq,chosen=entrySeq;
   try{
-    const row=await dict('entry',{ordinal});
+    const row=await core.readEntry(ordinal);
     if(snapshot!==searchSeq||chosen!==entrySeq||busy)return;
     $('query').value=row.latin_raw;await search({exactOnly:true,restoreOrdinal:ordinal});
     if(selected===ordinal)$('reading').scrollIntoView({block:'start'});
@@ -144,21 +144,12 @@ async function followReference(target){
   // Verify exact lookup before changing the current reading.
   const snapshot=searchSeq,chosen=entrySeq;
   try{
-    const found=await dict('search',{query:target,exactOnly:true});
+    const found=await core.lookup(target);
     if(snapshot!==searchSeq||chosen!==entrySeq||busy)return;
     if(!found.hits.length){status('Sin entrada exacta para '+target+'.');return;}
     $('query').value=target;await search({exactOnly:true});
     $('search-form').scrollIntoView({block:'start'});
   }catch(error){if(snapshot===searchSeq)status(error.message);}
-}
-async function analyzeOnDemand(query){
-  if(!morphClient){
-    const worker=new Worker('./morph-worker.js');
-    morphClient={worker,call:rpc(worker)};
-  }
-  const client=morphClient;
-  try{return await client.call('analyze',{query});}
-  catch(error){client.worker.terminate();if(morphClient===client)morphClient=null;throw error;}
 }
 async function search({exactOnly=false,back=false,restoreOrdinal=null,useMorph=false,savedCandidates=null}={}){
   if(busy)return;
@@ -166,7 +157,7 @@ async function search({exactOnly=false,back=false,restoreOrdinal=null,useMorph=f
   if(!query){status('Escribe un término latino.');return;}
   if(!installed){setSettings(true);status('Descarga o importa el diccionario.');return;}
   if(query.length>120){status('La consulta es demasiado larga.');return;}
-  if(useMorph&&!back&&(!/^\p{L}[\p{L}\p{M}]*$/u.test(query)||morphPending)){if(!morphPending)status('Collatinus analiza una sola palabra latina.');return;}
+  if(useMorph&&!back&&(!/^\p{Script=Latin}[\p{Script=Latin}\p{M}]*$/u.test(query)||morphPending)){if(!morphPending)status('Collatinus analiza una sola palabra latina.');return;}
   if(!back&&currentSearch&&(currentSearch.query!==query||currentSearch.exactOnly!==exactOnly||currentSearch.useMorph!==useMorph)){
     previousSearches.push({...currentSearch,ordinal:selected});
     if(previousSearches.length>40)previousSearches.shift();
@@ -176,15 +167,15 @@ async function search({exactOnly=false,back=false,restoreOrdinal=null,useMorph=f
   clearTranslation();status('Buscando…');$('results').replaceChildren();$('results-panel').hidden=true;$('reading').hidden=true;$('welcome').hidden=true;entry=null;selected=null;
   let candidates=savedCandidates??[],morphError='',morphUsed=back&&(useMorph||candidates.length>0);
   try{
-    let result=await dict('search',{query,candidates,exactOnly});if(token!==searchSeq)return;
+    let result=await core.lookup(query,{candidates,exactOnly});if(token!==searchSeq)return;
     // Exact dictionary hits have priority; suggestions by prefix alone are not a lemma match.
-    const word=/^\p{L}[\p{L}\p{M}]*$/u.test(query);
+    const word=/^\p{Script=Latin}[\p{Script=Latin}\p{M}]*$/u.test(query);
     if(!back&&!exactOnly&&word&&(useMorph||result.exactCount===0)){
       morphPending++;updateMorphButton();status('Consultando Collatinus…');
       try{
-        candidates=await analyzeOnDemand(query);morphUsed=true;
+        candidates=await core.analyzeRaw(query);morphUsed=true;
         if(token!==searchSeq)return;
-        if(candidates.length)result=await dict('search',{query,candidates,exactOnly});
+        if(candidates.length)result=await core.lookup(query,{candidates,exactOnly});
       }catch(error){morphError=' · Collatinus no disponible: '+error.message;}
       finally{morphPending--;updateMorphButton();}
     }
@@ -210,7 +201,7 @@ async function install(kind,file){
   if(busy)return;clearTranslation();setBusy(true);++searchSeq;++entrySeq;
   status('Verificando el Gaffiot original…');
   try{
-    dictionaryState(await dict(kind,file?{file}:{}));status('Diccionario instalado.');$('welcome').hidden=false;$('reading').hidden=true;$('results-panel').hidden=true;entry=null;selected=null;currentSearch=null;previousSearches.length=0;updateBack();
+    dictionaryState(await core.installDictionary('la',{file,download:kind==='download'}));status('Diccionario instalado.');$('welcome').hidden=false;$('reading').hidden=true;$('results-panel').hidden=true;entry=null;selected=null;currentSearch=null;previousSearches.length=0;updateBack();
   }catch(error){status(error.message);}finally{setBusy(false);}
 }
 function clearTranslation(){
@@ -296,11 +287,11 @@ async function prepareSpanish(signal,onProgress=()=>{}){
   try{await task;signal?.throwIfAborted();return createBergamotApi();}
   finally{if(bergamotInstallPromise===task)bergamotInstallPromise=null;}
 }
-async function translateOnlineForCopy(texts,targetLanguage,signal,onStatus=()=>{}){
+export async function translateOnlineForCopy(texts,targetLanguage,signal,onStatus=()=>{}){
   const result=await translateOnline(texts,{targetLanguage,signal,onProgress:(n,total)=>onStatus('Apertium · '+n+'/'+total)});
   return result.output;
 }
-async function translateForCopy(texts,targetLanguage,signal,onStatus=()=>{}){
+export async function translateForCopy(texts,targetLanguage,signal,onStatus=()=>{}){
   const result=await translateWithFallback(texts,{
     targetLanguage,signal,nativeApi:targetLanguage==='es'&&needsTranslationDownload('es')?null:nativeTranslator(),localApi:targetLanguage==='es'&&bergamotReady?createBergamotApi():null,
     prepareLocal:targetLanguage==='es'&&bergamotCapable()?s=>prepareSpanish(s,(n,total)=>onStatus('Descargando traductor · '+Math.round(100*n/total)+' %')):null,
@@ -453,7 +444,7 @@ $('page-files').addEventListener('change',async()=>{
         onDownload:(n,total)=>{$('page-status').textContent='Visor PDF · '+Math.round(100*n/total)+' %';},
         onProgress:(n,total)=>{$('page-status').textContent='Leyendo páginas · '+n+'/'+total;}});
       controller.signal.throwIfAborted();$('page-status').textContent='Cotejando las entradas…';
-      index=await dict('indexPages',{texts});controller.signal.throwIfAborted();
+      index=await core.indexLatinPages(texts);controller.signal.throwIfAborted();
       bundle={index,pdf:pdf.type==='application/pdf'?pdf:pdf.slice(0,pdf.size,'application/pdf')};
     }
     controller.signal.throwIfAborted();
@@ -480,17 +471,20 @@ $('install-pwa').addEventListener('click',async()=>{
 updateInstall();
 async function storageState(){
   try{
-    if(!navigator.storage?.persisted){$('storage-status').textContent='Gestionado por el navegador';$('protect-storage').hidden=true;return;}
+    if(!navigator.storage?.persisted){$('storage-status').textContent='Gestionado por el navegador';$('protect-storage').hidden=true;$('grc-persist').hidden=true;return;}
     const persisted=await navigator.storage.persisted();
     $('storage-status').textContent=persisted?'Almacenamiento persistente':'Almacenamiento local';
     $('protect-storage').hidden=persisted||!navigator.storage.persist;
+    $('grc-persist').hidden=$('protect-storage').hidden;
   }catch{$('storage-status').textContent='Gestionado por el navegador';}
 }
-$('protect-storage').addEventListener('click',async()=>{
-  try{const ok=await navigator.storage.persist();status(ok?'Almacenamiento protegido frente a la limpieza automática.':'El navegador no ha concedido almacenamiento persistente.');}
-  catch{status('No se pudo solicitar la persistencia.');}
+async function protectStorage(){
+  try{const ok=await navigator.storage.persist();utilityStatus(ok?'Almacenamiento protegido frente a la limpieza automática.':'El navegador no ha concedido almacenamiento persistente.');}
+  catch{utilityStatus('No se pudo solicitar la persistencia.');}
   await storageState();
-});
+}
+$('protect-storage').addEventListener('click',protectStorage);
+$('grc-persist').addEventListener('click',protectStorage);
 storageState();
 $('settings-toggle').addEventListener('click',()=>setSettings($('settings').hidden));
 $('setup').addEventListener('click',()=>setSettings(true));
@@ -517,29 +511,35 @@ let zoom=Number(preference('zoom')??1);if(!Number.isFinite(zoom))zoom=1;zoom=Mat
 function setZoom(next){zoom=Math.max(.85,Math.min(1.7,next));document.documentElement.style.setProperty('--zoom',zoom);preference('zoom',String(zoom));}
 setZoom(zoom);$('zoom-out').addEventListener('click',()=>setZoom(zoom-.1));$('zoom-in').addEventListener('click',()=>setZoom(zoom+.1));
 setBusy(true);
-dict('status').then(dictionaryState).catch(error=>{status(error.message);$('dictionary-status').textContent='No disponible';}).finally(()=>{
+core.dictionaryStatus('la').then(dictionaryState).catch(error=>{status(error.message);$('dictionary-status').textContent='No disponible';}).finally(()=>{
   if(!installed)setSettings(true);setBusy(false);
 });
-function showUpdate(){if(registration?.waiting&&navigator.serviceWorker.controller)$('update-app').textContent='Actualizar ahora';}
-$('update-app').addEventListener('click',async()=>{
-  if(busy||pageBusy||translationRequest||bergamotInstall||morphPending||readerTools.isCopyBusy()){status('Termina la operación en curso antes de actualizar.');return;}
-  if(!registration){status('La actualización requiere HTTPS y un navegador compatible.');return;}
-  $('update-app').disabled=true;
+const updateButtons=[$('update-app'),$('grc-update-app')];
+function showUpdate(){if(registration?.waiting&&navigator.serviceWorker.controller)for(const button of updateButtons)button.textContent='Actualizar ahora';}
+function reloadAfterUpdate(){if(reloading){reloading=false;location.reload();}}
+async function updateApp(){
+  if(busy||pageBusy||translationRequest||bergamotInstall||morphPending||readerTools.isCopyBusy()||document.querySelector('[data-lexicon-busy=true]')){utilityStatus('Termina la operación en curso antes de actualizar.');return;}
+  if(!registration){utilityStatus('La actualización requiere HTTPS y un navegador compatible.');return;}
+  for(const button of updateButtons)button.disabled=true;
   try{
     if(!registration.waiting)await registration.update();
-    if(registration.waiting&&navigator.serviceWorker.controller){
-      reloading=true;registration.waiting.postMessage({type:'MAGISTERGAFFIOT_ACTIVATE'});
-      status('Activando actualización…');
-    }else if(registration.installing){status('Descargando actualización. Vuelve a pulsar cuando esté lista.');}
-    else status('No hay una actualización pendiente.');
-  }catch{status('No se pudo comprobar la actualización. Comprueba la conexión.');}
-  finally{if(!reloading)$('update-app').disabled=busy;}
-});
+    const waiting=registration.waiting;
+    if(waiting&&navigator.serviceWorker.controller){
+      reloading=true;
+      waiting.addEventListener('statechange',()=>{if(waiting.state==='activated')reloadAfterUpdate();});
+      waiting.postMessage({type:'MAGISTERGAFFIOT_ACTIVATE'});
+      utilityStatus('Activando actualización…');
+    }else if(registration.installing){utilityStatus('Descargando actualización. Vuelve a pulsar cuando esté lista.');}
+    else utilityStatus('No hay una actualización pendiente.');
+  }catch{utilityStatus('No se pudo comprobar la actualización. Comprueba la conexión.');}
+  finally{if(!reloading)for(const button of updateButtons)button.disabled=false;}
+}
+for(const button of updateButtons)button.addEventListener('click',updateApp);
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)location.reload();else refreshBergamot();});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)reloadAfterUpdate();else refreshBergamot();});
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
     registration=reg;showUpdate();
     const watch=worker=>worker?.addEventListener('statechange',showUpdate);
     watch(reg.installing);reg.addEventListener('updatefound',()=>watch(reg.installing));
   }).catch(()=>{});
-}else $('update-app').hidden=true;
+}else for(const button of updateButtons)button.hidden=true;

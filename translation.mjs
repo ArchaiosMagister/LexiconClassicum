@@ -55,7 +55,9 @@ export async function translateLocal(api,texts,{signal,targetLanguage='es',onPro
         const first=input&&input.length<=MAX_TRANSLATION_CHARS?input:text;
         let result=await engine.translate(first,{signal});
         if(!usableTranslation(result)){
-          for(const variant of retryForms(first)){
+          const variants=retryForms(first);
+          if(first!==text)variants.push({text,addedPeriod:false});
+          for(const variant of variants){
             signal?.throwIfAborted();
             result=await engine.translate(variant.text,{signal});
             if(usableTranslation(result)){

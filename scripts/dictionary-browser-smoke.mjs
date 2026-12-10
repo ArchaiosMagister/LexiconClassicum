@@ -30,11 +30,12 @@ try{
   // The old application repository must not be needed even for the first analysis.
   await context.route('https://raw.githubusercontent.com/ArchaiosMagister/ThesaurusScriptorumLatinorum/**',route=>route.abort());
   const page=await context.newPage(),errors=[],morphWorkers=[];
-  page.on('worker',worker=>{if(worker.url().endsWith('/morph-worker.js'))morphWorkers.push(worker.url());});
+  page.on('worker',worker=>{if(/\/(?:morph-worker|latin-paradigms-worker)\.js$/u.test(worker.url()))morphWorkers.push(worker.url());});
   page.on('pageerror',error=>errors.push(String(error)));
   await page.goto(url);
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{}, {timeout:60000});
-  await page.locator('#download').click();
+  if(process.env.LEXICON_GAFFIOT_LOCAL)await page.locator('#file').setInputFiles(resolve(process.env.LEXICON_GAFFIOT_LOCAL));
+  else await page.locator('#download').click();
   await page.waitForFunction(()=>document.querySelector('#dictionary-status').textContent.includes('72.163'),{}, {timeout:240000});
   const query=async term=>{
     await page.locator('#query').fill(term);

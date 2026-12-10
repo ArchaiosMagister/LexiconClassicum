@@ -8,7 +8,7 @@
 <script type="module" src="./bilingual-ui.mjs"></script>
 </head>
 <body>
-<header><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C8 2 4 3 2 4v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-2-1-6-2-10 1v15"/></svg><span>Lexicon Classicum</span><small>0.4.0 α</small></div><button id="library-open" type="button" title="Favoritos e historial">Consultas</button><button id="theme" type="button" aria-label="Cambiar tema" title="Cambiar tema">◐</button><button id="settings-toggle" type="button" aria-controls="settings" aria-expanded="false">Ajustes</button></header>
+<header><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C8 2 4 3 2 4v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-2-1-6-2-10 1v15"/></svg><span>Lexicon Classicum</span><small>1.0.0 RC 1</small></div><button id="library-open" type="button" title="Favoritos e historial">Consultas</button><button id="theme" type="button" aria-label="Cambiar tema" title="Cambiar tema">◐</button><button id="settings-toggle" type="button" aria-controls="settings" aria-expanded="false">Ajustes</button></header>
 <main>
 <div class="lex-language-switch segments" role="group" aria-label="Lengua"><button id="language-la" type="button" aria-pressed="true">Latín</button><button id="language-grc" type="button" aria-pressed="false">Griego</button></div>
 <form id="search-form" role="search"><button id="search-back" type="button" aria-label="Volver a la consulta anterior" title="Consulta anterior" hidden>←</button><label class="sr-only" for="query">Término latino</label><input id="query" type="search" placeholder="Lema o forma latina" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="submit" id="search">Buscar</button><button type="button" id="search-morph" title="Analizar una forma latina con Collatinus (la primera instalación requiere conexión)">Collatinus</button></form>
@@ -46,13 +46,21 @@
 <div class="grc-tools"><details id="grc-settings"><summary>Ajustes de griego</summary>
 <div class="setting-row"><div><strong>Bailly 4.8</strong><small id="grc-bailly-status">Sin instalar</small></div><button id="grc-import-bailly" type="button">Importar JSON</button><input id="grc-file-bailly" type="file" accept=".json,application/json" hidden></div>
 <div class="setting-row"><div><strong>Eulexis</strong><small id="grc-eulexis-status">Sin instalar</small></div><button id="grc-import-eulexis" type="button">Importar JSON</button><input id="grc-file-eulexis" type="file" accept=".json,application/json" hidden></div>
-<div class="setting-row"><div><strong>Morpheus · formas generadas</strong><small id="grc-morpheus-status">Sin instalar</small></div><button id="grc-import-morpheus" type="button">Importar .lcmorph</button><input id="grc-file-morpheus" type="file" accept=".lcmorph" hidden></div>
+<div class="setting-row"><div><strong>Morpheus · formas generadas</strong><small id="grc-morpheus-status">Sin instalar</small><a href="./vendor/morpheus/libmorpheus-data-NOTICE">Atribución y licencias</a></div><button id="grc-import-morpheus" type="button">Importar .lcmorph</button><input id="grc-file-morpheus" type="file" accept=".lcmorph" hidden></div>
 <div class="setting-row"><label for="grc-format">Enunciado verbal</label><select id="grc-format"><option value="present">Presente</option><option value="expanded">Paradigma ampliado</option></select></div>
+<div class="setting-row"><button id="grc-update-app" type="button">Comprobar actualización</button><button id="grc-persist" type="button">Proteger recursos locales</button></div>
 <small>Bailly 2020 · edición 4.8, consulta personal. Eulexis y Morpheus conservan identidades y variantes de sus fuentes. Importaciones locales, sin envío a servidores.</small>
 </details><details id="grc-library"><summary>Consultas</summary><div class="setting-row"><select id="grc-library-mode" aria-label="Consultas griegas"><option value="favorites">Favoritos</option><option value="recent">Historial</option></select><button id="grc-clear-history" type="button" hidden>Borrar historial</button></div><div id="grc-library-list"></div></details></div>
 <p id="grc-status" role="status" aria-live="polite"></p><div class="grc-workspace"><aside id="grc-results" hidden aria-label="Entradas de Bailly"></aside><div class="grc-main">
 <section id="grc-entry" hidden><div class="entry-title"><h1 id="grc-entry-head" lang="grc"></h1><button id="grc-favorite" type="button" aria-label="Favorito" aria-pressed="false">☆</button></div>
-<div id="grc-entry-evidence"></div><div class="entry-actions"><button id="grc-copy-head" type="button">Copiar lema</button></div><details><summary>Copiar lema + significado</summary><label for="grc-meaning">Significado (editable)</label><textarea id="grc-meaning" rows="2"></textarea><button id="grc-copy-meaning" type="button">Copiar</button></details>
+<div id="grc-entry-evidence"></div>
+<div class="entry-actions"><button id="grc-copy-head" type="button">Copiar enunciado</button><button id="grc-use-selection" type="button">Usar fragmento del artículo</button></div>
+<details id="grc-senses-panel" open><summary>Acepciones · Bailly</summary><ol id="grc-senses"></ol></details>
+<details id="grc-copy-tools"><summary>Enunciado + significado</summary>
+<div class="entry-actions"><label>Acepción <select id="grc-sense"></select></label><label>Idioma <select id="grc-meaning-language"><option value="fr">Francés</option><option value="es">Castellano</option><option value="ca">Valenciano / catalán</option></select></label></div>
+<div class="entry-actions"><button id="grc-translate" type="button" disabled>Traducir localmente</button><button id="grc-translate-online" type="button" hidden title="Envía la acepción francesa a Apertium">Traducir en línea · Apertium</button></div>
+<p id="grc-meaning-status" role="status"></p><label for="grc-meaning">Significado editable</label><textarea id="grc-meaning" rows="2"></textarea><button id="grc-copy-meaning" type="button" disabled>Copiar enunciado + significado</button><p id="grc-copy-preview" hidden></p>
+</details>
 <details id="grc-paradigm-details"><summary>Paradigmas</summary><div id="grc-entry-paradigms"></div></details>
 <div id="grc-entry-article" lang="fr"></div><details><summary>Fuente íntegra</summary><pre id="grc-entry-source"></pre></details></section>
 <section id="grc-analysis" aria-label="Análisis morfológico"></section></div></div></section>

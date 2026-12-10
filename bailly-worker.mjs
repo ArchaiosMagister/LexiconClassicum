@@ -9,6 +9,7 @@ async function handle(method,args){
     return store.replace(await prepareBailly(await args.file.arrayBuffer()));
   }
   if(method==='search')return store.search(args.query,args.candidates,{exactOnly:args.exactOnly===true,bibliography:args.bibliography===true});
+  if(method==='searchMany')return store.searchMany(args.queries);
   if(method==='entry')return store.entry(args.ordinal,args.bibliography===true);
   throw Error('Operación no reconocida.');
 }

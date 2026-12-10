@@ -3,7 +3,7 @@ import {BAILLY_STORAGE_SCHEMA,articleLocation} from './bailly-install.mjs';
 import {buildBaillyLookup} from './bailly-editorial.mjs';
 export const BAILLY_DB='lexicon-classicum-bailly-v1';
 export function createBaillyStore({idb=globalThis.indexedDB,name=BAILLY_DB}={}){
-  let loaded=null;
+  const indexes=new Map();
   function open(){
     return new Promise((resolve,reject)=>{
       if(!idb){reject(Error('IndexedDB no disponible.'));return;}
@@ -33,31 +33,36 @@ export function createBaillyStore({idb=globalThis.indexedDB,name=BAILLY_DB}={}){
         for(const [key,block] of prepared.blocks)s.put(block,key);
       }catch(error){tx.abort();reject(error);}
     });}finally{db.close();}
-    loaded=null;
+    indexes.clear();
     return {installed:true,count:prepared.meta.count,bibliographyCount:prepared.meta.bibliographyCount,revision:prepared.meta.revision};
   }
   async function status(){
     const meta=await read('metadata');
     return meta?.schema===BAILLY_STORAGE_SCHEMA?{installed:true,count:meta.count,bibliographyCount:meta.bibliographyCount,revision:meta.revision}:{installed:false};
   }
-  async function load(){
+  async function metadata(){
     const meta=await read('metadata');
     if(meta?.schema!==BAILLY_STORAGE_SCHEMA)throw Error('Importa primero el Bailly 4.8.');
-    if(loaded?.meta.revision===meta.revision)return loaded;
-    const [main,biblio]=await Promise.all([read('headers'),read('bibliographyHeaders')]);
-    if(main?.headers?.length!==meta.count||biblio?.headers?.length!==meta.bibliographyCount)throw Error('Índice privado incompleto.');
-    loaded={meta,main:buildBaillyLookup(main.headers,main.synonyms),biblio:buildBaillyLookup(biblio.headers,biblio.synonyms)};
-    return loaded;
+    return meta;
+  }
+  async function load(bibliography){
+    const meta=await metadata(),key=bibliography?'bibliographyHeaders':'headers';
+    const cached=indexes.get(key);
+    if(cached?.revision===meta.revision)return cached.index;
+    const data=await read(key);
+    if(data?.headers?.length!==(bibliography?meta.bibliographyCount:meta.count))throw Error('Índice privado incompleto.');
+    const index=buildBaillyLookup(data.headers,data.synonyms);
+    indexes.set(key,{revision:meta.revision,index});
+    return index;
   }
   async function entry(ordinal,bibliography=false){
-    const state=await load(),count=bibliography?state.meta.bibliographyCount:state.meta.count;
+    const meta=await metadata(),count=bibliography?meta.bibliographyCount:meta.count;
     const {key,index}=articleLocation(ordinal,count,bibliography);
     const e=(await read(key))?.[index];
     if(e?.ordinal!==ordinal)throw Error('Artículo local incompleto.');
     return e;
   }
-  async function search(query,candidates=[],{exactOnly=false,bibliography=false}={}){
-    const state=await load(),index=bibliography?state.biblio:state.main;
+  function searchIndex(index,query,candidates,{exactOnly,bibliography}){
     const found=index.search(String(query??'').trim()),hits=new Map(),unmatched=[];
     for(const e of found.entries)hits.set(e.ordinal,{...e,kind:found.kind,readings:[]});
     if(!exactOnly&&!bibliography)for(const c of candidates){
@@ -70,5 +75,12 @@ export function createBaillyStore({idb=globalThis.indexedDB,name=BAILLY_DB}={}){
     const all=[...hits.values()];
     return {hits:all.slice(0,70),unmatched,exactCount:found.entries.length,truncated:all.length>70};
   }
-  return {replace,status,entry,search};
+  async function search(query,candidates=[],options={}){
+    return searchIndex(await load(!!options.bibliography),query,candidates,options);
+  }
+  async function searchMany(queries){
+    const index=await load(false);
+    return queries.map(query=>searchIndex(index,query,[],{exactOnly:true}));
+  }
+  return {replace,status,entry,search,searchMany};
 }

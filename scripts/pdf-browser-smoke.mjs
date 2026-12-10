@@ -40,7 +40,8 @@ try{
   page.on('pageerror',error=>errors.push(String(error)));
   await page.goto(url);
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{}, {timeout:60000});
-  await page.locator('#download').click();
+  if(process.env.LEXICON_GAFFIOT_LOCAL)await page.locator('#file').setInputFiles(resolve(process.env.LEXICON_GAFFIOT_LOCAL));
+  else await page.locator('#download').click();
   await page.waitForFunction(()=>document.querySelector('#dictionary-status').textContent.includes('72.163'),{}, {timeout:240000});
   await page.locator('#import-pages').waitFor({state:'visible'});
   await page.locator('#page-files').setInputFiles(pdfPath);

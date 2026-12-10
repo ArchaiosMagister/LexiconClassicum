@@ -10,7 +10,7 @@ const shell=await readFile(join(root,'sw.js'),'utf8');
 const list=shell.match(/const SHELL=(\[[^\]]+\])/);
 if(!list)throw Error('No shell allowlist found');
 const paths=[...list[1].matchAll(/'\.\/([^']+)'/g)].map(m=>m[1]).filter(Boolean);
-const allowed=/^(?:[a-zA-Z0-9._-]+|fonts\/[a-zA-Z0-9._-]+|vendor\/eulexis\/(?:greek(?:-tagged)?\.js|GPL-3\.txt|PROVENANCE\.md))$/;
+const allowed=/^(?:[a-zA-Z0-9._-]+|fonts\/[a-zA-Z0-9._-]+|vendor\/eulexis\/(?:greek(?:-tagged)?\.js|GPL-3\.txt|PROVENANCE\.md)|vendor\/morpheus\/(?:Alpheios-UPSTREAM-LICENSE|libmorpheus-data-LICENSE|libmorpheus-data-NOTICE|MORPHEUS-DATA\.json))$/;
 if(!paths.includes('index.html')||!paths.includes('app.mjs')||paths.some(p=>!allowed.test(p)||p.includes('..')))throw Error('Unsafe or incomplete shell list');
 await mkdir(out);
 for(const path of [...new Set([...paths,'sw.js'])]){

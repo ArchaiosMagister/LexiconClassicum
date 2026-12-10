@@ -1,5 +1,5 @@
 import {CORE_VERSION,CORE_SCHEMA,requireLanguage,normalizeWord,normalizeEngineCandidates,makeAnalysis,dictionaryLemma} from './lexicon-contract.mjs';
-import {compoundProposals} from './lexicon-compounds.mjs';
+import {compoundProposals} from './lexicon-compounds-rho.mjs';
 import {entryEvidence} from './lexicon-entry-evidence.mjs';
 export {CORE_VERSION,CORE_SCHEMA} from './lexicon-contract.mjs';
 const FILES=Object.freeze({latin:'morph-worker.js',greek:'eulexis-worker.mjs',gaffiot:'dictionary-worker.mjs',bailly:'bailly-worker.mjs'});
@@ -27,7 +27,7 @@ function connect(worker,timeoutMs){
     });
   }};
 }
-export function createLexiconCore({workerFactory=(url,options)=>new Worker(url,options),timeoutMs=180000}={}){
+export function createLexiconCore({workerFactory=(url,options)=>new Worker(url,options),timeoutMs=180000,latinGeneration=false}={}){
   if(typeof workerFactory!=='function'||!Number.isFinite(timeoutMs)||timeoutMs<=0)throw TypeError('Invalid Lexicon Core configuration');
   const workers=new Map();let closed=false;
   const check=()=>{if(closed)throw Error('Lexicon Core closed');};
@@ -35,7 +35,7 @@ export function createLexiconCore({workerFactory=(url,options)=>new Worker(url,o
     check();
     let w=workers.get(which);
     if(!w||w.dead){
-      const file=FILES[which];
+      const file=which==='latin'&&latinGeneration?'latin-paradigms-worker.js':FILES[which];
       w=connect(workerFactory(new URL('./'+file,import.meta.url),file.endsWith('.mjs')?{type:'module'}:{}),timeoutMs);
       workers.set(which,w);
     }
@@ -43,13 +43,15 @@ export function createLexiconCore({workerFactory=(url,options)=>new Worker(url,o
   }
   const engine=language=>requireLanguage(language)==='la'?'latin':'greek';
   const dictionary=language=>requireLanguage(language)==='la'?'gaffiot':'bailly';
-  async function dictionaryMatches(language,candidate){
+  function dictionaryQueries(language,candidate){
+    const queries=candidate.lemmaStatus==='decomposed'?compoundProposals(candidate.baseLemma,candidate.prefixes):[dictionaryLemma(candidate.lemma,language)];
+    return [...new Set(queries.filter(Boolean))];
+  }
+  function dictionaryMatches(language,candidate,queries,results){
     const decomposed=candidate.lemmaStatus==='decomposed';
-    const queries=decomposed?compoundProposals(candidate.baseLemma,candidate.prefixes):[dictionaryLemma(candidate.lemma,language)];
     const matches=new Map();
-    for(const query of new Set(queries.filter(Boolean))){
-      const result=await rpc(dictionary(language),'search',{query,exactOnly:true});
-      for(const hit of result.hits){
+    for(const query of queries){
+      for(const hit of results.get(query).hits){
         if(!matches.has(hit.ordinal))matches.set(hit.ordinal,{ordinal:hit.ordinal,head:hit.head,source:language==='la'?'Gaffiot 2016':'Bailly 2020 4.8',kind:hit.kind,via:[]});
         matches.get(hit.ordinal).via.push(query);
       }
@@ -58,9 +60,16 @@ export function createLexiconCore({workerFactory=(url,options)=>new Worker(url,o
   }
   async function enrich(language,candidates){
     try{
-      const s=await rpc(dictionary(language),'status');
+      const s=await dictionaryStatus(language);
       if(!s.installed)return candidates.map(c=>({...c,dictionaryStatus:'not-installed'}));
-      return await Promise.all(candidates.map(c=>dictionaryMatches(language,c)));
+      const byCandidate=candidates.map(c=>dictionaryQueries(language,c));
+      const queries=[...new Set(byCandidate.flat())],results=new Map();
+      for(let offset=0;offset<queries.length;offset+=128){
+        const batch=queries.slice(offset,offset+128);
+        const found=await lookupMany(batch,{language});
+        batch.forEach((query,index)=>results.set(query,found[index]));
+      }
+      return candidates.map((candidate,index)=>dictionaryMatches(language,candidate,byCandidate[index],results));
     }catch(error){return candidates.map(c=>({...c,dictionaryStatus:'unavailable',dictionaryError:errorText(error)}));}
   }
   async function makeResult(word,language,notation,raw,resolveDictionary){
@@ -84,9 +93,14 @@ export function createLexiconCore({workerFactory=(url,options)=>new Worker(url,o
       try{
         const raw=await rpc(engine(language),'analyzeMany',{queries:batch});
         if(!Array.isArray(raw)||raw.length!==batch.length)throw Error('Invalid batch response');
+        const lists=raw.map(item=>item.error?[]:normalizeEngineCandidates(language,item.result));
+        const all=lists.flat();
+        const resolved=resolveDictionary&&all.length?await enrich(language,all):all;
+        let start=0;
         for(let j=0;j<batch.length;j++){
-          const item=raw[j],q=batch[j];
-          results.set(q,item.error?makeAnalysis({language,word:q,notation,status:'unavailable',error:item.error}):await makeResult(q,language,notation,item.result,resolveDictionary));
+          const item=raw[j],q=batch[j],end=start+lists[j].length;
+          results.set(q,makeAnalysis({language,word:q,notation,status:item.error?'unavailable':'ok',error:item.error??null,candidates:resolved.slice(start,end)}));
+          start=end;
         }
       }catch(error){for(const q of batch)results.set(q,makeAnalysis({language,word:q,notation,status:'unavailable',error:errorText(error)}));}
     }
@@ -94,10 +108,12 @@ export function createLexiconCore({workerFactory=(url,options)=>new Worker(url,o
   }
   async function status(language){
     check();requireLanguage(language);
-    const safe=async(which)=>{try{return await rpc(which,'status');}catch(error){return {installed:false,error:errorText(error)};}};
-    const [morphology,lexicon]=await Promise.all([safe(engine(language)),safe(dictionary(language))]);
+    const safe=async(p)=>{try{return await p;}catch(error){return {installed:false,error:errorText(error)};}};
+    const [morphology,lexicon]=await Promise.all([safe(morphologyStatus(language)),safe(dictionaryStatus(language))]);
     return {schema:CORE_SCHEMA,version:CORE_VERSION,language,morphology,lexicon};
   }
+  const morphologyStatus=language=>rpc(engine(language),'status');
+  const dictionaryStatus=language=>rpc(dictionary(language),'status');
   async function installMorphology(language,{file}={}){
     check();requireLanguage(language);
     return language==='la'?rpc('latin','install'):rpc('greek','import',{file});
@@ -108,17 +124,31 @@ export function createLexiconCore({workerFactory=(url,options)=>new Worker(url,o
     if(!file)throw TypeError('Select a local dictionary file');
     return rpc(dictionary(language),'import',{file});
   }
-  async function lookup(query,{language='la'}={}){
+  async function lookup(query,{language='la',exactOnly=true,candidates=[]}={}){
     check();requireLanguage(language);
     if(typeof query!=='string'||!query.trim()||query.length>120)throw TypeError('Invalid lemma query');
-    const result=await rpc(dictionary(language),'search',{query:query.trim(),exactOnly:true});
+    const result=await rpc(dictionary(language),'search',{query:query.trim(),exactOnly,candidates});
     return {...result,language,source:language==='la'?'Gaffiot 2016':'Bailly 2020 4.8'};
   }
-  async function entry(ordinal,{language='la',meanings=false}={}){
+  async function lookupMany(queries,{language='la'}={}){
+    check();requireLanguage(language);
+    if(!Array.isArray(queries)||queries.length>128||queries.some(q=>typeof q!=='string'||!q.trim()||q.length>120))throw TypeError('Expected at most 128 lemma queries');
+    return queries.length?rpc(dictionary(language),'searchMany',{queries:queries.map(query=>query.trim())}):[];
+  }
+  async function readEntry(ordinal,{language='la'}={}){
     check();requireLanguage(language);if(!Number.isInteger(ordinal)||ordinal<0)throw TypeError('Invalid dictionary ordinal');
-    const raw=await rpc(dictionary(language),'entry',{ordinal});
+    return rpc(dictionary(language),'entry',{ordinal});
+  }
+  async function entry(ordinal,{language='la',meanings=false}={}){
+    const raw=await readEntry(ordinal,{language});
     return {...entryEvidence(language,raw,{meanings}),ordinal};
   }
-  return Object.freeze({version:CORE_VERSION,schema:CORE_SCHEMA,status,installMorphology,installDictionary,analyze,analyzeMany,lookup,entry,
+  return Object.freeze({version:CORE_VERSION,schema:CORE_SCHEMA,status,morphologyStatus,dictionaryStatus,installMorphology,installDictionary,analyze,analyzeMany,lookup,lookupMany,readEntry,entry,
+    analyzeRaw(query,{language='la'}={}){return rpc(engine(language),'analyze',{query:normalizeWord(query,language)});},
+    indexLatinPages:texts=>rpc('gaffiot','indexPages',{texts}),
+    latinParadigmCall(method,args){
+      if(!latinGeneration||!['status','latinCatalogue','latinParadigm','latinParadigms'].includes(method))throw Error('Latin generation not enabled');
+      return rpc('latin',method,args);
+    },
     close(){if(closed)return;closed=true;for(const w of workers.values())w.close();workers.clear();}});
 }

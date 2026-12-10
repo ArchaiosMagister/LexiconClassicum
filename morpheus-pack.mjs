@@ -42,8 +42,9 @@ export function blockSlice(file,header,index,pin=MORPHEUS_PACK_PIN){
 }
 export async function verifyBlock(blob,b){
  assert(blob instanceof Blob&&blob.size===b.bytes,'Bloque incompleto.');
- assert(await digest(await blob.arrayBuffer())===b.sha256,'La huella del bloque no coincide.');
- return blob;
+ const bytes=await blob.arrayBuffer();
+ assert(await digest(bytes)===b.sha256,'La huella del bloque no coincide.');
+ return bytes;
 }
 export async function decodeBlock(blob,header,index){
  const b=header.blocks[index];await verifyBlock(blob,b);

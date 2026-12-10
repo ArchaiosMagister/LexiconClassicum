@@ -70,7 +70,7 @@ test('compound matches preserve dictionary ordinal and do not claim cross-source
  const core=createLexiconCore({workerFactory:mockFactory((file,method,args)=>{
   if(method==='analyze')return [{lemma:'σύν + βάλλω',base:'βάλλω',prefixes:['σύν'],sourceId:'4',readings:[]}];
   if(method==='status')return {installed:true};
-  if(method==='search')return {hits:args.query==='συμβάλλω'?[{ordinal:4,head:'συμϐάλλω',kind:'typographic'},{ordinal:5,head:'συμϐάλλω ²',kind:'typographic'}]:[]};
+  if(method==='searchMany')return args.queries.map(query=>({hits:query==='συμβάλλω'?[{ordinal:4,head:'συμϐάλλω',kind:'typographic'},{ordinal:5,head:'συμϐάλλω ²',kind:'typographic'}]:[] }));
  },[])});
  const r=await core.analyze('συνέβαλον',{language:'grc',resolveDictionary:true});
  const c=r.candidates[0];assert.equal(c.lemma,null);assert.equal(c.dictionaryStatus,'compound-candidates');assert.deepEqual(c.dictionaryMatches.map(x=>x.ordinal),[4,5]);assert.equal(r.selected,null);core.close();

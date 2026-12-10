@@ -1,5 +1,7 @@
 # Lexicon Paradigms 0.1.0 (optional add-on)
 
+New hosts can install the [combined Lexicon Classicum package](lexicon-classicum.md) to use the same Collatinus worker for analysis and generation. The original Core 0.1.0 overlay remains available from its qualification revision.
+
 Overlay the files next to the verified original Lexicon Core 0.1.0, in that application's own `lexicon-core` directory. No original file is replaced. Check `paradigms-assets.json` hashes and the required original manifest SHA-256; add its `shell` paths (under `./lexicon-core/`) to the host service worker. Never use a shared cross-app origin. Install the original engines with Core before use. No new corpus download or manual paradigm transcription required; no private data in the overlay. Greek automatically builds one inverse bucket on the first request for that bucket, reusing installed Eulexis data, caches it in a path-isolated derived IndexedDB, and keeps only one bucket in memory. A failed quota write leaves the in-memory result usable. Latin calls the native Collatinus formsOf function in a separate worker, using the original verified assets and cache; it preserves exclusions, irregulars and quantities. It does not create periphrases that the source does not generate.
 
 ```js
