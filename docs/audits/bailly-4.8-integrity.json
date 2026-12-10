@@ -1,0 +1,29 @@
+{
+  "archiveSha256": "659bfdc1fc3ac203e75fb2b945644ba1181c3615e996478e455d675271783e35",
+  "version": "4.8",
+  "date": "2026.11.30",
+  "dictionary": {
+    "entries": 110646,
+    "unique_heads": 110646,
+    "superscript_marked_heads": 1549,
+    "numbered_base_groups": 977,
+    "numbered_base_records": 2019,
+    "dictionary_bytes": 32608026,
+    "covered_bytes": 32608026,
+    "roundtrip_entries": 110646,
+    "empty_articles": 0,
+    "utf8_errors": 0,
+    "dictSha256": "e0c456e1b4fd1590b6f2eaf22d2f0ffd2ab77a182d62917d19fdd54bce6ca498",
+    "idxSha256": "7bcf99c3705ee859f5047de2345df6eeb45878da130019ce1c9cc7096f99243f"
+  },
+  "bibliography": {
+    "entries": 4385,
+    "dictionary_bytes": 729283,
+    "covered_bytes": 729283,
+    "roundtrip_entries": 4385,
+    "utf8_errors": 0,
+    "dictSha256": "fd8c9277f757672cdf44ff7fa931564d1374e0ad42508f57ac86743e71214518",
+    "idxSha256": "d256ba1c342b78c06c60cfb0deeacd38068cb0b53c891b140c2ea0a6b6e0533c"
+  },
+  "outputSha256": "a23262413c51639d7550b105a36067f0034d22646c2b9624c592ee4a6ef5cbad"
+}

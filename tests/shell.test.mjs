@@ -42,6 +42,9 @@ test('Collatinus is started lazily by explicit analysis, not a stored installati
   assert.match(app, /if\(useMorph&&!back&&!exactOnly\)/);
   assert.ok(!worker.includes('indexedDB'));
   assert.match(worker,/await loadOnline\(\)/);
+  assert.match(worker,/new URL\('\.\/vendor\/collatinus\/',self\.location\.href\)/);
+  assert.doesNotMatch(worker,/raw\.githubusercontent|ThesaurusScriptorumLatinorum/);
+  assert.doesNotMatch(text('sw.js'),/vendor\/collatinus\//);
 });
 
 test('installable manifest includes genuine PNG icons with the declared dimensions',()=>{
