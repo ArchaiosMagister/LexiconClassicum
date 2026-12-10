@@ -1,0 +1,33 @@
+name: Recuperar recursos morfologicos propios (temporal)
+on:
+  push:
+    branches: ['audit/autonomia-motor-local-20261210']
+permissions:
+  contents: write
+jobs:
+  migrate:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover pinned original sources
+        run: |
+          set -euo pipefail
+          mkdir -p morph-assets
+          for name in datos.js incluidos.js shim.js motor.js; do
+            curl --fail --location --retry 3 "https://raw.githubusercontent.com/ArchaiosMagister/ThesaurusScriptorumLatinorum/8061def707690189f1d3b5aa2f2c3cf1326ea182/vendor/examinator/js/$name" -o "morph-assets/$name"
+          done
+          node scripts/migrate-morph-assets-temp.mjs
+          node --test
+          node --check morph-worker.js
+          node --check scripts/build-release.mjs
+      - name: Save independent source tree
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add morph-assets morph-worker.js scripts/build-release.mjs tests/shell.test.mjs README.md sw.js
+          git commit -m "Conservar el motor morfologico propio y cargarlo desde el mismo sitio"
+          git push
