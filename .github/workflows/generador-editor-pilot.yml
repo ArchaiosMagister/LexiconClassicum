@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: ArchaiosMagister/GeneradorExamenes
-          ref: bca308133b4720a135b52ffa1f71df66556b963a
+          ref: 6288c10a1680cbcc0f9579b8193b8c0a060d62df
           path: host-fixture
           persist-credentials: false
       - name: Build exact previously qualified host site
