@@ -42,7 +42,7 @@ try{
   else await page.locator('#download').click();
   await page.waitForFunction(()=>document.querySelector('#dictionary-status').textContent.includes('72.163'),{}, {timeout:240000});
   const search=async()=>{
-    await page.locator('#query').fill('proelium');await page.locator('#search').click();
+    await page.locator('#query').fill('proelium');await page.locator('#search-gaffiot').click();
     await page.locator('#lemma').waitFor({state:'visible',timeout:120000});
     await page.waitForFunction(()=>document.querySelector('#article .fr-fragment')?.textContent.includes('combat'),{}, {timeout:60000});
   };
@@ -98,7 +98,7 @@ try{
   // Regression reported on iPad: translate the actual SUMO article from the
   // pinned Gaffiot, through the visible UI, not a synthetic gloss.
   await page.setViewportSize({width:390,height:844});
-  await page.locator('#query').fill('sumo');await page.locator('#search').click();
+  await page.locator('#query').fill('sumo');await page.locator('#search-gaffiot').click();
   await page.waitForFunction(()=>document.querySelector('#lemma').textContent.normalize('NFD').replace(/\p{M}/gu,'').trim().startsWith('sumo'),{}, {timeout:60000});
   const sumoBefore=await page.locator('#article').evaluate(article=>({
     count:article.querySelectorAll('.fr-fragment,.citation-gloss').length,
@@ -197,7 +197,7 @@ try{
   assert.match(await page.locator('#article .machine-gloss').first().textContent(),/combate|batalla|lucha/i);
   await page.locator('#translate-close').click();
   assert.equal(downloads,2,'Offline reopen must not redownload model manifest');
-  await page.locator('#query').fill('sumo');await page.locator('#search').click();
+  await page.locator('#query').fill('sumo');await page.locator('#search-gaffiot').click();
   await page.waitForFunction(()=>document.querySelector('#lemma').textContent.normalize('NFD').replace(/\p{M}/gu,'').trim().startsWith('sumo'),{}, {timeout:60000});
   await page.locator('#translate-open').click();
   await page.locator('#translate-run').click();
