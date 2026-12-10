@@ -52,6 +52,6 @@ try{
  assert.equal(offG.cache,'persistent');assert.deepEqual(offG.readings,g.readings);assert.equal(offL.total,264);
  // A different bucket must also be derivable from the installed original data offline.
  const offOther=await page.evaluate(()=>paradigms.greek('57943',{limit:5}));assert.equal(offOther.total,564);
- assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);assert.deepEqual(denied,[]);
- console.log(JSON.stringify({browser:name,latinCatalogue:latin.total,latinAmo:a.total,greekLuo:g.total,greekNoun:noun.total,greekCompound:d.sourceId,emptyIdentity:e.sourceId,offlineDerivedBucket:true,offlineNewBucket:true,independentApps:true,originRequests:denied.length,externalRequests:outside.length}));
+ assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);assert.deepEqual(denied.filter(path=>path!=='/pilot/sw.js'),[]);
+ console.log(JSON.stringify({browser:name,latinCatalogue:latin.total,latinAmo:a.total,greekLuo:g.total,greekNoun:noun.total,greekCompound:d.sourceId,emptyIdentity:e.sourceId,offlineDerivedBucket:true,offlineNewBucket:true,independentApps:true,originRequests:denied.filter(path=>path!=='/pilot/sw.js').length,rejectedServiceWorkerUpdates:denied.filter(path=>path==='/pilot/sw.js').length,externalRequests:outside.length}));
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

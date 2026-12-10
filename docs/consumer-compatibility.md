@@ -1,6 +1,6 @@
 # Garantías de integración: no perder funciones docentes
 
-Revisión de 10/12/2026. El paquete portable no sustituye automáticamente la lógica de GeneradorExamenes ni Scrinium. La versión rc.2 incorpora ayudas conservadoras para lotes y glosas, no un nuevo motor sintáctico.
+Revisión de 10/12/2026. El paquete portable no sustituye automáticamente la lógica de GeneradorExamenes ni Scrinium. Las versiones rc.2–rc.4 incorporan ayudas conservadoras para lotes y glosas, no un nuevo motor sintáctico.
 
 | Función actual | Situación y condición para sustituir |
 |---|---|
@@ -24,3 +24,9 @@ Integrar primero en modo consulta/fallback sin cambios persistentes. Comparar re
 La comprobación `Complete portable RC - GeneradorExamenes editor parity` construye la fachada completa y ejecuta las pruebas del editor real, desde la revisión anfitriona fijada 3835dbc755ce3688483caa8b4039fbfa3d351641. El stager temporal solo adapta la aceptación del manifiesto y elimina el overlay redundante; conserva los hashes de los archivos anfitriones. Compara los resultados originales, Word XML, PDF generado, edición bidireccional, paradigmas y reapertura offline. La revisión de producción de Generador no se toca. Este control no certifica por sí solo todos los casos ni la futura integración que use Lexicon como proveedor activo.
 
 La auditoría de enunciados escolares recorre todas las identidades nativas de Collatinus, mide cobertura y verifica casos conocidos. No transfiere un banco de vocabulario ni certifica cada propuesta. El componente portable rc.3 no se activa en el editor de producción.
+
+### Requisito futuro de GeneradorExamenes (no implementado)
+
+El profesor ha solicitado tres formatos de enunciado verbal latino: completo `mitto, –is, –ere, misi, missum`; medio `mitto, misi, missum, 3ª`; simple `mitto, 3ª`. Selector de tres posiciones solo para análisis morfológico y glosario de examen. Default curricular existente: simple si no se ha explicado perfecto, medio cuando sí. Mantener preguntas de conjugación, demás preguntas y bancos intactos. Preservar la edición, formatos, Word/PDF y criterios de irregulares/defectivos. Esta anotación no modifica GeneradorExamenes ni activa un formato nuevo en él.
+
+La rc.4 añade claves portátiles de identidad y una vista de evidencia griega con Eulexis, Morpheus y Bailly separados. En las apps, guardar las correcciones por identidad y ámbito del profesor, conservando el idioma y el valor previo; no fusionar homógrafos ni migrar datos sin cotejo. El lector de expresiones pluriverbales sigue siendo del host.

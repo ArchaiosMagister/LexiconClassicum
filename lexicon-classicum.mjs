@@ -3,10 +3,12 @@ import {createLexiconParadigms} from './lexicon-paradigms.mjs';
 import {createMorpheusReader} from './morpheus-reader.mjs';
 import {normalizeWord,requireLanguage} from './lexicon-contract.mjs';
 import {analyzeWords} from './portable-analysis.mjs';
+import {candidateKey,dictionaryKey,glossKey} from './portable-identity.mjs';
+import {greekCitationEvidence} from './portable-greek-citation.mjs';
 import {entryGlosses,translateGlosses} from './portable-glosses.mjs';
 import {bergamotLocations,bergamotInstalled,installBergamot,removeBergamot,createBergamotApi} from './bergamot.mjs';
 
-export const LEXICON_VERSION = '1.0.0-rc.3';
+export const LEXICON_VERSION = '1.0.0-rc.4';
 export const LEXICON_SCHEMA = 'lexicon-classicum/1';
 
 export function createLexiconClassicum(options = {}) {
@@ -75,12 +77,30 @@ export function createLexiconClassicum(options = {}) {
       return ids.map(id=>map.get(id));
     }catch(error){return ids.map(sourceId=>({source:'Collatinus',sourceId,status:'unavailable',selected:null,certified:false,citation:null,error:String(error.message??error)}));}
   }
+  async function greekCitation(candidate,{includeGenerated=false,dictionaryOrdinal=null}={}){
+    if(candidate?.source!=='Eulexis')throw TypeError('An original Eulexis candidate is required');
+    candidateKey(candidate);
+    if(dictionaryOrdinal!==null&&(!Number.isInteger(dictionaryOrdinal)||
+      !candidate.dictionaryMatches?.some(hit=>hit.ordinal===dictionaryOrdinal&&hit.source==='Bailly 2020 4.8')))
+      throw TypeError('Explicit matching Bailly entry required');
+    const original=await paradigms.forCandidate(candidate,{limit:1});
+    let generated=null,dictionary=null,dictionaryError=null;
+    if(includeGenerated&&candidate.lemmaStatus!=='decomposed'&&!String(candidate.sourceId).includes('|')){
+      try{generated=await morpheus.query(candidate.sourceId,{limit:1});}
+      catch(error){generated={status:'unavailable',error:String(error.message??error)};}
+    }
+    if(dictionaryOrdinal!==null){
+      try{dictionary=await core.entry(dictionaryOrdinal,{language:'grc',meanings:false});}
+      catch(error){dictionaryError=String(error.message??error);}
+    }
+    return {...greekCitationEvidence(candidate,{original,generated,dictionary}),dictionaryError};
+  }
   async function glosses(ordinal,{language='la',includeExampleGlosses=false}={}){
     const entry=await core.entry(ordinal,{language,meanings:true});
     return entryGlosses(entry,{includeExampleGlosses});
   }
   const localTranslation=Object.freeze({locations:bergamotLocations(),status:bergamotInstalled,install:installBergamot,remove:removeBergamot,createApi:createBergamotApi});
-  return Object.freeze({version:LEXICON_VERSION,schema:LEXICON_SCHEMA,core,paradigms,morpheus,search,forCandidate,schoolCitation,schoolCitations,glosses,translateGlosses,localTranslation,
+  return Object.freeze({version:LEXICON_VERSION,schema:LEXICON_SCHEMA,core,paradigms,morpheus,search,forCandidate,schoolCitation,schoolCitations,greekCitation,identity:Object.freeze({candidateKey,dictionaryKey,glossKey}),glosses,translateGlosses,localTranslation,
     analyzeWords:(words,opts)=>analyzeWords(core,words,opts),
     close(){core.close();paradigms.close();morpheus.close();}});
 }

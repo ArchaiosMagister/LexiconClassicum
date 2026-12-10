@@ -77,6 +77,17 @@ try{
    assert.equal(school.status,'candidate');assert.equal(school.citation.entry,'amo, amavi, amatum (1ª)');assert.equal(school.certified,false);
    assert.equal((await page.evaluate(()=>core.dictionaryStatus('la'))).installed,false);
  }
+ if(manifest.entry==='lexicon-classicum.mjs'){
+   const evidence=await page.evaluate(async()=>{
+     const r=await core.analyze('ἔλυσα',{language:'grc'});
+     const c=r.candidates.find(x=>x.lemma==='λύω');
+     return {key:lexicon.identity.candidateKey(c),citation:await lexicon.greekCitation(c)};
+   });
+   assert.equal(evidence.citation.sourceId,'59590');assert.equal(evidence.citation.lemma,'λύω');
+   assert.equal(evidence.citation.native.allSixPresent,true);assert.equal(evidence.citation.certified,false);
+   assert.equal(evidence.citation.morpheus,null);assert.equal(evidence.citation.bailly,null);
+   assert.equal(evidence.citation.identity,evidence.key);
+ }
  const optional=await page.evaluate(()=>core.analyze('amem',{resolveDictionary:true}));assert.ok(optional.candidates.every(c=>c.dictionaryStatus==='not-installed'));
  const other=await context.newPage();await other.goto(url+'other/');await other.waitForFunction(()=>window.ready);
  const isolated=await other.evaluate(()=>Promise.all([core.status('la'),core.status('grc')]));assert.ok(isolated.every(s=>!s.morphology.installed&&!s.lexicon.installed));await other.close();
