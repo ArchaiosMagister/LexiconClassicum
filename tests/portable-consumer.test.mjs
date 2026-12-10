@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createLexiconClassicum} from '../lexicon-classicum.mjs';
-import {entryGlosses,translateGlosses} from '../portable-glosses.mjs';
+import {entryGlosses,translateGlosses,verbGlossCarrier,extractVerbGloss} from '../portable-glosses.mjs';
 import {analyzeWords} from '../portable-analysis.mjs';
 
 const records=entryGlosses({language:'la',authority:'Gaffiot 2016',ordinal:7,meanings:[
@@ -135,4 +135,31 @@ test('unknown Spanish pivot is not sent onward; failed second leg is not a Valen
  assert.equal(stage,1);assert(r.items.every(x=>x.translated===null&&x.status==='unavailable'));
  assert.equal(r.items[0].pivot.intermediateSpanish,'salir');assert.equal(r.items[0].pivot.status,'valencian-unavailable');
  assert.equal(r.items[1].pivot.status,'spanish-partial');assert(r.errors.length);
+});
+
+test('optional verb carrier does not overwrite the direct proposal or change source identity',async()=>{
+ const source=[{...records[0],lexicalClass:'verb'},records[1],{...records[2],lexicalClass:'verb'}];
+ const seen=[];
+ const api={async create(){return {async translate(text){seen.push(text);
+  if(text==='Il faut prendre quelque chose.')return 'Hay que tomar algo.';
+  if(text==='Il faut inconnu.')return 'Texto sin construcción reconocible.';
+  if(text==='prendre quelque chose')return 'Toma algo';
+  return 'animal';
+ },destroy(){}}}};
+ const r=await translateGlosses(source,{verbContext:true,localApi:api});
+ assert.equal(r.items[0].source,records[0].source);assert.equal(r.items[0].translated,'Toma algo');
+ assert.equal(r.items[0].contextual.proposal,'tomar algo');assert.equal(r.items[0].contextual.verified,false);
+ assert.equal(r.items[1].contextual,null);assert(!seen.includes('Il faut animal.'));
+ assert.equal(r.items[2].contextual.status,'unresolved');assert.equal(r.items[2].contextual.proposal,null);
+ await assert.rejects(translateGlosses(source,{verbContext:true,mode:'online',onlineConsent:true}),/local Spanish/);
+});
+test('carrier extraction is conservative and never selects a sentence without a recognized prefix',()=>{
+ assert.equal(verbGlossCarrier('prendre qqch.'),'Il faut prendre quelque chose.');
+ assert.equal(verbGlossCarrier('aller; venir'),null);
+ assert.equal(extractVerbGloss('Es necesario arrepentirse.').value,'arrepentirse');
+ assert.equal(extractVerbGloss('Tenemos que ir.' ).value,'ir');
+ assert.equal(extractVerbGloss('Hay que salida, deje un lugar.'),null);
+ assert.equal(extractVerbGloss('Toma algo'),null);
+ assert.equal(extractVerbGloss('Hay que *mener.'),null);
+ assert.equal(extractVerbGloss('Hay que enviar. Otra frase.'),null);
 });

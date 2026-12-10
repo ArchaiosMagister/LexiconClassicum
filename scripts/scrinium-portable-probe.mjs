@@ -5,7 +5,9 @@ export async function probeLexicon(frame){
   const globals=[window.GreekCore,window.GreekUtil,window.M,window.api];
   const preferences=()=>Object.fromEntries(Object.keys(localStorage).filter(k=>/vocabulario|vocabulary.?correction|preferred/i.test(k)).sort().map(k=>[k,localStorage.getItem(k)]));
   const before=preferences();
-  const url=new URL('lexicon-core/lexicon-classicum.mjs',location.href);
+  const moduleRoot=location.pathname.match(/^\/ThesaurusScriptorumLatinorum\/modulos\/(?:examinator|cuaderno-integrado)\//u)?.[0];
+  if(!moduleRoot)throw Error('Unexpected Scrinium editor root: '+location.pathname);
+  const url=new URL(moduleRoot+'lexicon-core/lexicon-classicum.mjs',location.origin);
   const {createLexiconClassicum}=await import(url.href);
   const lexicon=createLexiconClassicum();
   try{

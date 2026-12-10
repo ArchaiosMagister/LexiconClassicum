@@ -46,18 +46,38 @@ function outcome(record,value,provider){
   return {...record,translated:status==='unavailable'?null:translated,provider:provider??null,status,verified:false};
 }
 
+// Optional, explicitly typed verb-gloss experiment. The carrier is grammar
+// context only, never persisted as a dictionary source or a teacher meaning.
+export function verbGlossCarrier(source){
+ const value=frenchTranslationInput(source).replace(/\.\s*$/u,'');
+ if(!value||value.length>300||!/^\p{L}/u.test(value)||/[;!?:\n\r.]/u.test(value))return null;
+ return 'Il faut '+value+'.';
+}
+export function extractVerbGloss(raw){
+ if(typeof raw!=='string')return null;
+ const match=raw.trim().match(/^(hay que|es necesario|es preciso|es menester|se debe|se necesita|debemos|debe|tenemos que|tiene que)\s+(.+?)\.?$/iu);
+ if(!match)return null;
+ const value=match[2].trim().replace(/\.\s*$/u,'');
+ if(/[.!?;#*]/u.test(value))return null;
+ // Only a presentation check, not a Spanish morphological certification.
+ const first=value.split(/[\s,]+/u)[0];
+ if(!/^(?:ir|\p{L}+(?:ar|er|ir|ír))(?:se|lo|la|los|las|le|les|me|te|nos|os)?$/iu.test(first))return null;
+ return {value,wrapper:match[1],method:'infinitive-carrier',verified:false};
+}
+
 // A local provider is passed by the host. No implicit downloads or online fallback.
 // "ca-ES-valencia" requests Catalan output as a proposal; Valencian normative
 // adaptation must be reviewed or supplied by a host-qualified provider.
 export async function translateGlosses(records,{targetLanguage='es',mode='local',nativeApi=null,localApi=null,
-  onlineConsent=false,valencianPivot=false,signal,fetcher,timeout}={}){
+  onlineConsent=false,valencianPivot=false,verbContext=false,signal,fetcher,timeout}={}){
   validate(records);
   if(!Object.hasOwn(targets,targetLanguage)||!['local','online'].includes(mode))throw TypeError('Unsupported translation option');
   if(mode==='online'&&onlineConsent!==true)throw Error('Online translation requires explicit consent');
   if(typeof valencianPivot!=='boolean'||valencianPivot&&(targetLanguage!=='ca-ES-valencia'||mode!=='online'))throw TypeError('Valencian pivot requires online Valencian translation');
+  if(typeof verbContext!=='boolean'||verbContext&&(targetLanguage!=='es'||mode!=='local'))throw TypeError('Verb context requires local Spanish translation');
   signal?.throwIfAborted();
   const actualTarget=targets[targetLanguage],providerResults=Array(records.length).fill(null),errors=[];
-  const attempts=records.map(()=>[]),pivots=records.map(()=>null);
+  const attempts=records.map(()=>[]),pivots=records.map(()=>null),contexts=records.map(()=>null);
   const groups=partitionTranslation(records.map(r=>r.source));
   for(const indices of groups){
     signal?.throwIfAborted();
@@ -96,9 +116,28 @@ export async function translateGlosses(records,{targetLanguage='es',mode='local'
         }
       }
     }catch(error){signal?.throwIfAborted();errors.push(String(error?.message??error));}
+    if(verbContext){
+      const selected=indices.flatMap(i=>{
+        const carrier=records[i].lexicalClass==='verb'?verbGlossCarrier(records[i].source):null;
+        return carrier?[{i,carrier}]:[];
+      });
+      if(selected.length){
+        let contextualProvider=null;
+        try{
+          for(const group of partitionTranslation(selected.map(x=>x.carrier))){
+            await translateWithFallback(group.map(j=>selected[j].carrier),{targetLanguage:'es',nativeApi,localApi,signal,
+              onEngine:name=>{contextualProvider=name;},onResult:(raw,j)=>{
+                const row=selected[group[j]],parsed=extractVerbGloss(raw);
+                contexts[row.i]={carrier:row.carrier,rawOutput:raw,provider:contextualProvider,
+                  proposal:parsed?.value??null,status:parsed?'candidate':'unresolved',method:'infinitive-carrier',verified:false};
+              }});
+          }
+        }catch(error){signal?.throwIfAborted();errors.push(String(error?.message??error));}
+      }
+    }
   }
   signal?.throwIfAborted();
   return {schema:GLOSS_SCHEMA,targetLanguage,providerTarget:valencianPivot?'cat_valencia':actualTarget,
     localeReviewRequired:targetLanguage==='ca-ES-valencia',mode,errors,
-    items:records.map((r,i)=>({... (providerResults[i]??outcome(r,null,null)),attempts:attempts[i],...(valencianPivot?{pivot:pivots[i]??{pairs:['fra|spa','spa|cat_valencia'],intermediateSpanish:null,status:'unavailable'}}:{})}))};
+    items:records.map((r,i)=>({... (providerResults[i]??outcome(r,null,null)),attempts:attempts[i],...(verbContext?{contextual:contexts[i]}:{}),...(valencianPivot?{pivot:pivots[i]??{pairs:['fra|spa','spa|cat_valencia'],intermediateSpanish:null,status:'unavailable'}}:{})}))};
 }
