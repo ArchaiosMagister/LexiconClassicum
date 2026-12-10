@@ -1,0 +1,60 @@
+name: Morpheus Greek generation qualification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/morpheus-generation.yml'
+      - 'scripts/morpheus-generation.mjs'
+permissions:
+  contents: read
+jobs:
+  greek:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Acquire the generation-enabled public Greek dataset
+        run: |
+          mkdir -p .lexicon-local/morpheus-gener
+          cd .lexicon-local/morpheus-gener
+          npm install --ignore-scripts --no-audit --no-fund --save-exact @libmorpheus/node@0.4.0
+          ./node_modules/.bin/libmorpheus-setup --dataset alpheios --with-gener
+      - name: Real generator smoke and receipt
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {resolve} from 'node:path';
+          import {readFile} from 'node:fs/promises';
+          import {MorpheusLibrary,MorpheusLanguage,MorpheusMood,MorpheusPerson,MorpheusNumber} from './.lexicon-local/morpheus-gener/node_modules/@libmorpheus/node/index.js';
+          import {nativeLibraryPath,MORPHEUS_NATIVE_VERSION} from './.lexicon-local/morpheus-gener/node_modules/@libmorpheus/node/native.js';
+          const root=resolve('.lexicon-local/morpheus-gener');
+          assert.equal(MORPHEUS_NATIVE_VERSION,'0.6.0');
+          const receipt=JSON.parse(await readFile(root+'/morpheus-data/MORPHEUS-DATA.json','utf8'));
+          assert.equal(receipt.dataset,'alpheios');assert.equal(receipt.generation.available,true);assert(receipt.generation.indexSha256);
+          const lib=new MorpheusLibrary(nativeLibraryPath(root+'/morpheus-native')),ctx=lib.createContext(root+'/morpheus-data',MorpheusLanguage.Greek);
+          try {
+            for(const word of ['lu/w','gra/fw','lamba/nw','di/dwmi','ti/qhmi','e)piba/llw']){
+              const rows=await ctx.generate(word,{person:MorpheusPerson.First,number:MorpheusNumber.Singular,mood:MorpheusMood.Indicative,resultLimit:65536});
+              assert(rows.length>0,word);console.log(JSON.stringify({word,forms:rows.length,skippedRecords:rows.skippedRecords}));
+            }
+            const n=await ctx.generate('a)/nqrwpos');assert(n.length>0);console.log(JSON.stringify({noun:n.length,skippedRecords:n.skippedRecords,receipt}));
+          } finally {await ctx.close();lib.close();}
+          JS
+      - name: Package verified toolchain, no private data
+        run: |
+          cd .lexicon-local
+          tar -cf morpheus-gener-linux-x64.tar morpheus-gener
+          sha256sum morpheus-gener-linux-x64.tar > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: morpheus-gener-linux-x64
+          path: |
+            .lexicon-local/morpheus-gener-linux-x64.tar
+            .lexicon-local/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 7
+          include-hidden-files: true
