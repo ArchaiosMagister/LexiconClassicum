@@ -8,7 +8,7 @@ import {greekCitationEvidence} from './portable-greek-citation.mjs';
 import {entryGlosses,translateGlosses} from './portable-glosses.mjs';
 import {bergamotLocations,bergamotInstalled,installBergamot,removeBergamot,createBergamotApi} from './bergamot.mjs';
 
-export const LEXICON_VERSION = '1.0.0-rc.4';
+export const LEXICON_VERSION = '1.0.0-rc.5';
 export const LEXICON_SCHEMA = 'lexicon-classicum/1';
 
 export function createLexiconClassicum(options = {}) {
@@ -16,12 +16,39 @@ export function createLexiconClassicum(options = {}) {
   const paradigms = createLexiconParadigms({...options,latinCall:core.latinParadigmCall});
   const morpheus = createMorpheusReader(options);
 
+  const dictionarySource=language=>language==='la'?'Gaffiot 2016':'Bailly 2020 4.8';
+  function dictionaryHit(hit,language){
+    const row={...hit,language,source:dictionarySource(language)};
+    return {...row,identity:dictionaryKey(row)};
+  }
+  async function readDictionaryStatus(language){
+    try{return await core.dictionaryStatus(language);}
+    catch(error){return {installed:false,available:false,error:String(error.message??error)};}
+  }
+  // Small, offline dictionary prefix search for host vocabulary pickers.
+  // Never initializes morphology or installs/downloads a dictionary.
+  async function suggest(queries,{language='la',limit=8}={}){
+    requireLanguage(language);
+    if(!Array.isArray(queries)||queries.length>24||queries.some(q=>typeof q!=='string'||!q.trim()||q.length>120)||!Number.isInteger(limit)||limit<1||limit>20)
+      throw TypeError('Invalid suggestion request');
+    const base={language,source:dictionarySource(language),hits:[]};
+    if(!queries.length)return {...base,status:'empty',dictionary:null};
+    const dictionary=await readDictionaryStatus(language);
+    if(dictionary.error||dictionary.available===false)return {...base,status:'unavailable',dictionary};
+    if(!dictionary.installed)return {...base,status:'not-installed',dictionary};
+    try{
+      const rows=await core.suggest(queries,{language,limit});
+      if(!Array.isArray(rows))throw Error('Invalid suggestion response');
+      const hits=rows.map(hit=>dictionaryHit(hit,language));
+      return {...base,status:hits.length?'ok':'not-found',hits,dictionary};
+    }catch(error){return {...base,status:'unavailable',dictionary:{...dictionary,available:false,error:String(error.message??error)}};}
+  }
   async function search(query,{language='la',analyze=false}={}) {
     requireLanguage(language);
     if(typeof query!=='string'||!query.trim()||query.length>120)throw TypeError('Invalid lemma query');
-    let state = await core.dictionaryStatus(language).catch(error=>({installed:false,error:error.message}));
+    let state = await readDictionaryStatus(language);
     let lookup = {hits:[],exactCount:0,truncated:false};
-    if(state.installed){
+    if(state.installed&&state.available!==false&&!state.error){
       try{lookup=await core.lookup(query,{language});}
       catch(error){state={...state,available:false,error:String(error.message??error)};}
     }
@@ -30,7 +57,7 @@ export function createLexiconClassicum(options = {}) {
     let analysis = null;
     const hits = new Map(lookup.hits.map(hit=>[hit.ordinal,hit]));
     if (word && (analyze || !lookup.exactCount)) {
-      analysis = await core.analyze(word,{language,resolveDictionary:state.installed&&state.available!==false});
+      analysis = await core.analyze(word,{language,resolveDictionary:state.installed&&state.available!==false&&!state.error});
       for (const candidate of analysis.candidates) {
         for (const hit of candidate.dictionaryMatches) {
           if (!hits.has(hit.ordinal)) hits.set(hit.ordinal,{...hit,kind:'forma'});
@@ -38,7 +65,7 @@ export function createLexiconClassicum(options = {}) {
       }
     }
     const results = [...hits.values()];
-    return {...lookup,hits:results.slice(0,70),truncated:lookup.truncated||results.length>70,dictionary:state,analysis};
+    return {...lookup,language,source:dictionarySource(language),hits:results.slice(0,70).map(hit=>dictionaryHit(hit,language)),truncated:lookup.truncated||results.length>70,dictionary:state,analysis};
   }
 
   async function forCandidate(candidate,options = {}) {
@@ -100,7 +127,7 @@ export function createLexiconClassicum(options = {}) {
     return entryGlosses(entry,{includeExampleGlosses});
   }
   const localTranslation=Object.freeze({locations:bergamotLocations(),status:bergamotInstalled,install:installBergamot,remove:removeBergamot,createApi:createBergamotApi});
-  return Object.freeze({version:LEXICON_VERSION,schema:LEXICON_SCHEMA,core,paradigms,morpheus,search,forCandidate,schoolCitation,schoolCitations,greekCitation,identity:Object.freeze({candidateKey,dictionaryKey,glossKey}),glosses,translateGlosses,localTranslation,
+  return Object.freeze({version:LEXICON_VERSION,schema:LEXICON_SCHEMA,core,paradigms,morpheus,search,suggest,forCandidate,schoolCitation,schoolCitations,greekCitation,identity:Object.freeze({candidateKey,dictionaryKey,glossKey}),glosses,translateGlosses,localTranslation,
     analyzeWords:(words,opts)=>analyzeWords(core,words,opts),
     close(){core.close();paradigms.close();morpheus.close();}});
 }

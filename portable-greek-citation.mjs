@@ -1,5 +1,7 @@
 // Compact citation evidence, not a reconstruction or a choice between homographs.
-import {PRINCIPAL_SLOTS} from './greek-paradigms.mjs';
+// Keep this module pure: greek-paradigms imports the classic Eulexis script
+// that assigns GreekCore/GreekUtil on globalThis. Workers own that script.
+export const CITATION_SLOTS=Object.freeze(['present','future','aorist','perfectActive','perfectMiddlePassive','aoristPassive']);
 import {candidateKey,dictionaryKey} from './portable-identity.mjs';
 
 const greekWord=/^\p{Script=Greek}[\p{Script=Greek}\p{M}]*$/u;
@@ -16,7 +18,7 @@ const uniqueForms=rows=>{
  }
  return [...result.values()];
 };
-const slots=parts=>Object.fromEntries(PRINCIPAL_SLOTS.map(name=>[name,uniqueForms(parts?.[name])]));
+const slots=parts=>Object.fromEntries(CITATION_SLOTS.map(name=>[name,uniqueForms(parts?.[name])]));
 export function greekCitationEvidence(candidate,{original,generated=null,dictionary=null}={}){
  if(candidate?.source!=='Eulexis')throw TypeError('An original Eulexis candidate is required');
  const identity=candidateKey(candidate),decomposed=candidate.lemmaStatus==='decomposed'||String(candidate.sourceId).includes('|');
@@ -26,8 +28,8 @@ export function greekCitationEvidence(candidate,{original,generated=null,diction
   throw Error('Explicit matching Bailly entry required');
  const parts=slots(original?.principalParts);
  const genitives=uniqueForms(original?.genitives);
- const filled=PRINCIPAL_SLOTS.filter(name=>parts[name].length);
- const missing=PRINCIPAL_SLOTS.filter(name=>!parts[name].length);
+ const filled=CITATION_SLOTS.filter(name=>parts[name].length);
+ const missing=CITATION_SLOTS.filter(name=>!parts[name].length);
  const native={source:'Eulexis',sourceId:String(candidate.sourceId),sourceRevision:original?.sourceRevision??null,
    status:original?.status??'unavailable',error:original?.error??null,principalParts:parts,genitives,
    filledSlots:filled,missingSlots:missing,allSixPresent:missing.length===0,evidence:'engine-record'};

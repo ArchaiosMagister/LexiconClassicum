@@ -11,7 +11,7 @@ const root=resolve(process.argv[3]??'build/lexicon-core'),manifest=JSON.parse(aw
 const shell=manifest.shell.map(p=>'./lexicon-core/'+p);
 const worker='const SHELL='+JSON.stringify(shell)+
 ';const CACHE="test-core:"+self.registration.scope;self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));self.addEventListener("fetch",e=>{if(e.request.method==="GET"&&SHELL.some(p=>new URL(p,self.registration.scope).href===e.request.url))e.respondWith(caches.open(CACHE).then(c=>c.match(e.request).then(r=>r||fetch(e.request))))});';
-const html=manifest.entry==='lexicon-classicum.mjs'?`<!doctype html><meta charset="utf-8"><input type="file" id="file"><script type="module">import {createLexiconClassicum} from './lexicon-core/lexicon-classicum.mjs';window.createCore=()=>{window.lexicon?.close();window.lexicon=createLexiconClassicum();return window.lexicon.core;};window.core=window.createCore();window.ready=true;</script>`:'<!doctype html><meta charset="utf-8"><input type="file" id="file"><script type="module">import {createLexiconCore} from "./lexicon-core/lexicon-core.mjs";window.createCore=createLexiconCore;window.core=createLexiconCore();window.ready=true;</script>';
+const html=manifest.entry==='lexicon-classicum.mjs'?`<!doctype html><meta charset="utf-8"><input type="file" id="file"><script>window.GreekCore=function HostGreekCore(){};window.GreekUtil={host:true};window.hostGreekCore=window.GreekCore;window.hostGreekUtil=window.GreekUtil;</script><script type="module">import {createLexiconClassicum} from './lexicon-core/lexicon-classicum.mjs';window.createCore=()=>{window.lexicon?.close();window.lexicon=createLexiconClassicum();return window.lexicon.core;};window.core=window.createCore();window.ready=true;</script>`:'<!doctype html><meta charset="utf-8"><input type="file" id="file"><script type="module">import {createLexiconCore} from "./lexicon-core/lexicon-core.mjs";window.createCore=createLexiconCore;window.core=createLexiconCore();window.ready=true;</script>';
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.txt':'text/plain; charset=utf-8','.md':'text/plain; charset=utf-8'};
 let unavailable=false;let denied=0;
 const server=createServer(async(req,res)=>{
@@ -76,6 +76,9 @@ try{
    const school=await page.evaluate(async()=>{const r=await core.analyze('amem');return lexicon.schoolCitation(r.candidates.find(c=>c.lemma==='amo'));});
    assert.equal(school.status,'candidate');assert.equal(school.citation.entry,'amo, amavi, amatum (1ª)');assert.equal(school.certified,false);
    assert.equal((await page.evaluate(()=>core.dictionaryStatus('la'))).installed,false);
+   const independent=await page.evaluate(()=>GreekCore===hostGreekCore&&GreekUtil===hostGreekUtil);
+   assert.equal(independent,true);
+   const empty=await page.evaluate(()=>lexicon.suggest(['am']));assert.equal(empty.status,'not-installed');assert.deepEqual(empty.hits,[]);
  }
  if(manifest.entry==='lexicon-classicum.mjs'){
    const evidence=await page.evaluate(async()=>{
@@ -98,6 +101,17 @@ try{
  const ordinal=candidate.dictionaryMatches.find(d=>d.head==='amo').ordinal;
  const entry=await page.evaluate(n=>core.entry(n,{meanings:true}),ordinal);assert.equal(entry.teacher.latin,'amo, amavi, amatum');assert.equal(entry.authority,'Gaffiot 2016');assert.ok(entry.meanings.length);
  if(manifest.entry==='lexicon-classicum.mjs'){
+   const found=await page.evaluate(async ordinal=>{
+     const direct=await lexicon.search('amo');
+     const flexed=await lexicon.search('amem');
+     const suggested=await lexicon.suggest(['amo'],{limit:20});
+     const find=r=>r.hits.find(h=>h.ordinal===ordinal);
+     return {direct:find(direct),flexed:find(flexed),suggested:find(suggested),status:suggested.status,
+       sameHost:GreekCore===hostGreekCore&&GreekUtil===hostGreekUtil};
+   },ordinal);
+   assert.equal(found.status,'ok');assert.equal(found.direct.source,'Gaffiot 2016');
+   assert.equal(found.direct.identity,found.flexed.identity);assert.equal(found.direct.identity,found.suggested.identity);
+   assert.equal(found.sameHost,true);
    const gloss=await page.evaluate(async ordinal=>{
      const records=(await lexicon.glosses(ordinal)).slice(0,1);
      return lexicon.translateGlosses(records,{targetLanguage:'es',nativeApi:{async create(){return {async translate(){return 'propuesta de traducción'},destroy(){}}}}});

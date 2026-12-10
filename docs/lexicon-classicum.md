@@ -1,4 +1,4 @@
-# Lexicon Classicum portable 1.0.0-rc.4
+# Lexicon Classicum portable 1.0.0-rc.5
 
 El paquete integra Lexicon Core 0.2.0, Lexicon Paradigms y el lector de Morpheus. Su contrato es `lexicon-classicum/1`. Cada aplicación instala y conserva sus propios recursos, sirve el código en su propio origen y puede funcionar con el diccionario, los motores o ambos.
 
@@ -75,3 +75,9 @@ Adaptar el path de importación si se usa vendor. No hace falta convertir un SW 
 
 - `greekCitation(candidate,{includeGenerated:false,dictionaryOrdinal:null})`: resumen compacto por identidad original de Eulexis, con seis ranuras de partes principales, variantes agrupadas por forma Unicode, lecturas originales y genitivos. Las ranuras sin evidencia permanecen vacías. La cobertura de seis ranuras no certifica que el paradigma sea escolar ni ático. Las descomposiciones mantienen lema nulo. Por defecto no se consulta Morpheus ni Bailly; `includeGenerated:true` conserva las variantes de Morpheus agrupadas por grafía, nunca las mezcla con Eulexis. Bailly se consulta solo si el host elige expresamente un ordinal de `candidate.dictionaryMatches`; conserva las formas explícitas, las abreviaciones y las propuestas de reglas por separado. Un fallo del diccionario no elimina las lecturas morfológicas. No selecciona automáticamente un enunciado griego.
 - `identity.candidateKey(candidate)`, `identity.dictionaryKey(entryOrHit)`, `identity.glossKey(record)` devuelven referencias opacas y estables con esquema, fuente, revisión de datos e identidad original, no con el índice transitorio del candidato ni la grafía. Las claves de glosa incluyen la extracción francesa y su posición para evitar aplicar una edición a otra acepción. Los homógrafos, descomposiciones y lenguas permanecen separados. Una nueva revisión de datos o una extracción modificada requiere cotejo explícito; no migrar por coincidencia de lema. El almacenamiento, idioma de traducción, curso y decisiones del profesor son del host, no de Lexicon. No guardar datos docentes en los índices del motor.
+
+## Integración sin interferencias y buscador ligero (rc.5)
+
+La fachada no importa el script global de Eulexis en el hilo del host. Los workers conservan sus propios lectores; `window.GreekCore` y `window.GreekUtil` de otras aplicaciones no se sustituyen. `search` devuelve en cada coincidencia `language`, `source` e `identity` (igual a `identity.dictionaryKey(hit)`), tanto directa como flexionada. La API anterior del Core se conserva.
+
+`suggest(queries,{language,limit})` ofrece sugerencias por prefijo del diccionario local con las mismas claves de identidad. Devuelve `{language,source,status,hits,dictionary}`; distingue `ok`, `not-found`, `not-installed`, `unavailable` y `empty`. No activa el motor morfológico ni descarga recursos. Es la vía propuesta para un buscador de vocabulario exigible: el host conserva la selección de unidad, la revisión de homógrafos y la confirmación explícita de altas. El resultado no es un banco ni contiene autorización docente.
