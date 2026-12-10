@@ -130,6 +130,7 @@ def install(archive, checksum, dest, tag, allow_prerelease=False, bootstrap=Fals
     old = None
     if dest.exists():
         old = check_directory(dest)
+        require(version_key(m["version"])[0] == version_key(old["version"])[0], "Major version change requires a new integration")
         require(version_key(m["version"]) >= version_key(old["version"]), "Downgrade refused")
         if m["version"] == old["version"]:
             require(m == old, "Different files under the same version")
@@ -156,7 +157,8 @@ def install(archive, checksum, dest, tag, allow_prerelease=False, bootstrap=Fals
             raise
     return True
 
-def choose_release(releases):
+def choose_release(releases, installed=None):
+    current = version_key(installed) if installed is not None else None
     candidates = []
     for r in releases:
         tag = r.get("tag_name", "")
@@ -164,6 +166,8 @@ def choose_release(releases):
             continue
         v = tag[len("lexicon-v"):]
         if not VERSION.fullmatch(v) or version_key(v)[3] != 3:
+            continue
+        if current is not None and (version_key(v)[0] != current[0] or version_key(v) <= current):
             continue
         assets = [a.get("name") for a in r.get("assets", [])]
         if asset_name(v) in assets and asset_name(v) + ".sha256" in assets:
@@ -181,7 +185,7 @@ def main():
     i.add_argument("archive"); i.add_argument("checksum"); i.add_argument("dest")
     i.add_argument("--tag", required=True); i.add_argument("--allow-prerelease", action="store_true"); i.add_argument("--bootstrap", action="store_true")
     s = sub.add_parser("select")
-    s.add_argument("releases_json")
+    s.add_argument("releases_json"); s.add_argument("--installed", help="Path to the verified installed lexicon-core")
     a = p.parse_args()
     if a.command == "build":
         print(build(a.root, a.output, a.tag))
@@ -190,7 +194,8 @@ def main():
     elif a.command == "install":
         print("updated" if install(a.archive, a.checksum, a.dest, a.tag, a.allow_prerelease, a.bootstrap) else "unchanged")
     else:
-        print(choose_release(json.loads(Path(a.releases_json).read_text(encoding="utf-8"))))
+        installed = check_directory(a.installed)["version"] if a.installed else None
+        print(choose_release(json.loads(Path(a.releases_json).read_text(encoding="utf-8")), installed))
 
 if __name__ == "__main__":
     main()

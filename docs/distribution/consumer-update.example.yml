@@ -27,11 +27,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Select highest stable release
+      - name: Select newer stable release within installed major
         id: upstream
         run: |
           gh api --paginate "repos/$UPSTREAM/releases?per_page=100" | jq -s 'add // []' > "$RUNNER_TEMP/lexicon-releases.json"
-          tag=$(python3 scripts/lexicon-distribution.py select "$RUNNER_TEMP/lexicon-releases.json")
+          tag=$(python3 scripts/lexicon-distribution.py select "$RUNNER_TEMP/lexicon-releases.json" --installed "$CORE_PATH")
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - name: Download, verify and replace checked local copy
         if: steps.upstream.outputs.tag != ''

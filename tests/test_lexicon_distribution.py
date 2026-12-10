@@ -92,6 +92,16 @@ class DistributionTests(unittest.TestCase):
             return {"tag_name":"lexicon-v"+v,"assets":[{"name":d.asset_name(v)},{"name":d.asset_name(v)+".sha256"}],**kw}
         self.assertEqual(d.choose_release([release("1.10.0"),release("1.9.9"),release("2.0.0",draft=True),release("3.0.0-rc.1",prerelease=True),{"tag_name":"v9.0.0"}]),"lexicon-v1.10.0")
         self.assertEqual(d.choose_release([release("1.0.0-rc.1")]),"")
+        self.assertEqual(d.choose_release([release("1.1.0"),release("2.0.0")],"1.0.0"),"lexicon-v1.1.0")
+        self.assertEqual(d.choose_release([release("1.0.0"),release("2.0.0")],"1.0.0"),"")
+
+    def test_major_version_requires_explicit_integration(self):
+        a,b=self.build("1.0.0"),self.build("2.0.0")
+        dest=self.root/"lexicon-core"
+        d.install(a,d.checksum_path(a),dest,"lexicon-v1.0.0",bootstrap=True)
+        with self.assertRaisesRegex(ValueError,"Major version"):
+            d.install(b,d.checksum_path(b),dest,"lexicon-v2.0.0")
+        self.assertEqual(d.check_directory(dest)["version"],"1.0.0")
 
 if __name__ == "__main__":
     unittest.main()
