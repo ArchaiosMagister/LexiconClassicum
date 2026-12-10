@@ -1,0 +1,45 @@
+
+/* Language switch leaves the existing Latin reader intact. */
+.lex-language-switch{display:flex;gap:.35rem;margin:0 0 .75rem;align-items:center}
+.lex-language-switch button{min-height:36px;padding:.4rem 1rem}
+body[data-language=grc]{--accent:#24558b;--soft:#e9f1fb}
+html[data-theme=dark] body[data-language=grc]{--accent:#a9cdfd;--soft:#102339}
+@media(prefers-color-scheme:dark){html:not([data-theme]) body[data-language=grc]{--accent:#a9cdfd;--soft:#102339}}
+body[data-language=grc] #search-form,body[data-language=grc] #settings,body[data-language=grc] #status,body[data-language=grc] .workspace,body[data-language=grc] #library-open,body[data-language=grc] #settings-toggle{display:none!important}
+#greek-ui{min-width:0}#grc-search-form{display:flex;gap:.5rem;flex-wrap:wrap}
+#grc-query{flex:1;min-width:120px;padding:.65rem .85rem;font:1.2rem var(--reading-font);border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg)}
+#grc-search{color:var(--accent);font-weight:600}.grc-tools{display:flex;gap:.55rem;flex-wrap:wrap;margin:.6rem 0}.grc-tools details{flex:1 1 200px;padding:.65rem .8rem;background:var(--surface);border:1px solid var(--line);border-radius:8px;min-width:0}
+.grc-tools summary,.lex-paradigm summary,.lex-all-forms summary,.lex-generated summary{cursor:pointer;color:var(--accent)}
+#grc-status{font-size:.84rem;color:var(--muted);min-height:1em}
+#grc-library-list{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}#grc-library-list button{white-space:normal}
+.grc-workspace{display:grid;grid-template-columns:minmax(180px,250px) minmax(0,1fr);gap:1rem}
+#grc-results{min-width:0;align-self:start;max-height:60vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+#grc-results button{display:block;width:100%;text-align:left;white-space:normal;border:0;border-bottom:1px solid var(--line);border-radius:0}
+#grc-results button[aria-current=true]{background:var(--soft);box-shadow:inset 3px 0 var(--accent)}
+#grc-results[hidden]+.grc-main{grid-column:1/-1}.grc-main{min-width:0}
+#grc-entry,#grc-analysis:not(:empty){border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:1rem;margin-bottom:.75rem;overflow-wrap:anywhere}
+#grc-entry-head{font:600 calc(1.9rem * var(--zoom)) var(--reading-font);font-style:normal}
+#grc-entry-article{font:calc(1.09rem * var(--zoom))/1.6 var(--reading-font);margin-top:1rem;overflow-wrap:anywhere}
+#grc-entry-article p{margin:.5rem 0}
+#grc-entry-article [lang=grc],#greek-ui [lang=grc],.lex-form[lang=grc]{font-family:var(--reading-font);font-style:normal!important}
+.lex-form[lang=la]{font-family:var(--reading-font);font-style:italic}
+.bailly-nominal,.bailly-inflection{color:var(--accent);font-weight:600}
+.bailly-section,.bailly-heading{color:var(--accent);font-weight:700}
+.bailly-quantity,.bailly-note{color:var(--muted)}
+#grc-entry-source{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}
+#grc-meaning{width:100%;resize:vertical;border:1px solid var(--line);border-radius:6px;padding:.5rem;background:var(--surface);color:var(--fg)}
+.lex-paradigm,.lex-generated,.lex-all-forms,#latin-paradigms,#grc-paradigm-details{border:1px solid var(--line);border-radius:8px;padding:.6rem .7rem;margin:.5rem 0}
+#latin-paradigms{margin:0 1.4rem .7rem}
+.lex-paradigm summary small{display:inline;margin-left:.5rem}
+.lex-paradigm-content{padding-top:.55rem}
+.lex-forms-table{width:100%;border-collapse:collapse;font-size:.9rem;margin:.4rem 0;table-layout:auto}
+.lex-forms-table td,.lex-forms-table th{border-bottom:1px solid var(--line);padding:.35rem;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+.lex-forms-table th{width:28%;font-weight:500;color:var(--muted)}
+.lex-forms-table td:first-child .lex-form{font-size:1.05rem}
+.lex-variant{display:inline-flex;flex-direction:column;margin-right:.65rem;vertical-align:top}
+.lex-muted{color:var(--muted);font-size:.83rem}
+.lex-analysis-line{padding:.35rem 0;border-bottom:1px solid var(--line)}.lex-analysis-line>span{font-size:1.15rem}
+.lex-bailly-evidence>span{display:inline-block;margin:.15rem .6rem .15rem 0}
+body[data-grc-enunciation=present] #greek-ui [data-expanded-only]{display:none}
+#grc-analysis h2{font-size:1rem;margin:0 0 .45rem}
+@media(max-width:680px){.grc-workspace{display:flex;flex-direction:column;gap:.65rem}#grc-results{max-height:32vh}#grc-notation{max-width:100%}#grc-entry,#grc-analysis:not(:empty){padding:.75rem}#latin-paradigms{margin:.4rem 1rem}.lex-forms-table{font-size:.84rem}}
