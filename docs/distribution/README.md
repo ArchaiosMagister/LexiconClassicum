@@ -37,6 +37,6 @@ La plantilla consumer-update.example.yml es un ejemplo desactivado. Copiar y ada
 
 ## Alcance actual
 
-La fachada completa integra análisis, consulta lexicográfica y paradigmas. El paquete contiene translation.mjs para procesamiento de texto; los proveedores de traducción y sus modelos no quedan automáticamente incorporados como API portable por este cambio. La capa de traducción castellano/valenciano requiere cualificación propia. No se toca ninguna webapp consumidora ni se libera ningún corpus con este trabajo.
+La fachada portable rc.2 integra análisis, consulta lexicográfica, paradigmas y API de glosas traducibles. Apertium es opcional, con consentimiento explícito; los proveedores locales se inyectan desde el host y los modelos no se distribuyen en el ZIP. El castellano requiere un proveedor cualificado; la salida catalana para valenciano se marca para revisión. Véase docs/lexicon-classicum.md. No se toca ninguna webapp consumidora ni se libera ningún corpus con este trabajo.
 
 El repositorio puede renombrarse posteriormente: el workflow de release utiliza github.repository; el consumidor configura el upstream canónico. No inicializar un repositorio vacío que bloquee la migración.

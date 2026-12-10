@@ -15,7 +15,7 @@ Revisión de 10/12/2026. El paquete portable no sustituye automáticamente la l�
 | Ambos: modo sin conexión, caché y datos | Usar manifiesto, copia local, instalar datos en cada aplicación, no mezclar namespaces. No activar migración ni purgar almacenamiento automáticamente. |
 | Ambos: exportaciones y bancos cerrados | Comparar Word/XML, PDF y edición bidireccional; bancos de ejercicios y criterios académicos invariantes. |
 
-Referencias inspeccionadas: GeneradorExamenes main, morphology-engine.js, morphology-readers.js, offline-lemmas.js, docs/control-evidencia-academica.md; piloto pilot/lexicon-core-20261210. Scrinium (ThesaurusScriptorumLatinorum) main, scripts/vocabulary-corrections.mjs, scripts/scrinium-lexico/recognizer.mjs y docs/scrinium-lexico.md (los dos últimos se deben volver a cotejar al integrar). La prueba de navegador portable se amplía para consumir la fachada completa y comprobar la traducción simulada y los lotes tolerantes. No sustituye a la regresión del editor real de cada aplicación ni a la prueba en iPad físico.
+Referencias inspeccionadas: GeneradorExamenes main, morphology-engine.js, morphology-readers.js, offline-lemmas.js, docs/control-evidencia-academica.md; piloto pilot/lexicon-core-20261210. Scrinium (ThesaurusScriptorumLatinorum) main, scripts/vocabulary-corrections.mjs, scripts/scrinium-lexico/recognizer.mjs, scripts/scrinium-lexico/vocabulary-projection.mjs y docs/scrinium-lexico.md. La prueba de navegador portable se amplía para consumir la fachada completa y comprobar la traducción simulada y los lotes tolerantes. No sustituye a la regresión del editor real de cada aplicación ni a la prueba en iPad físico.
 
 ## Criterio de aceptación
 

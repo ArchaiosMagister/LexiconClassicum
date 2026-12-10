@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 import {createLexiconClassicum} from '../lexicon-classicum.mjs';
 import {entryGlosses,translateGlosses} from '../portable-glosses.mjs';
 import {analyzeWords} from '../portable-analysis.mjs';
@@ -74,4 +75,9 @@ test('dictionary read failure cannot suppress morphological analysis',async()=>{
   assert.equal(result.analysis.candidates[0].lemma,'amo');assert.equal(result.analysis.status,'ok');
   await assert.rejects(lexicon.search(''),/Invalid/);
  }finally{lexicon.close();}
+});
+
+test('root webapp precaches every new imported portable module',async()=>{
+ const shell=await readFile(new URL('../sw.js',import.meta.url),'utf8');
+ for(const name of ['portable-analysis.mjs','portable-glosses.mjs','online-translation.mjs'])assert(shell.includes("'./"+name+"'"),name);
 });
