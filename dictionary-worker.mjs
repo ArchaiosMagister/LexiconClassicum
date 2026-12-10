@@ -1,7 +1,8 @@
 import {SOURCE,gitHash,inspect,buildIndex} from './core.mjs';
 import {matchPagesDetailed,VERIFIED_PDF,PAGE_SCHEMA,PAGE_METHOD_V2,validatePageIndex} from './page-index.mjs';
 let index=null, tail=Promise.resolve();
-const DB='magistergaffiot-dictionary-v1';
+import {storageName} from './lexicon-storage.mjs';
+const DB=storageName('magistergaffiot-dictionary-v1',self.location.href);
 function open(){
   return new Promise((resolve,reject)=>{
     const req=indexedDB.open(DB,1);

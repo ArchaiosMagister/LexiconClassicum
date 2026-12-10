@@ -1,6 +1,7 @@
 import {BAILLY_PIN,prepareBailly} from './bailly-install.mjs';
 import {createBaillyStore} from './bailly-store.mjs';
-const store=createBaillyStore();let tail=Promise.resolve();
+import {storageName} from './lexicon-storage.mjs';
+const store=createBaillyStore({name:storageName('lexicon-classicum-bailly-v1',self.location.href)});let tail=Promise.resolve();
 async function handle(method,args){
   if(method==='status')return store.status();
   if(method==='import'){

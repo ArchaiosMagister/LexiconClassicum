@@ -6,7 +6,8 @@ const assets=[
   ['shim.js',7741,'23c94d691337d50a420e8cf5d3c5b64a5bc8139d'],
   ['motor.js',75456,'7985143ca8cc5480ebac752db6ab1df9aa1e85ea']
 ];
-const ENGINE_CACHE='lexicon-classicum-collatinus-377828e4';
+const scope=new URL('.',self.location.href).pathname;
+const ENGINE_CACHE='lexicon-classicum-collatinus-377828e4'+(scope.endsWith('/lexicon-core/')?':'+scope:'');
 const marker=new URL('installed-377828e4',base).href;
 let engineReady=false,engineAttempted=false,tail=Promise.resolve();
 async function hash(bytes){
@@ -23,7 +24,13 @@ async function boot(files){
   if(engineAttempted)throw Error('Reabre la aplicación para reintentar el arranque.');
   await verified(files);engineAttempted=true;
   self.window=self;
-  const urls=files.map(bytes=>URL.createObjectURL(new Blob([bytes],{type:'text/javascript'})));
+  // The pinned shim belongs to Examinator. Isolate its otherwise shared
+  // IndexedDB name without changing the verified upstream blob on disk.
+  const shim=new TextDecoder('utf-8',{fatal:true}).decode(files[2]);
+  const needle="indexedDB.open('examinator', 1)";
+  if(shim.split(needle).length!==2)throw Error('Unexpected Collatinus shim');
+  const isolated=shim.replace(needle,()=>"indexedDB.open("+JSON.stringify('lexicon-collatinus-fs:'+scope)+", 1)");
+  const urls=files.map((bytes,i)=>URL.createObjectURL(new Blob([i===2?isolated:bytes],{type:'text/javascript'})));
   try{importScripts(...urls);await self.api.call('warm');engineReady=true;}
   finally{urls.forEach(url=>URL.revokeObjectURL(url));}
 }
@@ -56,14 +63,31 @@ async function loadLocal(){
     await cache.put(marker,new Response('verified'));
   }catch{try{await cache.delete(marker);}catch{}}
 }
-async function handle(method,args){
-  if(method==='analyze'){
-    const text=String(args.query).normalize('NFC').replaceAll('æ','ae').replaceAll('œ','oe').replaceAll('Æ','Ae').replaceAll('Œ','Oe');
-    if(!/^\p{L}[\p{L}\p{M}]*$/u.test(text))return [];
+async function analyzeWord(query){
+    const text=String(query??'').normalize('NFC').replaceAll('æ','ae').replaceAll('œ','oe').replaceAll('Æ','Ae').replaceAll('Œ','Oe');
+    if(text.length>120||!/^\p{Script=Latin}[\p{Script=Latin}\p{M}]*$/u.test(text))return [];
     await loadLocal();
     const tokens=await self.api.call('analyze',{text,noModel:true});
     if(!Array.isArray(tokens)||tokens.length!==1)return [];
-    return (tokens[0].cands??[]).filter(c=>typeof c.lemma==='string').map(c=>({lemma:c.lemma,morphos:c.morphos??[],pos:c.pos??''}));
+    return (tokens[0].cands??[]).filter(c=>typeof c.lemma==='string').map(c=>({lemma:c.lemma,sourceId:c.lid??null,morphos:c.morphos??[],pos:c.pos??'',categories:c.cats??[]}));
+}
+async function status(){
+  try{
+    const cache=await caches.open(ENGINE_CACHE);
+    if(!await cache.match(marker))return {installed:false,ready:engineReady};
+    const files=[];for(const [name] of assets){const hit=await cache.match(base+name);if(!hit)return {installed:false,ready:engineReady};files.push(await hit.arrayBuffer());}
+    await verified(files);return {installed:true,ready:engineReady};
+  }catch{return {installed:false,ready:engineReady};}
+}
+async function handle(method,args){
+  if(method==='status')return status();
+  if(method==='install'){await loadLocal();return status();}
+  if(method==='analyze')return analyzeWord(args.query);
+  if(method==='analyzeMany'){
+    if(!Array.isArray(args.queries)||args.queries.length>64)throw Error('Invalid batch');
+    await loadLocal();
+    const out=[];for(const q of args.queries){try{out.push({result:await analyzeWord(q)});}catch(e){out.push({error:String(e.message??e)});}}
+    return out;
   }
   throw Error('Operación no reconocida.');
 }

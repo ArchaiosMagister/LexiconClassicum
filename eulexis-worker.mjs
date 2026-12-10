@@ -1,6 +1,7 @@
 import './vendor/eulexis/greek.js';
 import {prepareEulexisData} from './eulexis-data.mjs';
-const DB='lexicon-classicum-eulexis-v1';
+import {storageName} from './lexicon-storage.mjs';
+const DB=storageName('lexicon-classicum-eulexis-v1',self.location.href);
 let engine=null,tail=Promise.resolve();
 function open(){return new Promise((resolve,reject)=>{
   const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>req.result.createObjectStore('data');req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('Cierra otras pestañas.'));
@@ -30,14 +31,21 @@ async function localEngine(){
   }
   return engine;
 }
-async function handle(method,args){
-  if(method==='status'){const meta=await read('metadata');return meta?{installed:true,...meta}:{installed:false};}
-  if(method==='import')return install(args.file);
-  if(method==='analyze'){
-    const query=String(args.query??'').normalize('NFC').trim();
+async function analyzeWord(value){
+    const query=String(value??'').normalize('NFC').trim();
     if(!query||query.length>120||/\s/u.test(query))return [];
     const readings=await (await localEngine()).analyse(query.replaceAll('ϐ','β').replaceAll('ϲ','σ'));
     return readings.map(c=>({lemma:c.lemme,base:c.base,sourceId:c.lid,homograph:c.homonyme,exact:c.exact,caseMatch:c.cm,prefixes:c.preverbes,readings:c.formes,source:'Eulexis'}));
+}
+async function handle(method,args){
+  if(method==='status'){const meta=await read('metadata');return meta?{installed:true,...meta}:{installed:false};}
+  if(method==='import')return install(args.file);
+  if(method==='analyze')return analyzeWord(args.query);
+  if(method==='analyzeMany'){
+    if(!Array.isArray(args.queries)||args.queries.length>64)throw Error('Invalid batch');
+    await localEngine();const out=[];
+    for(const q of args.queries){try{out.push({result:await analyzeWord(q)});}catch(e){engine=null;out.push({error:String(e.message??e)});}}
+    return out;
   }
   throw Error('Operación no reconocida.');
 }
