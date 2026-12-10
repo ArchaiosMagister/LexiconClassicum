@@ -19,7 +19,7 @@ const server=createServer(async(req,res)=>{
  const path=new URL(req.url,'http://127.0.0.1').pathname;
  const file=path.startsWith(prefix)?path.slice(prefix.length)||'index.html':null;
  if(file==='sw.js'){
-  res.writeHead(200,{'Content-Type':'text/javascript','Cache-Control':'no-store'}).end(sw.replace('rc1:',`rc1-smoke-${revision}:`));return;
+  res.writeHead(200,{'Content-Type':'text/javascript','Cache-Control':'no-store'}).end(sw.replace('rc1-launcher:',`rc1-smoke-${revision}:`));return;
  }
  if(!publicPaths.has(file)&&!/^build\/bergamot\/(?:assets\.json|registry\.json|translator\.js|worker\/[\w.-]+|models\/[\w.-]+)$/u.test(file??'')){
   res.writeHead(404).end();return;
@@ -40,7 +40,8 @@ try{
    window.copied={text:await (await item.getType('text/plain')).text(),html:await (await item.getType('text/html')).text()};
   },async writeText(text){window.copied={text,html:null};}}});
  });
- const page=await ctx.newPage();page.on('pageerror',error=>errors.push(String(error)));
+ let stage='install';
+ const page=await ctx.newPage();page.on('pageerror',error=>errors.push({stage,message:error.message,stack:error.stack||null}));
  await page.goto(origin+prefix);
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{}, {timeout:60000});
  const text=(id,pattern)=>page.waitForFunction(({id,pattern})=>new RegExp(pattern,'u').test(document.getElementById(id).textContent),{id,pattern},{timeout:180000});
@@ -127,6 +128,7 @@ try{
    request.onsuccess=()=>{const db=request.result,tx=db.transaction('data','readwrite');tx.objectStore('data').delete('revision');tx.onerror=()=>reject(tx.error);tx.oncomplete=()=>{db.close();resolve();};};
   });
  });
+ stage='update';
  revision=2;await page.evaluate(async()=>{await (await navigator.serviceWorker.ready).update();});
  await page.waitForFunction(async()=>!!(await navigator.serviceWorker.ready).waiting,{}, {timeout:60000});
  await page.locator('#grc-settings').evaluate(element=>element.open=true);
@@ -135,8 +137,14 @@ try{
  await page.locator('#grc-update-app').click();
  await rerender.catch(async error=>{throw Error('PWA update did not reload. Current status: '+await page.locator('#grc-status').textContent(),{cause:error});});
  await page.waitForLoadState('load');
- await page.waitForFunction(async()=>{const keys=await caches.keys();return keys.some(key=>key.includes('smoke-2'))&&!keys.includes('magistergaffiot-shell-integration-6');}, {}, {timeout:60000});
+ await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-lexicon-start'));
+ await text('bergamot-status','Disponible sin conexión');
+ await page.waitForFunction(async()=>{
+  try{const keys=await caches.keys();return keys.some(key=>key.includes('smoke-2'))&&!keys.includes('magistergaffiot-shell-integration-6');}
+  catch{ return false; }
+ }, {}, {timeout:60000});
  assert(await page.evaluate(async()=> (await caches.keys()).includes('magistergaffiot-shell-smoke-other')));
+ stage='offline';
  offline=true;await page.reload();
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  assert.equal(await page.locator('#language-grc').getAttribute('aria-pressed'),'true');

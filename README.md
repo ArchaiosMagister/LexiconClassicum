@@ -4,6 +4,8 @@ Diccionario de consulta personal con Gaffiot 2016 para latín y Bailly 4.8 para 
 
 ## Uso
 
+En macOS, abre **Abrir Lexicon Classicum.command** en la carpeta del sitio estático. El lanzador abre la webapp en [127.0.0.1:8765](http://127.0.0.1:8765/) y mantiene la misma dirección para conservar los diccionarios instalados en cada navegador. La apertura directa de `index.html` muestra cómo iniciar la aplicación.
+
 1. Seleccionar Latín o Griego. Importar el Gaffiot o Bailly original desde Ajustes y esperar la verificación de la huella. Favoritos e historial se guardan por separado.
 2. Buscar un lema o una forma flexionada. Si falta el lema, se consulta Collatinus o Eulexis. También se puede pulsar el botón del motor. El griego acepta Unicode y Beta Code mediante su selector.
 3. En latín se ofrece el enunciado docente y la cabecera Gaffiot. En griego, el formato ampliado muestra las formas explícitas de Bailly y permite consultar variantes de Eulexis y, con el archivo `.lcmorph` instalado, formas generadas por Morpheus. Las variantes e identidades se mantienen separadas por fuente.
