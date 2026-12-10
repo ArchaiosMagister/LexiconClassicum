@@ -1,0 +1,77 @@
+# Copy to a CONSUMER only after its local adapter and tests exist.
+# Set LEXICON_UPSTREAM and a minimal scoped bot/App token LEXICON_UPDATE_TOKEN.
+name: Propose Lexicon update
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 5 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: lexicon-update
+  cancel-in-progress: false
+jobs:
+  propose:
+    if: vars.LEXICON_UPSTREAM != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      UPSTREAM: ${{ vars.LEXICON_UPSTREAM }}
+      GH_TOKEN: ${{ secrets.LEXICON_UPDATE_TOKEN }}
+      CORE_PATH: lexicon-core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.LEXICON_UPDATE_TOKEN }}
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Select highest stable release
+        id: upstream
+        run: |
+          gh api --paginate "repos/$UPSTREAM/releases?per_page=100" | jq -s 'add // []' > "$RUNNER_TEMP/lexicon-releases.json"
+          tag=$(python3 scripts/lexicon-distribution.py select "$RUNNER_TEMP/lexicon-releases.json")
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - name: Download, verify and replace checked local copy
+        if: steps.upstream.outputs.tag != ''
+        env:
+          TAG: ${{ steps.upstream.outputs.tag }}
+        run: |
+          version=$(printf '%s' "$TAG" | sed 's/^lexicon-v//')
+          archive="lexicon-core-$version.zip"
+          dir=$(mktemp -d)
+          gh release download "$TAG" --repo "$UPSTREAM" --pattern "$archive" --pattern "$archive.sha256" --dir "$dir"
+          python3 scripts/lexicon-distribution.py install "$dir/$archive" "$dir/$archive.sha256" "$CORE_PATH" --tag "$TAG"
+      - name: Consumer-specific tests (example: GeneradorExamenes)
+        if: steps.upstream.outputs.tag != ''
+        run: |
+          if git diff --quiet -- "$CORE_PATH" && [ -z "$(git ls-files --others --exclude-standard -- "$CORE_PATH")" ]; then exit 0; fi
+          npm run offline:build
+          npm run offline:test
+          npm run pwa:test
+          npm run vocabulary:test
+          npm run preview:test
+      - name: Open review PR, never merge or deploy
+        if: steps.upstream.outputs.tag != ''
+        env:
+          TAG: ${{ steps.upstream.outputs.tag }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          git add -- "$CORE_PATH"
+          if git diff --cached --quiet; then exit 0; fi
+          branch="bot/lexicon-$TAG"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            echo "An update branch already exists; review it instead of overwriting."
+            exit 0
+          fi
+          if [ -n "$(git status --porcelain | grep '^.. ' | grep -v " $CORE_PATH/" || true)" ]; then
+            echo "Host generated files changed; review and adapt this template."
+            exit 1
+          fi
+          git config user.name "Lexicon update bot"
+          git config user.email "lexicon-update@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -m "Update portable Lexicon to $TAG"
+          git push origin "$branch"
+          gh pr create --base "$BASE" --head "$branch" --title "Lexicon $TAG" --body "Verified package and host checks. Review before merging. No dictionary or teacher data changed."
