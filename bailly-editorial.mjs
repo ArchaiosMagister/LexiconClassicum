@@ -1,5 +1,6 @@
 // Bailly 4.8 StarDict editorial evidence. Raw fields remain the authority.
 import {greekLookupKeys} from './lexicon-normalizers.mjs';
+import {prefixKeys} from './core.mjs';
 const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
 export function splitBaillyHead(value){
   const raw=String(value??'');
@@ -27,14 +28,33 @@ export function buildBaillyLookup(entries,synonyms=[]){
     if(!byOrdinal.has(alias.ordinal)||typeof alias.head!=='string')throw Error('Invalid Bailly alias');
     add(alias.head,alias.ordinal);
   }
-  return {search(query){
+  let suggestionKeys;
+  function search(query){
     const q=String(query??'').trim().replace(/\s+([0-9]+)$/u,(_,n)=>' '+[...n].map(c=>SUP[Number(c)]).join(''));
     for(const [kind,key] of Object.entries(greekLookupKeys(q))){
       const matches=maps[kind].get(key);
       if(matches?.size)return {kind,entries:[...matches].sort((a,b)=>a-b).map(n=>byOrdinal.get(n))};
     }
     return {kind:'none',entries:[]};
-  }};
+  }
+  function suggest(queries,limit){
+    const hits=new Map();
+    const add=entry=>hits.set(entry.ordinal,{ordinal:entry.ordinal,head:entry.head});
+    for(const query of queries)for(const entry of search(query).entries){
+      add(entry);if(hits.size>=limit)return [...hits.values()];
+    }
+    suggestionKeys??=[...maps.editorial.keys()].sort();
+    for(const query of queries){
+      const parsed=splitBaillyHead(query.replace(/\s+([0-9]+)$/u,(_,n)=>' '+[...n].map(c=>SUP[Number(c)]).join('')));
+      for(const match of prefixKeys(suggestionKeys,greekLookupKeys(parsed.base).editorial))for(const ordinal of maps.editorial.get(match)){
+        const entry=byOrdinal.get(ordinal);
+        if(parsed.number!==null&&splitBaillyHead(entry.head).number!==parsed.number)continue;
+        add(entry);if(hits.size>=limit)return [...hits.values()];
+      }
+    }
+    return [...hits.values()];
+  }
+  return {search,suggest};
 }
 const headerRoles=new Map([['<b style="color:red">','nominal-header'],['<font color="purple">','quantity'],['<font color="darkgreen">','inflection']]);
 function readHeaderBlock(raw,start){

@@ -82,5 +82,5 @@ export function createBaillyStore({idb=globalThis.indexedDB,name=BAILLY_DB}={}){
     const index=await load(false);
     return queries.map(query=>searchIndex(index,query,[],{exactOnly:true}));
   }
-  return {replace,status,entry,search,searchMany};
+  return {replace,status,entry,search,searchMany,async suggest(queries,limit){return (await load(false)).suggest(queries,limit);}};
 }

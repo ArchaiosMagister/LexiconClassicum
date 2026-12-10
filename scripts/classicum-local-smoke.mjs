@@ -19,7 +19,7 @@ const server=createServer(async(req,res)=>{
  const path=new URL(req.url,'http://127.0.0.1').pathname;
  const file=path.startsWith(prefix)?path.slice(prefix.length)||'index.html':null;
  if(file==='sw.js'){
-  res.writeHead(200,{'Content-Type':'text/javascript','Cache-Control':'no-store'}).end(sw.replace('rc1-resources-3:',`rc1-smoke-${revision}:`));return;
+  res.writeHead(200,{'Content-Type':'text/javascript','Cache-Control':'no-store'}).end(sw.replace('rc1-suggestions:',`rc1-smoke-${revision}:`));return;
  }
  if(!publicPaths.has(file)&&!/^build\/bergamot\/(?:assets\.json|registry\.json|translator\.js|worker\/[\w.-]+|models\/[\w.-]+)$/u.test(file??'')){
   res.writeHead(404).end();return;
@@ -149,6 +149,12 @@ try{
  offline=true;await page.reload();
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  assert.equal(await page.locator('#language-grc').getAttribute('aria-pressed'),'true');
+ await page.locator('#grc-query').fill('anthropos');
+ const offlineSuggestion=page.locator('#grc-query-suggestions [role=option]').first();
+ await offlineSuggestion.waitFor({state:'visible'});
+ assert.equal((await offlineSuggestion.textContent()).normalize('NFC'),'ἄνθρωπος');
+ await page.locator('#grc-query').press('Escape');
+ assert.equal(await page.locator('#grc-query-suggestions').isVisible(),false);
  await page.locator('#grc-library').evaluate(el=>el.open=true);
  assert.match((await page.locator('#grc-library-list').textContent()).normalize('NFC'),/λύω/u);
  await page.locator('#grc-library').evaluate(el=>el.close());

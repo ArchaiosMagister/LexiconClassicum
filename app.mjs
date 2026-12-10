@@ -127,7 +127,7 @@ async function choose(hit){
     dispatchEvent(new CustomEvent('lexicon:latin-entry',{detail:{head:stripQuantity(plain(parseGaffiotMarkup(next.latin))).trim().replace(/[,;:]+$/u,'').trim()}}));
   }catch(error){if(token===entrySeq)status(error.message);}
 }
-async function openOrdinal(ordinal){
+export async function openOrdinal(ordinal){
   if(busy)return;
   if(!installed){setSettings(true);status('Descarga o importa el diccionario.');return;}
   if(!Number.isInteger(ordinal)||ordinal<0||ordinal>=recordCount)return;

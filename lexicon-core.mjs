@@ -139,11 +139,16 @@ export function createLexiconCore({workerFactory=(url,options)=>new Worker(url,o
     check();requireLanguage(language);if(!Number.isInteger(ordinal)||ordinal<0)throw TypeError('Invalid dictionary ordinal');
     return rpc(dictionary(language),'entry',{ordinal});
   }
+  async function suggest(queries,{language='la',limit=8}={}){
+    check();requireLanguage(language);
+    if(!Array.isArray(queries)||queries.length>24||queries.some(q=>typeof q!=='string'||!q.trim()||q.length>120)||!Number.isInteger(limit)||limit<1||limit>20)throw TypeError('Invalid suggestion request');
+    return queries.length?rpc(dictionary(language),'suggest',{queries,limit}):[];
+  }
   async function entry(ordinal,{language='la',meanings=false}={}){
     const raw=await readEntry(ordinal,{language});
     return {...entryEvidence(language,raw,{meanings}),ordinal};
   }
-  return Object.freeze({version:CORE_VERSION,schema:CORE_SCHEMA,status,morphologyStatus,dictionaryStatus,installMorphology,installDictionary,analyze,analyzeMany,lookup,lookupMany,readEntry,entry,
+  return Object.freeze({version:CORE_VERSION,schema:CORE_SCHEMA,status,morphologyStatus,dictionaryStatus,installMorphology,installDictionary,analyze,analyzeMany,lookup,lookupMany,suggest,readEntry,entry,
     analyzeRaw(query,{language='la'}={}){return rpc(engine(language),'analyze',{query:normalizeWord(query,language)});},
     indexLatinPages:texts=>rpc('gaffiot','indexPages',{texts}),
     latinParadigmCall(method,args){

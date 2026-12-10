@@ -27,6 +27,15 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
     assert.match((await page.locator('#lemma').textContent()).normalize('NFD').replace(/\p{M}/gu,''),/amo/u);
     await page.locator('#theme').click();
     assert.ok(await page.locator('html').getAttribute('data-theme'));
+    await page.locator('#query').fill('amo');
+    const latinSuggestion=page.locator('#query-suggestions [role=option]').first();
+    await latinSuggestion.waitFor({state:'visible'});
+    assert.match(await latinSuggestion.textContent(),/^amo/u);
+    await page.locator('#query').press('ArrowDown');
+    assert.equal(await latinSuggestion.getAttribute('aria-selected'),'true');
+    await page.locator('#query').press('Enter');
+    await page.waitForFunction(()=>document.querySelector('#results button[aria-current=true]')?.textContent==='amo');
+    assert.equal(await page.locator('#query-suggestions').isVisible(),false);
     await page.locator('#language-grc').click();
     assert.equal(await page.locator('#grc-search-form').isVisible(),true);
     await page.waitForFunction(()=>document.getElementById('grc-bailly-status').textContent.includes('110.646'));
@@ -39,6 +48,22 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
     await page.locator('#library-open').click();
     assert.equal(await page.locator('#grc-library').isVisible(),true);
     await page.locator('#grc-library-close').click();
+    const greekInput=page.locator('#grc-query');
+    await greekInput.pressSequentially('p');assert.equal(await greekInput.inputValue(),'π');
+    await greekInput.pressSequentially('h');assert.equal(await greekInput.inputValue(),'φ');
+    await greekInput.pressSequentially('ysis');assert.equal(await greekInput.inputValue(),'φυσις');
+    const greekSuggestion=page.locator('#grc-query-suggestions [role=option]').first();
+    await greekSuggestion.waitFor({state:'visible'});
+    assert.equal((await greekSuggestion.textContent()).normalize('NFC'),'φύσις');
+    await greekSuggestion.click();
+    assert.equal((await greekInput.inputValue()).normalize('NFC'),'φύσις');
+    await page.waitForFunction(()=>!document.getElementById('grc-entry').hidden);
+    await greekInput.fill('anthro');
+    await greekSuggestion.waitFor({state:'visible'});
+    const converted=await greekInput.inputValue();
+    await greekInput.press('Escape');
+    assert.equal(await page.locator('#grc-query-suggestions').isVisible(),false);
+    assert.equal(await greekInput.inputValue(),converted);
     for (const [query,expected] of [['λύω','λύω'],['anthropos','ἄνθρωπος'],['physis','φύσις'],['lu/w','λύω'],['elysa','λύω']]){
       await page.locator('#grc-query').fill(query);
       await page.locator('#grc-search').click();

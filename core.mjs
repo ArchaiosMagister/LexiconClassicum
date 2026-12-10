@@ -27,6 +27,12 @@ export async function gitHash(bytes){
   const digest=await crypto.subtle.digest('SHA-1',data);
   return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
 }
+export function* prefixKeys(keys,prefix){
+  if(!prefix)return;
+  let lo=0,hi=keys.length;
+  while(lo<hi){const mid=(lo+hi)>>>1;if(keys[mid]<prefix)lo=mid+1;else hi=mid;}
+  for(let i=lo;i<keys.length&&keys[i].startsWith(prefix);i++)yield keys[i];
+}
 export function buildIndex(rows){
   inspect(rows);
   const exact=new Map();
@@ -59,10 +65,8 @@ export function buildIndex(rows){
     let truncated=false;
     if(!exactCount&&!exactOnly){
       // Binary search first matching prefix, without scanning the whole lexicon.
-      let lo=0,hi=keys.length;
-      while(lo<hi){const mid=(lo+hi)>>>1;if(keys[mid]<q)lo=mid+1;else hi=mid;}
-      outer:for(let j=lo;j<keys.length&&keys[j].startsWith(q);j++){
-        for(const i of exact.get(keys[j])){
+      outer:for(const prefix of prefixKeys(keys,q)){
+        for(const i of exact.get(prefix)){
           if(hits.size>=limit){truncated=true;break outer;}
           hits.set(i,describe(i,'prefijo'));
         }
@@ -70,7 +74,20 @@ export function buildIndex(rows){
     }
     return {hits:[...hits.values()],unmatched,exactCount,truncated};
   }
-  return {search,entry(ordinal){if(!Number.isInteger(ordinal)||ordinal<0||ordinal>=rows.length)throw Error('Entrada no válida.');return rows[ordinal];}};
+  function suggest(queries,limit){
+    const hits=new Map();
+    for(const query of queries){
+      const number=query.trim().match(/^(\d+)\s+(?=\p{L})/u)?.[1];
+      for(const match of prefixKeys(keys,key(query)))for(const ordinal of exact.get(match)){
+        const head=rows[ordinal].latin_raw;
+        if(number&&head.trim().match(/^(\d+)\s+/u)?.[1]!==number)continue;
+        hits.set(ordinal,{ordinal,head});
+        if(hits.size>=limit)return [...hits.values()];
+      }
+    }
+    return [...hits.values()];
+  }
+  return {search,suggest,entry(ordinal){if(!Number.isInteger(ordinal)||ordinal<0||ordinal>=rows.length)throw Error('Entrada no válida.');return rows[ordinal];}};
 }
 // Parser from the user's Scrinium project, same pinned source as morphology.
 export function parseGaffiotMarkup(value) {

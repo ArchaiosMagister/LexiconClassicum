@@ -19,7 +19,7 @@ export function greekQueryCandidates(value,{mode='auto',betaToUnicode}={}){
   const {base,number}=splitSearchNumber(value);
   if(!base)return [];
   const numbered=word=>number===null?word:`${word} ${number}`;
-  if(/\p{Script=Greek}/u.test(base))return mode==='beta-code'?[]:[numbered(base)];
+  if(/\p{Script=Greek}/u.test(base))return [numbered(base)];
   const roman=base.normalize('NFD').toLowerCase().replace(/[\u0300\u0301\u0342]/gu,'').normalize('NFC');
   const beta=mode!=='transliteration'&&/^[a-z'()\/\\=+|*_^]+$/u.test(base.toLowerCase())&&/[a-z]/iu.test(base);
   if(mode==='beta-code'||(beta&&/[()\/\\=+|*_^]/u.test(base)))return beta?[numbered(betaToUnicode(base.toLowerCase()))]:[];
@@ -41,6 +41,34 @@ export function greekQueryCandidates(value,{mode='auto',betaToUnicode}={}){
   }
   if(beta&&mode==='auto')candidates.splice(1,0,betaToUnicode(base.toLowerCase()));
   return [...new Set(candidates)].slice(0,24).map(numbered);
+}
+export function greekInputPreview(value,options){
+  return value.replace(/[\p{Script=Latin}\p{M}'()\/\\=+|*_^]+/gu,run=>
+    greekQueryCandidates(run,options)[0]??run);
+}
+
+export function reviseGreekInput(previous,next,caret,convert){
+  const {raw,display}=previous;
+  let start=0,end=display.length,replacementEnd=next.length;
+  while(start<end&&start<replacementEnd&&display[start]===next[start])start++;
+  while(end>start&&replacementEnd>start&&display[end-1]===next[replacementEnd-1]){
+    end--;replacementEnd--;
+  }
+  // A rendered letter may consume two Latin letters or an accent marker.
+  // In a digraph such as ph, the boundary after φ must include the h.
+  function boundary(offset){
+    if(offset===0)return 0;
+    if(offset>=display.length)return raw.length;
+    let position=0;
+    for(let i=1;i<=raw.length;i++)if(convert(raw.slice(0,i)).length<=offset)position=i;
+    return position;
+  }
+  const prefix=raw.slice(0,boundary(start));
+  const replacement=next.slice(start,replacementEnd);
+  const result=prefix+replacement+raw.slice(boundary(end));
+  const logicalCaret=caret<=start?boundary(caret):caret<=replacementEnd?prefix.length+caret-start:
+    result.length-(raw.length-boundary(end+caret-replacementEnd));
+  return {raw:result,display:convert(result),caret:convert(result.slice(0,logicalCaret)).length};
 }
 function numberMatches(entry,number){
   return number===null||splitSearchNumber(entry.head).number===number;

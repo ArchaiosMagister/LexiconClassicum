@@ -51,6 +51,7 @@ async function handle(method,args){
     return install(await args.file.arrayBuffer());
   }
   if(method==='search')return (await load()).search(args.query,args.candidates,70,{exactOnly:args.exactOnly===true});
+  if(method==='suggest')return (await load()).suggest(args.queries,args.limit);
   if(method==='searchMany'){
     const engine=await load();
     return args.queries.map(query=>engine.search(query,[],70,{exactOnly:true}));

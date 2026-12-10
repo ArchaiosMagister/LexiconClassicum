@@ -71,3 +71,11 @@ html[data-lexicon-start] body > :is(header,main,footer){display:none}
 
 .grc-workspace.single-result{grid-template-columns:minmax(0,1fr)}
 .grc-workspace.single-result #grc-results{display:none}
+
+.lex-query{position:relative;flex:1;min-width:0}
+.lex-query input{width:100%}
+.lex-suggestions{position:absolute;inset:auto 0 auto;z-index:5;max-height:17rem;overflow:auto;margin:.2rem 0 0;padding:.2rem 0;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 16px #0002}
+.lex-suggestions li{padding:.42rem .85rem;font:1.04rem var(--reading-font);cursor:pointer;overflow-wrap:anywhere}
+.lex-suggestions li[lang=la]{font-style:italic}
+.lex-suggestions li:hover,.lex-suggestions li[aria-selected=true]{background:var(--soft);color:var(--accent)}
+@media(max-width:420px){.lex-query{grid-column:1/-1}}
