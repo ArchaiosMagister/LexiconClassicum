@@ -11,7 +11,9 @@ on:
       - 'latin-*.mjs'
       - 'scripts/stage-rc-editor-fixture.mjs'
       - 'scripts/portable-bergamot-smoke.mjs'
+      - 'scripts/audit-latin-school-citations.mjs'
       - 'tests/portable-consumer.test.mjs'
+      - 'tests/portable-school-citations.test.mjs'
       - 'tests/bergamot.test.mjs'
       - '.github/workflows/generador-rc-parity.yml'
       - '.github/workflows/portable-bergamot.yml'
@@ -44,6 +46,7 @@ jobs:
         if: github.ref_type == 'tag'
         run: git merge-base --is-ancestor HEAD origin/main
       - run: node --test
+      - run: node scripts/audit-latin-school-citations.mjs
       - run: python3 -m unittest discover -s tests -p test_lexicon_distribution.py
       - run: node scripts/package-core.mjs build/lexicon-core --complete
       - name: Build checked release ZIP

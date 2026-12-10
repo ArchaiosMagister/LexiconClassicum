@@ -73,6 +73,9 @@ try{
    assert.deepEqual(result[0],result[2]);
    const p=await page.evaluate(async()=>{const r=await lexicon.search('amem');const c=r.analysis.candidates.find(x=>x.lemma==='amo');return lexicon.forCandidate(c);});
    assert.equal(p.original.status,'ok');assert.equal(p.original.certified,false);
+   const school=await page.evaluate(async()=>{const r=await core.analyze('amem');return lexicon.schoolCitation(r.candidates.find(c=>c.lemma==='amo'));});
+   assert.equal(school.status,'candidate');assert.equal(school.citation.entry,'amo, amavi, amatum (1ª)');assert.equal(school.certified,false);
+   assert.equal((await page.evaluate(()=>core.dictionaryStatus('la'))).installed,false);
  }
  const optional=await page.evaluate(()=>core.analyze('amem',{resolveDictionary:true}));assert.ok(optional.candidates.every(c=>c.dictionaryStatus==='not-installed'));
  const other=await context.newPage();await other.goto(url+'other/');await other.waitForFunction(()=>window.ready);

@@ -6,7 +6,7 @@ import {analyzeWords} from './portable-analysis.mjs';
 import {entryGlosses,translateGlosses} from './portable-glosses.mjs';
 import {bergamotLocations,bergamotInstalled,installBergamot,removeBergamot,createBergamotApi} from './bergamot.mjs';
 
-export const LEXICON_VERSION = '1.0.0-rc.2';
+export const LEXICON_VERSION = '1.0.0-rc.3';
 export const LEXICON_SCHEMA = 'lexicon-classicum/1';
 
 export function createLexiconClassicum(options = {}) {
@@ -48,12 +48,23 @@ export function createLexiconClassicum(options = {}) {
     return {original,generated};
   }
 
+  // Explicit candidate identity only. Existing readers and their decisions stay authoritative.
+  async function schoolCitation(candidate){
+    if(candidate?.source!=='Collatinus'||candidate.lemmaStatus==='decomposed'||candidate.sourceId==null)
+      throw TypeError('An original Collatinus candidate is required');
+    try{
+      return await core.latinParadigmCall('latinParadigm',{sourceId:candidate.sourceId,schoolOnly:true});
+    }catch(error){
+      return {source:'Collatinus',sourceId:String(candidate.sourceId),status:'unavailable',
+        selected:null,certified:false,citation:null,error:String(error.message??error)};
+    }
+  }
   async function glosses(ordinal,{language='la',includeExampleGlosses=false}={}){
     const entry=await core.entry(ordinal,{language,meanings:true});
     return entryGlosses(entry,{includeExampleGlosses});
   }
   const localTranslation=Object.freeze({locations:bergamotLocations(),status:bergamotInstalled,install:installBergamot,remove:removeBergamot,createApi:createBergamotApi});
-  return Object.freeze({version:LEXICON_VERSION,schema:LEXICON_SCHEMA,core,paradigms,morpheus,search,forCandidate,glosses,translateGlosses,localTranslation,
+  return Object.freeze({version:LEXICON_VERSION,schema:LEXICON_SCHEMA,core,paradigms,morpheus,search,forCandidate,schoolCitation,glosses,translateGlosses,localTranslation,
     analyzeWords:(words,opts)=>analyzeWords(core,words,opts),
     close(){core.close();paradigms.close();morpheus.close();}});
 }

@@ -1,4 +1,4 @@
-# Lexicon Classicum portable 1.0.0-rc.2
+# Lexicon Classicum portable 1.0.0-rc.3
 
 El paquete integra Lexicon Core 0.2.0, Lexicon Paradigms y el lector de Morpheus. Su contrato es `lexicon-classicum/1`. Cada aplicación instala y conserva sus propios recursos, sirve el código en su propio origen y puede funcionar con el diccionario, los motores o ambos.
 
@@ -64,3 +64,7 @@ Integración del service worker: lexicon.localTranslation.locations devuelve cac
     }
 
 Adaptar el path de importación si se usa vendor. No hace falta convertir un SW clásico a módulo: reproducir el mismo filtro a partir de las constantes generadas al compilar. El modelo no garantiza acepciones filológicamente correctas, ni ofrece valenciano offline; conservar estados, original y edición docente.
+
+## Enunciados escolares sin diccionario (rc.3)
+
+`schoolCitation(candidate)` recibe una identidad original de Collatinus obtenida de `core.analyze` o `analyzeWords`. Reutiliza el algoritmo escolar de [GeneradorExamenes](https://github.com/ArchaiosMagister/GeneradorExamenes/blob/3835dbc755ce3688483caa8b4039fbfa3d351641/morphology-engine.js) en el motor nativo verificado; solo se indexan los irregulares propios de cada lema para evitar barridos repetidos. Devuelve `citation` con `entry`, `complete` y, cuando existen, `short`, `shortComplete` y categoría. `candidate`, `incomplete`, `not-found` y `unavailable` son estados distintos. Una cita completa es una propuesta de formato escolar del motor, no una certificación filológica (`certified:false`, `selected:null`). No inventar componentes que falten ni elegir homógrafos. No exige Gaffiot ni cambia `forCandidate` o las consultas existentes. El host debe preservar su vocabulario y correcciones y verificar discrepancias con su lector actual. En griego se mantienen las partes principales y genitivos originales de `forCandidate` sin ensamblar un paradigma no confirmado.
