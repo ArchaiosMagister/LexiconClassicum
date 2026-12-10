@@ -57,6 +57,7 @@ try{
   await page.locator('#search-back').click();
   await page.waitForFunction(()=>document.querySelector('#lemma').textContent.trim()==='ab,',{}, {timeout:60000});
   if(!await page.locator('#settings').isVisible())await page.locator('#settings-toggle').click();
+  await page.locator('#reading-font').evaluate(select=>select.closest('details').open=true);
   await page.locator('#reading-font').selectOption('gentium');
   assert.equal(morphWorkers.length,0,'Ordinary dictionary queries must not start Collatinus');
   await page.locator('#query').fill('amaverat');
@@ -101,7 +102,7 @@ try{
   if(!await page.locator('#settings').isVisible())await page.locator('#settings-toggle').click();
   await page.locator('#quantity-toggle').uncheck();
   await page.locator('#settings-toggle').click();
-  await page.locator('.entry-more summary').click();
+  await page.locator('#reading .entry-more summary').click();
   await page.locator('#copy-format').selectOption('teacher');
   assert.equal(await page.locator('#entry-enunciation').textContent(),'prœlium, –ii (n.)');
   assert.equal(await page.locator('#entry-enunciation i').textContent(),'prœlium, –ii');

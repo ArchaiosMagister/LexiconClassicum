@@ -12,7 +12,7 @@ fi
 open_site() {
   printf 'Lexicon Classicum está en %s\n' "$url"
   if [ "${1:-}" != --no-open ]; then
-    /usr/bin/open "$url"
+    /usr/bin/open "${url}inicio.html"
   fi
 }
 
@@ -26,7 +26,7 @@ if serving_this_site; then
   exit
 fi
 
-/usr/bin/python3 -m http.server 8765 --bind 127.0.0.1 --directory "$site" &
+/usr/bin/python3 "$site/serve-local.py" "$site" &
 server_pid=$!
 trap 'kill "$server_pid" 2>/dev/null || true' EXIT
 trap 'exit 130' INT

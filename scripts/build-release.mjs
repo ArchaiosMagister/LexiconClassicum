@@ -1,11 +1,18 @@
 // Construct a static site from an explicit allowlist. No source dictionaries or PDFs.
-import {readFile,mkdir,copyFile,chmod} from 'node:fs/promises';
+import {access,readFile,mkdir,mkdtemp,copyFile,chmod,rename,rm} from 'node:fs/promises';
 import {resolve,join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {copyCollatinus} from './collatinus-assets.mjs';
 const root=fileURLToPath(new URL('..',import.meta.url));
 const out=resolve(process.argv[2]??'site');
+const localInput=process.argv[3]==='--local-resources'?resolve(process.argv[4]??join(root,'.lexicon-local')):null;
+const localFiles=['gaffiot.json','bailly.json','eulexis-local.json'];
+const companion=out+'.resources';
+if(localInput){
+  if(await access(companion).then(()=>true,()=>false))throw Error('Local resource folder already exists: '+companion);
+  await Promise.all(localFiles.map(name=>access(join(localInput,name))));
+}
 const shell=await readFile(join(root,'sw.js'),'utf8');
 const list=shell.match(/const SHELL=(\[[^\]]+\])/);
 if(!list)throw Error('No shell allowlist found');
@@ -20,9 +27,18 @@ for(const path of [...new Set([...paths,'sw.js'])]){
 await copyCollatinus(root,out);
 const launcher='Abrir Lexicon Classicum.command';
 await copyFile(join(root,'scripts',launcher),join(out,launcher));
+await copyFile(join(root,'scripts','serve-local.py'),join(out,'serve-local.py'));
+await copyFile(join(root,'scripts','local-start.html'),join(out,'inicio.html'));
 await chmod(join(out,launcher),0o755);
 await mkdir(join(out,'build'));
 for(const [script,dir] of [['prepare-bergamot.mjs','bergamot'],['prepare-pdfjs.mjs','pdfjs']]){
   execFileSync(process.execPath,[join(root,'scripts',script),join(out,'build',dir)],{cwd:root,stdio:'inherit',timeout:600000});
+}
+if(localInput){
+  const stage=await mkdtemp(companion+'-');
+  try{
+    for(const name of localFiles)await copyFile(join(localInput,name),join(stage,name));
+    await rename(stage,companion);
+  }finally{await rm(stage,{recursive:true,force:true});}
 }
 console.log('Static release prepared in '+out+' with optional verified engines.');

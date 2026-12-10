@@ -1,5 +1,7 @@
+import {prepareLocalResources} from './local-resources.mjs';
+import {greekQueryCandidates} from './greek-query.mjs';
 import {lexicon} from './app-lexicon.mjs';
-import {translateForCopy,translateOnlineForCopy} from './app.mjs';
+import {refreshLatinDictionary,translateForCopy,translateOnlineForCopy} from './app.mjs';
 import {writeClipboard} from './reader-ui.mjs';
 import {extractBaillyMeanings} from './bailly-meanings.mjs';
 import {candidateFrenchText} from './translation.mjs';
@@ -10,6 +12,7 @@ import {BAILLY_PIN} from './bailly-install.mjs';
 import './vendor/eulexis/greek-tagged.js';
 const $=id=>document.getElementById(id);
 const {core,morpheus}=lexicon;
+const notationModes=['auto','transliteration','beta-code'];
 let sequence=0,entrySeq=0,entry=null,editorial=null,settingsBusy=false,latinHead=null,latinSeq=0;
 const key='lexicon-classicum:grc:'+BAILLY_PIN.sha256,word=/^\p{Script=Greek}[\p{Script=Greek}\p{M}]*$/u;
 const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;return el;};
@@ -20,20 +23,34 @@ function writeLocal(name,value){try{localStorage.setItem(key+':'+name,JSON.strin
 let recent=readLocal('recent',[]),favorites=readLocal('favorites',[]);
 if(!Array.isArray(recent))recent=[];if(!Array.isArray(favorites))favorites=[];
 recent=recent.flatMap(item=>{
- if(typeof item==='string')return [{query:item,notation:/^[\x20-\x7e]+$/u.test(item)?'beta-code':'unicode'}];
- return typeof item?.query==='string'&&['unicode','beta-code'].includes(item.notation)?[item]:[];
+ if(typeof item==='string')return [{query:item,notation:/^[\x20-\x7e]+$/u.test(item)?'beta-code':'auto'}];
+ return typeof item?.query==='string'&&typeof item.notation==='string'?[{...item,notation:item.notation==='unicode'?'auto':item.notation}].filter(x=>notationModes.includes(x.notation)):[];
 });
 function history(query,notation){recent=[{query,notation},...recent.filter(q=>q.query!==query||q.notation!==notation)].slice(0,60);writeLocal('recent',recent);renderLibrary();}
 function renderLibrary(){
  const list=$('grc-library-list');list.replaceChildren();const mode=$('grc-library-mode').value;
- if(mode==='recent'){for(const item of recent)list.append(button(item.query,()=>{$('grc-query').value=item.query;$('grc-notation').value=item.notation;void search();}));}
- else for(const f of favorites){if(Number.isInteger(f.ordinal)&&typeof f.head==='string')list.append(button(f.head,()=>void openArticle(f.ordinal,sequence)));}
+ if(mode==='recent'){for(const item of recent)list.append(button(item.query,()=>{$('grc-library').close();$('grc-query').value=item.query;$('grc-notation').value=item.notation;void search();}));}
+ else for(const f of favorites){if(Number.isInteger(f.ordinal)&&typeof f.head==='string')list.append(button(f.head,()=>($('grc-library').close(),void openArticle(f.ordinal,sequence))));}
  if(!list.childNodes.length)list.append(node('small','Sin consultas guardadas.'));
  $('grc-clear-history').hidden=mode!=='recent';
 }
 function updateFavorite(){const found=entry&&favorites.some(f=>f.ordinal===entry.ordinal);$('grc-favorite').textContent=found?'★':'☆';$('grc-favorite').setAttribute('aria-pressed',String(!!found));}
 $('grc-favorite').onclick=()=>{if(!entry)return;if(favorites.some(f=>f.ordinal===entry.ordinal))favorites=favorites.filter(f=>f.ordinal!==entry.ordinal);else favorites=[{ordinal:entry.ordinal,head:entry.head},...favorites].slice(0,250);writeLocal('favorites',favorites);updateFavorite();renderLibrary();};
 $('grc-library-mode').onchange=renderLibrary;$('grc-clear-history').onclick=()=>{recent=[];writeLocal('recent',recent);renderLibrary();};
+$('grc-library-close').onclick=()=>$('grc-library').close();
+$('library-open').addEventListener('click',()=>{
+ if(document.body.dataset.language==='grc'){renderLibrary();$('grc-library').showModal();}
+});
+const greekSettings=$('grc-settings'),settingsToggle=$('settings-toggle');
+settingsToggle.addEventListener('click',()=>{
+ if(document.body.dataset.language==='grc')greekSettings.open=!greekSettings.open;
+});
+greekSettings.addEventListener('toggle',()=>{
+ if(document.body.dataset.language==='grc')settingsToggle.setAttribute('aria-expanded',String(greekSettings.open));
+});
+$('grc-notation').value=readLocal('notation','auto');
+if(!notationModes.includes($('grc-notation').value))$('grc-notation').value='auto';
+$('grc-notation').onchange=()=>writeLocal('notation',$('grc-notation').value);
 async function refresh(){
  const settle=p=>p.catch(e=>({installed:false,error:String(e.message??e)}));
  const [b,e,m]=await Promise.all([settle(core.dictionaryStatus('grc')),settle(core.morphologyStatus('grc')),settle(morpheus.status())]);
@@ -44,6 +61,8 @@ async function refresh(){
 }
 function switchLanguage(lang){
  document.body.dataset.language=lang;$('greek-ui').hidden=lang!=='grc';
+ settingsToggle.setAttribute('aria-controls',lang==='grc'?'grc-settings':'settings');
+ settingsToggle.setAttribute('aria-expanded',String(lang==='grc'?greekSettings.open:!$('settings').hidden));
  $('language-la').setAttribute('aria-pressed',String(lang==='la'));$('language-grc').setAttribute('aria-pressed',String(lang==='grc'));
  document.querySelector('meta[name=theme-color]').content=lang==='grc'?'#21518a':'#174f3d';
  if(lang==='grc'){void refresh().catch(e=>status(String(e.message??e)));renderLibrary();}else translation?.abort();
@@ -66,7 +85,7 @@ for(const [id,input,fn] of [
   status('Verificando e importando…');try{await fn(file);await refresh();status('Recurso instalado en este dispositivo.');}catch(e){status(String(e.message??e));}finally{settingsBusy=false;delete $('greek-ui').dataset.lexiconBusy;for(const c of controls)$(c).disabled=false;}
  };
 }
-function renderHits(hits){const target=$('grc-results');target.replaceChildren();for(const h of hits){const b=button('',()=>void openArticle(h.ordinal,sequence)),span=node('span',h.head);span.lang='grc';b.append(span,node('small',h.kind==='forma'?'Candidato por forma':h.kind??''));b.dataset.ordinal=String(h.ordinal);target.append(b);}target.hidden=!hits.length;}
+function renderHits(hits){const target=$('grc-results');target.replaceChildren();for(const h of hits){const b=button('',()=>void openArticle(h.ordinal,sequence)),span=node('span',h.head);span.lang='grc';b.append(span);if(h.kind==='forma')b.append(node('small','Por forma'));b.dataset.ordinal=String(h.ordinal);target.append(b);}target.hidden=!hits.length;target.closest('.grc-workspace').classList.toggle('single-result',hits.length===1);}
 function renderAnalysis(result){
  const target=$('grc-analysis');target.replaceChildren();
  if(result?.status==='unavailable'){target.append(node('small',result.error??'Motor no disponible.'));return;}
@@ -76,26 +95,48 @@ function renderAnalysis(result){
  const host=node('div');target.append(host);mountParadigmCandidates(host,result.candidates,{lexicon,language:'grc'});
 }
 function resetEntry(){entrySeq++;entry=null;editorial=null;resetMeaning();$('grc-entry').hidden=true;$('grc-entry-article').replaceChildren();$('grc-entry-evidence').replaceChildren();$('grc-entry-paradigms').replaceChildren();$('grc-meaning').value='';}
+async function searchGreekQueries(queries,force){
+ const language='grc';
+ if(queries.length===1)return lexicon.search(queries[0],{language,analyze:force});
+ const dictionary=await core.dictionaryStatus(language);
+ const direct=dictionary.installed?await core.lookupMany(queries,{language}):[];
+ const hits=new Map();
+ for(const hit of direct.flatMap(result=>result.hits))if(!hits.has(hit.ordinal))hits.set(hit.ordinal,hit);
+ let analysis=null;
+ const words=queries.filter(value=>word.test(value));
+ if(words.length&&(force||!hits.size)){
+  const results=await core.analyzeMany(words,{language,resolveDictionary:dictionary.installed});
+  const candidates=new Map();
+  for(const candidate of results.flatMap(result=>result.candidates)){
+   const identity=candidate.sourceId??candidate.id,previous=candidates.get(identity);
+   if(previous){
+    const readings=new Map([...previous.readings,...candidate.readings].map(reading=>[JSON.stringify(reading),reading]));
+    previous.readings=[...readings.values()];
+   }else candidates.set(identity,{...candidate});
+   for(const hit of candidate.dictionaryMatches)if(!hits.has(hit.ordinal))hits.set(hit.ordinal,{...hit,kind:'forma'});
+  }
+  analysis={...results.find(result=>result.status!=='unavailable')??results[0],candidates:[...candidates.values()]};
+ }
+ return {dictionary,hits:[...hits.values()].slice(0,70),analysis,truncated:hits.size>70||direct.some(result=>result.truncated)};
+}
 async function search(force=false){
  if(settingsBusy)return;
  const token=++sequence,original=$('grc-query').value.trim();if(!original){status('Escribe un término griego.');return;}
  if(original.length>120){status('Consulta demasiado larga.');return;}
- let q=original;const notation=$('grc-notation').value;
- if(notation==='beta-code'){
-  if(!/^[A-Za-z'()\/\\=+|*_^]+$/u.test(q)){status('Beta Code incorrecto.');return;}
-  q=globalThis.GreekUtil.betaToUni(q.toLowerCase());
- }
+ const notation=$('grc-notation').value;
+ const queries=greekQueryCandidates(original,{mode:notation,betaToUnicode:globalThis.GreekUtil.betaToUni});
+ if(!queries.length){status('Escribe una palabra griega o su transliteración.');return;}
  resetEntry();renderHits([]);$('grc-analysis').replaceChildren();$('grc-settings').open=false;status('Consultando…');history(original,notation);
  try{
-  const result=await lexicon.search(q,{language:'grc',analyze:force});
+  const result=await searchGreekQueries(queries,force);
   if(token!==sequence)return;
   const {hits,analysis,dictionary,truncated}=result;
   renderHits(hits);
   if(analysis)renderAnalysis(analysis);
-  else if(force&&!word.test(q))$('grc-analysis').textContent='Eulexis analiza una sola palabra griega.';
+  else if(force&&!queries.some(q=>word.test(q)))$('grc-analysis').textContent='Eulexis analiza una sola palabra griega.';
   status((hits.length?hits.length+' '+(hits.length===1?'entrada':'entradas'):'Sin entradas en Bailly')+
    (truncated?' · Afina la búsqueda':'')+(analysis?.candidates.length?' · '+analysis.candidates.length+' análisis':'')+
-   (!dictionary.installed?' · Bailly sin instalar':''));
+   (!dictionary.installed?' · Bailly sin instalar':'')+(queries[0]!==original?' · '+queries[0]:''));
   if(hits.length===1)await openArticle(hits[0].ordinal,token);
   if(!dictionary.installed&&analysis?.status==='unavailable')$('grc-settings').open=true;
  }catch(e){if(token===sequence)status(String(e.message??e));}
@@ -134,6 +175,7 @@ let translation=null,senses=[],manualSource=null,selectedPassage=null;
 const meaningSelect=$('grc-sense'),meaning=$('grc-meaning'),meaningLanguage=$('grc-meaning-language');
 function resetMeaning(){
  translation?.abort();translation=null;senses=[];manualSource=null;selectedPassage=null;meaning.value='';$('grc-meaning-status').textContent='';
+ meaningLanguage.value='fr';
  $('grc-copy-preview').hidden=true;$('grc-copy-tools').open=false;
 }
 function renderMeanings(items){
@@ -144,7 +186,7 @@ function renderMeanings(items){
   const label=sense.path.join('.')||'';
   meaningSelect.add(new Option([label,sense.text].filter(Boolean).join(' · '),String(index)));
   const li=node('li'),choose=button(sense.text,()=>{
-   $('grc-copy-tools').open=true;meaningSelect.value=String(index);chooseMeaning();meaningSelect.focus();
+   $('grc-copy-tools').open=true;meaningSelect.value=String(index);meaningLanguage.value='fr';chooseMeaning();meaningSelect.focus();
   });
   if(label)li.append(node('span',label,'lex-sense-number'));
   if(sense.qualifier)li.append(node('small',sense.qualifier,'lex-sense-qualifier'));
@@ -164,10 +206,16 @@ function chosenSource(){
  const choice=meaningSelect.value;
  return choice==='selection'?manualSource:choice===''?null:senses[Number(choice)]?.text;
 }
+$('grc-open-copy').onclick=()=>{$('grc-copy-tools').open=!$('grc-copy-tools').open;};
+$('grc-open-translation').onclick=()=>{
+ $('grc-copy-tools').open=true;meaningLanguage.value='es';meaningLanguage.onchange();
+ if(chosenSource())void translateMeaning(false);else meaningSelect.focus();
+};
+$('grc-copy-tools').addEventListener('toggle',()=>$('grc-open-copy').setAttribute('aria-expanded',String($('grc-copy-tools').open)));
 function chooseMeaning(){
  translation?.abort();translation=null;
- meaning.value=chosenSource()??'';
- meaningLanguage.value='fr';$('grc-meaning-status').textContent='';updateMeaningControls();
+ meaning.value=meaningLanguage.value==='fr'?chosenSource()??'':'';
+ $('grc-meaning-status').textContent='';updateMeaningControls();
 }
 meaningSelect.onchange=chooseMeaning;
 meaning.oninput=updateMeaningControls;
@@ -204,7 +252,7 @@ $('grc-use-selection').onclick=()=>{
  if(!fragment){status('Selecciona un fragmento francés del artículo.');return;}
  manualSource=fragment;
  if(!meaningSelect.querySelector('[value="selection"]'))meaningSelect.add(new Option('Fragmento del artículo','selection'));
- meaningSelect.value='selection';$('grc-copy-tools').open=true;chooseMeaning();
+ meaningSelect.value='selection';meaningLanguage.value='fr';$('grc-copy-tools').open=true;chooseMeaning();
 };
 const escapeHtml=value=>value.replace(/[&<>"']/gu,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
 function greekPayload(withMeaning){
@@ -248,3 +296,12 @@ $('latin-paradigms').addEventListener('toggle',async()=>{
  }catch(e){if(token===latinSeq)host.textContent=String(e.message??e);}
 });
 addEventListener('pagehide',e=>{if(!e.persisted)translation?.abort();});
+
+const localStatus=$('local-resource-status');
+prepareLocalResources(core,{
+ onProgress:resource=>{localStatus.hidden=false;localStatus.textContent='Preparando '+resource+'…';},
+ onReady:async resource=>{if(resource==='Gaffiot')await refreshLatinDictionary();else if(document.body.dataset.language==='grc')await refresh();}
+}).then(errors=>{
+ localStatus.hidden=!errors.length;
+ if(errors.length)localStatus.textContent='Revisa Ajustes · '+errors.map(error=>error.resource+': '+error.message).join(' · ');
+}).catch(error=>{localStatus.hidden=false;localStatus.textContent=String(error.message??error);});

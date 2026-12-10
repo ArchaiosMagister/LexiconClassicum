@@ -19,7 +19,7 @@ const server=createServer(async(req,res)=>{
  const path=new URL(req.url,'http://127.0.0.1').pathname;
  const file=path.startsWith(prefix)?path.slice(prefix.length)||'index.html':null;
  if(file==='sw.js'){
-  res.writeHead(200,{'Content-Type':'text/javascript','Cache-Control':'no-store'}).end(sw.replace('rc1-launcher:',`rc1-smoke-${revision}:`));return;
+  res.writeHead(200,{'Content-Type':'text/javascript','Cache-Control':'no-store'}).end(sw.replace('rc1-resources-3:',`rc1-smoke-${revision}:`));return;
  }
  if(!publicPaths.has(file)&&!/^build\/bergamot\/(?:assets\.json|registry\.json|translator\.js|worker\/[\w.-]+|models\/[\w.-]+)$/u.test(file??'')){
   res.writeHead(404).end();return;
@@ -56,7 +56,7 @@ try{
  await page.waitForFunction(()=>window.copied?.text.includes('œ'));
  assert.match((await page.evaluate(()=>window.copied)).html,/font-style:italic/u);
  await latin('audeo');
- await page.locator('.entry-more > summary').click();await page.locator('#copy-format').selectOption('teacher');
+ await page.locator('#reading .entry-more > summary').click();await page.locator('#copy-format').selectOption('teacher');
  assert.match(await page.locator('#entry-enunciation').textContent(),/audeo, ausus sum \(2ª, semidep\.\)/u);
  await page.locator('#language-grc').click();
  await file('grc-file-bailly','bailly.json');await text('grc-bailly-status','110\\.646');
@@ -65,7 +65,7 @@ try{
  const search=async(query,ordinal=null)=>{
   await page.locator('#grc-query').fill(query);await page.locator('#grc-search').click();
   await text('grc-status','^[0-9]+ entradas?');
-  if(ordinal!==null)await page.locator('#grc-results button[data-ordinal="'+ordinal+'"]').click();
+  if(ordinal!==null){const result=page.locator('#grc-results button[data-ordinal="'+ordinal+'"]');if(await result.isVisible())await result.click();}
   await page.locator('#grc-entry').waitFor({state:'visible',timeout:60000});
  };
  await page.locator('#grc-query').fill('δέω');await page.locator('#grc-search').click();await text('grc-status','^3 entradas');
@@ -132,6 +132,7 @@ try{
  revision=2;await page.evaluate(async()=>{await (await navigator.serviceWorker.ready).update();});
  await page.waitForFunction(async()=>!!(await navigator.serviceWorker.ready).waiting,{}, {timeout:60000});
  await page.locator('#grc-settings').evaluate(element=>element.open=true);
+ await page.locator('#grc-update-app').evaluate(button=>button.closest('.settings-group').open=true);
  await text('grc-update-app','Actualizar ahora');
  const rerender=page.waitForEvent('framenavigated',{predicate:frame=>frame===page.mainFrame(),timeout:60000});
  await page.locator('#grc-update-app').click();
@@ -150,6 +151,7 @@ try{
  assert.equal(await page.locator('#language-grc').getAttribute('aria-pressed'),'true');
  await page.locator('#grc-library').evaluate(el=>el.open=true);
  assert.match((await page.locator('#grc-library-list').textContent()).normalize('NFC'),/λύω/u);
+ await page.locator('#grc-library').evaluate(el=>el.close());
  await search('ἔλυσα',35322);
  assert.match(await page.locator('#grc-analysis').textContent(),/Análisis de Eulexis/u);
  await search('λύω');

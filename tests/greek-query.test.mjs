@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createGreekQueryResolver,splitSearchNumber,foldGreekSearch,foldRomanSearch} from '../greek-query.mjs';
+import {createGreekQueryResolver,splitSearchNumber,foldGreekSearch,foldRomanSearch,greekQueryCandidates} from '../greek-query.mjs';
+import '../vendor/eulexis/greek-tagged.js';
 const rows=[{ordinal:0,head:'φύσις ¹'},{ordinal:1,head:'φύσις ²'},{ordinal:2,head:'πηυσις'},{ordinal:3,head:'λόγος'}];
 const converter={convertDetailed(value,from,to){
   if(to==='transliteration')return {output:value.startsWith('φύσις')?'phusis':value==='λόγος'?'logos':'peusis',losses:[]};
@@ -18,6 +19,15 @@ test('auto preserves competing interpretations, source identities and homographs
   assert.deepEqual(r.search('φύσις ¹').entries.map(x=>x.entry.ordinal),[0]);
   assert.equal(r.search('phusis').ambiguous,true);
   assert.deepEqual(r.search('').entries,[]);
+});
+test('ordinary Latin typing and Beta Code can both reach Greek heads',()=>{
+  const search=(value,mode='auto')=>greekQueryCandidates(value,{mode,betaToUnicode:globalThis.GreekUtil.betaToUni});
+  assert.ok(search('anthropos').includes('ανθρωπος'));
+  assert.ok(search('physis').includes('φυσις'));
+  assert.deepEqual(search('psuchê','transliteration'),['ψυχη']);
+  assert.deepEqual(search('lu/w 2'),['λύω 2']);
+  assert.deepEqual(search('λόγος ¹'),['λόγος 1']);
+  assert.ok(search('eeeeeeoooooo').length<=24);
 });
 test('folding keeps iota subscript and diaeresis while handling editorial letter variants',()=>{
   assert.equal(foldGreekSearch('ϐάϲις'),'βασισ');

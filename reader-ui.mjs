@@ -241,7 +241,7 @@ export function createReaderTools({status,openOrdinal,translate,translateOnline,
       list.append(row);
     }
   }
-  $('library-open').addEventListener('click',()=>{renderLibrary();libraryDialog.showModal();});
+  $('library-open').addEventListener('click',()=>{if(document.body.dataset.language==='grc')return;renderLibrary();libraryDialog.showModal();});
   $('library-mode').addEventListener('change',renderLibrary);
   $('library-close').addEventListener('click',()=>libraryDialog.close());
   $('library-clear').addEventListener('click',()=>{

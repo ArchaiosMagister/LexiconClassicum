@@ -33,6 +33,7 @@ function utilityStatus(text){if(document.body.dataset.language==='grc')$('grc-st
 function updateMorphButton(){$('search-morph').disabled=busy||morphPending;}
 function setBusy(on){busy=on;updateBack();updateMorphButton();$('update-app').disabled=on;for(const id of ['download','file','import-button','search'])$(id).disabled=on;if(!on)$('download').disabled=installed;}
 function dictionaryState(state){installed=state.installed;recordCount=state.count??0;renderPageLink();$('welcome-text').textContent=installed?'Escribe un término latino en el buscador.':'Descarga o importa el Gaffiot 2016 para comenzar.';$('setup').hidden=installed;$('dictionary-status').textContent=installed?state.count.toLocaleString('es-ES')+' entradas · offline':'Sin instalar';$('download').disabled=installed;}
+export async function refreshLatinDictionary(){dictionaryState(await core.dictionaryStatus('la'));}
 
 function node(tag,text,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;}
 function appendTokens(parent,tokens,full=false,markFrench=false){
@@ -486,7 +487,7 @@ async function protectStorage(){
 $('protect-storage').addEventListener('click',protectStorage);
 $('grc-persist').addEventListener('click',protectStorage);
 storageState();
-$('settings-toggle').addEventListener('click',()=>setSettings($('settings').hidden));
+$('settings-toggle').addEventListener('click',()=>{if(document.body.dataset.language!=='grc')setSettings($('settings').hidden);});
 $('setup').addEventListener('click',()=>setSettings(true));
 $('download').addEventListener('click',()=>install('download'));
 $('import-button').addEventListener('click',()=>$('file').click());
@@ -512,7 +513,7 @@ function setZoom(next){zoom=Math.max(.85,Math.min(1.7,next));document.documentEl
 setZoom(zoom);$('zoom-out').addEventListener('click',()=>setZoom(zoom-.1));$('zoom-in').addEventListener('click',()=>setZoom(zoom+.1));
 setBusy(true);
 core.dictionaryStatus('la').then(dictionaryState).catch(error=>{status(error.message);$('dictionary-status').textContent='No disponible';}).finally(()=>{
-  if(!installed)setSettings(true);setBusy(false);
+  if(!installed&&location.origin!=='http://127.0.0.1:8765')setSettings(true);setBusy(false);
 });
 const updateButtons=[$('update-app'),$('grc-update-app')];
 function showUpdate(){if(registration?.waiting&&navigator.serviceWorker.controller)for(const button of updateButtons)button.textContent='Actualizar ahora';}

@@ -6,8 +6,10 @@ Diccionario de consulta personal con Gaffiot 2016 para latín y Bailly 4.8 para 
 
 En macOS, abre **Abrir Lexicon Classicum.command** en la carpeta del sitio estático. El lanzador abre la webapp en [127.0.0.1:8765](http://127.0.0.1:8765/) y mantiene la misma dirección para conservar los diccionarios instalados en cada navegador. La apertura directa de `index.html` muestra cómo iniciar la aplicación.
 
+La edición personal se prepara con `node scripts/build-release.mjs build/rc-site --local-resources .lexicon-local`. Conserva juntos `rc-site` y `rc-site.resources`. El lanzador instala en el navegador los JSON verificados de Gaffiot, Bailly y Eulexis desde la carpeta vecina, y prepara Collatinus desde el propio sitio. El servidor escucha sólo en la interfaz local. La carpeta vecina se reserva a la copia personal. La compilación normal de publicación se ejecuta sin `--local-resources` y mantiene las importaciones manuales.
+
 1. Seleccionar Latín o Griego. Importar el Gaffiot o Bailly original desde Ajustes y esperar la verificación de la huella. Favoritos e historial se guardan por separado.
-2. Buscar un lema o una forma flexionada. Si falta el lema, se consulta Collatinus o Eulexis. También se puede pulsar el botón del motor. El griego acepta Unicode y Beta Code mediante su selector.
+2. Buscar un lema o una forma flexionada. Si falta el lema, se consulta Collatinus o Eulexis. También se puede pulsar el botón del motor. El buscador griego acepta Unicode, transliteración latina como `anthropos` o `physis` y Beta Code como `a)/nqrwpos`. En Ajustes se puede fijar la escritura.
 3. En latín se ofrece el enunciado docente y la cabecera Gaffiot. En griego, el formato ampliado muestra las formas explícitas de Bailly y permite consultar variantes de Eulexis y, con el archivo `.lcmorph` instalado, formas generadas por Morpheus. Las variantes e identidades se mantienen separadas por fuente.
 4. Copiar el enunciado o añadir un significado. La traducción automática castellana funciona tras instalar Bergamot desde el mismo sitio. El valenciano/catalán depende del traductor local del navegador o de una consulta explícita a Apertium. En griego se elige una acepción del Bailly, con el francés disponible al lado del artículo íntegro.
 5. Se puede importar el PDF Komarov 2016 de Gaffiot como recurso independiente. El visor lo verifica e indexa localmente.

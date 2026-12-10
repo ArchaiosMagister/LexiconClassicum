@@ -12,6 +12,36 @@ export function splitSearchNumber(value){
 export function foldRomanSearch(value){
   return String(value??'').trim().normalize('NFD').toLowerCase().replace(marks,'').normalize('NFC');
 }
+
+const romanLetters={a:'α',b:'β',c:'κ',d:'δ',e:'ε',f:'φ',g:'γ',i:'ι',j:'ι',k:'κ',l:'λ',m:'μ',n:'ν',o:'ο',p:'π',q:'κ',r:'ρ',s:'σ',t:'τ',u:'υ',v:'ϝ',w:'ω',x:'ξ',y:'υ',z:'ζ',ā:'α',ē:'η',ê:'η',ī:'ι',ō:'ω',ô:'ω',ū:'υ',ȳ:'υ',th:'θ',ph:'φ',ch:'χ',kh:'χ',ps:'ψ',rh:'ῥ',ng:'γγ',nk:'γκ'};
+
+export function greekQueryCandidates(value,{mode='auto',betaToUnicode}={}){
+  const {base,number}=splitSearchNumber(value);
+  if(!base)return [];
+  const numbered=word=>number===null?word:`${word} ${number}`;
+  if(/\p{Script=Greek}/u.test(base))return mode==='beta-code'?[]:[numbered(base)];
+  const roman=base.normalize('NFD').toLowerCase().replace(/[\u0300\u0301\u0342]/gu,'').normalize('NFC');
+  const beta=mode!=='transliteration'&&/^[a-z'()\/\\=+|*_^]+$/u.test(base.toLowerCase())&&/[a-z]/iu.test(base);
+  if(mode==='beta-code'||(beta&&/[()\/\\=+|*_^]/u.test(base)))return beta?[numbered(betaToUnicode(base.toLowerCase()))]:[];
+  if(!/^[a-zāēêīōôūȳ'’ -]+$/u.test(roman))return [];
+  const letters=[];
+  for(const token of roman.replace(/^h(?=[aeiouyāēêīōôūȳ])/u,'').match(/(?:th|ph|ch|kh|ps|rh|ng|nk|.)/gu)??[]){
+    if(token==='h')return beta&&mode==='auto'?[numbered(betaToUnicode(base.toLowerCase()))]:[];
+    letters.push(romanLetters[token]??token);
+  }
+  const render=values=>values.join('').replace(/σ(?=$|[^\p{Script=Greek}])/gu,'ς');
+  const candidates=[render(letters)];
+  // Unmarked e/o can represent either quantity. Try common single and double
+  // substitutions without building a transliteration index for the corpus.
+  const ambiguous=letters.flatMap((letter,index)=>letter==='ε'||letter==='ο'?[index]:[]).slice(0,6);
+  const replace=(values,index)=>{values[index]=values[index]==='ε'?'η':'ω';};
+  for(const index of ambiguous){const variant=[...letters];replace(variant,index);candidates.push(render(variant));}
+  for(let i=0;i<ambiguous.length;i++)for(const j of ambiguous.slice(i+1)){
+    const variant=[...letters];replace(variant,ambiguous[i]);replace(variant,j);candidates.push(render(variant));
+  }
+  if(beta&&mode==='auto')candidates.splice(1,0,betaToUnicode(base.toLowerCase()));
+  return [...new Set(candidates)].slice(0,24).map(numbered);
+}
 function numberMatches(entry,number){
   return number===null||splitSearchNumber(entry.head).number===number;
 }
