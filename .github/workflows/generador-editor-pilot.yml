@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: ArchaiosMagister/GeneradorExamenes
-          ref: 6288c10a1680cbcc0f9579b8193b8c0a060d62df
+          ref: 3835dbc755ce3688483caa8b4039fbfa3d351641
           path: host-fixture
           persist-credentials: false
       - name: Build exact previously qualified host site
@@ -38,10 +38,11 @@ jobs:
           git diff --exit-code -- offline.html
           bash scripts/pack-site.sh "$RUNNER_TEMP/host-site" 6b76b29426380e396341be294bc80dd941a3dd07
       - run: node scripts/package-core.mjs
+      - run: node scripts/package-paradigms.mjs build/lexicon-core build/paradigms-overlay
       - run: node scripts/prepare-eulexis.mjs .lexicon-local/eulexis
       - run: node scripts/pack-eulexis.mjs
-      - run: node host-fixture/pilots/lexicon-core/stage-editor.mjs "$RUNNER_TEMP/host-site" "$PWD/build/lexicon-core" "$RUNNER_TEMP/editor-site"
+      - run: node host-fixture/pilots/lexicon-core/stage-editor.mjs "$RUNNER_TEMP/host-site" "$PWD/build/lexicon-core" "$RUNNER_TEMP/editor-site" "$PWD/build/paradigms-overlay"
       - name: Qualify real editor and exports with offline reload
         env:
           PLAYWRIGHT_PATH: ${{ github.workspace }}/node_modules/playwright
-        run: node host-fixture/pilots/lexicon-core/editor-browser-smoke.mjs "$RUNNER_TEMP/editor-site" ${{ matrix.browser }} "$PWD/.lexicon-local/eulexis-local.json"
+        run: node host-fixture/pilots/lexicon-core/editor-browser-smoke.mjs "$RUNNER_TEMP/editor-site" ${{ matrix.browser }} "$PWD/.lexicon-local/eulexis-local.json" paradigms
