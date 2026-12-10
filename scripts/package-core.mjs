@@ -17,9 +17,9 @@ export const RUNTIME=Object.freeze([
  'eulexis-data.mjs','eulexis-pack-pin.mjs','vendor/eulexis/greek.js','vendor/eulexis/greek-tagged.js'
 ]);
 export const AUXILIARY=Object.freeze(['vendor/eulexis/GPL-3.txt','vendor/eulexis/PROVENANCE.md','vendor/eulexis/source-manifest.json','vendor/eulexis/worker.js','scripts/prepare-eulexis.mjs','scripts/pack-eulexis.mjs','docs/lexicon-core.md']);
-const COMPLETE_RUNTIME=['portable-analysis.mjs','portable-glosses.mjs','online-translation.mjs','lexicon-classicum.mjs','lexicon-paradigms.mjs','latin-paradigms-worker.js','greek-paradigms.mjs','greek-paradigms-worker.mjs',
+const COMPLETE_RUNTIME=['portable-analysis.mjs','portable-glosses.mjs','online-translation.mjs','bergamot.mjs','lexicon-classicum.mjs','lexicon-paradigms.mjs','latin-paradigms-worker.js','greek-paradigms.mjs','greek-paradigms-worker.mjs',
  'morpheus-pack.mjs','morpheus-reader.mjs','morpheus-store.mjs','morpheus-worker.mjs'];
-const COMPLETE_DOCS=['docs/consumer-compatibility.md','docs/lexicon-classicum.md','docs/lexicon-paradigms.md','docs/morpheus-local.md',
+const COMPLETE_DOCS=['experimental/BERGAMOT-NOTICE.md','experimental/BERGAMOT-LICENSE.txt','docs/consumer-compatibility.md','docs/lexicon-classicum.md','docs/lexicon-paradigms.md','docs/morpheus-local.md',
  'vendor/morpheus/Alpheios-UPSTREAM-LICENSE','vendor/morpheus/libmorpheus-data-LICENSE','vendor/morpheus/libmorpheus-data-NOTICE','vendor/morpheus/MORPHEUS-DATA.json'];
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 export async function packCore(output,{complete=false}={}){

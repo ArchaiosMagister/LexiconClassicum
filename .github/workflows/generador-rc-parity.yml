@@ -1,13 +1,7 @@
 name: Complete portable RC - GeneradorExamenes editor parity
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/generador-rc-parity.yml'
-      - 'scripts/stage-rc-editor-fixture.mjs'
-      - 'lexicon-*.mjs'
-      - 'portable-*.mjs'
-      - '*-worker.*'
-      - 'scripts/package-core.mjs'
+  workflow_call:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

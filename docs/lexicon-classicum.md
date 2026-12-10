@@ -35,4 +35,32 @@ Los datos de las instalaciones anteriores se conservan. La PWA usa las mismas ba
 - `glosses(ordinal,{language,includeExampleGlosses:false})` extrae candidatos franceses identificados por fuente, ordinal e índice, con rutas/tramos cuando existen. Excluye las glosas de ejemplos de Gaffiot por defecto.
 - `translateGlosses(records,{targetLanguage:'es'|'ca'|'ca-ES-valencia',mode:'local'|'online',nativeApi,localApi,onlineConsent:false,signal})` procesa hasta 120 acepciones por llamada. El host proporciona un motor local compatible ya disponible (p. ej. Bergamot o Translator). No descarga modelos ni envía datos por defecto; `mode:'online'` requiere `onlineConsent:true` y usa Apertium con solo las glosas seleccionadas. No traduce lemas, frases de examen ni artículos completos. Devuelve cada propuesta con fuente, proveedor, estado `candidate`, `partial`, `unchanged` o `unavailable`, y `verified:false`. No guardar automáticamente los estados no resueltos como traducciones. `ca-ES-valencia` usa el proveedor catalán y marca necesidad de revisión valenciana: no promete adaptación normativa automática.
 
-La traducción local necesita la instalación y la integración de caché del proveedor en cada host; el paquete no incluye modelos. La capa de traducción no modifica las preferencias ni las traducciones del profesor. Véase `docs/consumer-compatibility.md` antes de sustituir un lector existente.
+La traducción local puede reutilizar lexicon.localTranslation (Bergamot para castellano; francés→inglés→castellano). El paquete incluye código y atribuciones del adaptador, no sus modelos. El host debe ofrecer los archivos opcionales y la ruta de caché descrita abajo. La capa de traducción no modifica las preferencias ni las traducciones del profesor. Véase `docs/consumer-compatibility.md` antes de sustituir un lector existente.
+
+## Proveedor local Bergamot: instalación opcional
+
+Preparar los recursos verificados desde el repositorio de origen con:
+
+    node scripts/prepare-bergamot.mjs build/bergamot
+
+Copiar la salida íntegra (incluidas las licencias) a lexicon-translation/bergamot, directorio hermano de lexicon-core. No incluirla dentro de lexicon-core, ni en la precaché del shell, ni en la distribución ZIP de código. Ejemplo: vendor/lexicon-core y vendor/lexicon-translation/bergamot. Los datos se descargan del propio origen solo al instalar expresamente; una vez verificados, permanecen en la caché aislada por ruta. La versión normal de Lexicon conserva su ruta y caché anteriores.
+
+La interfaz del host puede consultar await lexicon.localTranslation.status(), llamar a lexicon.localTranslation.install({signal,onProgress}) desde un control explícito, o remove() para desinstalar únicamente su copia. Después, translateGlosses(records,{localApi:lexicon.localTranslation.createApi(),targetLanguage:'es'}) usa el modelo local; no necesita conexión. Si no está instalado, el host conserva la opción nativa o marca la traducción como no disponible.
+
+Integración del service worker: lexicon.localTranslation.locations devuelve cache, base, marker y workerUrls. Para las tres URLs exactas de worker (sin ?install=1), buscar primero en esa caché si existe el marcador assets.json; si falta el recurso, usar fetch. No interceptar otras rutas ni borrar otras cachés. El host puede calcular esas constantes durante su build mediante bergamotLocations(urlCompletaDelModulo) de bergamot.mjs, o derivarlas de su propio scope/ruta. Ejemplo para un SW de tipo módulo:
+
+    import {bergamotLocations} from './lexicon-core/bergamot.mjs';
+    const model = bergamotLocations(new URL('./lexicon-core/bergamot.mjs', self.registration.scope));
+    // Dentro del único manejador fetch del host, antes de su fallback:
+    if (event.request.method === 'GET' && model.workerUrls.includes(event.request.url)) {
+      event.respondWith(caches.open(model.cache).then(async cache => {
+        if (await cache.match(model.marker)) {
+          const hit = await cache.match(event.request);
+          if (hit) return hit;
+        }
+        return fetch(event.request);
+      }));
+      return;
+    }
+
+Adaptar el path de importación si se usa vendor. No hace falta convertir un SW clásico a módulo: reproducir el mismo filtro a partir de las constantes generadas al compilar. El modelo no garantiza acepciones filológicamente correctas, ni ofrece valenciano offline; conservar estados, original y edición docente.

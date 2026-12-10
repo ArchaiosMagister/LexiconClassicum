@@ -3,6 +3,18 @@ on:
   pull_request:
     paths:
       - 'lexicon-*.mjs'
+      - 'portable-*.mjs'
+      - 'bergamot.mjs'
+      - 'translation.mjs'
+      - 'online-translation.mjs'
+      - 'bailly-*.mjs'
+      - 'latin-*.mjs'
+      - 'scripts/stage-rc-editor-fixture.mjs'
+      - 'scripts/portable-bergamot-smoke.mjs'
+      - 'tests/portable-consumer.test.mjs'
+      - 'tests/bergamot.test.mjs'
+      - '.github/workflows/generador-rc-parity.yml'
+      - '.github/workflows/portable-bergamot.yml'
       - '*-worker.*'
       - 'scripts/package-core.mjs'
       - 'scripts/lexicon-distribution.py'
@@ -77,9 +89,13 @@ jobs:
       - name: Acquire pinned Gaffiot for transient tests only
         run: node --input-type=module -e "import {SOURCE} from './core.mjs';import {writeFile} from 'node:fs/promises';const r=await fetch(SOURCE.url);if(!r.ok)throw Error(r.status);await writeFile('.lexicon-local/gaffiot.json',Buffer.from(await r.arrayBuffer()));"
       - run: node scripts/lexicon-core-browser-smoke.mjs ${{ matrix.browser }}
+  host-parity:
+    uses: ./.github/workflows/generador-rc-parity.yml
+  local-translation:
+    uses: ./.github/workflows/portable-bergamot.yml
   release:
     if: github.event_name == 'push' && github.ref_type == 'tag' && startsWith(github.ref_name, 'lexicon-v')
-    needs: [package, browser]
+    needs: [package, browser, host-parity, local-translation]
     runs-on: ubuntu-24.04
     permissions:
       contents: write

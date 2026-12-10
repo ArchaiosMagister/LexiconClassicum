@@ -4,6 +4,7 @@ import {createMorpheusReader} from './morpheus-reader.mjs';
 import {normalizeWord,requireLanguage} from './lexicon-contract.mjs';
 import {analyzeWords} from './portable-analysis.mjs';
 import {entryGlosses,translateGlosses} from './portable-glosses.mjs';
+import {bergamotLocations,bergamotInstalled,installBergamot,removeBergamot,createBergamotApi} from './bergamot.mjs';
 
 export const LEXICON_VERSION = '1.0.0-rc.2';
 export const LEXICON_SCHEMA = 'lexicon-classicum/1';
@@ -51,7 +52,8 @@ export function createLexiconClassicum(options = {}) {
     const entry=await core.entry(ordinal,{language,meanings:true});
     return entryGlosses(entry,{includeExampleGlosses});
   }
-  return Object.freeze({version:LEXICON_VERSION,schema:LEXICON_SCHEMA,core,paradigms,morpheus,search,forCandidate,glosses,translateGlosses,
+  const localTranslation=Object.freeze({locations:bergamotLocations(),status:bergamotInstalled,install:installBergamot,remove:removeBergamot,createApi:createBergamotApi});
+  return Object.freeze({version:LEXICON_VERSION,schema:LEXICON_SCHEMA,core,paradigms,morpheus,search,forCandidate,glosses,translateGlosses,localTranslation,
     analyzeWords:(words,opts)=>analyzeWords(core,words,opts),
     close(){core.close();paradigms.close();morpheus.close();}});
 }

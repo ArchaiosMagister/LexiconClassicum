@@ -1,6 +1,17 @@
 // Optional, explicitly installed on-device translation. This module never sends input text over the network.
-export const BERGAMOT_CACHE='magistergaffiot-bergamot-0.4.9-e7957fc4';
-const base=new URL('./build/bergamot/',import.meta.url);
+const legacyCache='magistergaffiot-bergamot-0.4.9-e7957fc4';
+const workerFiles=['worker/translator-worker.js','worker/bergamot-translator-worker.js','worker/bergamot-translator-worker.wasm'];
+// Preserve the original app cache and URLs; portable copies use a dedicated
+// path and keep optional models OUTSIDE the replaceable core directory.
+export function bergamotLocations(href=import.meta.url){
+  const folder=new URL('.',href).pathname,portable=folder.endsWith('/lexicon-core/');
+  const base=new URL(portable?'../lexicon-translation/bergamot/':'./build/bergamot/',href);
+  return Object.freeze({cache:legacyCache+(portable?':'+folder:''),base:base.href,
+    marker:new URL('assets.json',base).href,workerUrls:Object.freeze(workerFiles.map(p=>new URL(p,base).href))});
+}
+const locations=bergamotLocations();
+export const BERGAMOT_CACHE=locations.cache;
+const base=new URL(locations.base);
 const version='0.4.9',modelCommit='e7957fc407441a5e3e35bbcbf9d60d9b35764618';
 const enginePaths=['translator.js','worker/translator-worker.js','worker/bergamot-translator-worker.js','worker/bergamot-translator-worker.wasm'];
 const pairs=[{from:'fr',to:'en'},{from:'en',to:'es'}];
