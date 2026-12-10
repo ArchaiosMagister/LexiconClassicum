@@ -31,3 +31,23 @@ jobs:
           path: build/paradigms-overlay/
           retention-days: 14
           if-no-files-found: error
+  browser:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.51.1-noble
+      options: --ipc=host
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/browser-setup
+      - run: node scripts/package-core.mjs
+      - run: node scripts/package-paradigms.mjs build/lexicon-core build/paradigms-overlay
+      - run: node scripts/prepare-eulexis.mjs .lexicon-local/eulexis
+      - run: node scripts/pack-eulexis.mjs
+      - run: node scripts/paradigms-browser-smoke.mjs ${{ matrix.browser }}
