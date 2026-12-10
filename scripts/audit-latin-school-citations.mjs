@@ -41,14 +41,19 @@ const first=await ctx.api.call('latinCatalogue',{limit:1000});
 const stats={identities:first.total,examined:0,status:{},byPOS:{},errors:0};
 for(let offset=0;offset<first.total;offset+=1000){
  const page=offset===0?first:await ctx.api.call('latinCatalogue',{offset,limit:1000});
- for(const row of page.rows){
-   const p=await ctx.api.call('latinParadigm',{sourceId:row.sourceId,schoolOnly:true});
+ for(let start=0;start<page.rows.length;start+=100){
+  const rows=page.rows.slice(start,start+100);
+  const result=await ctx.api.call('latinParadigms',{sourceIds:rows.map(r=>r.sourceId),schoolOnly:true});
+  assert.equal(result.length,rows.length);
+  for(let i=0;i<rows.length;i++){
+   const row=rows[i],p=result[i];
    assert.equal(p.sourceId,row.sourceId);assert.equal(p.selected,null);assert.equal(p.certified,false);
    stats.examined++;stats.status[p.status]=(stats.status[p.status]??0)+1;
    const pos=row.partOfSpeech||'unknown';stats.byPOS[pos]??={};
    stats.byPOS[pos][p.status]=(stats.byPOS[pos][p.status]??0)+1;
    if(p.status==='unavailable')stats.errors++;
    if(p.status==='candidate')assert(typeof p.citation?.entry==='string'&&p.citation.entry&&p.citation.complete);
+  }
  }
 }
 assert.equal(stats.examined,stats.identities);

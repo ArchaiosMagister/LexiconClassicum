@@ -18,3 +18,22 @@ test('school citation requires an explicit original identity and does not requir
   assert.deepEqual(requests,[{worker:'latin-paradigms-worker.js',method:'latinParadigm',args:{sourceId:'123',schoolOnly:true}}]);
  }finally{lexicon.close();}
 });
+
+test('school citations batch deduplicates identity requests and retains order',async()=>{
+ const requests=[];
+ const lexicon=createLexiconClassicum({workerFactory:()=>{
+  const listeners=new Map();
+  return {addEventListener(key,fn){listeners.set(key,fn)},terminate(){},postMessage({id,method,args}){
+    requests.push({method,args});
+    queueMicrotask(()=>listeners.get('message')({data:{id,result:args.sourceIds.map(sourceId=>({source:'Collatinus',sourceId,status:'incomplete',selected:null,certified:false,citation:null}))}}));
+  }};
+ }});
+ const candidate=sourceId=>({source:'Collatinus',sourceId});
+ try{
+  const result=await lexicon.schoolCitations([candidate('12'),candidate('34'),candidate('12')]);
+  assert.deepEqual(result.map(r=>r.sourceId),['12','34','12']);
+  assert.deepEqual(requests,[{method:'latinParadigms',args:{sourceIds:['12','34'],schoolOnly:true}}]);
+  await assert.rejects(lexicon.schoolCitations([candidate('12'),{source:'Eulexis',sourceId:'12'}]),/Collatinus/);
+  assert.deepEqual(await lexicon.schoolCitations([]),[]);
+ }finally{lexicon.close();}
+});

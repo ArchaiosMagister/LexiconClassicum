@@ -49,9 +49,12 @@ export function createLexiconClassicum(options = {}) {
   }
 
   // Explicit candidate identity only. Existing readers and their decisions stay authoritative.
-  async function schoolCitation(candidate){
+  function requireSchoolCandidate(candidate){
     if(candidate?.source!=='Collatinus'||candidate.lemmaStatus==='decomposed'||candidate.sourceId==null)
       throw TypeError('An original Collatinus candidate is required');
+  }
+  async function schoolCitation(candidate){
+    requireSchoolCandidate(candidate);
     try{
       return await core.latinParadigmCall('latinParadigm',{sourceId:candidate.sourceId,schoolOnly:true});
     }catch(error){
@@ -59,12 +62,25 @@ export function createLexiconClassicum(options = {}) {
         selected:null,certified:false,citation:null,error:String(error.message??error)};
     }
   }
+  async function schoolCitations(candidates){
+    if(!Array.isArray(candidates)||candidates.length>100)throw TypeError('Select at most 100 Collatinus candidates');
+    candidates.forEach(requireSchoolCandidate);
+    const ids=candidates.map(c=>String(c.sourceId));
+    if(!ids.length)return [];
+    try{
+      const unique=[...new Set(ids)];
+      const result=await core.latinParadigmCall('latinParadigms',{sourceIds:unique,schoolOnly:true});
+      if(!Array.isArray(result)||result.length!==unique.length||result.some((r,i)=>r.sourceId!==unique[i]))throw Error('Invalid school citation batch');
+      const map=new Map(result.map(r=>[r.sourceId,r]));
+      return ids.map(id=>map.get(id));
+    }catch(error){return ids.map(sourceId=>({source:'Collatinus',sourceId,status:'unavailable',selected:null,certified:false,citation:null,error:String(error.message??error)}));}
+  }
   async function glosses(ordinal,{language='la',includeExampleGlosses=false}={}){
     const entry=await core.entry(ordinal,{language,meanings:true});
     return entryGlosses(entry,{includeExampleGlosses});
   }
   const localTranslation=Object.freeze({locations:bergamotLocations(),status:bergamotInstalled,install:installBergamot,remove:removeBergamot,createApi:createBergamotApi});
-  return Object.freeze({version:LEXICON_VERSION,schema:LEXICON_SCHEMA,core,paradigms,morpheus,search,forCandidate,schoolCitation,glosses,translateGlosses,localTranslation,
+  return Object.freeze({version:LEXICON_VERSION,schema:LEXICON_SCHEMA,core,paradigms,morpheus,search,forCandidate,schoolCitation,schoolCitations,glosses,translateGlosses,localTranslation,
     analyzeWords:(words,opts)=>analyzeWords(core,words,opts),
     close(){core.close();paradigms.close();morpheus.close();}});
 }

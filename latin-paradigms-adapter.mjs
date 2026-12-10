@@ -115,7 +115,7 @@ function latinParadigm({sourceId,schoolOnly=false}){
  for(const tagId of [...ids].sort((a,b)=>a-b))for(const surface of new Set(X.formsOf(l,tagId)))readings.push({surface,sourceTagId:tagId,sourceTag:c.morphosEn[tagId-1]??null,raw:c.morphos[tagId-1]??null,evidence:'engine-generated',certified:false});
  return {...base,...paradigmSummary(l),status:readings.length?'ok':'no-readings',readings,total:readings.length};
 }
-function latinParadigms({sourceIds}){if(!Array.isArray(sourceIds)||sourceIds.length>100)throw Error('Maximum 100 identities');return sourceIds.map(sourceId=>latinParadigm({sourceId}));}
+function latinParadigms({sourceIds,schoolOnly=false}){if(!Array.isArray(sourceIds)||sourceIds.length>100)throw Error('Maximum 100 identities');return sourceIds.map(sourceId=>latinParadigm({sourceId,schoolOnly}));}
 const api = {
   latinCatalogue, latinParadigm, latinParadigms,`;
 export function adaptLatinMotor(motor){if(motor.split(LATIN_MOTOR_NEEDLE).length!==2)throw Error('Unexpected motor');return motor.replace(LATIN_MOTOR_NEEDLE,()=>LATIN_MOTOR_EXTENSION);}
