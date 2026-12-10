@@ -1,0 +1,3 @@
+# Local Eulexis morphology package
+
+Run node scripts/prepare-eulexis.mjs .lexicon-local/eulexis, then node scripts/pack-eulexis.mjs. Data are acquired from the pinned upstream only during explicit preparation; the app worker reads the local IndexedDB database only. The package excludes the engine's dictionary/gloss supplements and retains 98,518 IDs. It includes 162 local data files, not executable scripts. The source and GPL notice stay under vendor/eulexis; no third-party data or private Bailly corpus is committed. A deterministic exact package digest must be set after real CI qualification; until then the worker rejects imports. The package is for personal local use, not public distribution. 

@@ -8,6 +8,10 @@ on:
       - 'vendor/eulexis/**'
       - 'scripts/prepare-eulexis.mjs'
       - 'scripts/audit-eulexis.mjs'
+      - 'scripts/pack-eulexis.mjs'
+      - 'eulexis-data.mjs'
+      - 'eulexis-pack-pin.mjs'
+      - 'eulexis-worker.mjs'
       - 'tests/eulexis-assets.test.mjs'
       - '.github/workflows/eulexis-audit.yml'
 permissions:
@@ -24,3 +28,4 @@ jobs:
       - run: node --test tests/eulexis-assets.test.mjs
       - run: node scripts/prepare-eulexis.mjs .lexicon-local/eulexis
       - run: node scripts/audit-eulexis.mjs .lexicon-local/eulexis
+      - run: node scripts/pack-eulexis.mjs
