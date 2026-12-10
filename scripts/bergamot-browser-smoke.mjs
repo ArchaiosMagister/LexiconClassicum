@@ -38,21 +38,18 @@ try{
   page.on('pageerror',error=>errors.push(String(error)));
   await page.goto(url);
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:60000});
-  await page.locator('#download').click();
+  if(process.env.LEXICON_GAFFIOT_LOCAL)await page.locator('#file').setInputFiles(resolve(process.env.LEXICON_GAFFIOT_LOCAL));
+  else {
+    if(!await page.locator('#settings').isVisible())await page.locator('#settings-toggle').click();
+    await page.locator('#download').click();
+  }
   await page.waitForFunction(()=>document.querySelector('#dictionary-status').textContent.includes('72.163'),{}, {timeout:240000});
   const search=async()=>{
-    await page.locator('#query').fill('proelium');await page.locator('#search').click();
+    await page.locator('#query').fill('proelium');await page.locator('#search-gaffiot').click();
     await page.locator('#lemma').waitFor({state:'visible',timeout:120000});
     await page.waitForFunction(()=>document.querySelector('#article .fr-fragment')?.textContent.includes('combat'),{}, {timeout:60000});
   };
   await search();
-  const live=await page.evaluate(async()=>{
-    const {translateOnline}=await import('./online-translation.mjs');
-    try{return await translateOnline(['La ville est grande.','Le livre est sur la table.'],{timeout:12000});}
-    catch(error){return {error:String(error.message??error)};}
-  });
-  if(live.error)console.warn(browserName+': Apertium live probe unavailable: '+live.error);
-  else{assert.match(live.output[0]??'',/ciudad/i);assert.match(live.output[1]??'',/libro/i);console.log(browserName+': Apertium live CORS and direct fr-es translation passed.');}
   // Regression: a native engine returning empty text for one fragment must
   // not stop other fragments or mislabel the French original as Spanish.
   await page.evaluate(()=>{
@@ -104,20 +101,13 @@ try{
   // Regression reported on iPad: translate the actual SUMO article from the
   // pinned Gaffiot, through the visible UI, not a synthetic gloss.
   await page.setViewportSize({width:390,height:844});
-  await page.locator('#query').fill('sumo');await page.locator('#search').click();
+  await page.locator('#query').fill('sumo');await page.locator('#search-gaffiot').click();
   await page.waitForFunction(()=>document.querySelector('#lemma').textContent.normalize('NFD').replace(/\p{M}/gu,'').trim().startsWith('sumo'),{}, {timeout:60000});
   const sumoBefore=await page.locator('#article').evaluate(article=>({
     count:article.querySelectorAll('.fr-fragment,.citation-gloss').length,
     first:!![...article.querySelectorAll('.fr-fragment')].find(n=>n.textContent.includes('prendre à soi'))
   }));
   assert.ok(sumoBefore.count>12&&sumoBefore.first,JSON.stringify(sumoBefore));
-  const liveSumo=await page.evaluate(async()=>{
-    const {translateOnline}=await import('./online-translation.mjs');
-    const target=[...document.querySelectorAll('#article .fr-fragment')].find(n=>n.textContent.includes('prendre à soi'));
-    try{return await translateOnline([target.textContent.trim()],{timeout:10000});}catch(error){return {error:String(error.message??error)};}
-  });
-  if(liveSumo.error)console.warn(browserName+': live SUMO gloss unavailable: '+liveSumo.error);
-  else{assert.ok(liveSumo.output[0]&&/tomar|coger|apoder|agarr|asum|prender/i.test(liveSumo.output[0]),'Unexpected live SUMO translation: '+liveSumo.output[0]);console.log(browserName+': live SUMO first gloss translated by Apertium.');}
   // A stale selection must not silently reduce the request to one fragment.
   await page.evaluate(()=>{
     const target=[...document.querySelectorAll('#article .fr-fragment')].find(n=>n.textContent.includes('prendre à soi'));
@@ -156,7 +146,7 @@ try{
   await page.locator('#copy-close').click();
   // WebKit's SW interception bypasses Playwright's cross-origin route in
   // some versions. Inject a deterministic fetch transport for contract
-  // checks separately from the real CORS probe above. Disable both local
+  // checks without sending dictionary text to a service. Disable both local
   // engines, so success cannot depend on the machine that runs the test.
   await page.evaluate(()=>{
     window.__fetchOriginal=globalThis.fetch;
@@ -199,7 +189,7 @@ try{
   originUnavailable=true;
   if(browserName==='chromium')await context.setOffline(true);
   await page.goto(url+'?offline-check=1',{waitUntil:'domcontentloaded'});
-  assert.equal(await page.title(),'MagisterGaffiot');
+  assert.equal(await page.title(),'Lexicon Classicum');
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:60000});
   await page.waitForFunction(()=>document.querySelector('#bergamot-status').textContent==='Disponible sin conexión',{}, {timeout:60000});
   await page.waitForFunction(()=>document.querySelector('#dictionary-status').textContent.includes('72.163'),{}, {timeout:60000});
@@ -210,7 +200,7 @@ try{
   assert.match(await page.locator('#article .machine-gloss').first().textContent(),/combate|batalla|lucha/i);
   await page.locator('#translate-close').click();
   assert.equal(downloads,2,'Offline reopen must not redownload model manifest');
-  await page.locator('#query').fill('sumo');await page.locator('#search').click();
+  await page.locator('#query').fill('sumo');await page.locator('#search-gaffiot').click();
   await page.waitForFunction(()=>document.querySelector('#lemma').textContent.normalize('NFD').replace(/\p{M}/gu,'').trim().startsWith('sumo'),{}, {timeout:60000});
   await page.locator('#translate-open').click();
   await page.locator('#translate-run').click();

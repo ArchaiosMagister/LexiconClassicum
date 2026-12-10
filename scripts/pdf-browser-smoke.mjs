@@ -40,7 +40,11 @@ try{
   page.on('pageerror',error=>errors.push(String(error)));
   await page.goto(url);
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{}, {timeout:60000});
-  await page.locator('#download').click();
+  if(process.env.LEXICON_GAFFIOT_LOCAL)await page.locator('#file').setInputFiles(resolve(process.env.LEXICON_GAFFIOT_LOCAL));
+  else {
+    if(!await page.locator('#settings').isVisible())await page.locator('#settings-toggle').click();
+    await page.locator('#download').click();
+  }
   await page.waitForFunction(()=>document.querySelector('#dictionary-status').textContent.includes('72.163'),{}, {timeout:240000});
   await page.locator('#import-pages').waitFor({state:'visible'});
   await page.locator('#page-files').setInputFiles(pdfPath);
@@ -61,7 +65,7 @@ try{
   // Try known lemmas only; no dictionary content is printed.
   let found=null;
   for(const term of ['ab','amo','mitto','lex','proelium','audio']){
-    await page.locator('#query').fill(term);await page.locator('#search').click();
+    await page.locator('#query').fill(term);await page.locator('#search-gaffiot').click();
     await page.waitForFunction(()=>document.querySelector('#status').textContent!=='Buscando…',{}, {timeout:60000});
     const heads=await page.locator('#results .result-lemma').allTextContents();
     const i=heads.findIndex(h=>key(h)===term);
@@ -91,7 +95,7 @@ try{
   if(name==='chromium')await context.setOffline(true);
   await page.goto(url+'?offline-pdf=1',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelector('#dictionary-status').textContent.includes('72.163'),{}, {timeout:60000});
-  await page.locator('#query').fill(found);await page.locator('#search').click();
+  await page.locator('#query').fill(found);await page.locator('#search-gaffiot').click();
   await page.waitForFunction(()=>document.querySelector('#status').textContent!=='Buscando…',{}, {timeout:60000});
   const heads=await page.locator('#results .result-lemma').allTextContents(),i=heads.findIndex(h=>key(h)===found);
   assert.ok(i>=0);if(await page.locator('#results button').nth(i).isVisible())await page.locator('#results button').nth(i).click();

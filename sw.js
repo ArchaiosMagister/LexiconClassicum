@@ -1,6 +1,20 @@
-const CACHE='magistergaffiot-shell-0.3.9';const SHELL=['./','./index.html','./style.css','./app.mjs','./core.mjs','./reading-tools.mjs','./reader-ui.mjs','./translation.mjs','./online-translation.mjs','./bergamot.mjs','./page-index.mjs','./pdf-runtime.mjs','./pdf-viewer.mjs','./dictionary-worker.mjs','./morph-worker.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./fonts/GentiumPlus-Regular.ttf','./fonts/GentiumPlus-Italic.ttf','./fonts/GentiumPlus-Bold.ttf','./fonts/GentiumPlus-BoldItalic.ttf','./fonts/OFL.txt'];
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL.map(path=>new Request(path,{cache:'reload'}))))));
-self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('magistergaffiot-shell-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
+const CACHE='magistergaffiot-shell-lexicon-classicum-v1.0.0:'+self.registration.scope;const SHELL=['./collatinus-gloss.js','./portable-identity.mjs','./portable-greek-citation.mjs','./portable-analysis.mjs','./portable-glosses.mjs','./search-suggestions.mjs','./local-resources.mjs','./vendor/morpheus/Alpheios-UPSTREAM-LICENSE','./vendor/morpheus/libmorpheus-data-NOTICE','./vendor/morpheus/libmorpheus-data-LICENSE','./vendor/morpheus/MORPHEUS-DATA.json','./latin-enunciation.mjs','./app-lexicon.mjs','./lexicon-classicum.mjs','./bailly-meanings.mjs','./bilingual.css','./bilingual-ui.mjs','./bailly-reader-view.mjs','./paradigm-view.mjs','./lexicon-paradigms.mjs','./greek-paradigms.mjs','./greek-paradigms-worker.mjs','./latin-paradigms-worker.js','./lexicon-compounds-rho.mjs','./morpheus-pack.mjs','./morpheus-store.mjs','./morpheus-reader.mjs','./morpheus-worker.mjs','./','./index.html','./style.css','./app.mjs','./core.mjs','./reading-tools.mjs','./reader-ui.mjs','./translation.mjs','./online-translation.mjs','./bergamot.mjs','./page-index.mjs','./pdf-runtime.mjs','./pdf-viewer.mjs','./dictionary-worker.mjs','./morph-worker.js','./bailly-install.mjs','./bailly-store.mjs','./bailly-worker.mjs','./bailly-editorial.mjs','./lexicon-normalizers.mjs','./bailly-candidates.mjs','./bailly-font.mjs','./greek-query.mjs','./lexicon-storage.mjs','./lexicon-contract.mjs','./lexicon-greek-tags.mjs','./lexicon-compounds.mjs','./lexicon-entry-evidence.mjs','./lexicon-core.mjs','./latin-family-candidates.mjs','./eulexis-worker.mjs','./eulexis-data.mjs','./eulexis-pack-pin.mjs','./vendor/eulexis/greek.js','./vendor/eulexis/greek-tagged.js','./vendor/eulexis/GPL-3.txt','./vendor/eulexis/PROVENANCE.md','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./fonts/GentiumPlus-Regular.ttf','./fonts/GentiumPlus-Italic.ttf','./fonts/GentiumPlus-Bold.ttf','./fonts/GentiumPlus-BoldItalic.ttf','./fonts/OFL.txt'];
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(CACHE);
+ try{
+  for(let i=0;i<SHELL.length;i+=8){
+   await cache.addAll(SHELL.slice(i,i+8).map(path=>new Request(path,{cache:'no-cache'})));
+  }
+ }catch(error){await caches.delete(CACHE);throw error;}
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ await self.clients.claim();
+ const index=new URL('./index.html',self.registration.scope).href;
+ for(const key of await caches.keys()){
+  if(key===CACHE||!key.startsWith('magistergaffiot-shell-'))continue;
+  if(await (await caches.open(key)).match(index))await caches.delete(key);
+ }
+})()));
 self.addEventListener('fetch',event=>{if(event.request.method!=='GET')return;const url=new URL(event.request.url),scope=new URL(self.registration.scope);if(url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
 if(event.request.mode==='navigate'&&(url.pathname===scope.pathname||url.pathname===new URL('./index.html',scope).pathname)){event.respondWith(caches.open(CACHE).then(cache=>cache.match(new URL('./index.html',scope).href).then(hit=>hit||fetch(event.request))));return;}
 const pdfBase=new URL('./build/pdfjs/',scope);

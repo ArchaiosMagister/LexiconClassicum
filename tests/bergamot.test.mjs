@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateBergamotManifest,createWorkerRpc} from '../bergamot.mjs';
+import {validateBergamotManifest,createWorkerRpc,bergamotLocations} from '../bergamot.mjs';
 const paths=['translator.js','worker/translator-worker.js','worker/bergamot-translator-worker.js','worker/bergamot-translator-worker.wasm','registry.json',...['fren','enes'].flatMap(p=>['models/model.'+p+'.intgemm.alphas.bin','models/lex.50.50.'+p+'.s2t.bin','models/vocab.'+p+'.spm'])];
 const manifest={version:'0.4.9',pivot:'en',modelCommit:'e7957fc407441a5e3e35bbcbf9d60d9b35764618',entries:paths.map(path=>({path,bytes:100,sha256:'a'.repeat(64)}))};
 test('asset manifest accepts only the pinned version and exact allowlist',()=>{
@@ -38,4 +38,17 @@ test('worker RPC abort terminates worker and rejects all pending operations',asy
 test('worker RPC timeout is bounded',async()=>{
   const worker=new WorkerMock(),rpc=createWorkerRpc(worker,undefined,5);
   await assert.rejects(rpc.call('initialize'),/no responde/);assert.ok(worker.terminated);
+});
+
+test('portable translation assets and caches are isolated from host updates and other apps',()=>{
+ const root=bergamotLocations('https://example.test/MagisterGaffiot/bergamot.mjs');
+ assert.equal(root.cache,'magistergaffiot-bergamot-0.4.9-e7957fc4');
+ assert.equal(root.base,'https://example.test/MagisterGaffiot/build/bergamot/');
+ const a=bergamotLocations('https://example.test/Gen/vendor/lexicon-core/bergamot.mjs');
+ const b=bergamotLocations('https://example.test/Scrinium/lexicon-core/bergamot.mjs');
+ assert.notEqual(a.cache,b.cache);assert.notEqual(a.cache,root.cache);
+ assert.equal(a.base,'https://example.test/Gen/vendor/lexicon-translation/bergamot/');
+ assert.equal(a.marker,a.base+'assets.json');
+ assert(a.workerUrls.every(url=>url.startsWith(a.base+'worker/')));
+ assert(a.workerUrls.every(url=>!url.includes('/lexicon-core/')));
 });

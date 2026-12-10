@@ -1,0 +1,138 @@
+name: Lexicon portable distribution
+on:
+  pull_request:
+    paths:
+      - 'lexicon-*.mjs'
+      - 'portable-*.mjs'
+      - 'collatinus-gloss.js'
+      - 'scripts/collatinus-gloss-catalogue.mjs'
+      - 'tests/collatinus-gloss.test.mjs'
+      - 'bergamot.mjs'
+      - 'translation.mjs'
+      - 'online-translation.mjs'
+      - 'bailly-*.mjs'
+      - 'latin-*.mjs'
+      - 'scripts/stage-rc-editor-fixture.mjs'
+      - 'scripts/portable-bergamot-smoke.mjs'
+      - 'scripts/lexical-gloss-fixtures.mjs'
+      - 'scripts/stage-scrinium-fixture.mjs'
+      - 'scripts/scrinium-portable-probe.mjs'
+      - '.github/workflows/scrinium-rc-parity.yml'
+      - 'scripts/audit-latin-school-citations.mjs'
+      - 'scripts/paradigms-browser-smoke.mjs'
+      - 'tests/portable-consumer.test.mjs'
+      - 'tests/portable-school-citations.test.mjs'
+      - 'tests/portable-greek-citation.test.mjs'
+      - 'tests/bergamot.test.mjs'
+      - '.github/workflows/generador-rc-parity.yml'
+      - '.github/workflows/portable-bergamot.yml'
+      - '*-worker.*'
+      - 'scripts/package-core.mjs'
+      - 'scripts/lexicon-distribution.py'
+      - 'tests/test_lexicon_distribution.py'
+      - 'tests/lexicon-*.test.mjs'
+      - 'docs/distribution/**'
+      - '.github/workflows/lexicon-distribution.yml'
+  workflow_dispatch:
+  push:
+    tags:
+      - 'lexicon-v*'
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Require explicit tag on main for publication
+        if: github.ref_type == 'tag'
+        run: git merge-base --is-ancestor HEAD origin/main
+      - run: node --test
+      - run: node scripts/audit-latin-school-citations.mjs
+      - run: python3 -m unittest discover -s tests -p test_lexicon_distribution.py
+      - run: node scripts/package-core.mjs build/lexicon-core --complete
+      - name: Build checked release ZIP
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [ "$REF_TYPE" = tag ]; then
+            python3 scripts/lexicon-distribution.py build build/lexicon-core dist --tag "$REF_NAME"
+          else
+            python3 scripts/lexicon-distribution.py build build/lexicon-core dist
+          fi
+      - name: Verify install in clean host
+        run: |
+          archive=$(find dist -maxdepth 1 -name '*.zip')
+          version=$(basename "$archive" .zip | sed 's/^lexicon-core-//')
+          python3 scripts/lexicon-distribution.py install "$archive" "$archive.sha256" build/consumer/lexicon-core --tag "lexicon-v$version" --bootstrap --allow-prerelease
+          diff -r build/lexicon-core build/consumer/lexicon-core
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-portable-verified
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+  browser:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.51.1-noble
+      options: --ipc=host
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/browser-setup
+      - run: node scripts/package-core.mjs build/lexicon-core --complete
+      - run: node scripts/prepare-eulexis.mjs .lexicon-local/eulexis
+      - run: node scripts/pack-eulexis.mjs
+      - name: Acquire pinned Gaffiot for transient tests only
+        run: node --input-type=module -e "import {SOURCE} from './core.mjs';import {writeFile} from 'node:fs/promises';const r=await fetch(SOURCE.url);if(!r.ok)throw Error(r.status);await writeFile('.lexicon-local/gaffiot.json',Buffer.from(await r.arrayBuffer()));"
+      - run: node scripts/lexicon-core-browser-smoke.mjs ${{ matrix.browser }}
+  host-parity:
+    uses: ./.github/workflows/generador-rc-parity.yml
+  local-translation:
+    uses: ./.github/workflows/portable-bergamot.yml
+  scrinium-parity:
+    uses: ./.github/workflows/scrinium-rc-parity.yml
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag' && startsWith(github.ref_name, 'lexicon-v')
+    needs: [package, browser, host-parity, local-translation, scrinium-parity]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: lexicon-portable-verified
+          path: dist
+      - name: Publish new version assets (never replace an existing release)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(printf '%s' "$TAG" | sed 's/^lexicon-v//')
+          archive="dist/lexicon-core-$version.zip"
+          test -f "$archive" && test -f "$archive.sha256"
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            echo "Release already exists; choose a new version."
+            exit 1
+          fi
+          if [[ "$version" == *-* ]]; then
+            gh release create "$TAG" "$archive" "$archive.sha256" --repo "$REPO" --verify-tag --title "Lexicon Core $version" --notes "Portable code only; contract lexicon-classicum/1." --prerelease --latest=false
+          else
+            gh release create "$TAG" "$archive" "$archive.sha256" --repo "$REPO" --verify-tag --title "Lexicon Core $version" --notes "Portable code only; contract lexicon-classicum/1." --latest
+          fi

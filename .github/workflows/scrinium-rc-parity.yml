@@ -1,0 +1,43 @@
+name: Scrinium portable coexistence qualification
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  editor:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch public pinned Scrinium source only
+        uses: actions/checkout@v4
+        with:
+          repository: ArchaiosMagister/ThesaurusScriptorumLatinorum
+          ref: 68babcafd6c059ad890a699433407be003f96cea
+          path: scrinium-fixture
+          persist-credentials: false
+      - run: node scripts/package-core.mjs build/lexicon-core --complete
+      - name: Build unmodified host with test bank
+        working-directory: scrinium-fixture
+        env:
+          SCRINIUM_LEGACY_TEST: '1'
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+      - run: node scripts/stage-scrinium-fixture.mjs "$PWD/scrinium-fixture" "$PWD/build/lexicon-core"
+      - name: Real Scrinium lexical and verb editor coexistence
+        working-directory: scrinium-fixture
+        run: npx playwright test --config playwright.lexicon-parity.config.mjs --project=${{ matrix.browser }} --workers=2

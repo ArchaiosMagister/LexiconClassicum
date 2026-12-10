@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+import {prepareEulexisData} from '../eulexis-data.mjs';
+import {auditCompounds} from '../greek-compound-audit.mjs';
+const require=createRequire(import.meta.url),{betaToUni}=require('../vendor/eulexis/greek.js');
+const data=await prepareEulexisData(await readFile(process.argv[2]??'.lexicon-local/eulexis-local.json'));
+const r=auditCompounds(data.files,betaToUni);
+assert.equal(r.lemmaIds,98518);assert.equal(r.compoundIdentities,19554);assert.equal(r.compoundReadings,82400);
+assert.equal(Object.values(r.classification).reduce((a,b)=>a+b,0),r.compoundIdentities);
+console.log(JSON.stringify({...r,warning:'Direct Eulexis corroboration only. No Bailly identity match, no promotion, no forms emitted.'},null,2));

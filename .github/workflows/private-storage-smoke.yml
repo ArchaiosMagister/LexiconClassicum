@@ -1,0 +1,29 @@
+name: Private dictionary storage browser smoke
+on:
+  pull_request:
+    paths:
+      - 'eulexis-worker.mjs'
+      - 'eulexis-data.mjs'
+      - 'eulexis-pack-pin.mjs'
+      - 'bailly-store.mjs'
+      - 'scripts/private-storage-browser-smoke.mjs'
+      - '.github/workflows/private-storage-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  storage:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.51.1-noble
+      options: --ipc=host
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/browser-setup
+      - run: node scripts/prepare-eulexis.mjs .lexicon-local/eulexis
+      - run: node scripts/pack-eulexis.mjs
+      - run: node scripts/private-storage-browser-smoke.mjs ${{ matrix.browser }}

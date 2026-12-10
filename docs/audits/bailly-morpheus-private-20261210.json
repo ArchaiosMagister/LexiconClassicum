@@ -1,0 +1,154 @@
+{
+  "sourcePin": "a23262413c51639d7550b105a36067f0034d22646c2b9624c592ee4a6ef5cbad",
+  "eulexisPin": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9",
+  "morpheus": {
+    "nativeVersion": "0.6.0",
+    "packageVersion": "0.4.0",
+    "archiveSha256": "c3858a14b00e727be72d1a6163778c9c1f9b7b19e7c9424bcab3a3d6d23479d5",
+    "datasetRevision": "ab6898ffed335fc6169fa02c9940657a9b5a78e0",
+    "datasetTreeSha256": "b1ee71e27f00f6f69ec3c162bfb504b5165264d4de5515842e546242d597e7d2",
+    "toolchainRun": 48592054080,
+    "artifact": 16426902087,
+    "artifactSha256": "4b50191400ae48366dcbd0909bd4a6a310777d0dfebf8ecd16a343d714cddfa6",
+    "tarSha256": "75da9dbec273bb13800ab2ee7771d9206196cf75f795f476b20cddf86d85aae2"
+  },
+  "candidateAudit": {
+    "candidates": 41313,
+    "distinctQueriesIncludingSixSlots": 42354,
+    "conversionRejected": 0,
+    "engineErrors": 0,
+    "agreement": {
+      "both-strict-traits": 15853,
+      "morpheus-strict-only": 10995,
+      "eulexis-strict-only": 1601,
+      "neither-strict-traits": 12864
+    },
+    "byEvidence": {
+      "abbreviated-genitive": {
+        "both": 12757,
+        "morpheusOnly": 9097,
+        "eulexisOnly": 1508,
+        "neither": 11675
+      },
+      "explicit-genitive": {
+        "both": 49,
+        "morpheusOnly": 1,
+        "eulexisOnly": 8,
+        "neither": 51
+      },
+      "abbreviated-future": {
+        "both": 250,
+        "morpheusOnly": 261,
+        "eulexisOnly": 2,
+        "neither": 31
+      },
+      "explicit-verb": {
+        "both": 2797,
+        "morpheusOnly": 1636,
+        "eulexisOnly": 83,
+        "neither": 1107
+      }
+    },
+    "sourceEntries": 37846,
+    "allBoth": 13497,
+    "allOneOrBoth": 11821,
+    "partial": 299,
+    "none": 12229,
+    "numberedBaillyCandidates": 696,
+    "multipleRawMorpheusLemmas": 13,
+    "normalizedInputCandidates": 6605
+  },
+  "sixSlots": {
+    "identities": 230,
+    "readings": 3022,
+    "strictHead": 225,
+    "noPrimaryHead": 5,
+    "articlePairs": 243,
+    "numberedEngineIdentities": 5,
+    "numberedBaillyPairs": 18,
+    "multiplePrimaryHeadIdentities": 13,
+    "strictAllSixSourceSupported": 52,
+    "strictAllSixExplicitOrHead": 48,
+    "readingsMorpheusTraits": 2534,
+    "identitiesAllSixMorpheus": 217,
+    "sourceBackedAllSixAndMorpheus": 50,
+    "strictExplicitAllSixAndMorpheus": 46,
+    "bestMatchedSlots": {
+      "0": 9,
+      "2": 1,
+      "5": 3,
+      "6": 217
+    },
+    "reviewQueue": {
+      "identities": 50,
+      "priorityA": 46,
+      "priorityB": 4,
+      "articlePairs": 50,
+      "slotsWithMultipleForms": 9,
+      "slotsWithOnlyUnspecifiedVoiceOrHead": 211,
+      "sha256": "b29701cb7ef25a324ff0dd6d08b3cea6c533f0800db3c1ec91b9a6165049695a"
+    }
+  },
+  "compounds": {
+    "identities": 19554,
+    "formRows": 911519,
+    "readings": 82400,
+    "distinctQueries": 47606,
+    "engineErrors": 0,
+    "unsupportedForms": 0,
+    "readingsWithAnyCompatibleMorpheusTraits": 82400,
+    "exactTraitReadings": 63625,
+    "compatibleOnly": 18775,
+    "priorHeadIdentities": 5113,
+    "priorCorroboratedMarkerJoined": 280,
+    "priorCorroboratedStrictFullLemma": 0,
+    "priorMarkerJoinedExactTraits": 261,
+    "priorMarkerJoinedTwoForms": 178,
+    "alternativeHeadCandidateIdentities": 1,
+    "alternativeTwoExactForms": 0,
+    "certified": 0
+  },
+  "qualification": {
+    "hostSource": "6b76b29426380e396341be294bc80dd941a3dd07",
+    "hostPilot": "6288c10a1680cbcc0f9579b8193b8c0a060d62df",
+    "run": 48593820396,
+    "chromium": {
+      "job": 149320741295,
+      "comparisons": 13,
+      "latinPDFBytes": 277126,
+      "greekPDFBytes": 221301,
+      "wordXMLUnchanged": true,
+      "offlineRequests": 0,
+      "externalRequests": 0,
+      "rejectedWorkerMaintenance": 1
+    },
+    "webkit": {
+      "job": 149320740544,
+      "comparisons": 13,
+      "latinPDFBytes": 294072,
+      "greekPDFBytes": 254827,
+      "wordXMLUnchanged": true,
+      "offlineRequests": 0,
+      "externalRequests": 0,
+      "rejectedWorkerMaintenance": 2
+    },
+    "physicalIPad": false
+  },
+  "privateContinuity": {
+    "file": "LexiconClassicum_continuidad_Morpheus_20261210.zip",
+    "bytes": 9209590,
+    "sha256": "2175909e550404b300715e846ce2b2a8a1f123d388d50a018a9db7d0bfa21941",
+    "scripts": {
+      "audit-six-slots-20261210.mjs": "ca5ec3f2fa05bfc33054e7708281fbfba84678c40d38dbc7af90d36572c39203",
+      "audit-morpheus-private-20261210.mjs": "fc6b4202ee89d4167ff7609d31df72860c20f582d5b77265404411adf5dd07ff",
+      "audit-compounds-morpheus-20261210.mjs": "3a344ac3a22ec805b5e165e5c6b19cbdd29674d6fc13b16bb22379d93d35d3a4",
+      "build-private-review-queue-20261210.mjs": "c78548cbc4079be70e4c898a652d168cbe7076d0696b0ae892bccbdc6015f60c"
+    }
+  },
+  "caveats": [
+    "Strict base spelling + traits is not homograph identity; conventional quantities, grave/acute, case and typographic glyphs are normalized.",
+    "Eulexis and Morpheus share Perseus ancestry; agreement is corroboration, not independent lexical certification.",
+    "All 280 previously proposed compound correspondences are marker-joined Morpheus candidates, not a directly written full lemma. The one alternative shares prefix and compatible traits but not established base identity.",
+    "No certification; no private data uploaded to GitHub. All private detailed ledgers and exact execution scripts are in the private ZIP."
+  ]
+}

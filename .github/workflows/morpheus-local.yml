@@ -1,0 +1,57 @@
+name: Morpheus local generated package qualification
+on:
+  pull_request:
+    paths:
+      - 'morpheus-*.mjs'
+      - 'tests/morpheus-*.mjs'
+      - 'scripts/*morpheus*'
+      - '.github/workflows/morpheus-local.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.51.1-noble
+      options: --ipc=host
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/browser-setup
+      - run: node --test tests/morpheus-pack.test.mjs
+      - run: node scripts/morpheus-local-browser-smoke.mjs ${{ matrix.browser }}
+  code:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/morpheus-pack.test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: morpheus-local-code
+          path: |
+            morpheus-pack.mjs
+            morpheus-store.mjs
+            morpheus-reader.mjs
+            morpheus-worker.mjs
+            greek-paradigms.mjs
+            lexicon-greek-tags.mjs
+            eulexis-pack-pin.mjs
+            vendor/eulexis/greek-tagged.js
+            vendor/eulexis/GPL-3.txt
+            vendor/eulexis/PROVENANCE.md
+            lexicon-storage.mjs
+            scripts/audit-morpheus-local-pack.mjs
+            docs/morpheus-local.md
+          retention-days: 7
+          if-no-files-found: error

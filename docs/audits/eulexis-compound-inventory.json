@@ -1,0 +1,221 @@
+{
+  "lemmaIds": 98518,
+  "formRows": 911519,
+  "directIds": 98340,
+  "compoundIdentities": 19554,
+  "compoundReadings": 82400,
+  "sharedReadings": 0,
+  "classification": {
+    "no-direct-head": 17344,
+    "exact-head-only": 2144,
+    "editorial-head-only": 19,
+    "no-proposal": 47
+  },
+  "multipleDirectHeadCandidates": 8,
+  "multipleSharedIdentities": 0,
+  "byPrefix": {
+    "su/n": {
+      "identities": 1781,
+      "shared": 0,
+      "unresolved": 1547
+    },
+    "pro/": {
+      "identities": 1395,
+      "shared": 0,
+      "unresolved": 1210
+    },
+    "kata/": {
+      "identities": 1230,
+      "shared": 0,
+      "unresolved": 1025
+    },
+    "e)pi/": {
+      "identities": 1194,
+      "shared": 0,
+      "unresolved": 1007
+    },
+    "e)n": {
+      "identities": 1174,
+      "shared": 0,
+      "unresolved": 1025
+    },
+    "pro/s": {
+      "identities": 1161,
+      "shared": 0,
+      "unresolved": 1041
+    },
+    "a)po/": {
+      "identities": 995,
+      "shared": 0,
+      "unresolved": 821
+    },
+    "dia/": {
+      "identities": 958,
+      "shared": 0,
+      "unresolved": 822
+    },
+    "e)k": {
+      "identities": 915,
+      "shared": 0,
+      "unresolved": 729
+    },
+    "a)na/": {
+      "identities": 885,
+      "shared": 0,
+      "unresolved": 778
+    },
+    "para/": {
+      "identities": 775,
+      "shared": 0,
+      "unresolved": 683
+    },
+    "a)nti/": {
+      "identities": 756,
+      "shared": 0,
+      "unresolved": 675
+    },
+    "u(po/": {
+      "identities": 751,
+      "shared": 0,
+      "unresolved": 668
+    },
+    "peri/": {
+      "identities": 638,
+      "shared": 0,
+      "unresolved": 563
+    },
+    "u(pe/r": {
+      "identities": 367,
+      "shared": 0,
+      "unresolved": 331
+    },
+    "meta/": {
+      "identities": 342,
+      "shared": 0,
+      "unresolved": 312
+    },
+    "ei)s": {
+      "identities": 222,
+      "shared": 0,
+      "unresolved": 210
+    },
+    "a)mfi/": {
+      "identities": 182,
+      "shared": 0,
+      "unresolved": 172
+    },
+    "su/n,kata/": {
+      "identities": 81,
+      "shared": 0,
+      "unresolved": 80
+    },
+    "su/n,a)po/": {
+      "identities": 75,
+      "shared": 0,
+      "unresolved": 74
+    },
+    "pro/s,e)pi/": {
+      "identities": 73,
+      "shared": 0,
+      "unresolved": 72
+    },
+    "su/n,e)k": {
+      "identities": 72,
+      "shared": 0,
+      "unresolved": 68
+    },
+    "e)n,a)po/": {
+      "identities": 69,
+      "shared": 0,
+      "unresolved": 69
+    },
+    "e)pi/,a)na/": {
+      "identities": 69,
+      "shared": 0,
+      "unresolved": 66
+    },
+    "e)n,kata/": {
+      "identities": 68,
+      "shared": 0,
+      "unresolved": 65
+    },
+    "pro/,a)na/": {
+      "identities": 65,
+      "shared": 0,
+      "unresolved": 61
+    },
+    "pro/,a)po/": {
+      "identities": 63,
+      "shared": 0,
+      "unresolved": 62
+    },
+    "su/n,a)na/": {
+      "identities": 59,
+      "shared": 0,
+      "unresolved": 59
+    },
+    "su/n,dia/": {
+      "identities": 58,
+      "shared": 0,
+      "unresolved": 57
+    },
+    "kata/,e)n": {
+      "identities": 52,
+      "shared": 0,
+      "unresolved": 52
+    },
+    "dia/,e)k": {
+      "identities": 50,
+      "shared": 0,
+      "unresolved": 49
+    },
+    "pro/,kata/": {
+      "identities": 50,
+      "shared": 0,
+      "unresolved": 50
+    },
+    "pro/,e)k": {
+      "identities": 47,
+      "shared": 0,
+      "unresolved": 43
+    },
+    "pro/s,a)na/": {
+      "identities": 47,
+      "shared": 0,
+      "unresolved": 46
+    },
+    "a)na/,a)po/": {
+      "identities": 46,
+      "shared": 0,
+      "unresolved": 44
+    },
+    "e)k,a)na/": {
+      "identities": 45,
+      "shared": 0,
+      "unresolved": 44
+    },
+    "su/n,e)pi/": {
+      "identities": 45,
+      "shared": 0,
+      "unresolved": 40
+    },
+    "su/n,ei)s": {
+      "identities": 40,
+      "shared": 0,
+      "unresolved": 40
+    },
+    "dia/,e)n": {
+      "identities": 38,
+      "shared": 0,
+      "unresolved": 38
+    },
+    "kata/,a)po/": {
+      "identities": 38,
+      "shared": 0,
+      "unresolved": 37
+    }
+  },
+  "warning": "Direct Eulexis corroboration only. No Bailly identity match, no promotion, no forms emitted.",
+  "sourceRun": 48587611213,
+  "sourceRepoCommit": "c2f1e9d79e426c806625227e03f20635098c83ea"
+}

@@ -1,16 +1,20 @@
-# MagisterGaffiot
+# Lexicon Classicum
 
-Diccionario latino de consulta personal basado en Gaffiot 2016. Versión candidata **0.3.9**.
+Diccionario de consulta personal con Gaffiot 2016 para latín y Bailly 4.8 para griego. Versión **1.0.0**.
 
 ## Uso
 
-1. Descargar o importar el JSON original desde Ajustes. Se comprueba su huella y se almacena localmente.
-2. Buscar un lema; pulsar Collatinus sólo para analizar una forma flexionada. La primera consulta de Collatinus de cada sesión requiere conexión; no se instala permanentemente.
-3. Elegir Palatino o Gentium Plus, tema y zoom. La vista Acepciones organiza las marcas editoriales; Íntegra y Fuente conservan otras formas de consulta.
-4. Opcionalmente, obtener e importar el PDF Komarov 2016 de 44,4 MB desde Ajustes. La aplicación verifica el ejemplar, extrae el texto, genera el índice y lo almacena localmente. Puede abrir una página física en el visor interno, navegar y ampliar.
-5. Traducir definiciones o glosas francesas, o un fragmento seleccionado. Se conserva el original. Si no está disponible el traductor nativo del navegador, instalar el motor experimental Bergamot. Su traducción pasa por el inglés y no está revisada.
+En macOS, abre **Abrir Lexicon Classicum.command** en la carpeta del sitio estático. El lanzador abre la webapp en [127.0.0.1:8765](http://127.0.0.1:8765/) y mantiene la misma dirección para conservar los diccionarios instalados en cada navegador. La apertura directa de `index.html` muestra cómo iniciar la aplicación.
 
-El diccionario funciona offline. El PDF, el visor y el traductor se descargan expresamente y permanecen independientes del diccionario. La persistencia del almacenamiento depende del navegador; Ajustes permite solicitar protección de datos.
+La edición personal se prepara con `node scripts/build-release.mjs build/rc-site --local-resources .lexicon-local`. Conserva juntos `rc-site` y `rc-site.resources`. El lanzador instala en el navegador los JSON verificados de Gaffiot, Bailly y Eulexis desde la carpeta vecina, y prepara Collatinus desde el propio sitio. El servidor escucha sólo en la interfaz local. La carpeta vecina se reserva a la copia personal. La compilación normal de publicación se ejecuta sin `--local-resources` y mantiene las importaciones manuales.
+
+1. Seleccionar Latín o Griego. Importar el Gaffiot o Bailly original desde Ajustes y esperar la verificación de la huella. Favoritos e historial se guardan por separado.
+2. Buscar un lema o una forma flexionada. El buscador ofrece lemas mientras se escribe. Se pueden elegir con el puntero o con las flechas y Enter. Si falta el lema, se consulta Collatinus o Eulexis. También se puede pulsar el botón del motor. El buscador griego muestra las letras griegas al teclear transliteración latina como `anthropos` o `physis` y Beta Code como `a)/nqrwpos`. En Ajustes se puede fijar la escritura.
+3. En latín se ofrece el enunciado docente y la cabecera Gaffiot. En griego, el formato ampliado muestra las formas explícitas de Bailly y permite consultar variantes de Eulexis y, con el archivo `.lcmorph` instalado, formas generadas por Morpheus. Las variantes e identidades se mantienen separadas por fuente.
+4. Copiar el enunciado o añadir un significado. La traducción automática castellana funciona tras instalar Bergamot desde el mismo sitio. El valenciano/catalán depende del traductor local del navegador o de una consulta explícita a Apertium. En griego se elige una acepción del Bailly, con el francés disponible al lado del artículo íntegro.
+5. Se puede importar el PDF Komarov 2016 de Gaffiot como recurso independiente. El visor lo verifica e indexa localmente.
+
+Tras instalar los recursos, la PWA funciona sin conexión. Ajustes permite solicitar almacenamiento persistente. Eulexis y Morpheus se preparan localmente con sus archivos verificados. Las descargas iniciales y la opción explícita de traducción en línea necesitan conexión. [Motor reutilizable y contrato de integración](docs/lexicon-classicum.md). [Conservación y restauración privadas](docs/conservacion.md).
 
 ## Paginación y límites
 
@@ -22,7 +26,9 @@ La agrupación de citas y los fragmentos franceses son interpretaciones locales 
 
 ## Preparación y validación
 
-Node.js 22. `node --test` ejecuta las pruebas unitarias. `node scripts/build-release.mjs site` prepara el paquete estático completo con PDF.js y Bergamot verificados; servir `site/` por HTTPS o localhost. El flujo Release package preview genera el paquete sin publicar. Publish stable Pages se ejecuta al actualizar main o manualmente en esa rama, y requiere configurar GitHub Pages para Actions. No se despliega desde la rama de desarrollo.
+Node.js 22. `node --test` ejecuta las pruebas unitarias. `node scripts/build-release.mjs site` prepara el paquete estático completo con PDF.js y Bergamot verificados; servir `site/` por HTTPS o localhost. El flujo Release package preview genera el paquete sin publicar. Publish Lexicon Classicum Pages se ejecuta al actualizar main o manualmente en esa rama, y requiere configurar GitHub Pages para Actions. No se despliega desde la rama de desarrollo.
+
+`node scripts/package-core.mjs build/lexicon-core --complete` genera el motor combinado para otras webapps. La cualificación privada se ejecuta con `node scripts/classicum-local-smoke.mjs chromium` y `node scripts/classicum-local-smoke.mjs webkit`, con los recursos verificados en `.lexicon-local/` y Bergamot preparado en `build/bergamot/`.
 
 Los flujos de navegador comprueban el JSON original, homógrafos, ligaduras, remisiones, Collatinus explícito y consulta offline; traducción neuronal con el origen inaccesible; importación del PDF auténtico, cobertura, renderizado no vacío y reapertura offline. La auditoría del corpus y el cotejo Poppler son independientes. No se suben el PDF, el JSON original ni índices derivados a los artefactos.
 
@@ -31,15 +37,18 @@ Para generar un índice local alternativo con Poppler: `node scripts/index-pages
 ## Fuentes y licencias
 
 - Gaffiot 2016, komarov-1.1 (2 de mayo de 2016), Gérard Gréco, Mark De Wilde, Bernard Maréchal y Katsuhiko Ôkubo. © Gérard Gréco 2015–2016; fuente consultada 23.10.2017. [Edición original](http://gerardgreco.free.fr/spip.php?article47), [conversión JSON](https://github.com/Gaffiot/digital-gaffiot-json), [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). El archivo original no se modifica ni redistribuye; la presentación se deriva localmente para consulta personal. No exportar ni difundir adaptaciones de la fuente sin autorización.
-- Collatinus/Examinator, recursos fijados de [Scrinium](https://github.com/ArchaiosMagister/ThesaurusScriptorumLatinorum/tree/8061def707690189f1d3b5aa2f2c3cf1326ea182), GPL v3 según el código de Examinator. Se obtienen del repositorio de origen únicamente bajo petición.
+- Collatinus/Examinator, recursos fijados de [Scrinium](https://github.com/ArchaiosMagister/ThesaurusScriptorumLatinorum/tree/8061def707690189f1d3b5aa2f2c3cf1326ea182), GPL v3 según el código de Examinator. Los cuatro archivos fijados se conservan en `vendor/collatinus/` con sus huellas Git originales y atribución. Se sirven desde MagisterGaffiot únicamente bajo petición; no se necesita Scrinium para compilar ni para analizar. Se conserva la licencia y `FUENTES.md`. El PDF y el JSON original de Gaffiot siguen siendo importaciones independientes.
 - Gentium Plus: [Google Fonts](https://github.com/google/fonts/tree/main/ofl/gentiumplus), SIL Open Font License 1.1, `fonts/OFL.txt`.
 - PDF.js 6.0.227: [Mozilla PDF.js](https://github.com/mozilla/pdf.js), Apache 2.0, licencia en el paquete opcional.
-- Bergamot 0.4.9 y modelos Firefox Translations: [fuentes y licencia](experimental/BERGAMOT-NOTICE.md); licencia MPL 2.0 completa en el paquete opcional. Los recursos se verifican antes de prepararlos y almacenarlos. No se envían consultas a un servicio remoto de traducción.
+- Bergamot 0.4.9 y modelos Firefox Translations. La instalación verifica los archivos y el traductor funciona localmente. [Fuentes y licencia MPL 2.0](experimental/BERGAMOT-NOTICE.md).
+- Bailly 2020 4.8 conserva los metadatos y licencias de su edición StarDict original. [Instalación](docs/bailly-install.md).
+- Eulexis conserva el código, la licencia GPL 3 y la atribución del lector fijado. [Procedencia](vendor/eulexis/PROVENANCE.md).
+- Morpheus utiliza formas generadas con Alpheios mediante Libmorpheus. Cada grupo conserva el identificador de consulta, sus rasgos y variantes. [Aviso del paquete](vendor/morpheus/libmorpheus-data-NOTICE) · [Procedencia de los datos](vendor/morpheus/MORPHEUS-DATA.json).
 
 ## Herramientas de lectura y copia
 La tarjeta del lema reúne la cabecera y las desinencias/géneros marcados al inicio del artículo. La copia HTML conserva cursivas, ligaduras originales y género en redonda; dispone de alternativa de texto plano. El formato docente se limita a paradigmas con patrones explícitos o comprobados; en caso contrario se conserva el original. La copia con significado permite elegir fragmentos, editar la traducción, elegir francés (predeterminado), castellano, valenciano/catalán, inglés u otro idioma manualmente. La traducción automática a idiomas distintos del castellano depende del traductor nativo del navegador; Bergamot sólo admite castellano vía inglés. Se incluye copia de ejemplos y referencia, índice de acepciones, búsqueda interna, favoritos/historial local, navegación por ordinal, cantidades vocálicas y lectura bilingüe. La fuente original nunca se reescribe.
 
-El formato docente incluye los doce modelos verbales comprobados en el JSON (amo, moneo, mitto, audio, capio 1, proficiscor, audeo, sum 1, possum, timeo, fero y fio). Para sustantivos sólo se añade la raya a un conjunto limitado de desinencias abreviadas explícitas, sin deducir genitivos completos. El formato docente se copia sin cantidades vocálicas.
+El formato docente usa las cabeceras explícitas, los patrones de abreviación cotejados y los testimonios de Collatinus para resolver abreviaturas compatibles. Conserva las alternativas y señala el cotejo. Si quedan partes ambiguas, mantiene la cabecera del Gaffiot. El formato docente se copia sin cantidades vocálicas.
 
 El flujo de prueba del diccionario comprueba también el contrato HTML/texto del portapapeles con un adaptador de prueba, el diálogo de significado, las preferencias, el historial y favoritos persistentes, la búsqueda interna y el ancho móvil. El cotejo del corpus comprueba los 12 modelos docentes contra la fuente real y la construcción de enunciados de todas las entradas. El pegado enriquecido real en Word/Pages de iPad debe probarse físicamente.
 

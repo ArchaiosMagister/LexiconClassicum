@@ -1,0 +1,34 @@
+{
+  "records": 72163,
+  "candidateEntries": 2104,
+  "numberedSourceEntries": 198,
+  "parts": 3940,
+  "byKind": {
+    "perfect": 2078,
+    "supine": 1804,
+    "deponent-perfect": 58
+  },
+  "agreement": {
+    "both-traits": 3581,
+    "one-traits": 324,
+    "no-agreement": 35
+  },
+  "collatinus": {
+    "traits-match": 3866,
+    "other-lemma": 49,
+    "not-found": 25
+  },
+  "morpheus": {
+    "traits-match": 3620,
+    "other-lemma": 204,
+    "not-found": 112,
+    "lemma-only": 4
+  },
+  "completeEntriesBothTraits": 1685,
+  "completeEntriesOneOrBothTraits": 162,
+  "completeEntriesUnresolved": 15,
+  "partialEntries": 242,
+  "distinctForms": 3919,
+  "sourceRun": 48579868795,
+  "homographCaveat": "Base lemma comparison only; numbered identities not cross-mapped. No candidate is promoted."
+}

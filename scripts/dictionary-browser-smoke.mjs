@@ -27,17 +27,23 @@ let browser;
 try{
   browser=await type.launch({headless:true});
   const context=await browser.newContext({viewport:{width:820,height:1180}});
+  // The old application repository must not be needed even for the first analysis.
+  await context.route('https://raw.githubusercontent.com/ArchaiosMagister/ThesaurusScriptorumLatinorum/**',route=>route.abort());
   const page=await context.newPage(),errors=[],morphWorkers=[];
-  page.on('worker',worker=>{if(worker.url().endsWith('/morph-worker.js'))morphWorkers.push(worker.url());});
+  page.on('worker',worker=>{if(/\/(?:morph-worker|latin-paradigms-worker)\.js$/u.test(worker.url()))morphWorkers.push(worker.url());});
   page.on('pageerror',error=>errors.push(String(error)));
   await page.goto(url);
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{}, {timeout:60000});
-  await page.locator('#download').click();
+  if(process.env.LEXICON_GAFFIOT_LOCAL)await page.locator('#file').setInputFiles(resolve(process.env.LEXICON_GAFFIOT_LOCAL));
+  else {
+    if(!await page.locator('#settings').isVisible())await page.locator('#settings-toggle').click();
+    await page.locator('#download').click();
+  }
   await page.waitForFunction(()=>document.querySelector('#dictionary-status').textContent.includes('72.163'),{}, {timeout:240000});
   const query=async term=>{
     await page.locator('#query').fill(term);
-    await page.locator('#search').click();
-    await page.waitForFunction(()=>document.querySelector('#status').textContent!=='Buscando…',{}, {timeout:120000});
+    await page.locator('#search-gaffiot').click();
+    await page.waitForFunction(()=>!['Buscando…','Consultando Collatinus…'].includes(document.querySelector('#status').textContent),{}, {timeout:180000});
     const heads=await page.locator('#results .result-lemma').allTextContents();
     assert.ok(heads.length, 'No results for '+term);
     return heads;
@@ -54,17 +60,26 @@ try{
   await page.locator('#search-back').click();
   await page.waitForFunction(()=>document.querySelector('#lemma').textContent.trim()==='ab,',{}, {timeout:60000});
   if(!await page.locator('#settings').isVisible())await page.locator('#settings-toggle').click();
+  await page.locator('#reading-font').evaluate(select=>select.closest('details').open=true);
   await page.locator('#reading-font').selectOption('gentium');
   assert.equal(morphWorkers.length,0,'Ordinary dictionary queries must not start Collatinus');
   await page.locator('#query').fill('amaverat');
   await page.locator('#search').click();
-  await page.waitForFunction(()=>document.querySelector('#status').textContent!=='Buscando…',{}, {timeout:60000});
-  assert.equal(morphWorkers.length,0,'An unmatched form must not start Collatinus automatically');
-  await page.locator('#search-morph').click();
-  await page.waitForFunction(()=>!document.querySelector('#search-morph').disabled&&document.querySelector('#status').textContent.includes('Collatinus')&&document.querySelector('#results').children.length>0,{}, {timeout:180000});
-  const inflected=await page.locator('#results .result-lemma').allTextContents();
-  assert.ok(inflected.some(h=>key(h)==='amo'),'Collatinus did not resolve amaverat');
-  assert.equal(morphWorkers.length,1,'Explicit request must start the engine once');
+  const native=page.locator('#collatinus-glosses .collatinus-record').filter({hasText:'amar'}).first();
+  await native.waitFor({timeout:180000});
+  assert.equal(await page.locator('#reading').isVisible(),false);
+  assert.equal(morphWorkers.length,1,'Collatinus must start only once');
+  await native.locator('summary').click();
+  await native.locator('input').fill('querer con afecto');
+  await native.getByRole('button',{name:'Guardar',exact:true}).click();
+  await page.locator('#collatinus-glosses summary').filter({hasText:'querer con afecto'}).waitFor();
+  const corrected=page.locator('#collatinus-glosses .collatinus-record').filter({hasText:'querer con afecto'}).first();
+  await corrected.locator('summary').click();
+  await corrected.getByRole('button',{name:'Restablecer'}).click();
+  await native.waitFor();
+  await page.locator('#search-gaffiot').click();
+  await page.waitForFunction(()=>[...document.querySelectorAll('#results .result-lemma')].some(n=>n.textContent.toLowerCase().includes('amo')),{}, {timeout:180000});
+  assert.equal(morphWorkers.length,1,'The alternative reuses the analyzed candidates');
   const normal=await query('proelium');
   assert.ok(normal.some(h=>key(h)==='proelium'));
   await page.locator('#search-back').click();
@@ -98,7 +113,7 @@ try{
   if(!await page.locator('#settings').isVisible())await page.locator('#settings-toggle').click();
   await page.locator('#quantity-toggle').uncheck();
   await page.locator('#settings-toggle').click();
-  await page.locator('.entry-more summary').click();
+  await page.locator('#reading .entry-more summary').click();
   await page.locator('#copy-format').selectOption('teacher');
   assert.equal(await page.locator('#entry-enunciation').textContent(),'prœlium, –ii (n.)');
   assert.equal(await page.locator('#entry-enunciation i').textContent(),'prœlium, –ii');
@@ -163,8 +178,11 @@ try{
   await page.locator('#library-mode').selectOption('recent');
   assert.ok((await page.locator('#library-list .library-entry').allTextContents()).some(t=>key(t)==='capio'));
   await page.locator('#library-close').click();
-  assert.equal(morphWorkers.length,1,'Offline dictionary should not create a Collatinus worker');
+  assert.equal(morphWorkers.length,1,'Offline exact dictionary lookup should not create a Collatinus worker');
+  const offlineMorph=await query('amaverunt');
+  assert.ok(offlineMorph.some(h=>key(h)==='amo'),'Cached Collatinus unavailable after offline reload');
+  assert.equal(morphWorkers.length,2,'A fresh offline worker must load the verified local cache');
   assert.deepEqual(errors,[]);
-  console.log(name+': verified dictionary, homographs, ligatures, exact cross-reference, history, Gentium preference, explicit Collatinus, rich clipboard contract, meaning selection, favorites, article find, navigation, mobile width and offline dictionary.');
+  console.log(name+': verified dictionary, homographs, ligatures, exact cross-reference, history, Gentium preference, automatic/manual offline Collatinus, rich clipboard contract, meaning selection, favorites, article find, navigation, mobile width and offline dictionary.');
   await context.close();
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}

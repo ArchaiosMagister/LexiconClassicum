@@ -1,0 +1,120 @@
+{
+  "core": {
+    "version": "0.1.0",
+    "manifestSha256": "3a53ec7a6a8627098927223a88947657898712dcaaef96adec3b5682a496d542",
+    "unchanged": true
+  },
+  "addon": {
+    "version": "0.1.0",
+    "manifestSha256": "42bdbf9d1e239894b8d35849ce380ad1485afe3218b0619c3fb7904fafe59a00",
+    "codeCommit": "3be28c1a552ecd0ec336a782ffe4724e8afe0006",
+    "privateDataIncluded": false,
+    "originalFilesReplaced": 0
+  },
+  "greek": {
+    "lemmaIds": 98518,
+    "directWithReadings": 98340,
+    "directWithoutReadings": 178,
+    "identities": 118072,
+    "compoundIdentities": 19554,
+    "formRows": 911519,
+    "encodedReadings": 1545928,
+    "duplicateEncodings": 119271,
+    "retainedReadings": 1426657,
+    "compoundReadings": 82400,
+    "unknownTags": 0,
+    "completeSix": {
+      "direct": 230,
+      "compound": 0
+    },
+    "slots": {
+      "direct": {
+        "present": 6489,
+        "aorist": 3436,
+        "future": 3595,
+        "perfectMiddlePassive": 946,
+        "perfectActive": 925,
+        "aoristPassive": 997
+      },
+      "compound": {
+        "aorist": 632,
+        "present": 549,
+        "aoristPassive": 77,
+        "future": 194,
+        "perfectMiddlePassive": 76,
+        "perfectActive": 44
+      }
+    },
+    "sourceRevision": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+  },
+  "latin": {
+    "identities": 81981,
+    "withReadings": 81981,
+    "noReadings": 0,
+    "forms": 4870150,
+    "missingRawTagOrTranslation": 1762,
+    "numbered": 4726,
+    "verbIdentities": 9682,
+    "maxReadings": 686,
+    "source": "native Collatinus formsOf and irregular/exclusion tables; generated evidence, not corpus citations"
+  },
+  "morpheus": {
+    "nativeVersion": "0.6.0",
+    "dataset": "alpheios",
+    "sourceRevision": "4632415fe93c85e9fdca47a0c5a13f31385f0023",
+    "indexSha256": "8ba328ca8429c657aeb53a47a92045ac4bd64cdeab726af01e8afbcfd67d8fc2",
+    "supportRevision": "ab6898ffed335fc6169fa02c9940657a9b5a78e0",
+    "eulexisVerbIdentities": 20988,
+    "distinctQueries": 20919,
+    "processed": 20919,
+    "withGeneratedForms": 20009,
+    "withStrictSpelling": 20009,
+    "skippedRecords": 726,
+    "queriesWithSkippedRecords": 479,
+    "errors": {},
+    "generatedReadings": 1615771,
+    "strictReadings": 1615771,
+    "distinctRawLemmaGroups": 20009,
+    "strictFullSixQueries": 16207,
+    "identitiesWithAdditionalSlot": 19359,
+    "identitiesWithAllSixPossibleAcrossSources": 16244,
+    "identitiesWithNoEulexisSlots": 12955,
+    "byGeneratedSlot": {
+      "present": 19929,
+      "future": 19235,
+      "aorist": 19325,
+      "perfectActive": 16916,
+      "aoristPassive": 18322,
+      "perfectMiddlePassive": 18252
+    },
+    "certified": 0,
+    "rawLedgerCompressedSha256": "49e391d78db29808a3d02b24ec0c4e58158940bb57a5b876e6db8cf7c414adc3",
+    "auditScriptSha256": "550e08a6d0254015181011a80b4bebee7e4caa86f0450ddfcda6176598359d25",
+    "toolchainArtifact": 16428862482,
+    "toolchainRun": 48596513985,
+    "toolchainZipSha256": "77e479bcdec4531cbb33457aab539806ff80fa9d61dbbd56d1738652ba1ba346"
+  },
+  "qualification": {
+    "run": 48597667152,
+    "auditJob": 149334734490,
+    "chromiumJob": 149334735035,
+    "webkitJob": 149334734378,
+    "chromium": "success",
+    "webkit": "success",
+    "audit": "success",
+    "offlineExistingBucket": true,
+    "offlineNewBucket": true,
+    "isolatedApps": true,
+    "originRequests": 0,
+    "externalRequests": 0,
+    "physicalIPad": false,
+    "generadorAddonIntegration": false
+  },
+  "limits": [
+    "Eulexis index preserves per-row encoded multiplicities; 1,426,657 retained records are not distinct spellings or ancient-text attestations.",
+    "Collatinus forms are native generated records, not all independently attested; 1,762 lack a textual tag/translation.",
+    "Morpheus generation is experimental Greek only, not a normative reference paradigm. The audit queries the 20,919 direct source head spellings from Eulexis identities with any verbal mood tag. Includes first singular indicative across tenses and voices, all returned variants. 16,207 queries have all six slots in a single native raw lemma group, not necessarily Bailly-supported. Skipped records remain explicit. No Eulexis/Morpheus numbered-identity cross-mapping.",
+    "Alpheios native generator and the generated ledger are local; no browser/WASM integration or portable generated-data importer yet.",
+    "No private data uploaded, no release, no main modifications."
+  ]
+}

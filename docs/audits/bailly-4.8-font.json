@@ -1,0 +1,50 @@
+{
+  "font": "IFAO-Grec Unicode",
+  "version": "Version 2.00",
+  "sha256": "37b9d5564582aae07f6a50e0384b095d16c9dcbde7a1d5cdb7e91f76424d1409",
+  "bytes": 539412,
+  "affectedEntries": 417,
+  "codepoints": {
+    "U+E560": {
+      "count": 412,
+      "advance": 0
+    },
+    "U+E6C0": {
+      "count": 1,
+      "advance": 1393
+    },
+    "U+E6C1": {
+      "count": 1,
+      "advance": 1337
+    },
+    "U+E6C5": {
+      "count": 1,
+      "advance": 1366
+    },
+    "U+E6C8": {
+      "count": 1,
+      "advance": 1860
+    },
+    "U+E6CE": {
+      "count": 1,
+      "advance": 1395
+    },
+    "U+E6CF": {
+      "count": 1,
+      "advance": 1321
+    },
+    "U+E703": {
+      "count": 1,
+      "advance": 1118
+    },
+    "U+E721": {
+      "count": 1,
+      "advance": 1257
+    },
+    "U+E724": {
+      "count": 1,
+      "advance": 1722
+    }
+  },
+  "missing": 0
+}

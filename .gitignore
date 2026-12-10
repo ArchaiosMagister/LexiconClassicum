@@ -2,3 +2,10 @@
 node_modules/
 build/
 site/
+.lexicon-local/
+*.resources/
+bailly.json
+bailly.zip
+gaffiot.json
+eulexis-local.json
+__pycache__/

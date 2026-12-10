@@ -1,0 +1,20 @@
+name: Private StarDict converter tests
+on:
+  push:
+    paths:
+      - 'scripts/convert-bailly.py'
+      - 'tests/test_convert_bailly.py'
+      - '.github/workflows/stardict-tests.yml'
+  pull_request:
+    paths:
+      - 'scripts/convert-bailly.py'
+      - 'tests/test_convert_bailly.py'
+      - '.github/workflows/stardict-tests.yml'
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests -p test_convert_bailly.py -v

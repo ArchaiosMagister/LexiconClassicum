@@ -1,0 +1,26 @@
+name: Integrated morphology qualification
+on:
+  pull_request:
+    paths:
+      - 'morph-evidence.mjs'
+      - 'scripts/audit-latin-engines.mjs'
+      - 'tests/morph-evidence.test.mjs'
+      - '.github/workflows/integrated-morphology.yml'
+permissions:
+  contents: read
+jobs:
+  public-latin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/morph-evidence.test.mjs
+      - run: |
+          mkdir -p .lexicon-local/morpheus
+          cd .lexicon-local/morpheus
+          npm install --ignore-scripts --no-audit --no-fund --save-exact @libmorpheus/node@0.4.0
+          ./node_modules/.bin/libmorpheus-setup --dataset perseids
+      - run: node scripts/audit-latin-engines.mjs

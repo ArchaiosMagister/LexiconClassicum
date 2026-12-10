@@ -1,0 +1,13 @@
+# The original 0.1.0 + overlay stager is historical. Keep the editor check,
+# now using the maintained, hash-verified complete-package qualification.
+name: Real GeneradorExamenes editor pilot qualification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/generador-editor-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  editor:
+    uses: ./.github/workflows/generador-rc-parity.yml

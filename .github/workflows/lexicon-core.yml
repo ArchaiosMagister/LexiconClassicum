@@ -1,0 +1,61 @@
+name: Portable Lexicon Core qualification
+on:
+  pull_request:
+    paths:
+      - 'lexicon-*.mjs'
+      - 'portable-*.mjs'
+      - 'online-translation.mjs'
+      - 'tests/portable-consumer.test.mjs'
+      - '*-worker.*'
+      - 'scripts/package-core.mjs'
+      - 'scripts/lexicon-core-browser-smoke.mjs'
+      - 'tests/lexicon-core*.test.mjs'
+      - '.github/workflows/lexicon-core.yml'
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/lexicon-core.test.mjs tests/lexicon-core-package.test.mjs tests/lexicon-greek-tags.test.mjs
+      - run: node scripts/package-core.mjs
+      - run: node scripts/audit-core-latin-tags.mjs
+  browser:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.51.1-noble
+      options: --ipc=host
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/browser-setup
+      - run: node scripts/package-core.mjs
+      - run: node scripts/prepare-eulexis.mjs .lexicon-local/eulexis
+      - run: node scripts/pack-eulexis.mjs
+      - name: Acquire pinned public Gaffiot for transient browser test
+        run: node --input-type=module -e "import {SOURCE} from './core.mjs';import {writeFile} from 'node:fs/promises';const r=await fetch(SOURCE.url);if(!r.ok)throw Error(r.status);await writeFile('.lexicon-local/gaffiot.json',Buffer.from(await r.arrayBuffer()));"
+      - run: node scripts/lexicon-core-browser-smoke.mjs ${{ matrix.browser }}
+  verified-package:
+    needs: [package, browser]
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/package-core.mjs build/lexicon-core --complete
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-classicum-1.0.0
+          path: build/lexicon-core/
+          if-no-files-found: error
+          retention-days: 14

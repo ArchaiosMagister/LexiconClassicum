@@ -13,7 +13,7 @@ export function normalizedHead(row,quantity=true){
   const text=clean(plain(parseGaffiotMarkup(row.latin)));
   return quantity?text:stripQuantity(text);
 }
-function leadingGrammar(row){
+export function leadingGrammar(row){
   const tokens=parseGaffiotMarkup(row.french),des=[],genders=[],desConnectors=[];
   let i=0,connector=', ',previousName=null;
   // Only consecutive marked inflection/gender tokens, before etymologies,

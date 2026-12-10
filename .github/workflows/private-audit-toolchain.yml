@@ -1,0 +1,55 @@
+name: Private audit toolchain preparation (public engine only)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/private-audit-toolchain.yml'
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Install pinned public Morpheus engine and upstream verified Perseids dataset
+        run: |
+          mkdir -p .lexicon-local/morpheus
+          cd .lexicon-local/morpheus
+          npm install --ignore-scripts --no-audit --no-fund --save-exact @libmorpheus/node@0.4.0
+          ./node_modules/.bin/libmorpheus-setup --dataset perseids
+      - name: Smoke real Greek engine, record raw tags without private corpus
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {resolve} from 'node:path';
+          import {MorpheusLibrary,MorpheusLanguage,MorpheusOption} from './.lexicon-local/morpheus/node_modules/@libmorpheus/node/index.js';
+          import {nativeLibraryPath,MORPHEUS_NATIVE_VERSION} from './.lexicon-local/morpheus/node_modules/@libmorpheus/node/native.js';
+          assert.equal(MORPHEUS_NATIVE_VERSION,'0.6.0');
+          const lib=new MorpheusLibrary(nativeLibraryPath(resolve('.lexicon-local/morpheus/morpheus-native')));
+          const ctx=lib.createContext(resolve('.lexicon-local/morpheus/morpheus-data'),MorpheusLanguage.Greek);
+          try {
+            for(const word of ['e)/lusa','a)nqrw/pou','e)pe/balon','le/luka','gunaiko/s']){
+              const rows=await ctx.analyze(word,MorpheusOption.StrictCase);
+              assert(rows.length>0,word);console.log(JSON.stringify({word,rows:rows.slice(0,3)}));
+            }
+          } finally {await ctx.close();lib.close();}
+          JS
+      - name: Package verified toolchain only for local private audit
+        run: |
+          cd .lexicon-local
+          tar -cf morpheus-linux-x64.tar morpheus
+          sha256sum morpheus-linux-x64.tar > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: morpheus-private-audit-toolchain-linux-x64
+          path: |
+            .lexicon-local/morpheus-linux-x64.tar
+            .lexicon-local/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 7
+          include-hidden-files: true
