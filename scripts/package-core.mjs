@@ -7,11 +7,12 @@ import assert from 'node:assert/strict';
 import {copyCollatinus,COLL_PINNED} from './collatinus-assets.mjs';
 import {CORE_VERSION,CORE_SCHEMA} from '../lexicon-contract.mjs';
 import {LEXICON_VERSION,LEXICON_SCHEMA} from '../lexicon-classicum.mjs';
+import {schoolGlossCatalogue} from './collatinus-gloss-catalogue.mjs';
 import {adaptLatinWorker} from '../latin-paradigms-adapter.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 export const RUNTIME=Object.freeze([
  'lexicon-core.mjs','lexicon-contract.mjs','lexicon-greek-tags.mjs','lexicon-compounds.mjs','lexicon-compounds-rho.mjs','lexicon-entry-evidence.mjs','lexicon-storage.mjs',
- 'morph-worker.js','eulexis-worker.mjs','dictionary-worker.mjs','bailly-worker.mjs',
+ 'morph-worker.js','collatinus-gloss.js','eulexis-worker.mjs','dictionary-worker.mjs','bailly-worker.mjs',
  'core.mjs','reading-tools.mjs','translation.mjs','page-index.mjs','lexicon-normalizers.mjs','latin-family-candidates.mjs','latin-enunciation.mjs',
  'bailly-install.mjs','bailly-store.mjs','bailly-editorial.mjs','bailly-candidates.mjs','bailly-meanings.mjs',
  'eulexis-data.mjs','eulexis-pack-pin.mjs','vendor/eulexis/greek.js','vendor/eulexis/greek-tagged.js'
@@ -47,6 +48,11 @@ export async function packCore(output,{complete=false}={}){
      await mkdir(dirname(join(tmp,path)),{recursive:true});await writeFile(join(tmp,path),bytes);
    }
    await copyCollatinus(root,tmp);
+   const catalogue='collatinus-school-glosses.json';
+   if(complete){
+     await writeFile(join(tmp,catalogue),await schoolGlossCatalogue(root));
+     runtime.push(catalogue);
+   }
    const names=[...runtime,...auxiliary,...COLL_PINNED.map(([p])=>'vendor/collatinus/'+p)].sort();
    const files=[];
    for(const path of names){const bytes=await readFile(join(tmp,path));files.push({path,bytes:bytes.length,sha256:hash(bytes)});}

@@ -6,6 +6,7 @@ const assets=[
   ['shim.js',7741,'23c94d691337d50a420e8cf5d3c5b64a5bc8139d'],
   ['motor.js',75456,'7985143ca8cc5480ebac752db6ab1df9aa1e85ea']
 ];
+importScripts(new URL('./collatinus-gloss.js',self.location.href).href);
 const scope=new URL('.',self.location.href).pathname;
 const ENGINE_CACHE='lexicon-classicum-collatinus-377828e4'+(scope.endsWith('/lexicon-core/')?':'+scope:'');
 const marker=new URL('installed-377828e4',base).href;
@@ -35,7 +36,9 @@ async function boot(files){
   const motor=new TextDecoder('utf-8',{fatal:true}).decode(files[3]);
   const tagNeedle='morphos, proper:';
   if(motor.split(tagNeedle).length!==2)throw Error('Unexpected Collatinus morphology adapter');
-  const tagged=motor.replace(tagNeedle,()=> "morphos, readings: a.formes.map(f=>({morpho:f.morpho,forme:f.forme,enclitic:f.enclitique,tagId:f.m,tag:c.morphosEn[f.m-1]||''})), proper:");
+  const lemmaNeedle='trad: tr.text, lang: tr.lang, via: tr.via,';
+  if(motor.split(lemmaNeedle).length!==2)throw Error('Unexpected Collatinus lemma adapter');
+  const tagged=motor.replace(tagNeedle,()=> "morphos, gloss: globalThis.lexiconCollatinusGloss(c,a.originalLemma,X.shortGloss), readings: a.formes.map(f=>({morpho:f.morpho,forme:f.forme,enclitic:f.enclitique,tagId:f.m,tag:c.morphosEn[f.m-1]||''})), proper:").replace(lemmaNeedle,()=>lemmaNeedle+" originalLemma:l,");
   const urls=files.map((bytes,i)=>URL.createObjectURL(new Blob([i===2?isolated:i===3?tagged:bytes],{type:'text/javascript'})));
   try{importScripts(...urls);await self.api.call('warm');engineReady=true;}
   finally{urls.forEach(url=>URL.revokeObjectURL(url));}
@@ -75,7 +78,7 @@ async function analyzeWord(query){
     await loadLocal();
     const tokens=await self.api.call('analyze',{text,noModel:true});
     if(!Array.isArray(tokens)||tokens.length!==1)return [];
-    return (tokens[0].cands??[]).filter(c=>typeof c.lemma==='string').map(c=>({lemma:c.lemma,sourceId:c.lid??null,morphos:c.morphos??[],readings:c.readings??[],pos:c.pos??'',categories:c.cats??[]}));
+    return (tokens[0].cands??[]).filter(c=>typeof c.lemma==='string').map(c=>({lemma:c.lemma,sourceId:c.lid??null,gloss:c.gloss??null,morphos:c.morphos??[],readings:c.readings??[],pos:c.pos??'',categories:c.cats??[]}));
 }
 async function status(){
   try{

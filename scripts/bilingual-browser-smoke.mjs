@@ -55,7 +55,7 @@ try{
  await page.locator('#language-la').click();assert.equal(await page.locator('#greek-ui').isVisible(),false);assert.equal(await page.locator('#search-form').isVisible(),true);
  await page.locator('#settings-toggle').click();await page.locator('#file').setInputFiles(resolve('.lexicon-local/gaffiot.json'));
  await page.waitForFunction(()=>document.getElementById('dictionary-status').textContent.includes('72.163'),{},{timeout:180000});
- await page.locator('#query').fill('amo');await page.locator('#search').click();
+ await page.locator('#query').fill('amo');await page.locator('#search-gaffiot').click();
  await page.waitForFunction(()=>!document.getElementById('reading').hidden&&document.getElementById('lemma').textContent.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').includes('amo'),{},{timeout:60000});
  await page.locator('#latin-paradigms > summary').click();const amo=page.locator('#latin-paradigm-list .lex-paradigm').filter({hasText:'ID 1273'}).first();await amo.waitFor({state:'visible',timeout:180000});await amo.locator(':scope > summary').click();
  await amo.locator('.lex-all-forms > summary').waitFor({state:'visible',timeout:60000});assert.match(await amo.locator('.lex-all-forms > summary').textContent(),/264/);

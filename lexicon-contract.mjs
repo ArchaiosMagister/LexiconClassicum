@@ -56,10 +56,10 @@ export function normalizeEngineCandidates(language,rows){
     const rawLemma=string(r.lemma),prefixes=language==='grc'&&Array.isArray(r.prefixes)?r.prefixes.filter(x=>typeof x==='string'):[];
     const base=language==='grc'?string(r.base)||rawLemma:dictionaryLemma(rawLemma,'la');
     const sourceId=r.sourceId===null||r.sourceId===undefined?null:String(r.sourceId);
-    const homograph=language==='grc'?(r.homograph?String(r.homograph):null):sourceNumber(rawLemma);
+    const homograph=language==='grc'?(r.homograph?String(r.homograph):null):r.gloss?.homograph??sourceNumber(rawLemma);
     const decomposed=prefixes.length>0||rawLemma.includes(' + ');
     const readings=language==='la'?(r.readings?.length?r.readings.map(m=>({...reading(m.morpho,m.forme,null,'',m.tag,m.tagId,'la'),enclitic:m.enclitic??''})):(r.morphos??[]).map(m=>reading(m,null,null))):(r.readings??[]).map(m=>reading(m.morpho,m.forme,m.exact,m.dial,m.tag,m.tagId));
-    return {id:source+':'+(sourceId??'unidentified')+':'+i,source,sourceId,homograph,rawLemma,lemma:decomposed?null:base,baseLemma:base,prefixes,lemmaStatus:decomposed?'decomposed':'engine-attested',posRaw:string(r.pos),categoriesRaw:Array.isArray(r.categories)?[...r.categories]:[],exact:typeof r.exact==='boolean'?r.exact:null,caseMatch:typeof r.caseMatch==='boolean'?r.caseMatch:null,readings,dictionaryMatches:[],dictionaryStatus:'not-requested'};
+    return {id:source+':'+(sourceId??'unidentified')+':'+i,source,sourceId,homograph,...(language==='la'?{gloss:r.gloss??null}:{}),rawLemma,lemma:decomposed?null:base,baseLemma:base,prefixes,lemmaStatus:decomposed?'decomposed':'engine-attested',posRaw:string(r.pos),categoriesRaw:Array.isArray(r.categories)?[...r.categories]:[],exact:typeof r.exact==='boolean'?r.exact:null,caseMatch:typeof r.caseMatch==='boolean'?r.caseMatch:null,readings,dictionaryMatches:[],dictionaryStatus:'not-requested'};
   });
 }
 export function makeAnalysis({language,word,notation='unicode',candidates=[],status='ok',error=null}){

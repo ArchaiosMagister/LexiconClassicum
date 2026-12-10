@@ -75,6 +75,13 @@ try{
    assert.equal(p.original.status,'ok');assert.equal(p.original.certified,false);
    const school=await page.evaluate(async()=>{const r=await core.analyze('amem');return lexicon.schoolCitation(r.candidates.find(c=>c.lemma==='amo'));});
    assert.equal(school.status,'candidate');assert.equal(school.citation.entry,'amo, amavi, amatum (1ª)');assert.equal(school.certified,false);
+   const translations=await page.evaluate(async()=> {
+     const [a,b]=await lexicon.analyzeWords(['amem','accido']);
+     return [a.candidates.find(c=>c.lemma==='amo').gloss,b.candidates.filter(c=>c.lemma==='accido').map(c=>c.gloss)];
+   });
+   assert.equal(translations[0].resolved.language,'es');assert.match(translations[0].short,/amar/u);
+   assert(translations[1].some(g=>g.raw.languageCode==='ia'&&g.resolved.language===null));
+   assert(translations[1].some(g=>g.homograph==='2'&&g.resolved.language==='es'));
    assert.equal((await page.evaluate(()=>core.dictionaryStatus('la'))).installed,false);
    const independent=await page.evaluate(()=>GreekCore===hostGreekCore&&GreekUtil===hostGreekUtil);
    assert.equal(independent,true);

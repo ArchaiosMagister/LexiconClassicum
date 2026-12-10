@@ -39,3 +39,18 @@ test('temporary primary-server outage uses the same provider alternate host',asy
   const result=await translateOnline(['aimer'],{fetcher:async(url)=>{seen.push(url);return url===APERTIUM_URL?new Response('unavailable',{status:500}):ok('amar');}});
   assert.deepEqual(seen,[APERTIUM_URL,APERTIUM_BETA_URL]);assert.deepEqual(result.output,['amar']);
 });
+
+test('partial server outage is visible without losing successful aligned translations',async()=>{
+ const source=Array.from({length:13},(_,i)=>'gloss '+i);
+ const r=await translateOnline(source,{fetcher:async(url,{body})=>{
+  const q=body.get('q');
+  if(q==='gloss 12')return new Response('',{status:503});
+  return ok(q.split('\n\n').map((_,i)=>'glosa '+i).join('\n\n'));
+ }});
+ assert.equal(r.output[0],'glosa 0');assert.equal(r.output[11],'glosa 11');
+ assert.equal(r.output[12],null);assert.deepEqual(r.errors,['Apertium: HTTP 503.']);
+});
+test('fully marked Apertium output is not presented as a translation',async()=>{
+ const r=await translateOnline(['aimer','venir'],{fetcher:async()=>ok('#aimer\n\nvenir')});
+ assert.deepEqual(r.output,[null,'venir']);
+});

@@ -1,4 +1,4 @@
-# Lexicon Classicum portable 1.0.0-rc.8
+# Lexicon Classicum portable 1.0.0-rc.11
 
 El paquete integra Lexicon Core 0.2.0, Lexicon Paradigms y el lector de Morpheus. Su contrato es `lexicon-classicum/1`. Cada aplicación instala y conserva sus propios recursos, sirve el código en su propio origen y puede funcionar con el diccionario, los motores o ambos.
 
@@ -97,3 +97,32 @@ La prueba pública opcional `Valencian Apertium diagnostic` consulta solo las 24
 ## Ensayo de glosas verbales en infinitivo (rc.8)
 
 La auditoría inicial de 24 fragmentos de Bergamot (Chromium/WebKit, ejecución 48629421637) obtuvo 24 respuestas, con 14 coincidencias de al menos una alternativa de referencia y 10 casos para revisión. El diagnóstico no mide exactitud certificada: encontró problemas de categoría gramatical, imperativos, gerundios y sentidos desplazados. Por eso se añade `verbContext:true` opcional para castellano local, y únicamente para glosas que el host identifica expresamente con `lexicalClass:'verb'`. El motor prueba un contexto gramatical francés fijo (Il faut ...), extrae una propuesta solo si reconoce la construcción española y un posible infinitivo, y conserva `contextual.carrier`, `rawOutput`, `provider`, `proposal`, `status` y `verified:false`. La propuesta contextual nunca sustituye `translated` ni se guarda automáticamente. No se convierte una glosa nominal en verbo ni se envía el contexto a un proveedor online. El test real compara el subconjunto verbal con el resultado directo sin usar una coincidencia de referencia como autorización docente. Antes de habilitar en un host, revisar las propuestas y preservar la traducción del profesor.
+
+## Cierre de regresiones y diagnóstico de traducción (rc.9)
+
+La rc.8 superó las seis pruebas de coexistencia de Scrinium por navegador (Examinator y Cuadernos), y el editor de Generador en Chromium y WebKit. Son ensayos comparativos, no una sustitución de sus lectores. El mecanismo experimental de contexto verbal se restringe a listas sencillas: traduce cada alternativa por separado y conserva su evidencia bajo `contextual.segments`. Rechaza restos de frases, pronombres personales aportados por el contexto y duplicaciones; no propone una glosa conjunta si una alternativa está sin resolver o se han colapsado alternativas. `translated` permanece intacto y `verified:false`. No se activa por defecto. Se conserva la compatibilidad con los registros de una sola glosa. Apertium comunica fallos parciales (campo `errors` cuando existe), conserva resultados alineados y no presenta una respuesta marcada por completo como traducción. El diagnóstico externo compara ahora castellano directo y valenciano por dos etapas, usando solo los fragmentos artificiales de prueba. La salida requiere revisión editorial; ningún índice de coincidencia parcial certifica la equivalencia semántica. En un consumidor, una corrección docente válida nunca debe pasar por traducción automática ni ser reemplazada.
+
+## Disponibilidad del modo valenciano (rc.10)
+
+El diagnóstico 48631361015 obtuvo 21/24 coincidencias orientativas en castellano directo de Apertium (21 propuestas, una igual al original y dos parciales), frente a 14/24 con Bergamot local. No es una tasa de exactitud. La ruta valenciana volvió a sufrir HTTP 500 tras anunciar sus pares. Se corrige el fallo: si un lote completo queda sin salida por error del proveedor, se puede intentar el otro servidor oficial de Apertium tras verificar allí ambos pares exactos. Ambas etapas se ejecutan en el mismo servidor; nunca se combina el intermedio de un servidor con el resultado de otro. Se preserva un lote con salida parcial, no se reenvía entero. Si ambos fallan se conservan, cuando existen, los intermedios sin etiquetarlos como valenciano. `pivot.endpoint` y `pivot.attemptedEndpoints` son evidencia adicional de la consulta, `errors` conserva los fallos incluso si se recuperan. No se convierte en dependencia del motor local. Se recomienda, por ahora, Apertium directo como opción online para propuestas castellanas breves y Bergamot como respaldo offline, siempre con revisión y prioridad docente. La recomendación depende de este ensayo reducido y no sustituye una evaluación filológica de entradas reales.
+
+## Glosas de Collatinus (rc.11)
+
+Los candidatos latinos incluyen `gloss` con la identidad y el código de la
+fuente, el texto íntegro del lema, las remisiones con sus identidades, el texto
+resuelto, la abreviación escolar y su nota. `scrinium` reproduce la glosa de
+`vocabEntries` con su abreviación exacta. La versión escolar resuelve una
+remisión textual antes de abreviar para evitar presentar dos idiomas como uno.
+El código `ia` se conserva sin atribuirle idioma. El griego mantiene su
+contrato anterior sin glosas fabricadas.
+
+El catálogo `collatinus-school-glosses.json` del paquete completo contiene
+solo glosas inequívocas de idioma declarado `es`, con su texto íntegro y
+breve. La clave combina la clave de origen, el modelo y la cabecera con
+cantidad. El catálogo deriva del mismo motor y datos fijados y sirve para
+consumidores con un lector contextual propio, incluida la edición HTML
+autónoma. Se distribuye con las fuentes y licencia GPL de Collatinus.
+
+La API opcional `translateSpanishValencianOnline` requiere consentimiento
+explícito, comprueba el par `spa|cat_valencia` y devuelve una propuesta sin
+verificar. Se conserva la API local y online para Gaffiot y Bailly.

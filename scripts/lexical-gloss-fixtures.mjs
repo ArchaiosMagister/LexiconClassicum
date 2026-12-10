@@ -32,6 +32,8 @@ export function diagnoseGlosses(fixtures,items,language='es'){
  const rows=fixtures.map((f,i)=>{
   const item=items[i],output=norm(item.translated);
   const referenceMatch=f[language].some(value=>output.includes(norm(value)));
+  // Substring hits are deliberately only a loose diagnostic. They can miss
+  // inflection or accept one good alternative alongside a wrong one.
   return {id:f.id,source:f.fr,translation:item.translated,status:item.status,provider:item.provider,referenceMatch,expected:f[language]};
  });
  return {count:rows.length,referenceMatches:rows.filter(r=>r.referenceMatch).length,

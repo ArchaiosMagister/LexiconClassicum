@@ -84,7 +84,7 @@ try{
  const verbs=glossFixtures.filter(f=>verbIds.has(f.id));
  const context=await c.evaluate(rows=>lexicon.translateGlosses(rows.map((fr,index)=>({language:'la',authority:'Gaffiot 2016',ordinal:0,index,source:fr,lexicalClass:'verb'})),{targetLanguage:'es',localApi:lexicon.localTranslation.createApi(),verbContext:true}),verbs.map(f=>f.fr));
  assert(context.items.every((r,i)=>r.source===verbs[i].fr&&!r.verified));
- const projected=context.items.map(r=>({...r,translated:r.contextual?.proposal??null,status:r.contextual?.status==='candidate'?'candidate':'unavailable',provider:r.contextual?.provider??null}));
+ const projected=context.items.map(r=>({...r,translated:r.contextual?.proposal??null,status:r.contextual?.status==='candidate'?'candidate':r.contextual?.status==='partial'?'partial':'unavailable',provider:r.contextual?.provider??null}));
  console.log('VERB_CONTEXT_DIAGNOSTIC '+JSON.stringify({direct:diagnoseGlosses(verbs,context.items),contextual:diagnoseGlosses(verbs,projected),evidence:context.items.map((r,i)=>({id:verbs[i].id,contextual:r.contextual}))}));
  assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
  assert.deepEqual(denied.filter(p=>!p.endsWith('/sw.js')),[]);
