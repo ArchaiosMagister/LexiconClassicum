@@ -18,8 +18,9 @@ export function createMorpheusStore({idb=globalThis.indexedDB,name='lexicon-morp
   const header=await readPackageHeader(file,pin);
   const blocks=[];
   // Hash all compressed blocks individually before a single atomic IndexedDB replacement.
-  // Blob slices are not an expanded in-memory copy of the ledger.
-  for(let i=0;i<header.blocks.length;i++){const blob=blockSlice(file,header,i,pin);await verifyBlock(blob,header.blocks[i]);blocks.push(blob);progress({verified:i+1,total:header.blocks.length});}
+  // Store small compressed ArrayBuffers, avoiding Safari IndexedDB Blob handles.
+  // Total staged compressed bytes are bounded by the pinned 15.7 MB file.
+  for(let i=0;i<header.blocks.length;i++){const blob=blockSlice(file,header,i,pin);await verifyBlock(blob,header.blocks[i]);blocks.push(await blob.arrayBuffer());progress({verified:i+1,total:header.blocks.length});}
   const db=await open();
   try{await write(db,s=>{s.clear();s.put({revision:pin.headerSha256,header},'metadata');for(let i=0;i<blocks.length;i++)s.put(blocks[i],i);});}finally{db.close();}
   memo=null;return status();
@@ -32,7 +33,7 @@ export function createMorpheusStore({idb=globalThis.indexedDB,name='lexicon-morp
   try{
    const h=await metadata(db);if(!h)return {source:'Morpheus-Alpheios',sourceId:id,status:'not-installed',selected:null,certified:false};
    if(!Object.hasOwn(h.index,id))return generatedParadigm(null,id,options);
-   const i=h.index[id];if(memo?.i!==i){const [blob]=await read(db,[i]);memo={i,rows:await decodeBlock(blob,h,i)};}
+   const i=h.index[id];if(memo?.i!==i){const [bytes]=await read(db,[i]);const blob=bytes instanceof Blob?bytes:bytes instanceof ArrayBuffer?new Blob([bytes]):null;memo={i,rows:await decodeBlock(blob,h,i)};}
    return generatedParadigm(memo.rows.get(id),id,options);
   }finally{db.close();}
  }

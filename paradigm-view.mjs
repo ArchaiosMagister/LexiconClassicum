@@ -48,13 +48,13 @@ export function mountParadigmCandidates(host,candidates,{paradigms,morpheus=null
      rawTable(rows,p.readings.slice(0,80),language);offset=language==='grc'?p.nextOffset:p.total>80?80:null;more.hidden=offset===null;full.append(more);
     }
     if(language==='grc'&&morpheus&&c.lemmaStatus!=='decomposed'){
-     const m=await morpheus.query(c.sourceId,{limit:1});
+     const m=await morpheus.query(c.sourceId,{limit:1}).catch(e=>({status:'unavailable',error:String(e.message??e)}));
      if(m.status==='ok'){
       const section=$('details',null,'lex-generated');section.append($('summary','Morpheus · variantes generadas'),$('p','Candidatos por grafía, no formas certificadas ni equivalencia entre homógrafos.','lex-muted'));
       for(const g of m.groups){const heading=$('div',null,'lex-source-group');heading.append(form(g.lemma,'grc'),$('small',g.rawLemma));section.append(heading,partsTable(g.principalParts));}
       if(m.skippedRecords)section.append($('small',m.skippedRecords+' registros omitidos por el motor nativo.'));
       content.append(section);
-     }
+     }else if(m.status==='unavailable')content.append($('small','Morpheus no disponible: '+m.error,'lex-muted'));
     }
    }catch(e){content.append($('p',String(e.message??e),'lex-muted'));loaded=false;}
   }

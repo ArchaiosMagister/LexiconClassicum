@@ -1,0 +1,37 @@
+name: Bilingual Lexicon Classicum UI qualification
+on:
+  pull_request:
+    paths:
+      - 'bilingual*'
+      - 'bailly-reader-view.mjs'
+      - 'paradigm-view.mjs'
+      - 'index.html'
+      - 'app.mjs'
+      - 'sw.js'
+      - 'scripts/bilingual-browser-smoke.mjs'
+      - '.github/workflows/bilingual-ui.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.51.1-noble
+      options: --ipc=host
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/browser-setup
+      - run: node --test tests/bilingual-shell.test.mjs
+      - run: node --check bilingual-ui.mjs && node --check paradigm-view.mjs && node --check bailly-reader-view.mjs
+      - run: node scripts/prepare-eulexis.mjs .lexicon-local/eulexis
+      - run: node scripts/pack-eulexis.mjs
+      - name: Acquire pinned public Gaffiot for transient browser test
+        run: node --input-type=module -e "import {SOURCE} from './core.mjs';import {writeFile} from 'node:fs/promises';const r=await fetch(SOURCE.url);if(!r.ok)throw Error(r.status);await writeFile('.lexicon-local/gaffiot.json',Buffer.from(await r.arrayBuffer()));"
+      - run: node scripts/bilingual-browser-smoke.mjs ${{ matrix.browser }}
