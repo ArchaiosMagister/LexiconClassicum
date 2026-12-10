@@ -1,0 +1,43 @@
+{
+  "entries": 110646,
+  "lookupFailures": 0,
+  "numberedEntries": 1549,
+  "headers": {
+    "quantity": 35396,
+    "nominal-header": 90098,
+    "inflection": 3787
+  },
+  "nominal": {
+    "header-other": 51721,
+    "nominal-evidence": 36046,
+    "article-evidence": 2331
+  },
+  "inflectionHeaders": 3787,
+  "recognizedVerbLabels": 7103,
+  "entriesWithDirectForms": 2469,
+  "directForms": 5623,
+  "abbreviatedLabels": 1470,
+  "formsByTense": {
+    "aorist": 2564,
+    "perfect": 1168,
+    "imperfect": 608,
+    "future": 1188,
+    "pluperfect": 95
+  },
+  "formsByVoice": {
+    "unspecified": 4717,
+    "passive": 899,
+    "middle": 2,
+    "active": 5
+  },
+  "sections": {
+    "1": 919,
+    "2": 9830,
+    "3": 51285
+  },
+  "citationCandidates": 297253,
+  "bibliographyUniqueMatches": 252725,
+  "bibliographyAmbiguousMatches": 9342,
+  "bibliographyUnmatched": 35186,
+  "privateUseEntries": 417
+}
