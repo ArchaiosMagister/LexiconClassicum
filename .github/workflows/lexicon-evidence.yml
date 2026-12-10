@@ -22,3 +22,4 @@ jobs:
           node-version: '22'
       - run: node --test tests/lexicon-normalizers.test.mjs
       - run: node scripts/audit-lexicon-evidence.mjs
+      - run: node scripts/audit-latin-families.mjs
