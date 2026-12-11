@@ -76,7 +76,7 @@ if(v.scope==='required'){
   if(nominals.length&&!nominals.every(c=>['singular','plural'].some(n=>c.nominativeNumbers.includes(n)&&c.genitiveNumbers.includes(n))))issues.push('some-nominal-candidate-number-gap');
   // Public CI reports only stable row hashes, source IDs and issue codes.
   // The actual teacher text is confined to optional private output.
-  if(issues.length)curriculum.exceptions.push({rowId:row.rowId,unit:row.unit,issues,sourceIds:candidates.map(c=>c.sourceId)});
+  if(issues.length)curriculum.exceptions.push({rowId:row.rowId,unit:row.unit,issues,sourceIds:candidates.map(c=>c.sourceId),nativeHeads:matches.map(h=>h.head)});
   requiredRows.push({rowId:row.rowId,entry:row.entry,unit:row.unit,relation,candidates,selected:null,requiresConfirmation:true});
  }
  if(!v.required)assert.equal(curriculum.rows,172);
@@ -88,7 +88,7 @@ const bailly=v.bailly?await openPrivateBaillyComparison(await readFile(v.bailly)
 const morpheus=v.morpheus?await openPrivateMorpheusComparison(new Blob([await readFile(v.morpheus)])):null;
 const summary={schema:'lexicon-greek-cross-check-qualification/1',scope:v.scope,nativeRevision:prepared.revision,nativeDirectIdentities:heads.length,requestedIdentities:wanted.size,curriculum,
  sources:{Bailly:bailly?{status:'verified-local',revision:bailly.revision,entries:bailly.entries}:{status:'not-provided'},Morpheus:morpheus?{status:'verified-local-header',revision:morpheus.revision,identities:morpheus.identities}:{status:'not-provided'}},
- examined:0,verbalIdentities:0,nonverbalIdentities:0,slotStatus:{},nativeSix:0,morpheusAdditionalSlotIdentities:0,baillyNotationAdditionalSlotIdentities:0,withBothSourcesReview:0,nominalGenitiveEvidence:{},dictionaryMatchStatus:{},generationStatus:{},strictGroupCounts:{},selected:0,certified:0,correctionWrites:0,sourceDataWrites:0};
+ examined:0,verbalIdentities:0,nonverbalIdentities:0,slotStatus:{},nativeRawSlotCounts:{},nativeSix:0,nativeSixRenderable:0,morpheusAdditionalSlotIdentities:0,baillyNotationAdditionalSlotIdentities:0,withBothSourcesReview:0,nominalGenitiveEvidence:{},dictionaryMatchStatus:{},generationStatus:{},strictGroupCounts:{},selected:0,certified:0,correctionWrites:0,sourceDataWrites:0};
 let output=null;
 if(v.output)output=await open(v.output,'wx',0o600);
 const write=async x=>{if(output)await output.writeFile(JSON.stringify(x)+'\n');};
@@ -115,11 +115,13 @@ try{
    count(summary.strictGroupCounts,String(review.generatedGroups.filter(g=>g.relation==='strict-spelling-only').length));
    if(a.verbal){
     summary.verbalIdentities++;if(a.slots.length===6)summary.nativeSix++;
+    if(review.slots.every(s=>s.nativeRenderableCount>0))summary.nativeSixRenderable++;
+    for(const slot of a.slots)count(summary.nativeRawSlotCounts,slot);
     let gen=false,dict=false;
     for(const s of review.slots){
      const n=summary.slotStatus[s.slot]??={};count(n,s.status);
-     if(!s.native.length&&s.morpheus.length)gen=true;
-     if(!s.native.length&&s.bailly.length)dict=true;
+     if(!s.nativeRenderableCount&&s.morpheus.length)gen=true;
+     if(!s.nativeRenderableCount&&s.bailly.length)dict=true;
     }
     if(gen)summary.morpheusAdditionalSlotIdentities++;
     if(dict)summary.baillyNotationAdditionalSlotIdentities++;
