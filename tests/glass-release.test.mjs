@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {buildLexiconGlass} from '../scripts/build-lexicon-glass.mjs';
-import {readStyle,wantsGlass,STYLE_KEY,privateSnapshot,contrastRatio,opticalAlpha,springCurve,arriveFrames,MAX_OPTICS,MAX_MOTIONS,MAX_RIMS} from '../glass-src/adapter.js';
+import {readStyle,wantsGlass,STYLE_KEY,privateSnapshot,contrastRatio,parseComputedColor,opticalAlpha,springCurve,arriveFrames,MAX_OPTICS,MAX_MOTIONS,MAX_RIMS} from '../glass-src/adapter.js';
 const root=fileURLToPath(new URL('../',import.meta.url));
 test('optics defaults to classic and independent preferences',()=>{
  assert.equal(readStyle(),'classic');
@@ -80,4 +80,15 @@ test('compiled optics preserve native backgrounds and clipped decorative hit are
  assert.doesNotMatch(css,/background:transparent!important/);
  assert.match(css,/contain:paint;pointer-events:none/);
  assert.match(css,/opacity:var\(--lex-optical-alpha,0\)/);
+});
+
+test('CSSOM sRGB color-mix retains the original contrast gate',()=>{
+ assert.deepEqual(parseComputedColor('color(srgb .8 .4 1 / 50%)'),[204,102,255,.5]);
+ assert.deepEqual(parseComputedColor('rgb(100% 0% 50% / 25%)'),[255,0,127.5,.25]);
+ assert.deepEqual(parseComputedColor('rgba(10,20,30,.5)'),[10,20,30,.5]);
+ for(const invalid of ['color(display-p3 1 1 1)','color(srgb 1.1 0 0)','rgb(0 0)','rgba(0 0 0 / 2)'])assert.equal(parseComputedColor(invalid),null);
+ const ink=parseComputedColor('rgb(32,61,55)'),bg=parseComputedColor('color(srgb .98 .98 .96)');
+ const a=opticalAlpha(ink,bg);assert.ok(a>0&&a<=.65);
+ for(const extreme of [0,255])assert.ok(contrastRatio(ink,bg.slice(0,3).map(v=>v*(1-a)+extreme*a))>=4.5);
+ assert.equal(opticalAlpha(ink,parseComputedColor('color(srgb .98 .98 .96 / .5)')),0);
 });

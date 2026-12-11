@@ -66,6 +66,11 @@ try{
  assert.equal(await page.locator('#grc-query').inputValue(),'λόγος');
  await page.locator('#language-la').tap();
  await page.waitForFunction(()=>document.querySelector('.lex-language-switch > [data-lexicon-rim-clip]'));
+ // Rebuild only the native language buttons, retaining their event listeners.
+ await page.locator('.lex-language-switch').evaluate(node=>node.replaceChildren(...node.querySelectorAll('button')));
+ await page.waitForFunction(()=>document.querySelectorAll('.lex-language-switch > [data-lexicon-rim-clip]').length===1);
+ if(optical)await page.waitForFunction(()=>document.querySelector('.lex-language-switch')?.dataset.scholaOpticsReady==='tabs'&&document.querySelectorAll('.lex-language-switch > canvas').length===1);
+ assert.equal(await page.locator('#language-la').getAttribute('aria-pressed'),'true');
  const safety=await page.evaluate(()=>{
   const hosts=[...document.querySelectorAll('[data-schola-optics-host]')],clips=[...document.querySelectorAll('[data-lexicon-rim-clip]')];
   return {count:hosts.length,safe:hosts.every(n=>n.matches('.lex-language-switch,#library-open,#theme,#settings-toggle,#search,#search-gaffiot,#search-back,#grc-search,#grc-analyze,#setup')),clipped:clips.every(n=>n.inert&&n.getAttribute('aria-hidden')==='true'&&getComputedStyle(n).pointerEvents==='none'&&getComputedStyle(n).contain.includes('paint'))};

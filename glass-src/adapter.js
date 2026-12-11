@@ -37,11 +37,22 @@ export function privateSnapshot(theme,language){
   drawAround(ctx,_root,box,reach){paint(ctx,box,Math.max(0,Number.isFinite(reach)?reach:0));}
  });
 }
-const rgb=value=>{
- const m=/^rgba?\(([^)]+)\)$/.exec(String(value));if(!m)return null;
- const n=m[1].split(/[\s,\/]+/).filter(Boolean).map(Number);
- return n.length>=3&&n.every(Number.isFinite)&&n.slice(0,3).every(v=>v>=0&&v<=255)?[...n.slice(0,3),n[3]??1]:null;
-};
+export function parseComputedColor(value){
+ if(value==='transparent')return [0,0,0,0];
+ const match=/^(rgba?|color)\(([^)]+)\)$/i.exec(String(value).trim());if(!match)return null;
+ let body=match[2].trim(),scale=1;
+ if(match[1].toLowerCase()==='color'){
+  if(!/^srgb\s+/i.test(body))return null;
+  body=body.replace(/^srgb\s+/i,'');scale=255;
+ }
+ const parts=body.split(/[\s,\/]+/).filter(Boolean);
+ if(parts.length!==3&&parts.length!==4)return null;
+ const component=(v,limit)=>v.endsWith('%')?Number(v.slice(0,-1))*limit/100:Number(v);
+ const channels=parts.slice(0,3).map(v=>component(v,scale===255?1:255)*scale);
+ const alpha=parts.length===4?component(parts[3],1):1;
+ return channels.every(v=>Number.isFinite(v)&&v>=0&&v<=255)&&Number.isFinite(alpha)&&alpha>=0&&alpha<=1?[...channels,alpha]:null;
+}
+const rgb=parseComputedColor;
 const luminance=color=>color.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
 export function contrastRatio(a,b){const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
 export function opticalAlpha(ink,background){
@@ -125,6 +136,7 @@ export function mountLexiconGlass(){
   for(const host of [...records.keys()])if(!keep.has(host))release(host);
   let changed=false;
   for(const {host,kind,opacity} of next){
+   if(records.has(host)&&host.hasAttribute('data-schola-optics-host')&&!host.querySelector(':scope > [data-schola-optics-canvas]'))release(host);
    const existing=records.get(host);
    if(existing){if(existing.opacity!==opacity){existing.opacity=opacity;host.style.setProperty('--lex-optical-alpha',String(opacity));}continue;}
    const saved=vars(host,['--lex-optical-alpha','--glass-selected']);
@@ -145,11 +157,14 @@ export function mountLexiconGlass(){
    if(next.size>=MAX_RIMS)break;
    const selected=node.querySelector('button[aria-pressed="true"]'),g=rect(node),r=rect(selected);
    if(!g||!r||node.querySelectorAll('button[aria-pressed="true"]').length!==1)continue;
+   const flow=getComputedStyle(node);
+   if((/^(auto|scroll)$/.test(flow.overflowX)&&node.scrollWidth>node.clientWidth+2)||(/^(auto|scroll)$/.test(flow.overflowY)&&node.scrollHeight>node.clientHeight+2))continue;
    if(!rims.has(node)){
     const clip=doc.createElement('span');clip.dataset.lexiconRimClip='';clip.setAttribute('aria-hidden','true');clip.setAttribute('data-glass-skip','');clip.inert=true;
     rims.set(node,{clip,vars:vars(node,VARS),selected:null,box:null,key:''});node.dataset.lexiconRim='';node.append(clip);
    }
    next.add(node);const item=rims.get(node),box=[r.left-g.left-node.clientLeft+node.scrollLeft,r.top-g.top-node.clientTop+node.scrollTop,r.width,r.height];
+   if(item.clip.parentElement!==node){delete node.dataset.lexiconRimSlide;node.append(item.clip);}
    if(resized||item.selected!==selected||!item.box||box.some((v,i)=>Math.abs(v-item.box[i])>.5)||item.key!==key){
     const slide=moving()&&!resized&&item.selected&&item.selected!==selected&&item.key===key;
     if(slide)node.dataset.lexiconRimSlide='';else delete node.dataset.lexiconRimSlide;
@@ -228,6 +243,7 @@ export function mountLexiconGlass(){
  observer.observe(body,{attributes:true,attributeFilter:['data-language']});
  for(const node of doc.querySelectorAll(PANELS+','+COMMANDS+','+RIMS+' button,.lex-language-switch>button'))
   observer.observe(node,{attributes:true,attributeFilter:['hidden','open','aria-pressed','disabled','aria-expanded']});
+ for(const node of doc.querySelectorAll(RIMS))observer.observe(node,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed','hidden']});
  for(const node of doc.querySelectorAll('#lemma,#grc-entry-head,#status,#grc-status'))
   observer.observe(node,{childList:true,subtree:true,characterData:true});
  for(const picker of pickers)picker.addEventListener('change',()=>{if(STYLES.has(picker.value)){choice=picker.value;try{localStorage.setItem(STYLE_KEY,choice);}catch{}}render();},{signal});
