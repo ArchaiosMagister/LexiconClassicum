@@ -1,0 +1,235 @@
+{
+  "schema": "lexicon-context-corpus/1",
+  "annotationStatus": "constructed-boundary-contrasts-frozen-before-rules",
+  "frozenAgainst": "88c7d58a4856a06d5c98a1116662f453bea71795",
+  "scope": "Six constructed positive examples (four previously uncovered participial cases and two new contrasts), five negative controls. Exact source nominal homographs may not be skipped if their readings agree with outer adjective and noun. All remain proposals.",
+  "sources": [
+    {
+      "id": "constructed-participial-homographs",
+      "author": "Lexicon Classicum contributors",
+      "work": "Participial and nominal homograph boundary contrasts",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "participial-homograph:1",
+      "language": "la",
+      "text": "in magnis versatus periculis",
+      "source": "constructed-participial-homographs",
+      "ref": "case-1",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "magnis",
+          "rightExact": "periculis",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "participial-homograph:2",
+      "language": "la",
+      "text": "a parvis profectus rebus",
+      "source": "constructed-participial-homographs",
+      "ref": "case-2",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "parvis",
+          "rightExact": "rebus",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "participial-homograph:3",
+      "language": "la",
+      "text": "ad magnam progressus urbem",
+      "source": "constructed-participial-homographs",
+      "ref": "case-3",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "magnam",
+          "rightExact": "urbem",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "participial-homograph:4",
+      "language": "la",
+      "text": "per magna profectus pericula",
+      "source": "constructed-participial-homographs",
+      "ref": "case-4",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "magna",
+          "rightExact": "pericula",
+          "case": "accusative",
+          "gender": "neuter",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "participial-homograph:5",
+      "language": "la",
+      "text": "in parvis versatus oppidis",
+      "source": "constructed-participial-homographs",
+      "ref": "case-5",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "parvis",
+          "rightExact": "oppidis",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "participial-homograph:6",
+      "language": "la",
+      "text": "per longas progressus vias",
+      "source": "constructed-participial-homographs",
+      "ref": "case-6",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "longas",
+          "rightExact": "vias",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "participial-homograph:7",
+      "language": "la",
+      "text": "in magnis, versatus periculis",
+      "source": "constructed-participial-homographs",
+      "ref": "case-7",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "magnis",
+          "rightExact": "periculis",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "plural",
+          "absent": true,
+          "reason": "punctuation boundary"
+        }
+      ]
+    },
+    {
+      "id": "participial-homograph:8",
+      "language": "la",
+      "text": "per magnos progressus annos",
+      "source": "constructed-participial-homographs",
+      "ref": "case-8",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "magnos",
+          "rightExact": "annos",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "plural",
+          "absent": true,
+          "reason": "competing accusative plural noun progressus may agree with magnos"
+        }
+      ]
+    },
+    {
+      "id": "participial-homograph:9",
+      "language": "la",
+      "text": "per magnos profectus agros",
+      "source": "constructed-participial-homographs",
+      "ref": "case-9",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "magnos",
+          "rightExact": "agros",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "plural",
+          "absent": true,
+          "reason": "competing accusative plural noun profectus may agree with magnos"
+        }
+      ]
+    },
+    {
+      "id": "participial-homograph:10",
+      "language": "la",
+      "text": "in magnis versatus urbe",
+      "source": "constructed-participial-homographs",
+      "ref": "case-10",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "magnis",
+          "rightExact": "urbe",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "plural",
+          "absent": true,
+          "reason": "external number/gender mismatch"
+        }
+      ]
+    },
+    {
+      "id": "participial-homograph:11",
+      "language": "la",
+      "text": "ad magnam progressus, urbem",
+      "source": "constructed-participial-homographs",
+      "ref": "case-11",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "magnam",
+          "rightExact": "urbem",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "punctuation boundary"
+        }
+      ]
+    }
+  ]
+}
