@@ -3,6 +3,7 @@
 import {createLatinPhraseology} from '/experimental/phraseology/lexicon-phraseology.mjs';
 import {createGreekLexicalPilot} from '/experimental/phraseology/greek-lexical-pilot.mjs';
 import {createExperimentalDocumentReview} from '/experimental/lexicon/document-review.mjs';
+import {openIndexedDbContextBackend,openContextLocalPersistence} from '/experimental/lexicon/context-local-store.mjs';
 import {mountContextReviewPanel} from '/experimental/lexicon/context-review-panel.mjs';
 import {normalizeEngineCandidates,makeAnalysis} from '/lexicon-contract.mjs';
 const read=n=>fetch('/experimental/phraseology/'+n+'.json').then(r=>r.json());
@@ -15,9 +16,11 @@ const core={async analyzeMany(words,{language}){return words.map(word=>{
  ({'τῷ':[gr('ὁ',65371,'τῷ','masc/neut dat sg',257)],'μέσῳ':[gr('μέσος',60665,'μέσῳ','masc/neut dat sg',257)]}[word]??[]);
  return makeAnalysis({language,word,candidates:normalizeEngineCandidates(language,rows)});
 });}};
-let session,panel;
+const backend=await openIndexedDbContextBackend({namespace:'context-review-fixture'});
+let session,panel,persistence;
 async function open(language,text){panel?.dispose();session?.close();session=await api.openDocument({language,text,documentId:'fixture',revision:language,core});
- panel=mountContextReviewPanel({root:document.getElementById('root'),review:session,text});}
+ persistence=await openContextLocalPersistence({review:session,backend});
+ panel=mountContextReviewPanel({root:document.getElementById('root'),review:session,text,persistence});}
 await open('la','in summa');
-window.fixture={open,choices:()=>session.contextChoices(),proposals:()=>session.contextProposals(),evidence:()=>session.evidence(),groups:()=>session.plan({mode:'all'}).groups,snapshot:()=>session.contextSnapshot()};
+window.fixture={open,choices:()=>session.contextChoices(),proposals:()=>session.contextProposals(),evidence:()=>session.evidence(),groups:()=>session.plan({mode:'all'}).groups,snapshot:()=>session.contextSnapshot(),inspect:()=>persistence.inspect(),save:version=>persistence.save({expectedVersion:version,confirmed:true}),restore:version=>persistence.restore({expectedVersion:version,confirmed:true})};
 </script></html>

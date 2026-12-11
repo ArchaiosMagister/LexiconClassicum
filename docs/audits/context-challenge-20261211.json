@@ -24,5 +24,29 @@
     "No automatic confirmations.",
     "One proposed passage excluded before freezing because an endpoint was ambiguous.",
     "Observed controls remain cautionary, not silently deleted."
-  ]
+  ],
+  "requalification": {
+    "commit": "21a52153cf66ed261ec0be201e3a639b2391c671",
+    "run": 48826407728,
+    "development": {
+      "positive": 91,
+      "matched": 91,
+      "controls": 4,
+      "abstained": 4
+    },
+    "challenge": {
+      "positive": 107,
+      "matched": 94,
+      "uncovered": 11,
+      "unavailable": 2,
+      "controls": 8,
+      "abstained": 5,
+      "controlHints": 3
+    },
+    "riskWarnings": [
+      "competing-nominal-neighbour",
+      "governor-category-ambiguous",
+      "multiple-regimes"
+    ]
+  }
 }

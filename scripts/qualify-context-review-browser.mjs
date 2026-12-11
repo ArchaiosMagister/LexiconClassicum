@@ -33,6 +33,25 @@ try{
  await page.evaluate(()=>fixture.open('grc','τῷ μέσῳ'));assert.equal(await act('confirm-context').isDisabled(),true);
  assert.equal((await page.evaluate(()=>fixture.proposals())).length,2);
  await p.locator('select').selectOption('1');assert.match(await p.locator('[data-context-reading]').textContent(),/65371:257/);await act('confirm-context').click();assert.equal((await page.evaluate(()=>fixture.choices()))[0].traits.gender,'neuter');
- await assertWidth('Greek context');await page.setViewportSize({width:320,height:780});await assertWidth('Greek narrow context');await act('tab-review').click();await assertWidth('Greek narrow review');assert.deepEqual(errors,[]);
+ await assertWidth('Greek context');await page.setViewportSize({width:320,height:780});await assertWidth('Greek narrow context');await act('tab-review').click();await assertWidth('Greek narrow review');await act('save-context-local').waitFor();
+ await page.waitForFunction(()=>!document.querySelector('[data-action="save-context-local"]').disabled);
+ await act('save-context-local').click();
+ await page.waitForFunction(()=>document.querySelector('.lc-context-status').textContent.includes('Revisión guardada localmente'));
+ assert.equal((await page.evaluate(()=>fixture.inspect())).count,1);
+ await page.reload();await page.waitForFunction(()=>!!window.fixture);await page.evaluate(()=>fixture.open('grc','τῷ μέσῳ'));
+ assert.equal((await page.evaluate(()=>fixture.choices())).length,0);
+ await act('tab-review').click();await page.waitForFunction(()=>!document.querySelector('[data-action="restore-context-local"]').disabled);
+ await act('restore-context-local').click();await page.waitForFunction(()=>fixture.choices().length===1);
+ assert.equal((await page.evaluate(()=>fixture.choices()))[0].traits.gender,'neuter');
+ const version=(await page.evaluate(()=>fixture.inspect())).version;
+ const other=await context.newPage();other.on('pageerror',e=>errors.push(String(e)));await other.goto(url);await other.waitForFunction(()=>!!window.fixture);
+ await other.evaluate(()=>fixture.open('grc','τῷ μέσῳ'));assert.equal((await other.evaluate(()=>fixture.inspect())).version,version);
+ const op=other.locator('.lc-context-review');
+ await op.locator('select').selectOption('0');await op.locator('[data-action="confirm-context"]').click();
+ await other.evaluate(v=>fixture.save(v),version);
+ const stale=await page.evaluate(async v=>{try{await fixture.save(v);return null;}catch(e){return e.name;}},version);
+ assert.equal(stale,'ContextLocalConflict');assert.equal((await page.evaluate(()=>fixture.choices()))[0].traits.gender,'neuter');
+ await page.evaluate(async()=>fixture.restore((await fixture.inspect()).version));assert.equal((await page.evaluate(()=>fixture.choices()))[0].traits.gender,'masculine');
+ await other.close();assert.deepEqual(errors,[]);
  console.log('Context review '+(process.argv[2]??'chromium')+': explicit confirm, replace, revoke, phrase grouping, Greek alternatives, mobile width, no errors');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

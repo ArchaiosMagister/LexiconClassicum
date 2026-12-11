@@ -14,16 +14,16 @@ function traits(t){
  return [t.gender,t.number,...(t.cases??[])].filter(Boolean).map(translate).join(' · ');
 }
 function optionLabel(p){return p.leftReading.lemma+' ['+p.leftReading.sourceId+':'+p.leftReading.sourceTagId+'] + '+p.rightReading.lemma+' ['+p.rightReading.sourceId+':'+p.rightReading.sourceTagId+'] · '+traits(p.traits);}
-export function mountContextReviewPanel({root,review,text,onChange=()=>{},onOpenCorrections=null}={}){
+export function mountContextReviewPanel({root,review,text,onChange=()=>{},onOpenCorrections=null,persistence=null}={}){
  if(!root?.ownerDocument||typeof review?.reviewAt!=='function'||typeof review?.contextSnapshot!=='function'||typeof text!=='string'||
-  review.contextSnapshot().text!==text||typeof onChange!=='function'||onOpenCorrections!==null&&typeof onOpenCorrections!=='function')throw TypeError('Open document review and exact text required');
+  review.contextSnapshot().text!==text||typeof onChange!=='function'||persistence!==null&&(!['inspect','save','restore'].every(k=>typeof persistence[k]==='function'))||onOpenCorrections!==null&&typeof onOpenCorrections!=='function')throw TypeError('Open document review and exact text required');
  const doc=root.ownerDocument,lang=review.language==='la'?'la':'el';
  const el=(tag,value,cls)=>{const n=doc.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n;};
  const button=(label,action,id)=>{const b=el('button',label);b.type='button';if(id)b.dataset.action=id;b.addEventListener('click',action);return b;};
  const frame=el('section',undefined,'lc-context-review');frame.dataset.language=review.language;frame.setAttribute('aria-label','Revisión léxica contextual');
  const nav=el('nav',undefined,'lc-context-tabs'),passage=el('div',undefined,'lc-context-passage'),body=el('div',undefined,'lc-context-body'),status=el('p',undefined,'lc-context-status');
  status.setAttribute('role','status');status.setAttribute('aria-live','polite');passage.lang=lang;
- const tokens=review.evidence();let offset=tokens[0]?.start??null,mode='context',disposed=false;
+ const tokens=review.evidence();let offset=tokens[0]?.start??null,mode='context',disposed=false,renderSerial=0;
  const modes=[['lemmas','Lemas'],['context','Contexto'],['phrases','Locuciones'],['review','Revisión']];
  const tabs=new Map(modes.map(([k,label])=>[k,button(label,()=>{mode=k;render();},'tab-'+k)]));
  nav.setAttribute('aria-label','Secciones de revisión');nav.append(...tabs.values());
@@ -69,7 +69,7 @@ export function mountContextReviewPanel({root,review,text,onChange=()=>{},onOpen
    const reading=el('p',undefined,'lc-context-note');reading.dataset.contextReading='true';
    const confirm=button('Confirmar relación',()=>{
     const v=chosen();if(!v)return;
-    action(()=>review.confirmContext({proposalId:v.proposalId,confirmed:true,replace:Boolean(current&&v.proposalId!==current.proposalId)}),'Confirmación local guardada.');
+    action(()=>review.confirmContext({proposalId:v.proposalId,confirmed:true,replace:Boolean(current&&v.proposalId!==current.proposalId)}),'Confirmación anotada en esta sesión.');
    },'confirm-context');
    function state(){const v=chosen();reading.hidden=!v;reading.textContent=v?optionLabel(v)+(v.traits.gap?' · Entre ambas: '+v.traits.gap.map(t=>t.exact+' ['+t.readings.map(r=>r.sourceId+':'+r.sourceTagId).join(', ')+']').join(' '):''):'';confirm.disabled=!v||v.confirmed;confirm.textContent=current&&v&&!v.confirmed?'Sustituir confirmación':'Confirmar relación';}
    select.addEventListener('change',state);state();card.append(select,reading,confirm);
@@ -97,6 +97,33 @@ export function mountContextReviewPanel({root,review,text,onChange=()=>{},onOpen
   }
   if(!items.length&&!l.confirmed&&!n)body.append(el('p','Sin locuciones o nombres propuestos.'));
  }
+ function renderLocalPersistence(){
+  if(!persistence)return;
+  const section=el('section',undefined,'lc-context-relation'),summary=el('p','Consultando revisión guardada…','lc-context-note');
+  const ticket=renderSerial;
+  const active=()=>!disposed&&ticket===renderSerial;
+  let state=null,busy=false;
+  const save=button('Guardar revisión',()=>void execute('save'),'save-context-local');
+  const restore=button('Recuperar revisión',()=>void execute('restore'),'restore-context-local');
+  function controls(){save.disabled=busy||!state||state.status==='stale-text';restore.disabled=busy||state?.status!=='stored';}
+  function show(next){state=next;summary.textContent=next.status==='stale-text'?'El texto guardado pertenece a otra revisión.':next.status==='stored'?'Confirmaciones guardadas: '+next.count+'. Recuperar sustituye la revisión contextual de esta sesión.':'No hay una revisión guardada.';controls();}
+  async function inspect(){
+   try{const next=await persistence.inspect();if(active())show(next);}catch(e){if(active()){summary.textContent=String(e?.message??e);state=null;controls();}}
+  }
+  async function execute(kind){
+   if(busy||!state||!active())return;
+   const version=state.version;busy=true;controls();
+   try{
+    const result=await persistence[kind]({expectedVersion:version,confirmed:true});
+    if(active()){
+     if(kind==='restore'){notify('Revisión recuperada.');render();}
+     else{status.textContent='Revisión guardada localmente ('+result.count+').';show(result);}
+    }
+   }catch(e){if(active()){status.textContent=String(e?.message??e);state=null;await inspect();}}
+   finally{busy=false;if(active())controls();}
+  }
+  section.append(el('h4','Almacenamiento local'),summary,save,restore);body.append(section);controls();void inspect();
+ }
  function renderReview(){
   header('Confirmaciones locales');
   const values=review.contextChoices();
@@ -105,10 +132,11 @@ export function mountContextReviewPanel({root,review,text,onChange=()=>{},onOpen
    const c=el('section',undefined,'lc-context-relation');c.append(el('h4',labels[p.rule]??p.rule),latinSpan(text.slice(p.left.start,p.right.end)),el('p',optionLabel(p)),
     button('Retirar confirmación',()=>action(()=>review.revokeContext({proposalId:p.proposalId,confirmed:true}),'Confirmación retirada.'),'revoke-context'));body.append(c);
   }
-  body.append(el('p','El anfitrión puede guardar el estado exacto del documento. No se sincroniza como corrección global.','lc-context-note'));
+  renderLocalPersistence();
+  if(!persistence)body.append(el('p','El anfitrión puede guardar el estado exacto del documento. No se sincroniza como corrección global.','lc-context-note'));
  }
  function render(){
-  if(disposed)return;body.replaceChildren();
+  if(disposed)return;renderSerial++;body.replaceChildren();
   for(const [k,b] of tabs)b.setAttribute('aria-pressed',String(k===mode));
   for(const [k,b] of tokenButtons)b.setAttribute('aria-pressed',String(k===offset));
   if(mode==='review'){renderReview();return;}
