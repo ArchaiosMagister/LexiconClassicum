@@ -1,6 +1,7 @@
 // Portable, deterministic and credential-free correction envelope.
-import {normalizeJournal,mergeJournals} from './journal.mjs';
+import {normalizeJournal,mergeJournals,schemaForEvents,TYPED_CORRECTIONS_SCHEMA} from './journal.mjs';
 export const ENVELOPE_SCHEMA='lexicon-corrections-envelope-pilot/1';
+export const TYPED_ENVELOPE_SCHEMA='lexicon-corrections-envelope-pilot/2';
 export const MAX_ENVELOPE_BYTES=32*1024*1024;
 const encoder=new TextEncoder();
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[45][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/u;
@@ -21,11 +22,12 @@ export function journalForIds(journal,ids){
  assert(Array.isArray(ids)&&ids.every(validDatasetId)&&new Set(ids).size===ids.length&&ids.every((id,i)=>i===0||ids[i-1]<id),'Invalid event ID list');
  const wanted=new Set(ids),events=normalized.events.filter(e=>wanted.has(e.id));
  assert(events.length===ids.length,'Missing historical events');
- return normalizeJournal({schema:normalized.schema,events});
+ return normalizeJournal({schema:schemaForEvents(events),events});
 }
 export async function makeEnvelope(datasetId,journal,{cryptoImpl=globalThis.crypto}={}){
  assert(validDatasetId(datasetId),'Invalid correction dataset identity');
- const body={schema:ENVELOPE_SCHEMA,datasetId,journal:normalizeJournal(journal)};
+ const normalized=normalizeJournal(journal);
+ const body={schema:normalized.schema===TYPED_CORRECTIONS_SCHEMA?TYPED_ENVELOPE_SCHEMA:ENVELOPE_SCHEMA,datasetId,journal:normalized};
  const bytes=encoder.encode(JSON.stringify(body));
  assert(bytes.byteLength<=MAX_ENVELOPE_BYTES-256,'Correction envelope exceeds safe size limit');
  assert(cryptoImpl?.subtle?.digest,'SHA-256 unavailable');
@@ -33,9 +35,9 @@ export async function makeEnvelope(datasetId,journal,{cryptoImpl=globalThis.cryp
  return {...body,hash};
 }
 export async function verifyEnvelope(raw,options={}){
- assert(shape(raw,['schema','datasetId','journal','hash'])&&raw.schema===ENVELOPE_SCHEMA&&validEnvelopeHash(raw.hash),'Unsupported correction envelope');
+ assert(shape(raw,['schema','datasetId','journal','hash'])&&[ENVELOPE_SCHEMA,TYPED_ENVELOPE_SCHEMA].includes(raw.schema)&&validEnvelopeHash(raw.hash),'Unsupported correction envelope');
  const verified=await makeEnvelope(raw.datasetId,raw.journal,options);
- assert(raw.hash===verified.hash,'Correction envelope integrity mismatch');
+ assert(raw.schema===verified.schema&&raw.hash===verified.hash,'Correction envelope integrity mismatch');
  return verified;
 }
 export async function parseEnvelope(input,options={}){

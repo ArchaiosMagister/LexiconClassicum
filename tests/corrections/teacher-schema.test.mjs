@@ -1,0 +1,74 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {webcrypto} from 'node:crypto';
+import {candidateKey} from '../../portable-identity.mjs';
+import {teacherIdentity,parseTeacherIdentity,validLexicalParent,normalizeTypedValue} from '../../experimental/corrections/teacher-schema.mjs';
+import {emptyJournal,appendCorrection,mergeJournals,readCorrection,normalizeJournal,CORRECTIONS_SCHEMA,TYPED_CORRECTIONS_SCHEMA} from '../../experimental/corrections/journal.mjs';
+import {makeEnvelope,verifyEnvelope,journalForIds,containsJournal,ENVELOPE_SCHEMA,TYPED_ENVELOPE_SCHEMA} from '../../experimental/corrections/envelope.mjs';
+import {createLocalCorrectionStore,checkpointFor,pendingFor} from '../../experimental/corrections/local-store.mjs';
+import {createMemoryCorrectionBackend} from '../../experimental/corrections/local-backend.mjs';
+const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0'),opts={cryptoImpl:webcrypto};
+const target=teacherIdentity('teacher-entry','la',id(100)),sense=teacherIdentity('sense','la',id(101));
+const parent=candidateKey({source:'Collatinus',sourceId:21486});
+const rec=(targetId=target,kind='teacher-entry',field='lexicalDefinition',locale=null,language='la')=>({language,kind,targetId,field,locale});
+const def={lemma:'sumo',entryType:'word',partOfSpeech:'verb',gender:null,number:null};
+const change=(j,n,record,value,expectedHeads=[],more={})=>appendCorrection(j,{id:id(n),record,operation:'set',value,origin:{app:'lexicon',deviceId:id(999)},at:'2026-12-11T00:00:00.000Z',expectedHeads,...more});
+test('typed identities stable, separate sense and parent, reject spelling and decomposed source',()=>{
+ assert.equal(parseTeacherIdentity(target).id,id(100));assert.notEqual(sense,target);
+ assert.equal(validLexicalParent({kind:'lemma',language:'la',targetId:parent}),true);
+ assert.equal(validLexicalParent({kind:'lemma',language:'grc',targetId:parent}),false);
+ assert.equal(validLexicalParent({kind:'lemma',language:'la',targetId:'sumo'}),false);
+ assert.equal(validLexicalParent({kind:'name',language:'grc',targetId:JSON.stringify(['lexicon-greek-onomastics/1','grc','grc:proper:zeus'])}),true);
+});
+test('typed definition upgrades the journal and envelope, scalar-only history remains byte-identical',async()=>{
+ const base=change(emptyJournal(),1,rec(parent,'lemma','translation','es'),'tomar');
+ const before=await makeEnvelope(id(500),base,opts);
+ const next=change(base,2,rec(),def),after=await makeEnvelope(id(500),next,opts);
+ assert.equal(base.schema,CORRECTIONS_SCHEMA);assert.equal(before.schema,ENVELOPE_SCHEMA);
+ assert.equal(next.schema,TYPED_CORRECTIONS_SCHEMA);assert.equal(after.schema,TYPED_ENVELOPE_SCHEMA);
+ assert.deepEqual(await makeEnvelope(id(500),journalForIds(next,[id(1)]),opts),before);
+ assert.equal(containsJournal(next,base),true);
+ assert.deepEqual(await verifyEnvelope(after,opts),after);
+ assert.throws(()=>normalizeJournal({...next,schema:CORRECTIONS_SCHEMA}));
+ assert.throws(()=>normalizeJournal({...base,schema:TYPED_CORRECTIONS_SCHEMA}));
+ await assert.rejects(verifyEnvelope({...after,schema:ENVELOPE_SCHEMA},opts));
+});
+test('typed equality canonicalizes field order; concurrent definitions conflict without mutation',()=>{
+ const a=change(emptyJournal(),1,rec(),def);
+ const b=change(emptyJournal(),2,rec(),{number:null,gender:null,partOfSpeech:'verb',entryType:'word',lemma:'sumo'});
+ const c=mergeJournals(a,b);assert.equal(readCorrection(c,rec()).state,'active');
+ const d=change(emptyJournal(),3,rec(),{...def,lemma:'capio'}),merged=mergeJournals(c,d);
+ assert.equal(readCorrection(merged,rec()).state,'conflict');assert.equal(readCorrection(merged,rec()).value,undefined);
+ assert.throws(()=>change(merged,4,rec(),def,[id(1),id(2),id(3)]));
+ const resolved=change(merged,4,rec(),def,[id(1),id(2),id(3)],{resolveConflict:true});
+ assert.equal(readCorrection(resolved,rec()).state,'active');
+});
+test('typed definitions reject context, foreign language, invalid grammar and unapproved target shapes',()=>{
+ for(const bad of [{...def,course:'lat1'},{...def,lemma:'λόγος'},{...def,lemma:'sumo <script>'},{...def,entryType:'phrase'},{...def,number:'dual'}])assert.throws(()=>change(emptyJournal(),1,rec(),bad));
+ assert.throws(()=>change(emptyJournal(),1,rec('sumo'),def));
+ assert.throws(()=>change(emptyJournal(),1,rec(target,'teacher-entry','lexicalDefinition','es'),def));
+ const sd=rec(sense,'sense','senseDefinition');
+ const j=change(emptyJournal(),1,sd,{parentKind:'lemma',parentId:parent,label:'acepción propia'});
+ assert.equal(readCorrection(j,sd).value.parentId,parent);
+ assert.throws(()=>change(emptyJournal(),1,sd,{parentKind:'lemma',parentId:'sumo',label:null}));
+});
+test('teacher paradigm stores exact forms and typed features, no generated or certified claim',()=>{
+ const r=rec(parent,'lemma','paradigm');
+ const forms=[{surface:'sumpsi',features:{mood:'indicative',person:'1',tense:'perfect',number:'singular',voice:'active'}},{surface:'sumptum',features:{mood:'supine'}}];
+ const a=change(emptyJournal(),1,r,{forms}),b=change(emptyJournal(),1,r,{forms:[...forms].reverse()});
+ assert.deepEqual(a,b);assert.equal(readCorrection(a,r).value.forms.length,2);
+ for(const bad of [{forms:[{surface:'sumpsi',features:{mood:'optative'}}]},{forms:[{surface:'sumpsi',features:{certified:true}}]},{forms:[forms[0],forms[0]]},{forms:[{surface:'λόγος',features:{case:'nominative'}}]}])assert.throws(()=>change(emptyJournal(),1,r,bad));
+ assert.throws(()=>change(emptyJournal(),1,r,{forms,source:'invented-source'}));
+});
+test('v1 verified cloud checkpoint and pending v2 upload reconstruct after restart',async()=>{
+ const backend=createMemoryCorrectionBackend(),store=createLocalCorrectionStore({backend,...opts});await store.initialize({datasetId:id(500)});
+ await store.bind({clientId:'test',accountId:'test'});
+ let x=await store.read();const base=change(x.state.envelope.journal,1,rec(parent,'lemma','translation','es'),'tomar');
+ const scalar=await makeEnvelope(id(500),base,opts);
+ await store.transition(x.version,{...x.state,envelope:scalar,checkpoint:checkpointFor(scalar,'r1')});
+ x=await store.read();const typed=await makeEnvelope(id(500),change(base,2,rec(),def),opts);
+ await store.transition(x.version,{...x.state,envelope:typed,pending:pendingFor(typed,id(800),'r1')});
+ const restored=createLocalCorrectionStore({backend,...opts});assert.equal((await restored.read()).state.envelope.schema,TYPED_ENVELOPE_SCHEMA);
+ assert.deepEqual(JSON.parse(await restored.exportCheckpoint()),scalar);
+ assert.deepEqual(JSON.parse(await restored.exportCheckpoint('pending')),typed);
+});

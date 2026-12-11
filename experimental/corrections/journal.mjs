@@ -1,10 +1,13 @@
+import {TYPED_FIELDS,validateTypedRecord,normalizeTypedValue} from './teacher-schema.mjs';
 // Isolated correction journal prototype. No OAuth, storage, network or live migration.
 // Canonical target IDs are opaque and must be supplied by the eventual Lexicon identity adapter.
 export const CORRECTIONS_SCHEMA='lexicon-corrections-pilot/1';
+export const TYPED_CORRECTIONS_SCHEMA='lexicon-corrections-pilot/2';
+export function schemaForEvents(events){return events.some(e=>TYPED_FIELDS.includes(e?.record?.field))?TYPED_CORRECTIONS_SCHEMA:CORRECTIONS_SCHEMA;}
 const MAX_EVENTS=100000;
 const APPS=new Set(['lexicon','generador','scrinium','philologus','migration']);
 const KINDS=new Set(['lemma','sense','phrase','name','teacher-entry']);
-const FIELDS=new Set(['citation','translation','sensePreference']);
+const FIELDS=new Set(['citation','translation','sensePreference',...TYPED_FIELDS]);
 const LOCALES=new Set(['es','ca-valencia']);
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[45][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/u;
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
@@ -19,7 +22,8 @@ function identifier(id){assert(typeof id==='string'&&uuid.test(id),'Expected sta
 function normalizeRecord(r){
   assert(exactKeys(r,['language','kind','targetId','field','locale']),'Invalid correction record fields');
   assert(['la','grc'].includes(r.language)&&KINDS.has(r.kind)&&text(r.targetId,4096)&&FIELDS.has(r.field),'Invalid correction target');
-  assert(r.field==='citation'?r.locale===null:LOCALES.has(r.locale),'Invalid correction locale');
+  assert(r.field==='citation'||TYPED_FIELDS.includes(r.field)?r.locale===null:LOCALES.has(r.locale),'Invalid correction locale');
+  validateTypedRecord(r);
   return {language:r.language,kind:r.kind,targetId:r.targetId,field:r.field,locale:r.locale};
 }
 export function correctionKey(record){
@@ -38,14 +42,16 @@ function normalizeEvent(e){
   assert(exactKeys(e.origin,['app','deviceId'])&&APPS.has(e.origin.app),'Invalid correction provenance');
   assert(typeof e.at==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/u.test(e.at)&&
     Number.isFinite(Date.parse(e.at))&&new Date(e.at).toISOString()===e.at,'Invalid timestamp');
-  if(set)assert(text(e.value,4096),'Empty or oversized correction');
-  return {id:identifier(e.id),record:normalizeRecord(e.record),parents:normalizeParents(e.parents),
-    operation:e.operation,origin:{app:e.origin.app,deviceId:identifier(e.origin.deviceId)},at:e.at,...(set?{value:e.value}:{})};
+  const record=normalizeRecord(e.record);
+  let value;
+  if(set){if(TYPED_FIELDS.includes(record.field))value=normalizeTypedValue(record,e.value);else{assert(text(e.value,4096),'Empty or oversized correction');value=e.value;}}
+  return {id:identifier(e.id),record,parents:normalizeParents(e.parents),
+    operation:e.operation,origin:{app:e.origin.app,deviceId:identifier(e.origin.deviceId)},at:e.at,...(set?{value}:{})};
 }
 // Validate every parent, same-record causality, graph acyclicity and event identity.
 // Reject malformed or forward-version inputs instead of repairing destructively.
 function index(journal){
-  assert(exactKeys(journal,['schema','events'])&&journal.schema===CORRECTIONS_SCHEMA&&Array.isArray(journal.events)&&journal.events.length<=MAX_EVENTS,'Unsupported correction journal');
+  assert(exactKeys(journal,['schema','events'])&&Array.isArray(journal.events)&&journal.events.length<=MAX_EVENTS&&journal.schema===schemaForEvents(journal.events),'Unsupported correction journal');
   const byId=new Map(),byRecord=new Map(),children=new Map(),incoming=new Map(),notHeads=new Set();
   for(const raw of journal.events){
     const e=normalizeEvent(raw),k=correctionKey(e.record);
@@ -65,7 +71,7 @@ function index(journal){
   assert(queue.length===byId.size,'Cyclic correction history');
   return {byId,byRecord,notHeads};
 }
-function fromEvents(events){return {schema:CORRECTIONS_SCHEMA,events:[...events].sort((a,b)=>sort(a.id,b.id))};}
+function fromEvents(events){const ordered=[...events].sort((a,b)=>sort(a.id,b.id));return {schema:schemaForEvents(ordered),events:ordered};}
 export function emptyJournal(){return fromEvents([]);}
 export function normalizeJournal(journal){return fromEvents(index(journal).byId.values());}
 export function mergeJournals(left,right){
