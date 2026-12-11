@@ -37,3 +37,22 @@ test('printed alternatives missing from native inventory remain flagged, not sil
  const d=auditNativePrincipalParts(changed,citation,{...record,rawGrammar,slots:{...record.slots,139:slot(['subieci'],'explicit-lexical-radical'),265:slot(['subiectum'],'explicit-lexical-radical')}});
  assert.equal(d.perfect.outcome,'printed-partial-match');assert.deepEqual(d.perfect.unmatchedPrinted,['iaci']);assert.equal(d.selected,null);
 });
+
+test('compact printed notation and explicit infinitive/valency markers do not invent parts',()=>{
+ const parse=(rawGrammar,model='amo')=>classifyPrintedFields({...row,rawGrammar,model});
+ assert.equal(parse('āre').kind,'infinitive-only');assert.equal(parse('āre, intr.').kind,'infinitive-only');
+ const pair=parse('āvi, ātum, 1');assert.equal(pair.kind,'compact-perfect-supine');assert.equal(pair.marker,'numbered-class');assert.equal(pair.perfect.notation,'avi');
+ assert.equal(parse('āvi, ātum, 2').kind,'unrecognized-prefix');
+ assert.equal(parse('āvi, ātum, āre').marker,'trailing-infinitive');
+ assert.equal(parse('ĕre, gnovi, gnitum','lego').marker,'leading-infinitive');
+ assert.equal(parse('si, sum, intr.','lego').supine.notation,'sum');
+ assert.equal(parse('is, ere, clausi, clausum, intr.','lego').valency,'intr.');
+ const absent=parse('no perf., ātum, 1');assert.equal(absent.perfect.kind,'explicit-absence');assert.equal(absent.supine.notation,'atum');
+ assert.equal(parse('ēre, gnovi, gnitum','lego').kind,'unrecognized-prefix');
+ assert.equal(parse('as, are, intr.').perfect,null);assert.equal(parse('as, are, intr.').supine,null);
+ assert.equal(parse('si, sum, unknown','lego').kind,'unrecognized-prefix');
+});
+test('no perf. is explicit absence, while intransitive is not',()=>{
+ const r={...row,rawGrammar:'no perf., iectum, 3'},d=auditNativePrincipalParts(r,citation,{...record,rawGrammar:r.rawGrammar});
+ assert.equal(d.perfect.outcome,'generated-despite-explicit-absence');assert.ok(isPrincipalDiscrepancy(d));assert.equal(d.selected,null);
+});

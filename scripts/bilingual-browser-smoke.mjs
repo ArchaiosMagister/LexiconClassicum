@@ -73,15 +73,15 @@ try{
  // Exercise the real complete facade and both paths with no simulated engine.
  const principal=await page.evaluate(async()=>{
   const {lexicon}=await import('./app-lexicon.mjs');
-  const batch=await lexicon.core.analyzeMany(['subjeci','subjecisti','subjectum','concustoditum','prendi','prensum','prendidi','subjiciavi','ambigavi']);
-  const ids=['21239','21239','21239','4847','81890','81890','81890','21239','1204'];
-  const candidates=['21239','4847','81890','1204'].map(sourceId=>({source:'Collatinus',sourceId}));
+  const batch=await lexicon.core.analyzeMany(['subjeci','subjecisti','subjectum','concustoditum','prendi','prensum','prendidi','subjiciavi','ambigavi','sapivi','sapii','sapui','sapiavi','quatiavi','quassum']);
+  const ids=['21239','21239','21239','4847','81890','81890','81890','21239','1204','19710','19710','19710','19710','18528','18528'];
+  const candidates=['21239','4847','81890','1204','19710','18528'].map(sourceId=>({source:'Collatinus',sourceId}));
   const citations=await lexicon.schoolCitations(candidates);
   return {active:batch.map((a,i)=>a.candidates.some(c=>c.sourceId===ids[i])),entries:citations.map(c=>c.citation?.entry),selected:citations.map(c=>c.selected)};
  });
- assert.deepEqual(principal.active,[true,true,true,true,true,true,true,false,false]);
- assert.deepEqual(principal.entries,['subjicio, subjeci, subjectum (mx.)','concustodio, concustodivi, concustoditum (4ª)','prendo, prendi / prendidi, prensum (3ª)','ambigo (3ª)']);
- assert.deepEqual(principal.selected,[null,null,null,null]);
+ assert.deepEqual(principal.active,[true,true,true,true,true,true,true,false,false,true,true,true,false,false,true]);
+ assert.deepEqual(principal.entries,['subjicio, subjeci, subjectum (mx.)','concustodio, concustodivi, concustoditum (4ª)','prendo, prendi / prendidi, prensum (3ª)','ambigo (3ª)','sapio, sapii / sapivi / sapui (mx.)','quatio, –, quassum (mx.)']);
+ assert.deepEqual(principal.selected,[null,null,null,null,null,null]);
  // Actual restart, not merely a new JS worker; installed source and derived indexes stay local.
  unavailable=true;await page.reload({waitUntil:'load'});await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  await page.locator('#language-grc').click();await search('ἔλαβον','λαμβάνω');assert.match(await page.locator('#grc-analysis').textContent(),/Análisis de Eulexis/);

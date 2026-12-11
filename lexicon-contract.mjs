@@ -212,6 +212,8 @@ const principalErrata=Object.freeze({
  '21239':{id:'LC-LA-0006',lemma:'subjicio',model:'capio',grammar:'is, ere, ieci, iectum',oldStem:'subjiciav',newStem:'subjec',oldPerfect:'subjiciavi',oldEntry:'subjicio, subjiciavi (mx.)',newEntry:'subjicio, subjeci, subjectum (mx.)',supine:'subjectum',ordinal:63470,authority:'Gaffiot 2016; Lewis & Short, subicio',reference:'https://alatius.com/ls/index.php?l=subjectos',kind:'perfect-stem'},
  '4847':{id:'LC-LA-0007',lemma:'concustodio',model:'audio',grammar:'is, ire, iui, itum',oldStem:'concustodi(',newStem:'concustodit',oldSupine:'concustodi(um',oldEntry:'concustodio, concustodivi, concustodi(um (4ª)',newEntry:'concustodio, concustodivi, concustoditum (4ª)',ordinal:15127,authority:'Gaffiot 2016, concustodio',reference:'https://github.com/Gaffiot/digital-gaffiot-json/tree/f88dc7480d44e6f3713e46770ef2c473fee77694',kind:'malformed-radical'},
  '81890':{id:'LC-LA-0009',lemma:'prendo',anchorQuery:'prendidi',model:'lego',grammar:'is, ere, i, prensum',oldPerfect:'prendidi',oldEntry:'prendo, prendidi (3ª)',newEntry:'prendo, prendi / prendidi, prensum (3ª)',supine:'prensum',additionalPerfect:'prendi',ordinal:52992,authority:'Gaffiot 2016, prendo → prehendo; Lewis & Short, prehendo',reference:'https://www.gaffiot.org/77317',kind:'attested-variant-supplement'},
+ '19710':{id:'LC-LA-0010',lemma:'sapio',model:'capio',grammar:'is, ere, ii',oldStem:'sapiav',newStem:'sapiv',oldPerfect:'sapiavi',oldEntry:'sapio, sapiavi (mx.)',newEntry:'sapio, sapii / sapivi / sapui (mx.)',additionalPerfects:['sapii','sapui'],incomplete:true,note:'Gaffiot documenta sapii, sapivi y sapui (este último tardío). No se inventa un supino.',ordinal:58712,authority:'Gaffiot 2016, sapio; Lewis & Short, sapio',reference:'https://www.gaffiot.org/83046',kind:'perfect-stem'},
+ '18528':{id:'LC-LA-0011',lemma:'quatio',model:'capio',grammar:'is, ere, -, quassum',oldStem:'quatiav',oldPerfect:'quatiavi',oldEntry:'quatio, quatiavi, quassum (mx.)',newEntry:'quatio, –, quassum (mx.)',note:'El perfecto activo no se usa en latín clásico (Lewis & Short, quatio); se conserva quassum.',ordinal:55223,authority:'Lewis & Short, quatio (no perf.); declaración original de Collatinus',reference:'https://atlas.perseus.tufts.edu/dictionaries/entry/urn:cite2:scaife-viewer:dictionary-entries.atlas_v1:lat.ls.perseus-eng2-n40053/',kind:'documented-perfect-absence'},
  '1204':{id:'LC-LA-0008',lemma:'ambigo',model:'lego',grammar:'is, ere, igi, actum',oldStem:'ambigav',oldPerfect:'ambigavi',oldEntry:'ambigo, ambigavi (3ª)',newEntry:'ambigo (3ª)',ordinal:3538,authority:'Gaffiot 2016; Lewis & Short, ambigo (perfect not used)',reference:'https://alatius.com/ls/index.php?l=ambigis',kind:'unsupported-classical-perfect'}
 });
 const foldPrincipal=s=>latinForm(s).replaceAll('j','i').replaceAll('v','u').replaceAll('æ','ae').replaceAll('œ','oe');
@@ -243,8 +245,9 @@ function wrongPrincipalReading(spec,r){
  return !!spec&&typeof spec.oldStem==='string'&&!r.editorialCorrection&&typeof r.surface==='string'&&Number.isInteger(r.sourceTagId)&&typeof r.sourceTag==='string'&&latinForm(r.surface).startsWith(spec.oldStem)&&
   (spec.kind==='malformed-radical'||activePerfectReading(r));
 }
-function explicitPrincipalPart(spec,slot){
- const surface=slot==='supine'?spec.supine:spec.additionalPerfect,label=slot==='supine'?'supino en -um':'perfecto de indicativo activo, 1ª pers. singular';
+const additionalPrincipalPerfects=spec=>spec.additionalPerfects??(spec.additionalPerfect?[spec.additionalPerfect]:[]);
+function explicitPrincipalPart(spec,slot,explicitSurface=null){
+ const surface=explicitSurface??(slot==='supine'?spec.supine:spec.additionalPerfect),label=slot==='supine'?'supino en -um':'perfecto de indicativo activo, 1ª pers. singular';
  const r=reading(label,surface,null,'',null,null,'la');
  return {...r,effectiveMorphology:label,effectiveSlot:slot,editorialCorrection:principalProof(spec,'supplement-printed-principal-part'),evidence:'editorial-supplement',certified:false};
 }
@@ -265,16 +268,16 @@ function projectPrincipalRows(original,rows){
    originalReading:structuredClone(r),evidence:'editorial-correction',certified:false});
  }
  if(spec.supine&&!next.some(r=>foldPrincipal(r.surface)===foldPrincipal(spec.supine)&&(r.sourceTagId===265||r.effectiveSlot==='supine')))next.push(explicitPrincipalPart(spec,'supine'));
- if(spec.additionalPerfect&&!next.some(r=>foldPrincipal(r.surface)===foldPrincipal(spec.additionalPerfect)&&(r.sourceTagId===139||r.effectiveSlot==='perfect')))next.push(explicitPrincipalPart(spec,'perfect'));
+ for(const form of additionalPrincipalPerfects(spec))if(!next.some(r=>foldPrincipal(r.surface)===foldPrincipal(form)&&(r.sourceTagId===139||r.effectiveSlot==='perfect')))next.push(explicitPrincipalPart(spec,'perfect',form));
  return {rows:next,excluded};
 }
 export function correctEditorialSchoolCitation(original){
  const spec=principalOriginal(original);
  if(!spec||original.citation?.entry!==spec.oldEntry)return original;
- const complete=spec.kind!=='unsupported-classical-perfect';
+ const complete=spec.kind!=='unsupported-classical-perfect'&&!spec.incomplete;
  return {...original,status:complete?'candidate':'incomplete',citation:{...original.citation,entry:spec.newEntry,complete},
-  originalCitation:structuredClone(original.citation),editorialCorrection:principalProof(spec,complete?'replace-incorrect-school-citation':'exclude-unsupported-classical-perfect'),selected:null,certified:false,
-  ...(!complete?{note:'El perfecto generado no tiene respaldo clásico; las partes ausentes no se reconstruyen.'}:spec.kind==='attested-variant-supplement'?{note:'Prendidi es una variante tardía documentada (Vulgata, Jn 21, 10); se conserva junto a prendi.'}:{})};
+  originalCitation:structuredClone(original.citation),editorialCorrection:principalProof(spec,spec.kind==='unsupported-classical-perfect'||spec.kind==='documented-perfect-absence'?'exclude-unsupported-classical-perfect':'replace-incorrect-school-citation'),selected:null,certified:false,
+  ...(spec.note?{note:spec.note}:!complete?{note:'El perfecto generado no tiene respaldo clásico; las partes ausentes no se reconstruyen.'}:spec.kind==='attested-variant-supplement'?{note:'Prendidi es una variante tardía documentada (Vulgata, Jn 21, 10); se conserva junto a prendi.'}:{})};
 }
 // Only a narrow prefix of the two independently reviewed corrected families
 // can cause an extra lookup. Every returned form still requires the complete
@@ -282,11 +285,11 @@ export function correctEditorialSchoolCitation(original){
 export function principalSupplementRequests(language,query){
  if(language!=='la')return [];
  const q=foldPrincipal(query);
- return Object.entries(principalErrata).filter(([,s])=>s.newStem&&q.startsWith(foldPrincipal(s.newStem))||s.supine&&q===foldPrincipal(s.supine)||s.additionalPerfect&&q===foldPrincipal(s.additionalPerfect)).map(([sourceId,s])=>({sourceId,lemma:s.lemma,...(s.anchorQuery?{anchorQuery:s.anchorQuery}:{})}));
+ return Object.entries(principalErrata).filter(([,s])=>s.newStem&&q.startsWith(foldPrincipal(s.newStem))||s.supine&&q===foldPrincipal(s.supine)||additionalPrincipalPerfects(s).some(p=>q===foldPrincipal(p))).map(([sourceId,s])=>({sourceId,lemma:s.lemma,...(s.anchorQuery?{anchorQuery:s.anchorQuery}:{})}));
 }
 export function supplementPrincipalReadings(query,candidates,original,anchorCandidates){
  const spec=principalOriginal(original);
- if(!spec||(!spec.newStem&&!spec.supine&&!spec.additionalPerfect)||!Array.isArray(anchorCandidates))return candidates;
+ if(!spec||(!spec.newStem&&!spec.supine&&!additionalPrincipalPerfects(spec).length)||!Array.isArray(anchorCandidates))return candidates;
  const anchor=anchorCandidates.find(c=>c.sourceId===String(original.sourceId)&&principalCandidate(c,{verifiedPrendo:isAttestedPrendoAnchor(c)})===spec);
  if(!anchor)return candidates;
  const projected=projectEffectiveParadigm(original);

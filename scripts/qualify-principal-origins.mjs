@@ -6,7 +6,7 @@ if(!process.argv[2])throw Error('Explicit pinned Gaffiot path required');
 const api=await openNativeLatinCatalogue({principalEvidence:true}),dictionary=await preparePrincipalDictionary(await readFile(process.argv[2]));
 const stats={schema:'lexicon-principal-origin-audit/1',identities:0,verbs:0,printedProfiles:0,discrepancies:0,byModel:{},perfectOutcomes:{},supineOutcomes:{},perfectOrigins:{},supineOrigins:{},discrepancyOrigins:{},dictionary:{matched:0,corroborated:0,multipleMatches:0},selected:0,certified:0,examples:[],corroboratedExamples:[]};
 const count=(o,k)=>{o[k]=(o[k]??0)+1;},rows=[];
-stats.notationClasses={};stats.shapeClasses={};stats.shapeExamples={};stats.priorityQueue=[];stats.discrepancyQueue=[];stats.legacyDiscrepancies=0;stats.discrepanciesByNotation={};stats.malformedRows=[];
+stats.notationClasses={};stats.shapeClasses={};stats.shapeExamples={};stats.priorityQueue=[];stats.discrepancyQueue=[];stats.legacyDiscrepancies=0;stats.discrepanciesByNotation={};stats.malformedRows=[];stats.bareSumFormatQueue=[];stats.unclassifiedNoParts=0;
 for(let offset=0;offset!==null;){
  const page=await api.latinCatalogue({offset,limit:1000});assert.equal(page.total,81981);stats.identities+=page.rows.length;
  const verbs=page.rows.filter(r=>r.partOfSpeech==='v');
@@ -17,12 +17,16 @@ for(let offset=0;offset!==null;){
    const d=auditNativePrincipalParts(row,citations[j],record);stats.verbs++;count(stats.byModel,d.model);
    const profile=classifyPrintedFields(row);count(stats.notationClasses,profile.kind);
    if(d.printed)stats.printedProfiles++;
+   if(!d.printed&&['present-infinitive-only','infinitive-only'].includes(profile.kind))stats.unclassifiedNoParts++;
+   if(profile.supine?.notation==='sum'&&profile.perfect?.kind==='form-or-suffix'&&d.originalCitation?.includes(' sum (')&&d.perfect.outcome==='printed-matched'&&d.supine.outcome==='printed-matched'){
+    stats.bareSumFormatQueue.push({id:d.sourceId,head:d.head,sourceKey:d.sourceKey,rawLemma:d.rawLemma,model:d.model,grammar:d.rawGrammar,citation:d.originalCitation,perfect:d.perfect.readings.map(r=>r.surface),supine:d.supine.readings.map(r=>r.surface)});
+   }
    const fields=row.rawGrammar.split(',').map(s=>s.trim());
    const shape=[profile.kind,fields.length,...fields.slice(0,2).map(s=>s.normalize('NFD').replace(/\p{M}/gu,'').match(/^[a-z]{1,5}$/iu)?s:'*')].join('|');
    count(stats.shapeClasses,shape);
    if(!stats.shapeExamples[profile.kind])stats.shapeExamples[profile.kind]=[];
    const sample=stats.shapeExamples[profile.kind];if(sample.length<20)sample.push({id:d.sourceId,head:d.head,grammar:d.rawGrammar,model:d.model,entry:d.originalCitation});
-   for(const kind of ['perfect','supine'])for(const r of d[kind].readings)if(!/^\p{Script=Latin}[\p{Script=Latin}\p{M}]*$/u.test(r.surface)&&stats.malformedRows.length<120)stats.malformedRows.push({id:d.sourceId,head:d.head,grammar:d.rawGrammar,model:d.model,kind,reading:r});
+   for(const kind of ['perfect','supine'])for(const r of d[kind].readings)if(!/^\p{Script=Latin}[\p{Script=Latin}\p{M}]*$/u.test(r.surface.replaceAll('ў','y').replaceAll('Ў','Y'))&&stats.malformedRows.length<120)stats.malformedRows.push({id:d.sourceId,head:d.head,grammar:d.rawGrammar,model:d.model,kind,reading:r});
 
    count(stats.perfectOutcomes,d.perfect.outcome);count(stats.supineOutcomes,d.supine.outcome);
    const origin=s=>!s.readings.length?'empty':s.explicit&&s.generatedOnly?'mixed':s.explicit?'explicit':'generated-only';
@@ -44,8 +48,8 @@ for(let offset=0;offset!==null;){
     perfect:d.perfect.readings.map(r=>r.surface),supine:d.supine.readings.map(r=>r.surface),
     dictionary:matches.map(m=>({ordinal:m.ordinal,supported:m.supported.map(s=>s.entry)}))};
    stats.discrepancyQueue.push(compact);
-   if((d.perfect.generatedOnly&&['printed-not-matched','generated-despite-dash','printed-partial-match'].includes(d.perfect.outcome))||
-    (d.supine.generatedOnly&&['printed-not-matched','generated-despite-dash','printed-partial-match'].includes(d.supine.outcome))||
+   if((d.perfect.generatedOnly&&['printed-not-matched','generated-despite-dash','generated-despite-explicit-absence','printed-partial-match'].includes(d.perfect.outcome))||
+    (d.supine.generatedOnly&&['printed-not-matched','generated-despite-dash','generated-despite-explicit-absence','printed-partial-match'].includes(d.supine.outcome))||
     [d.perfect,d.supine].some(s=>s.outcome==='printed-but-empty'||s.readings.some(r=>! /^\p{Script=Latin}[\p{Script=Latin}\p{M}]*$/u.test(r.surface))))stats.priorityQueue.push(compact);
    if(process.argv[3])rows.push({...d,dictionary:matches});
   }
@@ -54,7 +58,8 @@ for(let offset=0;offset!==null;){
 }
 assert.equal(stats.identities,81981);assert.ok(stats.verbs>9000);assert.equal(stats.selected,0);
 if(process.argv[3])await writeFile(process.argv[3],JSON.stringify({stats,rows},null,2)+'\n',{flag:'wx'});
-const {discrepancyQueue,priorityQueue,shapeClasses,...summary}=stats;
-console.log('PRINCIPAL_NOTATION_SUMMARY '+JSON.stringify({...summary,shapeClasses:Object.entries(shapeClasses).sort((a,b)=>b[1]-a[1]).slice(0,60),queueSize:discrepancyQueue.length,prioritySize:priorityQueue.length}));
+const {discrepancyQueue,priorityQueue,shapeClasses,bareSumFormatQueue,...summary}=stats;
+console.log('PRINCIPAL_NOTATION_SUMMARY '+JSON.stringify({...summary,shapeClasses:Object.entries(shapeClasses).sort((a,b)=>b[1]-a[1]).slice(0,60),queueSize:discrepancyQueue.length,prioritySize:priorityQueue.length,bareSumFormatSize:bareSumFormatQueue.length}));
+for(const r of bareSumFormatQueue)console.log('PRINCIPAL_BARE_SUM_ROW '+JSON.stringify(r));
 for(const r of discrepancyQueue)console.log('PRINCIPAL_REVIEW_ROW '+JSON.stringify(r));
 for(const r of priorityQueue)console.log('PRINCIPAL_PRIORITY_ROW '+JSON.stringify(r));

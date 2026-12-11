@@ -9,7 +9,7 @@ const uq=s=>stripQuantity(String(s??'')).normalize('NFC').trim();
 const plain=s=>uq(s).toLowerCase().replaceAll('æ','ae').replaceAll('œ','oe').replaceAll('j','i').replaceAll('v','u');
 const word=/^\p{Script=Latin}[\p{Script=Latin}\p{M}]*$/u;
 const strictHead=s=>uq(s).replace(/^\d+\s+/u,'').replace(/[,;:]$/u,'');
-const conjugationFor={amo:'1ª',do:'1ª',moneo:'2ª',lego:'3ª',capio:'mx.',audio:'4ª'};
+const conjugationFor={amo:'1ª',do:'1ª',moneo:'2ª',lego:'3ª',dico:'3ª',capio:'mx.',facio:'mx.',audio:'4ª'};
 // Record exactly what is printed. A three-field citation with an explicit
 // -i/-um form can establish that slot, but absence of the other is unknown.
 // A single dash in a three-field citation has no safe slot assignment.
@@ -20,24 +20,58 @@ function printedSlot(s,kind){
  return values.length===1?{kind:'form-or-suffix',notation:s}:{kind:'explicit-alternatives',notation:s,alternatives:values};
 }
 export function classifyPrintedFields(row){
- const fields=row.rawGrammar.split(',').map(s=>uq(s)),conj=conjugationFor[row.model];
+ const rawFields=row.rawGrammar.split(',').map(s=>s.trim().normalize('NFC')),fields=rawFields.map(uq),conj=conjugationFor[row.model];
  const expected={'1ª':['as','are'],'2ª':['es','ere'],'3ª':['is','ere'],'mx.':['is','ere'],'4ª':['is','ire']}[conj];
- const result=(kind,perfect=null,supine=null)=>({kind,conjugation:conj??null,perfect,supine});
+ const result=(kind,perfect=null,supine=null,extra={})=>({kind,conjugation:conj??null,perfect,supine,...extra});
  if(!row.rawGrammar.trim())return result('empty-grammar');
  if(!expected)return result('unsupported-model');
- if(fields[0]!==expected[0]||fields[1]!==expected[1])return result('unrecognized-prefix');
- if(fields.length===2)return result('present-infinitive-only');
- if(fields.length===3){
-  if(/^[-–—]$/u.test(fields[2]))return result('unassigned-dash');
-  const p=printedSlot(fields[2],'perfect'),s=printedSlot(fields[2],'supine');
-  if(p)return result('explicit-perfect-only',p);
-  if(s)return result('explicit-supine-only',null,s);
-  return result('unrecognized-third-field');
+ // Exact trailing valency abbreviation, never a defectivity assertion.
+ let valency=null;
+ if(['intr.','tr.'].includes(fields.at(-1))){valency=fields.pop();rawFields.pop();}
+ const profileExtra=valency?{valency}:{};
+ const activePrefix=fields[0]===expected[0]&&fields[1]===expected[1];
+ const validInf=raw=>{
+  if(uq(raw)!==expected[1])return false;
+  const marked={'1ª':'āre','2ª':'ēre','3ª':'ĕre','mx.':'ĕre','4ª':'īre'}[conj];
+  return raw===expected[1]||raw===marked;
+ };
+ const slot=(s,kind)=>kind==='perfect'&&s==='no perf.'?{kind:'explicit-absence',notation:s}:printedSlot(s,kind);
+ if(activePrefix){
+  if(fields.length===2)return result('present-infinitive-only',null,null,profileExtra);
+  if(fields.length===3){
+   if(/^[-–—]$/u.test(fields[2]))return result('unassigned-dash',null,null,profileExtra);
+   const p=slot(fields[2],'perfect'),s=slot(fields[2],'supine');
+   if(p)return result('explicit-perfect-only',p,null,profileExtra);
+   if(s)return result('explicit-supine-only',null,s,profileExtra);
+   return result('unrecognized-third-field',null,null,profileExtra);
+  }
+  if(fields.length!==4)return result('unrecognized-field-count',null,null,profileExtra);
+  const p=slot(fields[2],'perfect'),s=slot(fields[3],'supine');
+  if(!p||!s)return result('unrecognized-part-fields',null,null,profileExtra);
+  return result(p.kind==='explicit-alternatives'||s.kind==='explicit-alternatives'?'four-fields-alternatives':'four-fields-single',p,s,profileExtra);
  }
- if(fields.length!==4)return result('unrecognized-field-count');
- const p=printedSlot(fields[2],'perfect'),s=printedSlot(fields[3],'supine');
- if(!p||!s)return result('unrecognized-part-fields');
- return result(p.kind==='explicit-alternatives'||s.kind==='explicit-alternatives'?'four-fields-alternatives':'four-fields-single',p,s);
+ // Independent compact format: either explicit final class/infinitive
+ // or an exact active model with a typed pair of principal-part suffixes.
+ // Intransitive/transitive labels do not imply a missing supine.
+ if(fields.length===1&&validInf(rawFields[0]))return result('infinitive-only',null,null,profileExtra);
+ let compact=fields.slice(),form=rawFields.slice(),marker=null;
+ const klass={'1ª':'1','2ª':'2','3ª':'3','mx.':'3','4ª':'4'}[conj];
+ if(compact.length>1&&compact.at(-1)===klass){marker='numbered-class';compact.pop();form.pop();}
+ else if(compact.length>1&&validInf(form.at(-1))){marker='trailing-infinitive';compact.pop();form.pop();}
+ else if(compact.length>1&&validInf(form[0])){marker='leading-infinitive';compact.shift();form.shift();}
+ else if(compact.some((s,i)=>/^[1-4]$/u.test(s)||['are','ere','ire'].includes(s)))return result('unrecognized-prefix',null,null,profileExtra);
+ const extras={...profileExtra,...(marker?{marker}:{})};
+ if(compact.length===1&&validInf(form[0]))return result('infinitive-only',null,null,extras);
+ if(compact.length===2){
+  const p=slot(compact[0],'perfect'),s=slot(compact[1],'supine');
+  if(p&&s)return result('compact-perfect-supine',p,s,extras);
+ }
+ if(compact.length===1){
+  const p=slot(compact[0],'perfect'),s=slot(compact[0],'supine');
+  if(p&&p.kind!=='dash')return result('compact-perfect-only',p,null,extras);
+  if(s&&s.kind!=='dash')return result('compact-supine-only',null,s,extras);
+ }
+ return result('unrecognized-prefix',null,null,profileExtra);
 }
 function printedFields(row){
  const profile=classifyPrintedFields(row);
@@ -50,7 +84,7 @@ function slotReview(slot,printed,kind){
  const variants=printed?.kind==='form-or-suffix'?[printed.notation]:printed?.kind==='explicit-alternatives'?printed.alternatives:[];
  const matches=variants.length?slot.readings.filter(r=>variants.some(v=>plain(r.surface).endsWith(plain(v)))):[];
  const unmatchedPrinted=variants.filter(v=>!matches.some(r=>plain(r.surface).endsWith(plain(v))));
- const outcome=!printed?'unclassified-notation':printed.kind==='dash'?(slot.readings.length?'generated-despite-dash':'dash-and-empty'):
+ const outcome=!printed?'unclassified-notation':printed.kind==='explicit-absence'?(slot.readings.length?'generated-despite-explicit-absence':'explicit-absence-and-empty'):printed.kind==='dash'?(slot.readings.length?'generated-despite-dash':'dash-and-empty'):
   !slot.readings.length?'printed-but-empty':matches.length===0?'printed-not-matched':matches.length===slot.readings.length&&!unmatchedPrinted.length?'printed-matched':'printed-partial-match';
  return {kind,printed:printed??null,outcome,readings:slot.readings,explicit:explicit.length,generatedOnly:generatedOnly.length,matched:matches.map(r=>r.surface),unmatchedPrinted};
 }
@@ -64,7 +98,7 @@ export function auditNativePrincipalParts(row,citation,record){
  return {schema:'lexicon-native-principal-review/1',identity:candidateKey({source:'Collatinus',sourceId:row.sourceId}),sourceId:row.sourceId,head,rawLemma:row.rawLemma,sourceKey:row.sourceKey,rawGrammar:row.rawGrammar,model:row.model,homograph:row.homograph,originalCitation:citation.citation?.entry??null,citationStatus:citation.status,present,printed,perfect,supine,singleHead,selected:null,certified:false,requiresConfirmation:true};
 }
 export function isPrincipalDiscrepancy(d){
- return [d.perfect,d.supine].some(s=>['generated-despite-dash','printed-but-empty','printed-not-matched','printed-partial-match'].includes(s.outcome));
+ return [d.perfect,d.supine].some(s=>['generated-despite-dash','generated-despite-explicit-absence','printed-but-empty','printed-not-matched','printed-partial-match'].includes(s.outcome));
 }
 // Exact native head only. Different dictionary ordinals remain separate.
 // A source notation match is not a certification of a generated form.
@@ -78,7 +112,7 @@ export function comparePrincipalDictionary(d,index){
   if(input.genders.length)continue;
   const a=normalizeLatinEvidence(input),b=latinFamilyCandidates(input);
   const expanded=[...a.teacherCandidates.map(x=>({entry:x.latin+' '+x.meta,perfect:a.forms.perfect,supine:a.forms.supine,rule:'explicit-regular-signature'})),...b.filter(x=>!x.partial&&x.teacher&&x.supine).map(x=>({entry:x.teacher.latin+' '+x.teacher.meta,perfect:[x.perfect],supine:[x.supine],rule:x.rule}))];
-  const matchesPrinted=(forms,printed)=>!printed||printed.kind==='dash'?false:(printed.alternatives??[printed.notation]).every(v=>forms.some(f=>plain(f).endsWith(plain(v))));
+  const matchesPrinted=(forms,printed)=>!printed||['dash','explicit-absence'].includes(printed.kind)?false:(printed.alternatives??[printed.notation]).every(v=>forms.some(f=>plain(f).endsWith(plain(v))));
   // Full signature corroboration only: a missing/dash slot never supports a
   // fabricated complete citation. Partial signatures stay in the review queue.
   const supported=expanded.filter(x=>matchesPrinted(x.perfect,d.printed.perfect)&&matchesPrinted(x.supine,d.printed.supine));

@@ -292,3 +292,19 @@ test('embedded Greek elision uses the separately verified full preposition, orig
  const bad=structuredClone(f);bad.evidence[1].analysis.candidates.push(normalizeEngineCandidates('grc',[gr('ἐκεῖνος','9987','ἐκείνων','fem gen sg',125)])[0]);
  assert.equal(find(bad),undefined);
 });
+
+test('sapio retains the documented perfect variants without fabricating a supine',()=>{
+ const p=nativeVerb('19710','săpĭo','sapio','capio','is, ere, ii',[nativePart('săpĭāvī',139,perfTag,perfRaw),nativePart('săpĭo',121,'present indicative active 1st singular','presente de indicativo activo, 1ª pers. singular')]);
+ const e=projectEffectiveParadigm(p);assert.ok(e.readings.some(r=>r.surface==='sapivi'&&r.sourceTagId===139));assert.deepEqual(e.readings.filter(r=>r.effectiveSlot==='perfect').map(r=>r.surface),['sapii','sapui']);assert.ok(!e.readings.some(r=>r.effectiveSlot==='supine'));
+ const c=correctEditorialSchoolCitation({...p,status:'incomplete',citation:{entry:'sapio, sapiavi (mx.)',complete:false}});
+ assert.equal(c.citation.entry,'sapio, sapii / sapivi / sapui (mx.)');assert.equal(c.citation.complete,false);assert.equal(c.status,'incomplete');
+ const anchor=nativeAnchor(p,p.readings[1]);assert.equal(supplementPrincipalReadings('sapui',[],p,anchor)[0].readings[0].surface,'sapui');
+ assert.equal(makeAnalysis({language:'la',word:'sapiavi',candidates:nativeAnchor(p,p.readings[0])}).status,'not-found');
+});
+test('quatio explicitly lacks active perfect but preserves the native supine and passive forms',()=>{
+ const p=nativeVerb('18528','quătĭo','quatio','capio','is, ere, -, quassum',[nativePart('quătĭāvī',139,perfTag,perfRaw),nativePart('quāssŭm',265,'supine in -um','supino en -um'),nativePart('quāssŭs',303,'participle perfect passive masculine nominative singular','participio de perfecto pasivo')]);
+ const e=projectEffectiveParadigm(p);assert.deepEqual(e.readings.map(r=>r.surface),['quāssŭm','quāssŭs']);assert.equal(e.excludedReadings[0].surface,'quătĭāvī');
+ const c=correctEditorialSchoolCitation({...p,status:'candidate',citation:{entry:'quatio, quatiavi, quassum (mx.)',complete:true}});assert.equal(c.citation.entry,'quatio, –, quassum (mx.)');assert.equal(c.citation.complete,true);
+ assert.equal(makeAnalysis({language:'la',word:'quatiavi',candidates:nativeAnchor(p,p.readings[0])}).status,'not-found');
+ assert.equal(makeAnalysis({language:'la',word:'quassum',candidates:nativeAnchor(p,p.readings[1])}).status,'ok');
+});
