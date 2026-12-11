@@ -1,4 +1,4 @@
-import {CORE_VERSION,CORE_SCHEMA,requireLanguage,normalizeWord,normalizeEngineCandidates,makeAnalysis,dictionaryLemma,needsDocumentedLatinSupplement,documentedLatinVariantQuery,supplementDocumentedLatinForms} from './lexicon-contract.mjs';
+import {CORE_VERSION,CORE_SCHEMA,requireLanguage,normalizeWord,normalizeEngineCandidates,makeAnalysis,dictionaryLemma,needsDocumentedLatinSupplement,documentedLatinVariantQuery,supplementDocumentedLatinForms,principalSupplementRequests,supplementPrincipalReadings} from './lexicon-contract.mjs';
 import {compoundProposals} from './lexicon-compounds-rho.mjs';
 import {entryEvidence} from './lexicon-entry-evidence.mjs';
 export {CORE_VERSION,CORE_SCHEMA} from './lexicon-contract.mjs';
@@ -75,9 +75,27 @@ export function createLexiconCore({workerFactory=(url,options)=>new Worker(url,o
   async function documentedLatinVariant(query){
     try{return normalizeEngineCandidates('la',await rpc('latin','analyze',{query:documentedLatinVariantQuery(query)}));}catch{return [];}
   }
+  // A full paradigm and exact native head anchor are needed only for a
+  // documented corrected prefix, never for ordinary words. Cache within a
+  // batch; unavailable evidence cannot manufacture a lexical identity.
+  async function editorialPrincipalCandidates(word,language,candidates,cache=new Map()){
+    if(!latinGeneration)return candidates;
+    for(const request of principalSupplementRequests(language,word)){
+      if(!cache.has(request.sourceId))cache.set(request.sourceId,(async()=>{
+        try{
+          const [original,raw]=await Promise.all([rpc('latin','latinParadigm',{sourceId:request.sourceId}),rpc('latin','analyze',{query:request.lemma})]);
+          return {original,anchors:normalizeEngineCandidates('la',raw)};
+        }catch{return null;}
+      })());
+      const proof=await cache.get(request.sourceId);
+      if(proof)candidates=supplementPrincipalReadings(word,candidates,proof.original,proof.anchors);
+    }
+    return candidates;
+  }
   async function makeResult(word,language,notation,raw,resolveDictionary){
     let candidates=normalizeEngineCandidates(language,raw);
     if(needsDocumentedLatinSupplement(language,word,candidates))candidates=supplementDocumentedLatinForms(word,candidates,await documentedLatinVariant(word));
+    candidates=await editorialPrincipalCandidates(word,language,candidates);
     if(resolveDictionary&&candidates.length)candidates=await enrich(language,candidates);
     return makeAnalysis({language,word,notation,candidates});
   }
@@ -107,6 +125,10 @@ export function createLexiconCore({workerFactory=(url,options)=>new Worker(url,o
             if(!variantCache.has(variant))variantCache.set(variant,existing>=0&&!raw[existing].error?lists[existing]:await documentedLatinVariant(q));
             lists[j]=supplementDocumentedLatinForms(q,lists[j],variantCache.get(variant));
           }
+        }
+        if(latinGeneration&&language==='la'){
+          const principalCache=new Map();
+          for(let j=0;j<batch.length;j++)if(!raw[j].error)lists[j]=await editorialPrincipalCandidates(batch[j],language,lists[j],principalCache);
         }
         const all=lists.flat();
         const resolved=resolveDictionary&&all.length?await enrich(language,all):all;

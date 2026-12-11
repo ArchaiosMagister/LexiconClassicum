@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {normalizeEngineCandidates,makeAnalysis,needsDocumentedLatinSupplement,documentedLatinVariantQuery,supplementDocumentedLatinForms,projectEffectiveParadigm,latinSearchDisplayCandidates,displayMorphology} from '../../lexicon-contract.mjs';
+import {normalizeEngineCandidates,makeAnalysis,needsDocumentedLatinSupplement,documentedLatinVariantQuery,supplementDocumentedLatinForms,projectEffectiveParadigm,latinSearchDisplayCandidates,displayMorphology,correctEditorialSchoolCitation,principalSupplementRequests,supplementPrincipalReadings} from '../../lexicon-contract.mjs';
 import {reviewGrammaticalContext} from '../../experimental/lexicon/contextual-evidence.mjs';
 import {createContextDecisionSession} from '../../experimental/lexicon/context-decisions.mjs';
 import {createLatinContextGrammar} from '../../experimental/lexicon/latin-context-grammar.mjs';
@@ -191,4 +191,57 @@ test('outer Greek genitive permits an inner distinct-gender genitive without dec
  const acc=gr('Κροῖσος','5903','Κροίσου','masc acc sg',127);
  assert.equal(find(fixture('grc',f.text,[['τῆς',[a]],['Κροίσου',[acc]],['ἀρχῆς',[noun]]])),undefined);
  assert.equal(find(fixture('grc','τῆς, Κροίσου ἀρχῆς',[['τῆς',[a]],['Κροίσου',[mid]],['ἀρχῆς',[noun]]])),undefined);
+});
+
+
+const nativePart=(surface,sourceTagId,sourceTag,raw)=>({surface,sourceTagId,sourceTag,raw,evidence:'engine-generated',certified:false});
+const nativeVerb=(sourceId,rawLemma,sourceKey,model,rawGrammar,readings)=>({source:'Collatinus',sourceId,rawLemma,sourceKey,model,rawGrammar,partOfSpeech:'v',selected:null,certified:false,status:'ok',total:readings.length,readings});
+const perfTag='perfect indicative active 1st singular',perfRaw='perfecto de indicativo activo, 1ª pers. singular';
+const sub=nativeVerb('21239','sūbjĭcĭo','subiicio','capio','is, ere, ieci, iectum',[
+ nativePart('sūbjĭcĭāvī',139,perfTag,perfRaw),
+ nativePart('sūbjĭcĭāvīstī',140,'perfect indicative active 2nd singular','perfecto de indicativo activo, 2ª pers. singular'),
+ nativePart('sūbjĭcĭo',121,'present indicative active 1st singular','presente de indicativo activo, 1ª pers. singular')
+]);
+function nativeAnchor(p,reading){
+ return normalizeEngineCandidates('la',[{lemma:p.rawLemma,sourceId:p.sourceId,pos:'v',gloss:{sourceId:p.sourceId,sourceKey:p.sourceKey,model:p.model,head:p.rawLemma},readings:[{forme:reading.surface,morpho:reading.raw,tag:reading.sourceTag,tagId:reading.sourceTagId,enclitic:''}]}]);
+}
+test('subjicio principal-part erratum fixes exact native family and adds printed supine without a fabricated original tag',()=>{
+ const before=structuredClone(sub),e=projectEffectiveParadigm(sub);
+ assert.deepEqual(sub,before);assert.equal(e.readings[0].surface,'subjeci');assert.equal(e.readings[1].surface,'subjecisti');assert.equal(e.readings[0].sourceTagId,139);
+ assert.equal(e.readings[0].originalReading.surface,'sūbjĭcĭāvī');assert.equal(e.readings[2].surface,'sūbjĭcĭo');
+ const sup=e.readings.at(-1);assert.equal(sup.surface,'subjectum');assert.equal(sup.sourceTagId,null);assert.equal(sup.sourceTag,null);assert.equal(sup.effectiveSlot,'supine');assert.equal(sup.editorialCorrection.dictionaryOrdinal,63470);
+ const citation={...sub,status:'incomplete',citation:{entry:'subjicio, subjiciavi (mx.)',complete:false}};
+ const c=correctEditorialSchoolCitation(citation);assert.equal(c.citation.entry,'subjicio, subjeci, subjectum (mx.)');assert.equal(c.certified,false);assert.equal(c.originalCitation.entry,citation.citation.entry);
+ assert.deepEqual(correctEditorialSchoolCitation({...citation,rawGrammar:'different'}).citation,citation.citation);
+ const anchor=nativeAnchor(sub,sub.readings[2]),old=nativeAnchor(sub,sub.readings[0]);
+ assert.equal(makeAnalysis({language:'la',word:'subjiciavi',candidates:old}).status,'not-found');
+ const rejected=makeAnalysis({language:'la',word:'subjiciavi',candidates:old});assert.equal(rejected.excludedCandidates[0].readings[0].surface,'sūbjĭcĭāvī');
+ const corrected=supplementPrincipalReadings('subieci',[],sub,anchor);
+ assert.equal(corrected[0].readings[0].surface,'subjeci');assert.equal(corrected[0].sourceId,'21239');
+ assert.deepEqual(supplementPrincipalReadings('subieci',corrected,sub,anchor),corrected);
+ assert.deepEqual(supplementPrincipalReadings('subiectum',[],sub,[]),[]);
+ assert.deepEqual(supplementPrincipalReadings('subieci',[],{...sub,rawGrammar:'different'},anchor),[]);
+ assert.deepEqual(principalSupplementRequests('la','subieci'),[{sourceId:'21239',lemma:'subjicio'}]);
+ assert.deepEqual(principalSupplementRequests('la','subiectum'),[{sourceId:'21239',lemma:'subjicio'}]);
+ assert.deepEqual(principalSupplementRequests('la','subiectus'),[]); // no native supine-family radical is reconstructed
+});
+test('concustodio malformed radical is repaired across native forms, preserving the original tag and surface',()=>{
+ const p=nativeVerb('4847','cōncūstōdĭo','concustodio','audio','is, ire, iui, itum',[
+  nativePart('cōncūstōdī(ŭm',265,'supine in -um','supino en -um'),
+  nativePart('cōncūstōdī(ŭs',303,'participle perfect passive masculine nominative singular','participio perfecto pasivo nominativo masculino singular'),
+  nativePart('cōncūstōdīvī',139,perfTag,perfRaw)
+ ]);
+ const e=projectEffectiveParadigm(p);assert.deepEqual(e.readings.map(r=>r.surface),['concustoditum','concustoditus','cōncūstōdīvī']);
+ assert.equal(e.readings[0].originalReading.surface,'cōncūstōdī(ŭm');assert.equal(e.readings[1].sourceTagId,303);
+ const c=correctEditorialSchoolCitation({...p,status:'candidate',citation:{entry:'concustodio, concustodivi, concustodi(um (4ª)',complete:true}});
+ assert.equal(c.citation.entry,'concustodio, concustodivi, concustoditum (4ª)');assert.equal(c.editorialCorrection.id,'LC-LA-0007');
+ const x=supplementPrincipalReadings('concustoditus',[],p,nativeAnchor(p,p.readings[2]));assert.equal(x[0].readings[0].sourceTagId,303);
+});
+test('ambigo generated perfect is excluded from effective classical school display without inventing unattested parts',()=>{
+ const p=nativeVerb('1204','āmbĭgo','ambigo','lego','is, ere, igi, actum',[nativePart('āmbĭgāvī',139,perfTag,perfRaw),nativePart('āmbĭgō',121,'present indicative active 1st singular','presente de indicativo activo, 1ª pers. singular')]);
+ const e=projectEffectiveParadigm(p);assert.equal(e.readings.length,1);assert.equal(e.excludedReadings[0].surface,'āmbĭgāvī');
+ const c=correctEditorialSchoolCitation({...p,status:'incomplete',citation:{entry:'ambigo, ambigavi (3ª)',complete:false}});
+ assert.equal(c.citation.entry,'ambigo (3ª)');assert.equal(c.citation.complete,false);assert.equal(c.status,'incomplete');
+ const a=makeAnalysis({language:'la',word:'ambigavi',candidates:nativeAnchor(p,p.readings[0])});assert.equal(a.candidates.length,0);assert.equal(a.excludedCandidates[0].sourceId,'1204');
+ const another=nativeAnchor({...p,sourceId:'999'},p.readings[0]);assert.equal(makeAnalysis({language:'la',word:'ambigavi',candidates:another}).candidates.length,1);
 });

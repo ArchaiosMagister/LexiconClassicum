@@ -11,7 +11,7 @@ import {createLatinContextGrammar} from '../experimental/lexicon/latin-context-g
 import {verifyCollatinus} from './collatinus-assets.mjs';
 import {recoverPackage} from './recover-eulexis-from-generador.mjs';
 import {prepareEulexisData} from '../eulexis-data.mjs';
-import {normalizeEngineCandidates,makeAnalysis,needsDocumentedLatinSupplement,documentedLatinVariantQuery,supplementDocumentedLatinForms,projectEffectiveParadigm} from '../lexicon-contract.mjs';
+import {normalizeEngineCandidates,makeAnalysis,needsDocumentedLatinSupplement,documentedLatinVariantQuery,supplementDocumentedLatinForms,projectEffectiveParadigm,correctEditorialSchoolCitation,supplementPrincipalReadings,principalSupplementRequests} from '../lexicon-contract.mjs';
 import {evaluateContextCorpus} from '../experimental/lexicon/context-evaluation.mjs';
 import {buildGreekIndex,parseGreekLemmas,greekParadigm} from '../greek-paradigms.mjs';
 import '../vendor/eulexis/greek-tagged.js';
@@ -53,6 +53,11 @@ async function analyze(word,language){
  }
  let candidates=normalizeEngineCandidates(language,raw);
  if(needsDocumentedLatinSupplement(language,word,candidates))candidates=supplementDocumentedLatinForms(word,candidates,(await analyze(documentedLatinVariantQuery(word),'la')).candidates);
+ for(const request of principalSupplementRequests(language,word)){
+  const original=await ctx.api.call('latinParadigm',{sourceId:request.sourceId});
+  const anchors=(await analyze(request.lemma,'la')).candidates;
+  candidates=supplementPrincipalReadings(word,candidates,original,anchors);
+ }
  const a=makeAnalysis({language,word,candidates});cache.set(k,a);return a;
 }
 const core={async analyzeMany(words,{language}){const out=[];for(const word of words)out.push(await analyze(word,language));return out;}};
@@ -114,4 +119,17 @@ console.log('EFFECTIVE_GREEK_PARADIGM '+JSON.stringify({sourceId:greekId,nativeT
 for(const word of ['τῆς','Κροίσου','ἀρχῆς','Κύρου','στρατιᾶς','Δαρείου','βασιλείας','τοῦ','μητρὸς','λόγου','τῶν','βασιλέως','φίλων','ἀνδρὸς','οἰκίας','πόλεως','νόμων','πατρὸς','γνώμης','γυναικὸς','Κροῖσον','ἀρχάς','φίλον','υἱοῦ']){
  const a=await analyze(word,'grc');
  console.log('GENITIVE_DISJOINT_NATIVE '+JSON.stringify({word,candidates:a.candidates.map(c=>({id:c.sourceId,lemma:c.lemma,readings:c.readings.filter(r=>r.exact).map(r=>({surface:r.surface,tag:r.sourceTagId,cases:r.grammaticalCases,genders:r.genders,numbers:r.numbers,moods:r.moods,parts:r.partsOfSpeech}))}))}));
+}
+
+
+for(const [id,head,expected] of [['21239','subjicio','subjicio, subjeci, subjectum (mx.)'],['4847','concustodio','concustodio, concustodivi, concustoditum (4ª)'],['1204','ambigo','ambigo (3ª)']]){
+ const original=await ctx.api.call('latinParadigm',{sourceId:id}),nativeCitation=await ctx.api.call('latinParadigm',{sourceId:id,schoolOnly:true}),effective=projectEffectiveParadigm(original),citation=correctEditorialSchoolCitation(nativeCitation);
+ assert.equal(citation.citation.entry,expected);assert.equal(citation.certified,false);
+ const edited=effective.readings.filter(r=>r.editorialCorrection);
+ console.log('PRINCIPAL_ERRATA_NATIVE '+JSON.stringify({id,head,originalCitation:nativeCitation.citation.entry,correctedCitation:citation.citation.entry,nativeRows:original.total,effectiveRows:effective.readings.length,corrections:edited.length,excluded:effective.excludedReadings?.length??0,principal:edited.filter(r=>r.sourceTagId===139||r.sourceTagId===265||r.effectiveSlot==='supine').map(r=>({surface:r.surface,originalSurface:r.originalReading?.surface??null,sourceTagId:r.sourceTagId,correction:r.editorialCorrection.id}))}));
+}
+for(const [word,id,present] of [['subjiciavi','21239',false],['subjeci','21239',true],['subjecisti','21239',true],['subjectum','21239',true],['concustoditum','4847',true],['concustoditus','4847',true],['ambigavi','1204',false],['prendidi','81890',true]]){
+ const a=await analyze(word,'la'),rows=a.candidates.filter(c=>c.sourceId===id).flatMap(c=>c.readings);
+ assert.equal(rows.length>0,present,word+' editorial analysis');
+ console.log('PRINCIPAL_ERRATA_QUERY '+JSON.stringify({word,id,active:rows.map(r=>({surface:r.surface,sourceTagId:r.sourceTagId,erratum:r.editorialCorrection?.id??null})),excluded:a.excludedCandidates?.filter(c=>c.sourceId===id).flatMap(c=>c.readings).length??0}));
 }

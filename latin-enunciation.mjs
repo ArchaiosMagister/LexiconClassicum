@@ -12,7 +12,7 @@ export function latinEngineParts(paradigm) {
     const tag=reading.sourceTag??'';
     if (/^present indicative (?:active|passive) 1st singular$/u.test(tag)) slots.present.push(reading);
     if (tag==='perfect indicative active 1st singular') slots.perfect.push(reading);
-    if (tag==='supine in -um') slots.supine.push(reading);
+    if (tag==='supine in -um'||reading.effectiveSlot==='supine'&&reading.editorialCorrection?.kind==='supplement-printed-principal-part') slots.supine.push(reading);
     if (/^participle perfect (?:active|passive) masculine nominative singular$/u.test(tag)) slots.participle.push(reading);
     if (/^present infinitive (?:active|passive)$/u.test(tag)) slots.infinitive.push(reading);
   }

@@ -12,7 +12,7 @@ function variants(parent,rows,language){
  const seen=new Set();
  for(const r of rows){
   const key=JSON.stringify([r.surface,r.voices,r.dialects,r.genders,r.numbers]);if(seen.has(key))continue;seen.add(key);
-  const n=$('span',null,'lex-variant');n.append(form(r.surface,language));const d=[...(r.dialects??[])];if(d.length)n.append($('small',d.join(', ')));parent.append(n);
+  const n=$('span',null,'lex-variant');n.append(form(r.surface,language));const d=[...(r.dialects??[])];if(d.length)n.append($('small',d.join(', ')));if(r.editorialCorrection)n.append($('small',r.editorialCorrection.id));parent.append(n);
  }
 }
 function partsTable(parts){
@@ -39,13 +39,14 @@ export function mountParadigmCandidates(host,candidates,{lexicon,language='grc',
     if(!available)loaded=false;
     if(p.principalParts&&Object.values(p.principalParts).some(a=>a.length))content.append(partsTable(p.principalParts));
     if(p.source==='Collatinus'){
-     const slots=latinEngineParts(p);
+     const slots=latinEngineParts(effective??p);
      for(const [key,label] of Object.entries({present:'Presente',perfect:'Perfecto',supine:'Supino',participle:'Participio de perfecto'})){
       if(!slots[key].length)continue;
       const row=$('div',null,'lex-genitives');row.append($('strong',label+' '));variants(row,slots[key],'la');content.append(row);
      }
     }
     if(p.genitives?.length){const div=$('div',null,'lex-genitives');div.append($('strong','Genitivos '));variants(div,p.genitives,'grc');content.append(div);}
+    if(effective?.excludedReadings?.length){const rejected=$('details');rejected.append($('summary','Lecturas originales excluidas ('+effective.excludedReadings.length+')'));rawTable(rejected,effective.excludedReadings,language);content.append(rejected);}
     if(effective?.editorialCoverage==='requires-complete-native-inventory')content.append($('small','Enmienda editorial pendiente de verificar el inventario completo.','lex-muted'));
     if(p.total){
      const displayRows=effective?.readings??p.readings;

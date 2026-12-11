@@ -127,8 +127,9 @@ export function supplementDocumentedLatinForms(query,candidates,variantCandidate
  return [...candidates,{...structuredClone(anchor),id:'Collatinus:18556:'+candidates.length,readings:forms}];
 }
 export function makeAnalysis({language,word,notation='unicode',candidates=[],status='ok',error=null}){
-  const n=candidates.reduce((a,c)=>a+c.readings.length,0);
-  return {schema:CORE_SCHEMA,version:CORE_VERSION,language,input:word,notation,status:status==='ok'&&!candidates.length?'not-found':status,error,candidates,readingCount:n,ambiguous:candidates.length>1||n>1,selected:null};
+  const checked=language==='la'?excludeWrongPrincipalAnalyses(candidates):{active:candidates,excluded:[]};
+  const active=checked.active,n=active.reduce((a,c)=>a+c.readings.length,0);
+  return {schema:CORE_SCHEMA,version:CORE_VERSION,language,input:word,notation,status:status==='ok'&&!active.length?'not-found':status,error,candidates:active,readingCount:n,ambiguous:active.length>1||n>1,selected:null,...(checked.excluded.length?{excludedCandidates:checked.excluded}:{})};
 }
 
 
@@ -151,7 +152,7 @@ export function projectEffectiveParadigm(original,{completeGreek=null}={}){
   ...(r.editorialCorrection?{evidence:r.editorialCorrection.kind==='replace-incorrect-case'?'editorial-correction':'editorial-supplement'}:{}),
   certified:false
  });
- let result=[];
+ let result=[],excluded=[];
  if(isLatin){
   const candidate=normalizeEngineCandidates('la',[{sourceId:key,lemma:original.rawLemma,pos:original.partOfSpeech,
    readings:sourceRows.map(r=>({forme:r.surface,morpho:r.raw,tag:r.sourceTag,tagId:r.sourceTagId,enclitic:''}))}])[0];
@@ -162,6 +163,7 @@ export function projectEffectiveParadigm(original,{completeGreek=null}={}){
    const native=sourceRows.find(v=>v.surface===r.editorialCorrection.originalSurface&&v.sourceTagId===r.editorialCorrection.originalSourceTagId&&v.sourceTag===r.editorialCorrection.originalSourceTag);
    if(native)result.push(corrected(native,r));
   }
+  const principal=projectPrincipalRows(original,result);result=principal.rows;excluded=principal.excluded;
  }else{
   // Greek native rows already expose decoded traits. Only the exact
   // direct identity with the documented erratum needs full-inventory proof.
@@ -185,7 +187,7 @@ export function projectEffectiveParadigm(original,{completeGreek=null}={}){
    }
   }
  }
- return {...base,readings:result,editorialCorrections:result.filter(r=>r.editorialCorrection).length,sourceEncodingCorrections:result.filter(r=>r.sourceOrthography).length};
+ return {...base,readings:result,editorialCorrections:result.filter(r=>r.editorialCorrection).length,sourceEncodingCorrections:result.filter(r=>r.sourceOrthography).length,...(excluded.length?{excludedReadings:excluded}:{})};
 }
 
 
@@ -200,4 +202,103 @@ export function latinSearchDisplayCandidates(analysis){
  if(analysis?.language!=='la'||!Array.isArray(analysis.candidates))throw TypeError('Normalized Latin analysis required');
  if(analysis.status==='unavailable')throw Error(analysis.error??'Motor no disponible');
  return analysis.candidates.map(c=>({...c,lemma:c.lemma??c.rawLemma,morphos:[...new Set(c.readings.map(displayMorphology).filter(Boolean))]}));
+}
+
+
+// Individually verified against pinned native radical provenance and Gaffiot
+// 2016, not a rule that regularizes arbitrary verbs or suppresses rare forms.
+// See docs/audits/principal-origins-20261211.json for original witnesses.
+const principalErrata=Object.freeze({
+ '21239':{id:'LC-LA-0006',lemma:'subjicio',model:'capio',grammar:'is, ere, ieci, iectum',oldStem:'subjiciav',newStem:'subjec',oldPerfect:'subjiciavi',oldEntry:'subjicio, subjiciavi (mx.)',newEntry:'subjicio, subjeci, subjectum (mx.)',supine:'subjectum',ordinal:63470,authority:'Gaffiot 2016; Lewis & Short, subicio',reference:'https://alatius.com/ls/index.php?l=subjectos',kind:'perfect-stem'},
+ '4847':{id:'LC-LA-0007',lemma:'concustodio',model:'audio',grammar:'is, ire, iui, itum',oldStem:'concustodi(',newStem:'concustodit',oldSupine:'concustodi(um',oldEntry:'concustodio, concustodivi, concustodi(um (4ª)',newEntry:'concustodio, concustodivi, concustoditum (4ª)',ordinal:15127,authority:'Gaffiot 2016, concustodio',reference:'https://github.com/Gaffiot/digital-gaffiot-json/tree/f88dc7480d44e6f3713e46770ef2c473fee77694',kind:'malformed-radical'},
+ '1204':{id:'LC-LA-0008',lemma:'ambigo',model:'lego',grammar:'is, ere, igi, actum',oldStem:'ambigav',oldPerfect:'ambigavi',oldEntry:'ambigo, ambigavi (3ª)',newEntry:'ambigo (3ª)',ordinal:3538,authority:'Gaffiot 2016; Lewis & Short, ambigo (perfect not used)',reference:'https://alatius.com/ls/index.php?l=ambigis',kind:'unsupported-classical-perfect'}
+});
+const foldPrincipal=s=>latinForm(s).replaceAll('j','i').replaceAll('v','u').replaceAll('æ','ae').replaceAll('œ','oe');
+const principalKey=(id,lemma,model)=>Object.hasOwn(principalErrata,String(id))&&foldPrincipal(lemma)===foldPrincipal(principalErrata[String(id)].lemma)&&model===principalErrata[String(id)].model?principalErrata[String(id)]:null;
+function principalOriginal(p){
+ if(p?.source!=='Collatinus'||p.partOfSpeech!=='v'||p.certified!==false||p.selected!==null)return null;
+ const spec=principalKey(p.sourceId,dictionaryLemma(p.rawLemma,'la'),p.model);
+ return spec&&foldPrincipal(p.sourceKey)===foldPrincipal(spec.lemma)&&p.rawGrammar===spec.grammar?spec:null;
+}
+function principalCandidate(c){
+ if(c?.source!=='Collatinus'||c.lemmaStatus!=='engine-attested'||c.posRaw!=='v'||!c.gloss||String(c.gloss.sourceId)!==c.sourceId)return null;
+ const spec=principalKey(c.sourceId,c.lemma,c.gloss.model);
+ return spec&&foldPrincipal(dictionaryLemma(c.gloss.head,'la'))===foldPrincipal(spec.lemma)&&foldPrincipal(c.gloss.sourceKey)===foldPrincipal(spec.lemma)?spec:null;
+}
+function principalProof(spec,kind,reading=null){
+ return {id:spec.id,kind,authority:spec.authority,reference:spec.reference,dictionaryRevision:'git:3d83c5cb082d1d3ee64c32a939857f784461d336',dictionaryOrdinal:spec.ordinal,rawGrammar:spec.grammar,
+  ...(reading?{originalSurface:reading.surface,originalSourceTagId:reading.sourceTagId,originalSourceTag:reading.sourceTag}:{}),nativeReading:false};
+}
+function activePerfectReading(r){
+ return typeof r.sourceTag==='string'&&/^(?:perfect|pluperfect|future perfect) (?:indicative|subjunctive|infinitive) active(?:\s|$)/u.test(r.sourceTag);
+}
+function wrongPrincipalReading(spec,r){
+ return !!spec&&!r.editorialCorrection&&typeof r.surface==='string'&&Number.isInteger(r.sourceTagId)&&typeof r.sourceTag==='string'&&latinForm(r.surface).startsWith(spec.oldStem)&&
+  (spec.kind==='malformed-radical'||activePerfectReading(r));
+}
+function explicitPrincipalSupine(spec){
+ const r=reading('supino en -um',spec.supine,null,'',null,null,'la');
+ return {...r,effectiveMorphology:'supino en -um',effectiveSlot:'supine',editorialCorrection:principalProof(spec,'supplement-printed-principal-part'),evidence:'editorial-supplement',certified:false};
+}
+function projectPrincipalRows(original,rows){
+ const spec=principalOriginal(original),excluded=[];
+ if(!spec)return {rows,excluded};
+ // Require the precise previously observed slot before altering ANY row.
+ const old=rows.find(r=>spec.oldPerfect?latinForm(r.surface)===spec.oldPerfect&&r.sourceTagId===139&&r.sourceTag==='perfect indicative active 1st singular':
+  latinForm(r.surface)===spec.oldSupine&&r.sourceTagId===265&&r.sourceTag==='supine in -um');
+ if(!old)return {rows,excluded};
+ const next=[];
+ for(const r of rows){
+  if(!wrongPrincipalReading(spec,r)){next.push(r);continue;}
+  if(!spec.newStem){excluded.push({...r,editorialCorrection:principalProof(spec,'exclude-unsupported-classical-form',r),effectiveMorphology:'Forma generada sin respaldo clásico',originalReading:structuredClone(r),certified:false});continue;}
+  const surface=spec.newStem+latinForm(r.surface).slice(spec.oldStem.length);
+  if(!/^\p{Script=Latin}[\p{Script=Latin}\p{M}]*$/u.test(surface)){next.push(r);continue;}
+  next.push({...r,surface,editorialCorrection:principalProof(spec,'replace-incorrect-radical',r),effectiveMorphology:r.raw||r.sourceTag,
+   originalReading:structuredClone(r),evidence:'editorial-correction',certified:false});
+ }
+ if(spec.supine&&!next.some(r=>foldPrincipal(r.surface)===foldPrincipal(spec.supine)&&(r.sourceTagId===265||r.effectiveSlot==='supine')))next.push(explicitPrincipalSupine(spec));
+ return {rows:next,excluded};
+}
+export function correctEditorialSchoolCitation(original){
+ const spec=principalOriginal(original);
+ if(!spec||original.citation?.entry!==spec.oldEntry)return original;
+ const complete=spec.kind!=='unsupported-classical-perfect';
+ return {...original,status:complete?'candidate':'incomplete',citation:{...original.citation,entry:spec.newEntry,complete},
+  originalCitation:structuredClone(original.citation),editorialCorrection:principalProof(spec,complete?'replace-incorrect-school-citation':'exclude-unsupported-classical-perfect'),selected:null,certified:false,
+  ...(!complete?{note:'El perfecto generado no tiene respaldo clásico; las partes ausentes no se reconstruyen.'}:{})};
+}
+// Only a narrow prefix of the two independently reviewed corrected families
+// can cause an extra lookup. Every returned form still requires the complete
+// matching original paradigm and native identity anchor.
+export function principalSupplementRequests(language,query){
+ if(language!=='la')return [];
+ const q=foldPrincipal(query);
+ return Object.entries(principalErrata).filter(([,s])=>s.newStem&&(q.startsWith(foldPrincipal(s.newStem))||s.supine&&q===foldPrincipal(s.supine))).map(([sourceId,s])=>({sourceId,lemma:s.lemma}));
+}
+export function supplementPrincipalReadings(query,candidates,original,anchorCandidates){
+ const spec=principalOriginal(original);
+ if(!spec||!spec.newStem||!Array.isArray(anchorCandidates))return candidates;
+ const anchor=anchorCandidates.find(c=>c.sourceId===String(original.sourceId)&&principalCandidate(c)===spec);
+ if(!anchor)return candidates;
+ const projected=projectEffectiveParadigm(original);
+ const rows=projected.readings.filter(r=>r.editorialCorrection?.id===spec.id&&foldPrincipal(r.surface)===foldPrincipal(query));
+ if(!rows.length)return candidates;
+ const i=candidates.findIndex(c=>c.sourceId===anchor.sourceId&&principalCandidate(c)===spec),current=i<0?[]:candidates[i].readings;
+ const extra=rows.filter(r=>!current.some(c=>c.sourceTagId===r.sourceTagId&&c.sourceTag===r.sourceTag&&foldPrincipal(c.surface)===foldPrincipal(r.surface)));
+ if(!extra.length)return candidates;
+ const c=i<0?{...structuredClone(anchor),id:'Collatinus:'+anchor.sourceId+':'+candidates.length,readings:extra}:{...candidates[i],readings:[...current,...extra]};
+ return i<0?[...candidates,c]:candidates.map((r,j)=>i===j?c:r);
+}
+function excludeWrongPrincipalAnalyses(candidates){
+ const active=[],excluded=[];
+ for(const c of candidates){
+  const spec=principalCandidate(c);
+  if(!spec){active.push(c);continue;}
+  const readings=c.readings.filter(r=>!wrongPrincipalReading(spec,r));
+  if(readings.length===c.readings.length){active.push(c);continue;}
+  const rejected=c.readings.filter(r=>wrongPrincipalReading(spec,r)).map(r=>({...r,editorialCorrection:principalProof(spec,'exclude-incorrect-original-form',r),effectiveMorphology:'Lectura original excluida por enmienda'}));
+  excluded.push({...c,readings:rejected});
+  if(readings.length)active.push({...c,readings});
+ }
+ return {active,excluded};
 }

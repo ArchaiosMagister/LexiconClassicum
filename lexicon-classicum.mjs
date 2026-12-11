@@ -1,7 +1,7 @@
 import {createLexiconCore} from './lexicon-core.mjs';
 import {createLexiconParadigms} from './lexicon-paradigms.mjs';
 import {createMorpheusReader} from './morpheus-reader.mjs';
-import {normalizeWord,requireLanguage} from './lexicon-contract.mjs';
+import {normalizeWord,requireLanguage,correctEditorialSchoolCitation} from './lexicon-contract.mjs';
 import {analyzeWords} from './portable-analysis.mjs';
 import {candidateKey,dictionaryKey,glossKey} from './portable-identity.mjs';
 import {greekCitationEvidence} from './portable-greek-citation.mjs';
@@ -87,7 +87,7 @@ export function createLexiconClassicum(options = {}) {
   async function schoolCitation(candidate){
     requireSchoolCandidate(candidate);
     try{
-      return await core.latinParadigmCall('latinParadigm',{sourceId:candidate.sourceId,schoolOnly:true});
+      return correctEditorialSchoolCitation(await core.latinParadigmCall('latinParadigm',{sourceId:candidate.sourceId,schoolOnly:true}));
     }catch(error){
       return {source:'Collatinus',sourceId:String(candidate.sourceId),status:'unavailable',
         selected:null,certified:false,citation:null,error:String(error.message??error)};
@@ -102,7 +102,7 @@ export function createLexiconClassicum(options = {}) {
       const unique=[...new Set(ids)];
       const result=await core.latinParadigmCall('latinParadigms',{sourceIds:unique,schoolOnly:true});
       if(!Array.isArray(result)||result.length!==unique.length||result.some((r,i)=>r.sourceId!==unique[i]))throw Error('Invalid school citation batch');
-      const map=new Map(result.map(r=>[r.sourceId,r]));
+      const map=new Map(result.map(r=>[r.sourceId,correctEditorialSchoolCitation(r)]));
       return ids.map(id=>map.get(id));
     }catch(error){return ids.map(sourceId=>({source:'Collatinus',sourceId,status:'unavailable',selected:null,certified:false,citation:null,error:String(error.message??error)}));}
   }
