@@ -20,6 +20,7 @@ document.getElementById('open').onclick=()=>dialog.show();
 window.fixture={
  seed(){localStorage.setItem(pref(21486),'tomar');localStorage.setItem(notebookKey,JSON.stringify([{lemma:'sumo',headword:'sumo',meaning:'asir',automaticHead:true,note:'nota privada de prueba'}]));},
  async edit(){return store.edit({id:uid(123),record:record(21486),operation:'set',value:'coger',origin:{app:'lexicon',deviceId:uid(456)},at:'2026-12-11T00:00:00.000Z',expectedHeads:[]});},
- async state(){return {reads,exports,changes,old:localStorage.getItem(pref(21486)),notebook:localStorage.getItem(notebookKey),corrections:await store.list(),review:controller.view()};}
+ notifications(){return changes;},
+ async state(){const corrections=await store.list();return {reads,exports,changes,old:localStorage.getItem(pref(21486)),notebook:localStorage.getItem(notebookKey),corrections,review:controller.view()};}
 };
 </script></html>

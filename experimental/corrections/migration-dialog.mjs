@@ -21,7 +21,7 @@ const mappingKey=(source,key,rowHash)=>JSON.stringify([source,key,rowHash]);
 export function createMigrationReviewDialog(controller,{document:doc=globalThis.document,availableApps=['lexicon'],targets=[],onExport=null,onChange=()=>{}}={}){
  assert(doc?.createElement&&doc.body&&controller?.view&&controller?.capture&&controller?.prepare&&controller?.simulate&&controller?.apply,'Migration controller and DOM required');
  assert(Array.isArray(availableApps)&&availableApps.length&&new Set(availableApps).size===availableApps.length&&availableApps.every(a=>Object.hasOwn(APP_LABELS,a)),'Explicit available legacy stores required');
- assert(onExport===null||typeof onExport==='function','Invalid local export callback');
+ assert((onExport===null||typeof onExport==='function')&&typeof onChange==='function','Invalid local host callback');
  assert(Array.isArray(targets),'Invalid local target registry');
  const names=new Map(targets.filter(t=>typeof t.targetId==='string'&&typeof t.headword==='string').map(t=>[t.targetId,t.headword]));
  const el=(tag,text,className)=>{const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;if(className)n.className=className;return n;};
@@ -135,7 +135,7 @@ export function createMigrationReviewDialog(controller,{document:doc=globalThis.
    const rows=s.effects.map((e,i)=>({rowId:String(i),key:e.record.targetId,field:e.record.field,language:e.record.language,record:e.record,value:e.after.state==='active'?e.after.value:e.after.alternatives??[],source:e.rows[0].source,status:e.after.state==='conflict'?'review-required':'proposed',effect:e}));
    listPage(rows,(list,items)=>{for(const r of items){const c=recordCard(r),e=r.effect;c.append(el('small','Resultado: '+(stateLabels[e.after.state]??e.after.state)));if(e.after.state==='conflict')for(const a of e.after.alternatives)c.append(el('span',displayCorrectionValue(r.field,a.value)));list.append(c);}}, {allowFilter:false});
    const [label,scope]=check('Aplicar estos campos al léxico común');body.append(label);
-   const apply=btn('Importar selección',async()=>{const result=await controller.apply({approveGeneralScope:scope.checked});try{await onChange(result);}catch{}return 'Importación guardada. Se conserva el historial.';},'apply');apply.disabled=true;scope.addEventListener('change',()=>{apply.disabled=!scope.checked;});
+   const apply=btn('Importar selección',async()=>{const result=await controller.apply({approveGeneralScope:scope.checked});try{await onChange(result);return 'Importación guardada. Se conserva el historial.';}catch(error){return 'Importación guardada. No se ha actualizado el anfitrión: '+String(error?.message??error);}},'apply');apply.disabled=true;scope.addEventListener('change',()=>{apply.disabled=!scope.checked;});
    footer.append(apply,btn('Volver a selección',()=>controller.backToSelection(),'back-selection'));return;
   }
   if(v.stage==='stale'){

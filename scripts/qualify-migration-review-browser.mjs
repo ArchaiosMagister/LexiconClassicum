@@ -50,6 +50,9 @@ try{
  assert.equal(await act('apply').isDisabled(),true);
  await context.setOffline(true);
  await d.getByLabel('Aplicar estos campos al léxico común').check();await act('apply').click();await waitStage('complete');
+ await page.waitForFunction(()=>document.querySelector('.lc-migration [role=status]').textContent.startsWith('Importación guardada.'));
+ assert.equal(await d.locator('[role=status]').textContent(),'Importación guardada. Se conserva el historial.');
+ await page.waitForFunction(()=>fixture.notifications()===1);
  const final=await state();assert.equal(final.review.result.imported,2);assert.equal(final.changes,1);assert.equal(final.corrections.length,2);
  assert.equal(final.corrections.filter(x=>x.state==='conflict').length,1);assert.ok(final.corrections.some(x=>x.value==='asir'));
  assert.equal(final.old,'tomar');assert.ok(final.notebook.includes('nota privada'));
