@@ -1,0 +1,45 @@
+{
+  "schema": "lexicon-gaffiot-cross-check-qualification/1",
+  "sourceRevision": "git:3d83c5cb082d1d3ee64c32a939857f784461d336",
+  "dictionaryEntries": 72163,
+  "nativeIdentities": 81981,
+  "incomplete": 2469,
+  "byStatus": {
+    "no-unique-native-query": 152,
+    "no-supported-supplement": 1957,
+    "multiple-dictionary-identities": 16,
+    "no-dictionary-match": 322,
+    "review-candidate": 22
+  },
+  "proposals": 40,
+  "identitiesWithProposals": 38,
+  "uniqueDictionaryIdentityWithProposal": 22,
+  "ambiguousDictionaryIdentityWithProposal": 16,
+  "additionalIdentitiesWithProposals": 33,
+  "overlapNativeSupplement": 5,
+  "byKind": {
+    "dictionary-supine-review": 7,
+    "dictionary-gender-review": 33
+  },
+  "byMethod": {
+    "bounded-source-suffix": 7,
+    "native-genitive-matches-source-suffix": 32,
+    "full-printed-genitive": 1
+  },
+  "selected": 0,
+  "certified": 0,
+  "correctionWrites": 0,
+  "sourceDataWrites": 0,
+  "date": "2026-12-11",
+  "qualificationCommit": "794f051aafa002499f31f817a161a88124b2dc0c",
+  "qualificationRun": 48833408616,
+  "previousNativeIdentitiesWithProposals": 83,
+  "combinedIdentitiesWithProposals": 116,
+  "identitiesWithoutProposal": 2353,
+  "limitations": [
+    "All suggestions remain unconfirmed; overlapping sources are not merged or adjudicated.",
+    "Ambiguous dictionary identities require independent teacher review.",
+    "Pinned dictionary bytes are used read-only; aggregate report does not include dictionary articles or redistributed data.",
+    "Private Bailly and Morpheus comparison was not performed."
+  ]
+}
