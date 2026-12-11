@@ -75,7 +75,8 @@ export function createLexiconClassicum(options = {}) {
     const generated = candidate.source==='Eulexis'&&candidate.lemmaStatus!=='decomposed'
       ? await morpheus.query(candidate.sourceId,options.generated).catch(error=>({status:'unavailable',error:error.message}))
       : null;
-    return {original,generated};
+    const effective=await paradigms.effectiveForCandidate(candidate,options,original);
+    return {original,generated,effective};
   }
 
   // Explicit candidate identity only. Existing readers and their decisions stay authoritative.

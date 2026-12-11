@@ -1,3 +1,4 @@
+import {projectEffectiveParadigm} from './lexicon-contract.mjs';
 // Optional portable add-on for Core 0.1.0, using the existing local engine stores.
 export const PARADIGMS_VERSION='0.1.0';
 const schema='lexicon-paradigms/1';
@@ -12,5 +13,18 @@ export function createLexiconParadigms({workerFactory=(url,options)=>new Worker(
  function rpc(language,method,args={}){if(closed)throw Error('Paradigms closed');if(!['la','grc'].includes(language))throw TypeError('Unknown language');if(language==='la'&&latinCall)return latinCall(method,args);let c=workers.get(language);if(!c||c.closed){const file=language==='la'?'latin-paradigms-worker.js':'greek-paradigms-worker.mjs';c=connection(workerFactory(new URL('./'+file,import.meta.url),language==='grc'?{type:'module'}:{}),timeoutMs);workers.set(language,c);}return c.call(method,args);}
  async function query(language,method,args){try{return {schema,version:PARADIGMS_VERSION,language,...await rpc(language,method,args)};}catch(e){return {schema,version:PARADIGMS_VERSION,language,status:'unavailable',error:String(e.message??e),selected:null,certified:false};}}
  const greek=(sourceId,options={})=>query('grc','greek',{sourceId,options}),latin=sourceId=>query('la','latinParadigm',{sourceId});
- return Object.freeze({version:PARADIGMS_VERSION,schema,greek,latin,greekCatalogue:(bucket,options={})=>query('grc','greekCatalogue',{bucket,options}),latinCatalogue:(options={})=>query('la','latinCatalogue',options),async latinMany(sourceIds){if(!Array.isArray(sourceIds)||sourceIds.length>100)throw TypeError('Maximum 100 identities');return rpc('la','latinParadigms',{sourceIds});},forCandidate(c,options={}){if(c?.sourceId==null)throw TypeError('Original source identity required');if(c.source==='Collatinus')return latin(c.sourceId);if(c.source==='Eulexis')return greek(c.sourceId,options);throw TypeError('Unsupported source');},status:language=>query(language,'status',{}),close(){if(closed)return;closed=true;for(const c of workers.values())c.close();workers.clear();}});
+ function forCandidate(c,options={}){if(c?.sourceId==null)throw TypeError('Original source identity required');if(c.source==='Collatinus')return latin(c.sourceId);if(c.source==='Eulexis')return greek(c.sourceId,options);throw TypeError('Unsupported source');}
+ async function effectiveForCandidate(c,options={},original=null){
+  const native=original??await forCandidate(c,options);
+  if(native.source!==c.source||String(native.sourceId)!==String(c.sourceId)) {
+   if(native.status==='unavailable')return projectEffectiveParadigm(native);
+   throw Error('Mismatched native paradigm identity');
+  }
+  let full=null;
+  if(native.source==='Eulexis'&&String(native.sourceId)==='91725'&&native.status==='ok'&&native.total<=1000&&(native.offset!==0||native.nextOffset!==null)){
+   full=await greek(c.sourceId,{offset:0,limit:1000});
+  }
+  return projectEffectiveParadigm(native,{completeGreek:full});
+ }
+ return Object.freeze({version:PARADIGMS_VERSION,schema,greek,latin,effectiveForCandidate,greekCatalogue:(bucket,options={})=>query('grc','greekCatalogue',{bucket,options}),latinCatalogue:(options={})=>query('la','latinCatalogue',options),async latinMany(sourceIds){if(!Array.isArray(sourceIds)||sourceIds.length>100)throw TypeError('Maximum 100 identities');return rpc('la','latinParadigms',{sourceIds});},forCandidate,status:language=>query(language,'status',{}),close(){if(closed)return;closed=true;for(const c of workers.values())c.close();workers.clear();}});
 }

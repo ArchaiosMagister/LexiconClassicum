@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {normalizeEngineCandidates,makeAnalysis,needsDocumentedLatinSupplement,documentedLatinVariantQuery,supplementDocumentedLatinForms} from '../../lexicon-contract.mjs';
+import {normalizeEngineCandidates,makeAnalysis,needsDocumentedLatinSupplement,documentedLatinVariantQuery,supplementDocumentedLatinForms,projectEffectiveParadigm} from '../../lexicon-contract.mjs';
 import {reviewGrammaticalContext} from '../../experimental/lexicon/contextual-evidence.mjs';
 import {createContextDecisionSession} from '../../experimental/lexicon/context-decisions.mjs';
 const la=(lemma,sourceId,pos,forme,morpho,tag,tagId)=>({lemma,sourceId,pos,readings:[{forme,morpho,tag,tagId,enclitic:''}]});
@@ -92,4 +92,40 @@ test('accented Greek article before native enclitic te does not conflate relativ
  assert.equal(find(make({...te,sourceId:'999'})),undefined);
  assert.equal(find(make(te,'τε',gr('ὁ','65371','αἵ','fem nom/voc pl (attic epic ionic)',144,false))),undefined);
  assert.equal(find(make(te,'τε',a,',')),undefined);
+});
+
+
+test('effective Latin paradigm retains raw rows and applies identical exact correction and variant supplements',()=>{
+ const make=(surface,sourceTagId,sourceTag,raw)=>({surface,sourceTagId,sourceTag,raw,evidence:'engine-generated',certified:false});
+ const rows=[
+  make('quāndăm',25,'feminine nominative singular','nominativo femenino singular'),
+  make('quāedăm',25,'feminine nominative singular','nominativo femenino singular'),
+  make('quāmdăm',27,'feminine accusative singular','acusativo femenino singular'),
+  make('quēmdăm',15,'masculine accusative singular','acusativo masculino singular'),
+  make('quōrūmdăm',22,'masculine genitive plural','genitivo masculino plural'),
+  make('quōrūmdăm',46,'neuter genitive plural','genitivo neutro plural'),
+  make('quārūmdăm',34,'feminine genitive plural','genitivo femenino plural')
+ ];
+ const p={source:'Collatinus',sourceId:'18556',rawLemma:'quīdăm',partOfSpeech:'p',status:'ok',total:rows.length,readings:rows},before=structuredClone(p);
+ const e=projectEffectiveParadigm(p);
+ assert.deepEqual(p,before);assert.equal(e.nativeTotal,7);assert.equal(e.readings.length,11);assert.equal(e.editorialCorrections,5);
+ assert.equal(e.readings[0].effectiveMorphology,'acusativo femenino singular');assert.deepEqual(e.readings[0].grammaticalCases,['accusative']);
+ assert.deepEqual(e.readings[0].originalReading,rows[0]);assert.equal(e.readings[1].editorialCorrection,undefined);
+ assert.deepEqual(e.readings.slice(7).map(r=>r.surface),['quendam','quorundam','quorundam','quarundam']);
+ assert.ok(e.readings.slice(7).every(r=>r.evidence==='editorial-supplement'&&r.originalReading&&r.certified===false));
+ assert.equal(projectEffectiveParadigm({...p,sourceId:'18557'}).editorialCorrections,0);
+ assert.throws(()=>projectEffectiveParadigm({...p,total:8}),/Incomplete/);
+});
+test('Greek effective paradigm supplement is page-bound and requires full inventory',()=>{
+ const row=(surface,sourceTagId,sourceTag,line)=>({surface,sourceTagId,sourceTag,beta:surface,sourceLocation:{shard:2,line},dialects:['attic','epic','ionic'],evidence:'engine-record',certified:false});
+ const rows=[row('τριήρης',7,'fem nom sg',1),row('τριήρεις',5130,'fem nom/voc pl (attic epic ionic)',2),row('τριήρων',9,'fem gen pl',3)];
+ const p={source:'Eulexis',sourceId:'91725',sourceRevision:'pin',lemma:'τριήρης',lemmaStatus:'engine-attested',status:'ok',total:3,offset:0,nextOffset:null,readings:rows},before=structuredClone(p);
+ const page={...p,offset:1,nextOffset:2,readings:[rows[1]]};
+ assert.equal(projectEffectiveParadigm(page).editorialCoverage,'requires-complete-native-inventory');
+ const e=projectEffectiveParadigm(page,{completeGreek:p});
+ assert.deepEqual(p,before);assert.equal(e.nativeTotal,3);assert.equal(e.nativeNextOffset,2);assert.equal(e.readings.length,2);
+ assert.equal(e.readings[1].editorialCorrection.id,'LC-GRC-0001');assert.deepEqual(e.readings[1].grammaticalCases,['accusative']);assert.deepEqual(e.readings[1].originalReading,rows[1]);
+ assert.equal(projectEffectiveParadigm({...page,offset:0,readings:[rows[0]]},{completeGreek:p}).editorialCorrections,0);
+ assert.equal(projectEffectiveParadigm({...p,total:4,readings:[...rows,row('τριήρεις',11,'fem acc pl',4)]}).editorialCorrections,0);
+ assert.throws(()=>projectEffectiveParadigm({...page,readings:[rows[0]]},{completeGreek:p}),/Mismatched/);
 });

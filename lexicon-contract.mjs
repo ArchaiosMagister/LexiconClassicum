@@ -43,7 +43,7 @@ export function parseMorphology(raw,dialect=''){
 const string=(v)=>typeof v==='string'?v:'';
 function sourceNumber(value){return string(value).match(/^\s*(\d+)\s+/u)?.[1]??string(value).match(/#(\d+)\s*$/u)?.[1]??null;}
 // Collatinus encodes Latin y with breve as Cyrillic short u. Restore only this known source convention.
-function latinSourceSpelling(value){
+export function latinSourceSpelling(value){
  if(typeof value!=='string'||!/[ўЎ]/u.test(value))return value;
  const corrected=value.replaceAll('ў','y\u0306').replaceAll('Ў','Y\u0306').normalize('NFC');
  return /\p{Script=Cyrillic}/u.test(corrected)?value:corrected;
@@ -129,4 +129,61 @@ export function supplementDocumentedLatinForms(query,candidates,variantCandidate
 export function makeAnalysis({language,word,notation='unicode',candidates=[],status='ok',error=null}){
   const n=candidates.reduce((a,c)=>a+c.readings.length,0);
   return {schema:CORE_SCHEMA,version:CORE_VERSION,language,input:word,notation,status:status==='ok'&&!candidates.length?'not-found':status,error,candidates,readingCount:n,ambiguous:candidates.length>1||n>1,selected:null};
+}
+
+
+// The raw paradigm RPC remains the authoritative source record. This
+// optional projection reuses the same editorial rules as analyze(), keeping
+// native pagination, original tags and source locations independently.
+export function projectEffectiveParadigm(original,{completeGreek=null}={}){
+ const base={schema:'lexicon-effective-paradigm/1',source:original?.source??null,sourceId:original?.sourceId??null,
+  status:original?.status??'unavailable',nativeTotal:original?.total??null,nativeOffset:original?.offset??0,
+  nativeNextOffset:original?.nextOffset??null,selected:null,certified:false,readings:[],editorialCorrections:0,sourceEncodingCorrections:0,editorialCoverage:'complete-page'};
+ if(!['ok','no-readings'].includes(base.status)||!Array.isArray(original.readings))return base;
+ const isLatin=original.source==='Collatinus',isGreek=original.source==='Eulexis';
+ if(!isLatin&&!isGreek)throw TypeError('Original native paradigm required');
+ if(!Number.isInteger(original.total)||original.total<original.readings.length||isLatin&&original.total!==original.readings.length)throw Error('Incomplete native paradigm');
+ const key=String(original.sourceId);
+ const sourceRows=original.readings;
+ const corrected=(native,r)=>({
+  ...native,...r,raw:native.raw??r.raw,
+  ...(r.editorialCorrection||r.sourceOrthography?{originalReading:structuredClone(native)}:{}),
+  ...(r.editorialCorrection?{evidence:r.editorialCorrection.kind==='replace-incorrect-case'?'editorial-correction':'editorial-supplement'}:{}),
+  certified:false
+ });
+ let result=[];
+ if(isLatin){
+  const candidate=normalizeEngineCandidates('la',[{sourceId:key,lemma:original.rawLemma,pos:original.partOfSpeech,
+   readings:sourceRows.map(r=>({forme:r.surface,morpho:r.raw,tag:r.sourceTag,tagId:r.sourceTagId,enclitic:''}))}])[0];
+  result=candidate.readings.map((r,i)=>corrected(sourceRows[i],r));
+  let candidates=[candidate];
+  for(const form of Object.keys(missingQuidam))candidates=supplementDocumentedLatinForms(form,candidates,[candidate]);
+  for(const r of candidates[0].readings.slice(sourceRows.length)){
+   const native=sourceRows.find(v=>v.surface===r.editorialCorrection.originalSurface&&v.sourceTagId===r.editorialCorrection.originalSourceTagId&&v.sourceTag===r.editorialCorrection.originalSourceTag);
+   if(native)result.push(corrected(native,r));
+  }
+ }else{
+  // Greek native rows already expose decoded traits. Only the exact
+  // direct identity with the documented erratum needs full-inventory proof.
+  result=sourceRows.map(r=>({...r,certified:false}));
+  if(key==='91725'&&original.lemmaStatus==='engine-attested'&&original.lemma==='τριήρης'){
+   const full=completeGreek??original;
+   const complete=full.source===original.source&&String(full.sourceId)===key&&full.lemma===original.lemma&&full.lemmaStatus===original.lemmaStatus&&full.sourceRevision===original.sourceRevision&&
+    full.status==='ok'&&full.offset===0&&full.nextOffset===null&&full.total===original.total&&Array.isArray(full.readings)&&full.readings.length===full.total;
+   if(!complete)base.editorialCoverage='requires-complete-native-inventory';
+   else{
+    const rows=full.readings,c=normalizeEngineCandidates('grc',[{sourceId:key,lemma:original.lemma,base:original.lemma,
+     readings:rows.map(r=>({forme:r.surface,tag:r.sourceTag,tagId:r.sourceTagId,exact:true,morpho:r.raw??'',dial:(r.dialects??[]).join(', ')}))}])[0];
+    const location=r=>JSON.stringify([r.surface,r.sourceTagId,r.sourceTag,r.beta,r.sourceLocation]);
+    const slice=rows.slice(original.offset,original.offset+sourceRows.length);
+    if(slice.length!==sourceRows.length||slice.some((r,i)=>location(r)!==location(sourceRows[i])))throw Error('Mismatched native paradigm page');
+    for(const r of c.readings.slice(rows.length)){
+     const i=rows.findIndex(v=>v.surface===r.surface&&v.sourceTagId===r.editorialCorrection.originalSourceTagId&&v.sourceTag===r.editorialCorrection.originalSourceTag);
+     // Append exactly once, on the page containing the first source witness.
+     if(i>=original.offset&&i<original.offset+sourceRows.length)result.push(corrected(rows[i],r));
+    }
+   }
+  }
+ }
+ return {...base,readings:result,editorialCorrections:result.filter(r=>r.editorialCorrection).length,sourceEncodingCorrections:result.filter(r=>r.sourceOrthography).length};
 }

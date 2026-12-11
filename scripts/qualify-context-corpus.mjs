@@ -11,7 +11,7 @@ import {createLatinContextGrammar} from '../experimental/lexicon/latin-context-g
 import {verifyCollatinus} from './collatinus-assets.mjs';
 import {recoverPackage} from './recover-eulexis-from-generador.mjs';
 import {prepareEulexisData} from '../eulexis-data.mjs';
-import {normalizeEngineCandidates,makeAnalysis,needsDocumentedLatinSupplement,documentedLatinVariantQuery,supplementDocumentedLatinForms} from '../lexicon-contract.mjs';
+import {normalizeEngineCandidates,makeAnalysis,needsDocumentedLatinSupplement,documentedLatinVariantQuery,supplementDocumentedLatinForms,projectEffectiveParadigm} from '../lexicon-contract.mjs';
 import {evaluateContextCorpus} from '../experimental/lexicon/context-evaluation.mjs';
 import '../vendor/eulexis/greek-tagged.js';
 if(!process.argv[2])throw Error('Provide pinned local read-only host fixture');
@@ -89,3 +89,9 @@ const scyth=await analyze('Scythis','la');console.log('SOURCE_ORTHOGRAPHY_ANALYS
 for(const word of ['locum','castris','idoneum','consilium','civibus','utile','vir','patri','similis','munera','pueris','grata','terram','militibus','idoneam','oppida','navibus','opportuna','idonea','loca','utilis','lex','filius','dona','castellis','militum','castra','cives','novum']){
  const a=await analyze(word,'la');console.log('DATIVE_BRIDGE_NATIVE '+JSON.stringify({word,candidates:a.candidates.map(c=>({id:c.sourceId,lemma:c.lemma,pos:c.posRaw,gender:latinGrammar.genderFor(c)?.genders??null,readings:c.readings.map(r=>({surface:r.surface,tag:r.sourceTagId,cases:r.grammaticalCases,genders:r.genders,numbers:r.numbers,moods:r.moods}))}))}));
 }
+
+const projectedQuidam=projectEffectiveParadigm(nativeQuidam);
+assert.equal(projectedQuidam.editorialCorrections,5);
+assert.equal(projectedQuidam.readings.length,nativeQuidam.total+4);
+assert.ok(projectedQuidam.readings.filter(r=>r.surface.normalize('NFD').replace(/[\u0304\u0306]/gu,'')==='quandam').every(r=>r.grammaticalCases.includes('accusative')&&!r.grammaticalCases.includes('nominative')));
+console.log('EFFECTIVE_NATIVE_PARADIGM '+JSON.stringify({sourceId:projectedQuidam.sourceId,nativeTotal:projectedQuidam.nativeTotal,effectiveRows:projectedQuidam.readings.length,corrections:projectedQuidam.readings.filter(r=>r.editorialCorrection).map(r=>({surface:r.surface,originalTag:r.sourceTagId,correction:r.editorialCorrection.id,effectiveMorphology:r.effectiveMorphology}))}));
