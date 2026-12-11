@@ -42,6 +42,13 @@ function verbEvidence(d,row,input){
  // Exact complete printed forms. Very short or stem-unrelated notation
  // must be supported by a pre-existing, bounded expansion rule instead.
  if(strict(perfectNotation)===strict(perf.surface)&&supineNotation.length>4&&strict(supineNotation).startsWith(strict(p.surface).slice(0,2)))add(supineNotation,'full-printed-form');
+ const normal=normalizeLatinEvidence(input);
+ if(normal.conjugation===m[3]&&normal.status==='verb-complete'&&normal.forms.perfect.some(v=>strict(v)===strict(perf.surface)))
+  for(const s of normal.forms.supine)add(s,'bounded-source-suffix','regular-explicit-signature');
+ for(const f of latinFamilyCandidates(input)){
+  if(f.partial||f.conjugation!==m[3]||strict(f.perfect)!==strict(perf.surface)||typeof f.supine!=='string')continue;
+  add(f.supine,'bounded-source-suffix',f.rule);
+ }
  // A printed perfect suffix plus the native full perfect can establish
  // an unchanged prefix also present in the first principal part. Expand
  // only an explicitly printed supine suffix, never a missing supine.
@@ -51,13 +58,6 @@ function verbEvidence(d,row,input){
     supineNotation.length>=3&&supineNotation.length<=8&&supineNotation.endsWith('um')&&
     !strict(supineNotation).startsWith(strict(p.surface).slice(0,2))&&!supineNotation.startsWith(sharedPrefix)){
   add(sharedPrefix+supineNotation,'source-suffix-shared-native-prefix','explicit-perfect-and-supine-suffixes');
- }
- const normal=normalizeLatinEvidence(input);
- if(normal.conjugation===m[3]&&normal.status==='verb-complete'&&normal.forms.perfect.some(v=>strict(v)===strict(perf.surface)))
-  for(const s of normal.forms.supine)add(s,'bounded-source-suffix','regular-explicit-signature');
- for(const f of latinFamilyCandidates(input)){
-  if(f.partial||f.conjugation!==m[3]||strict(f.perfect)!==strict(perf.surface)||typeof f.supine!=='string')continue;
-  add(f.supine,'bounded-source-suffix',f.rule);
  }
  return forms.map(f=>({kind:'dictionary-supine-review',entry:p.surface+', '+perf.surface+', '+f.supine+' ('+m[3]+')',method:f.method,rule:f.rule,corroborations:f.corroborations,sourceNotation:{perfect:parts[0],supine:parts[1],infinitive:parts[2]},nativeEvidence:{present:p,perfect:perf}}));
 }
