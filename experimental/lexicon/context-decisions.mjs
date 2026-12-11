@@ -4,6 +4,25 @@ export const CONTEXT_DECISION_SCHEMA='lexicon-context-decisions/1';
 const copy=structuredClone;
 const nonempty=v=>typeof v==='string'&&v.trim().length>0;
 const anchor=t=>({start:t.start,end:t.end,exact:t.exact});
+// A local consistency check, not a complete syntactic solver. Keep every
+// proposal; never discard a previous teacher choice implicitly.
+function endpoints(p){
+ const t=p.traits,prep=p.rule.endsWith('-preposition-case'),perfect=p.rule.endsWith('-latin-perfect-construction');
+ const constraint=(side)=>prep?(side==='right'?{cases:[t.case]}:{}):perfect?{number:t.number,...((t.order==='participle-auxiliary'&&side==='left'||t.order==='auxiliary-participle'&&side==='right')?{cases:['nominative']}:{})}:{cases:t.cases,gender:t.gender,number:t.number};
+ return ['left','right'].map(side=>({anchor:p[side],reading:p[side+'Reading'],...constraint(side)}));
+}
+function conflict(a,b){
+ if(a.scope===b.scope)return null; // existing explicit scope replacement
+ if(a.rule.endsWith('-preposition-case')&&b.rule.endsWith('-preposition-case')&&a.left.start===b.left.start&&a.left.end===b.left.end&&a.right.start!==b.right.start&&(a.traits.gapKind==='genitive-dependent'||b.traits.gapKind==='genitive-dependent'))return 'competing-governed-head';
+ for(const x of endpoints(a))for(const y of endpoints(b)){
+  if(x.anchor.start!==y.anchor.start||x.anchor.end!==y.anchor.end)continue;
+  if(x.reading.identity!==y.reading.identity||x.reading.sourceTagId!==y.reading.sourceTagId)return 'different-source-reading';
+  if(x.cases?.length&&y.cases?.length&&!x.cases.some(c=>y.cases.includes(c)))return 'incompatible-case';
+  if(x.gender&&y.gender&&x.gender!==y.gender)return 'incompatible-gender';
+  if(x.number&&y.number&&x.number!==y.number)return 'incompatible-number';
+ }
+ return null;
+}
 export function createContextDecisionSession({language,documentId,revision,text,review}={}){
  if(!['la','grc'].includes(language)||!nonempty(documentId)||!nonempty(revision)||typeof text!=='string'||
   review?.language!==language||review.selected!==null||!Array.isArray(review.hints))throw TypeError('Expected exact document and advisory review');
@@ -28,22 +47,29 @@ export function createContextDecisionSession({language,documentId,revision,text,
  for(const h of review.hints){
   if(h.selected!==null||h.requiresConfirmation!==true)throw Error('Unconfirmed review required');
   if(h.rule.endsWith('-preposition-case')){
-   for(const a of h.governor.readings)for(const b of h.dependent.readings)add(h,h.governor,h.dependent,a,b,{case:h.expectedCase,allowedCases:h.allowedCases??[h.expectedCase],...(h.gap?{gap:h.gap}:{}),...(h.orthography?{orthography:h.orthography}:{})});
+   for(const a of h.governor.readings)for(const b of h.dependent.readings)add(h,h.governor,h.dependent,a,b,{case:h.expectedCase,allowedCases:h.allowedCases??[h.expectedCase],...(h.gap?{gap:h.gap}:{}),...(h.gapKind?{gapKind:h.gapKind}:{}),...(h.orthography?{orthography:h.orthography}:{})});
   }else if(Array.isArray(h.pairs)){
    for(const p of h.pairs)add(h,h.left,h.right,p.left,p.right,p.traits);
   }
  }
  function at(p,offset){return offset===undefined||[p.left,p.right].some(t=>t.start<=offset&&offset<t.end);}
+ function conflictsFor(p,selected=choices){
+  return [...selected.values()].filter(id=>id!==p.proposalId).flatMap(id=>{
+   const other=proposals.get(id),reason=conflict(p,other);
+   return reason?[{proposalId:id,reason,rule:other.rule,left:anchor(other.left),right:anchor(other.right)}]:[];
+  });
+ }
  function list(offset){
   alive();if(offset!==undefined&&(!Number.isInteger(offset)||offset<0||offset>=text.length))throw RangeError('Invalid occurrence offset');
-  return [...proposals.values()].filter(p=>at(p,offset)).map(p=>({...copy(p),confirmed:choices.get(p.scope)===p.proposalId}));
+  return [...proposals.values()].filter(p=>at(p,offset)).map(p=>({...copy(p),confirmed:choices.get(p.scope)===p.proposalId,conflictsWithConfirmed:conflictsFor(p)}));
  }
  function confirmed(offset){return list(offset).filter(p=>p.confirmed);}
  function confirm({proposalId,confirmed:explicit,replace=false}={}){
   alive();if(explicit!==true||typeof replace!=='boolean')throw Error('Explicit teacher confirmation required');
   const p=proposals.get(proposalId);if(!p)throw Error('Context proposal unavailable');
   const old=choices.get(p.scope);if(old&&old!==proposalId&&!replace)throw Error('Explicit replacement of confirmed relation required');
-  choices.set(p.scope,proposalId);return {...copy(p),confirmed:true};
+  if(conflictsFor(p).length)throw Error('Retire primero las confirmaciones incompatibles de esta aparición.');
+  choices.set(p.scope,proposalId);return {...copy(p),confirmed:true,conflictsWithConfirmed:[]};
  }
  function revoke({proposalId,confirmed:explicit}={}){
   alive();if(explicit!==true)throw Error('Explicit teacher revocation required');
@@ -54,7 +80,7 @@ export function createContextDecisionSession({language,documentId,revision,text,
  function restore(saved){
   alive();if(saved?.schema!==CONTEXT_DECISION_SCHEMA||saved.language!==language||saved.documentId!==documentId||saved.revision!==revision||saved.text!==text||!Array.isArray(saved.proposalIds))throw Error('Context snapshot belongs to another document revision');
   const next=new Map();
-  for(const id of saved.proposalIds){const p=proposals.get(id);if(!p||next.has(p.scope))throw Error('Context snapshot has stale or conflicting reading identities');next.set(p.scope,id);}
+  for(const id of saved.proposalIds){const p=proposals.get(id);if(!p||next.has(p.scope)||conflictsFor(p,next).length)throw Error('Context snapshot has stale or conflicting reading identities');next.set(p.scope,id);}
   choices=next;return snapshot();
  }
  return Object.freeze({list,confirmed,confirm,revoke,snapshot,restore,close(){closed=true;}});
