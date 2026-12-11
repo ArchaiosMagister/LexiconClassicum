@@ -3,7 +3,7 @@
   "date": "2026-12-11",
   "baseCommit": "66cf326d767dc408c6523f0a6cc73359a32c58de",
   "sourceAudit": "docs/audits/principal-notation-expanded-20261211.json",
-  "status": "implemented-awaiting-qualification",
+  "status": "native-and-real-query-qualified",
   "rows": [
     {
       "sourceId": "48050",
@@ -386,5 +386,368 @@
   ],
   "originalDataUnchanged": true,
   "selected": 0,
-  "certified": 0
+  "certified": 0,
+  "qualification": {
+    "nativeCheck": {
+      "commit": "751d9ae521ba8e11b67e4e4493c2cb55ad304ad0",
+      "runId": 48869860622,
+      "jobId": 150283094633,
+      "tests": 610,
+      "passed": 610,
+      "failed": 0,
+      "excludedGeneratedFromNine": 224,
+      "retainedExplicitPerfects": 2,
+      "variantSupplements": 6
+    },
+    "realQueryCheck": {
+      "commit": "f8891b7edb2fb3c73fc15d3e267dec375a7618fc",
+      "runId": 48870000075,
+      "jobId": 150283591540,
+      "passed": 21,
+      "checks": [
+        {
+          "word": "commandavi",
+          "id": "48050",
+          "expected": "excluded",
+          "active": [],
+          "excluded": 1
+        },
+        {
+          "word": "praeradavi",
+          "id": "70649",
+          "expected": "excluded",
+          "active": [],
+          "excluded": 1
+        },
+        {
+          "word": "prospergavi",
+          "id": "71602",
+          "expected": "excluded",
+          "active": [],
+          "excluded": 1
+        },
+        {
+          "word": "provertavi",
+          "id": "71711",
+          "expected": "excluded",
+          "active": [],
+          "excluded": 1
+        },
+        {
+          "word": "provortavi",
+          "id": "71728",
+          "expected": "excluded",
+          "active": [],
+          "excluded": 1
+        },
+        {
+          "word": "redaccendavi",
+          "id": "72852",
+          "expected": "excluded",
+          "active": [],
+          "excluded": 1
+        },
+        {
+          "word": "subinvideavi",
+          "id": "77011",
+          "expected": "excluded",
+          "active": [],
+          "excluded": 1
+        },
+        {
+          "word": "rausi",
+          "id": "72657",
+          "expected": "retained",
+          "active": [
+            {
+              "surface": "rāusī",
+              "tag": 330,
+              "effectiveSlot": null,
+              "persons": [],
+              "correction": null
+            },
+            {
+              "surface": "rāusī",
+              "tag": 310,
+              "effectiveSlot": null,
+              "persons": [],
+              "correction": null
+            },
+            {
+              "surface": "rāusī",
+              "tag": 309,
+              "effectiveSlot": null,
+              "persons": [],
+              "correction": null
+            },
+            {
+              "surface": "rāusī",
+              "tag": 306,
+              "effectiveSlot": null,
+              "persons": [],
+              "correction": null
+            },
+            {
+              "surface": "rāusī",
+              "tag": 139,
+              "effectiveSlot": null,
+              "persons": [
+                1
+              ],
+              "correction": null
+            }
+          ],
+          "excluded": 0
+        },
+        {
+          "word": "relisi",
+          "id": "73088",
+          "expected": "retained",
+          "active": [
+            {
+              "surface": "rĕlīsī",
+              "tag": 330,
+              "effectiveSlot": null,
+              "persons": [],
+              "correction": null
+            },
+            {
+              "surface": "rĕlīsī",
+              "tag": 310,
+              "effectiveSlot": null,
+              "persons": [],
+              "correction": null
+            },
+            {
+              "surface": "rĕlīsī",
+              "tag": 309,
+              "effectiveSlot": null,
+              "persons": [],
+              "correction": null
+            },
+            {
+              "surface": "rĕlīsī",
+              "tag": 306,
+              "effectiveSlot": null,
+              "persons": [],
+              "correction": null
+            },
+            {
+              "surface": "rĕlīsī",
+              "tag": 139,
+              "effectiveSlot": null,
+              "persons": [
+                1
+              ],
+              "correction": null
+            }
+          ],
+          "excluded": 0
+        },
+        {
+          "word": "circumlinisti",
+          "id": "4100",
+          "expected": "second-person",
+          "active": [
+            {
+              "surface": "cīrcūmlĭnīstī",
+              "tag": null,
+              "effectiveSlot": "attested-perfect-second-person",
+              "persons": [
+                2
+              ],
+              "correction": "LC-LA-0026"
+            }
+          ],
+          "excluded": 1
+        },
+        {
+          "word": "circumlinististi",
+          "id": "4100",
+          "expected": "excluded",
+          "active": [],
+          "excluded": 1
+        },
+        {
+          "word": "elavavi",
+          "id": "7399",
+          "expected": "excluded",
+          "active": [],
+          "excluded": 1
+        },
+        {
+          "word": "elavi",
+          "id": "7399",
+          "expected": "corrected",
+          "active": [
+            {
+              "surface": "elavi",
+              "tag": 139,
+              "effectiveSlot": null,
+              "persons": [
+                1
+              ],
+              "correction": "LC-LA-0027"
+            }
+          ],
+          "excluded": 0
+        },
+        {
+          "word": "pinstum",
+          "id": "16928",
+          "expected": "excluded",
+          "active": [],
+          "excluded": 5
+        },
+        {
+          "word": "pistum",
+          "id": "16928",
+          "expected": "corrected",
+          "active": [
+            {
+              "surface": "pistum",
+              "tag": 265,
+              "effectiveSlot": null,
+              "persons": [],
+              "correction": "LC-LA-0028"
+            },
+            {
+              "surface": "pistum",
+              "tag": 305,
+              "effectiveSlot": null,
+              "persons": [],
+              "correction": "LC-LA-0028"
+            },
+            {
+              "surface": "pistum",
+              "tag": 327,
+              "effectiveSlot": null,
+              "persons": [],
+              "correction": "LC-LA-0028"
+            },
+            {
+              "surface": "pistum",
+              "tag": 328,
+              "effectiveSlot": null,
+              "persons": [],
+              "correction": "LC-LA-0028"
+            },
+            {
+              "surface": "pistum",
+              "tag": 329,
+              "effectiveSlot": null,
+              "persons": [],
+              "correction": "LC-LA-0028"
+            }
+          ],
+          "excluded": 0
+        },
+        {
+          "word": "expassum",
+          "id": "8085",
+          "expected": "corrected",
+          "active": [
+            {
+              "surface": "expassum",
+              "tag": null,
+              "effectiveSlot": "supine",
+              "persons": [],
+              "correction": "LC-LA-0029"
+            }
+          ],
+          "excluded": 0
+        },
+        {
+          "word": "mictum",
+          "id": "13728",
+          "expected": "corrected",
+          "active": [
+            {
+              "surface": "mictum",
+              "tag": null,
+              "effectiveSlot": "supine",
+              "persons": [],
+              "correction": "LC-LA-0030"
+            }
+          ],
+          "excluded": 0
+        },
+        {
+          "word": "procucurri",
+          "id": "17862",
+          "expected": "corrected",
+          "active": [
+            {
+              "surface": "procucurri",
+              "tag": null,
+              "effectiveSlot": "perfect",
+              "persons": [
+                1
+              ],
+              "correction": "LC-LA-0031"
+            }
+          ],
+          "excluded": 0
+        },
+        {
+          "word": "descii",
+          "id": "6446",
+          "expected": "corrected",
+          "active": [
+            {
+              "surface": "descii",
+              "tag": null,
+              "effectiveSlot": "perfect",
+              "persons": [
+                1
+              ],
+              "correction": "LC-LA-0032"
+            }
+          ],
+          "excluded": 0
+        },
+        {
+          "word": "rescii",
+          "id": "19110",
+          "expected": "corrected",
+          "active": [
+            {
+              "surface": "rescii",
+              "tag": null,
+              "effectiveSlot": "perfect",
+              "persons": [
+                1
+              ],
+              "correction": "LC-LA-0033"
+            }
+          ],
+          "excluded": 0
+        },
+        {
+          "word": "praemordi",
+          "id": "17521",
+          "expected": "corrected",
+          "active": [
+            {
+              "surface": "praemordi",
+              "tag": null,
+              "effectiveSlot": "perfect",
+              "persons": [
+                1
+              ],
+              "correction": "LC-LA-0034"
+            }
+          ],
+          "excluded": 0
+        }
+      ]
+    },
+    "browser": {
+      "commit": "751d9ae521ba8e11b67e4e4493c2cb55ad304ad0",
+      "bilingualRunId": 48869860978,
+      "contextRunId": 48869860633,
+      "chromium": "success",
+      "webkit": "success"
+    }
+  }
 }
