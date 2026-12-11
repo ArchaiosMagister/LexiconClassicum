@@ -1,0 +1,400 @@
+{
+  "schema": "lexicon-context-corpus/1",
+  "annotationStatus": "constructed-targeted-ambiguity-frozen-before-run",
+  "frozenAgainst": "8e84f9ee0028df22301b85d1ed425a7286a959c0",
+  "scope": "New intended-reading contrasts, not uniquely parsed gold; some negative targets remain formally compatible. Measure both coverage and warnings; no rule learned from exact phrase strings.",
+  "sources": [
+    {
+      "id": "constructed-ambiguity",
+      "author": "Lexicon Classicum contributors",
+      "work": "Constructed ambiguity contrasts",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "ambiguity:1",
+      "language": "grc",
+      "text": "διὰ φόβου μέγεθος ἔφυγον.",
+      "source": "constructed-ambiguity",
+      "ref": "case-1",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftExact": "διὰ",
+          "rightExact": "μέγεθος",
+          "case": "accusative",
+          "leftIndex": 0,
+          "rightIndex": 2
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "διὰ",
+          "rightExact": "φόβου",
+          "case": "genitive",
+          "absent": true,
+          "reason": "intended reading: because of magnitude of fear; not a unique parse",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "ambiguity:2",
+      "language": "grc",
+      "text": "μετὰ πολέμου τέλος ἀπῆλθεν.",
+      "source": "constructed-ambiguity",
+      "ref": "case-2",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftExact": "μετὰ",
+          "rightExact": "τέλος",
+          "case": "accusative",
+          "leftIndex": 0,
+          "rightIndex": 2
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "μετὰ",
+          "rightExact": "πολέμου",
+          "case": "genitive",
+          "absent": true,
+          "reason": "intended reading: after end of war",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "ambiguity:3",
+      "language": "grc",
+      "text": "ὑπὲρ τῆς πατρίδος ἐμάχοντο.",
+      "source": "constructed-ambiguity",
+      "ref": "case-3",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "ὑπὲρ",
+          "rightExact": "τῆς",
+          "case": "genitive",
+          "leftIndex": 0,
+          "rightIndex": 1
+        },
+        {
+          "rule": "gapped-preposition-case",
+          "leftExact": "ὑπὲρ",
+          "rightExact": "πατρίδος",
+          "case": "genitive",
+          "absent": true,
+          "reason": "article is not a genitive dependent of the following noun; existing direct article evidence suffices",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "ambiguity:4",
+      "language": "grc",
+      "text": "διὰ φόβου πόλεμον ἔφυγεν.",
+      "source": "constructed-ambiguity",
+      "ref": "case-4",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "διὰ",
+          "rightExact": "φόβου",
+          "case": "genitive",
+          "leftIndex": 0,
+          "rightIndex": 1
+        },
+        {
+          "rule": "gapped-preposition-case",
+          "leftExact": "διὰ",
+          "rightExact": "πόλεμον",
+          "case": "accusative",
+          "absent": true,
+          "reason": "intended reading: avoided war through fear; competing attachment",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "ambiguity:5",
+      "language": "grc",
+      "text": "διὰ χρόνου ἦλθεν.",
+      "source": "constructed-ambiguity",
+      "ref": "case-5",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "διὰ",
+          "rightExact": "χρόνου",
+          "case": "genitive",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "ambiguity:6",
+      "language": "grc",
+      "text": "μετὰ φίλου ἦλθεν.",
+      "source": "constructed-ambiguity",
+      "ref": "case-6",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "μετὰ",
+          "rightExact": "φίλου",
+          "case": "genitive",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "ambiguity:7",
+      "language": "grc",
+      "text": "διὰ φόβου, μέγεθος ἔχει.",
+      "source": "constructed-ambiguity",
+      "ref": "case-7",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftExact": "διὰ",
+          "rightExact": "μέγεθος",
+          "case": "accusative",
+          "absent": true,
+          "reason": "punctuation boundary",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "ambiguity:8",
+      "language": "grc",
+      "text": "ἐκ φόβου πόλεμον ἔφυγεν.",
+      "source": "constructed-ambiguity",
+      "ref": "case-8",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "ἐκ",
+          "rightExact": "φόβου",
+          "case": "genitive",
+          "leftIndex": 0,
+          "rightIndex": 1
+        },
+        {
+          "rule": "gapped-preposition-case",
+          "leftExact": "ἐκ",
+          "rightExact": "πόλεμον",
+          "case": "accusative",
+          "absent": true,
+          "reason": "outside the governed case",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "ambiguity:9",
+      "language": "grc",
+      "text": "διὰ καὶ πόλεμον",
+      "source": "constructed-ambiguity",
+      "ref": "case-9",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftExact": "διὰ",
+          "rightExact": "πόλεμον",
+          "case": "accusative",
+          "absent": true,
+          "reason": "coordination, not an allowed intervening genitive",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "ambiguity:10",
+      "language": "grc",
+      "text": "διὰ τῆς πόλεως ἦλθεν.",
+      "source": "constructed-ambiguity",
+      "ref": "case-10",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "διὰ",
+          "rightExact": "τῆς",
+          "case": "genitive",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "ambiguity:12",
+      "language": "la",
+      "text": "puella mea cura laborat.",
+      "source": "constructed-ambiguity",
+      "ref": "case-12",
+      "expect": [
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "puella",
+          "rightExact": "mea",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 1
+        },
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "mea",
+          "rightExact": "cura",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "intended reading: my girl works with care; alternative valid morphology",
+          "leftIndex": 1,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "ambiguity:13",
+      "language": "la",
+      "text": "mea cura puellam servo.",
+      "source": "constructed-ambiguity",
+      "ref": "case-13",
+      "expect": [
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "mea",
+          "rightExact": "cura",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "ambiguity:14",
+      "language": "la",
+      "text": "contra hostes pugnamus.",
+      "source": "constructed-ambiguity",
+      "ref": "case-14",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "contra",
+          "rightExact": "hostes",
+          "case": "accusative",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "ambiguity:15",
+      "language": "la",
+      "text": "contra hoc consilium pugnamus.",
+      "source": "constructed-ambiguity",
+      "ref": "case-15",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "contra",
+          "rightExact": "hoc",
+          "case": "accusative",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "ambiguity:16",
+      "language": "la",
+      "text": "contra hoc consilium laudo.",
+      "source": "constructed-ambiguity",
+      "ref": "case-16",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "contra",
+          "rightExact": "hoc",
+          "case": "accusative",
+          "absent": true,
+          "reason": "intended reading: on the contrary I praise this plan",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "ambiguity:17",
+      "language": "la",
+      "text": "contra, hoc consilium laudo.",
+      "source": "constructed-ambiguity",
+      "ref": "case-17",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "contra",
+          "rightExact": "hoc",
+          "case": "accusative",
+          "absent": true,
+          "reason": "punctuation boundary",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "ambiguity:18",
+      "language": "la",
+      "text": "magna animi cura laborat.",
+      "source": "constructed-ambiguity",
+      "ref": "case-18",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magna",
+          "rightExact": "cura",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "ambiguity:19",
+      "language": "la",
+      "text": "magna statim cura laborat.",
+      "source": "constructed-ambiguity",
+      "ref": "case-19",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magna",
+          "rightExact": "cura",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    }
+  ]
+}
