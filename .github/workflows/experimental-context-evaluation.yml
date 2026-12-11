@@ -6,6 +6,7 @@ on:
     paths:
       - 'experimental/lexicon/context*.mjs'
       - 'experimental/lexicon/context-corpus.json'
+      - 'experimental/lexicon/context-challenge-corpus.json'
       - 'scripts/qualify-context-corpus.mjs'
       - '.github/workflows/experimental-context-evaluation.yml'
   workflow_dispatch:

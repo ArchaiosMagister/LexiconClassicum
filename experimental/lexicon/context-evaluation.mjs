@@ -6,8 +6,8 @@ import {tokenizeGreek} from '../phraseology/greek-phraseology.mjs';
 import {reviewGrammaticalContext} from './contextual-evidence.mjs';
 function compatible(h,e){
  if(h.rule!==e.rule)return false;
- if(e.absent)return true;
- if(h.rule==='adjacent-preposition-case')return h.expectedCase===e.case;
+ if(e.absent&&!e.case&&!e.tense&&!e.gender)return true;
+ if(h.rule.endsWith('-preposition-case'))return h.expectedCase===e.case;
  return h.pairs?.some(p=>e.tense?p.traits.possibleTense===e.tense:
   p.traits.cases?.includes(e.case)&&p.traits.gender===e.gender&&p.traits.number===e.number);
 }
@@ -27,14 +27,18 @@ export async function evaluateContextCorpus({corpus,core,latinGrammar=null}={}){
    throw Error('Review policy violation '+f.id);
   for(const e of f.expect){
    if(!Number.isInteger(e.leftIndex)||e.leftIndex<0||!tokens[e.leftIndex+1]||!e.rule)throw TypeError('Invalid gold target '+f.id);
-   const a=tokens[e.leftIndex],b=tokens[e.leftIndex+1];
+   const rightIndex=e.rightIndex??e.leftIndex+1;
+   if(!Number.isInteger(rightIndex)||rightIndex<=e.leftIndex||!tokens[rightIndex])throw TypeError('Invalid right gold target '+f.id);
+   const a=tokens[e.leftIndex],b=tokens[rightIndex];
+   if(e.leftExact!==undefined&&e.leftExact!==a.word||e.rightExact!==undefined&&e.rightExact!==b.word)throw Error('Gold anchor mismatch '+f.id);
    const aligned=h=>{const [l,r]=span(h);return l?.start===a.start&&l?.end===a.end&&r?.start===b.start&&r?.end===b.end&&h.rule===e.rule;};
    const actual=extended.hints.filter(aligned),old=base.hints.filter(aligned);
    const eligible=[a,b].every(t=>evidence.some(v=>v.start===t.start&&v.end===t.end&&v.status==='ok'));
    let outcome;
    if(e.absent){
-    counts.controls++;outcome=!eligible?'control-unavailable':actual.length?'control-hint':'control-abstained';
-    counts[!eligible?'controlUnavailable':actual.length?'controlHint':'controlAbstained']++;
+    counts.controls++;const found=actual.some(h=>compatible(h,e));
+    outcome=!eligible?'control-unavailable':found?'control-hint':'control-abstained';
+    counts[!eligible?'controlUnavailable':found?'controlHint':'controlAbstained']++;
    }else{
     counts.positive++;if(old.some(h=>compatible(h,e)))counts.baselineMatched++;
     outcome=actual.some(h=>compatible(h,e))?'matched':eligible?'uncovered':'unavailable';

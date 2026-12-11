@@ -56,9 +56,11 @@ const core={async analyzeMany(words,{language}){const out=[];for(const word of w
 for(const [word,language] of [['amavi','la'],['λόγου','grc']]){
  const a=await analyze(word,language);assert.ok(a.candidates.some(c=>c.readings.some(r=>Number.isInteger(r.sourceTagId)&&r.sourceTag)),word+' tagged source reading');
 }
-const corpus=JSON.parse(await readFile(join(root,'experimental/lexicon/context-corpus.json'),'utf8'));
+for(const name of ['context-corpus','context-challenge-corpus']){
+const corpus=JSON.parse(await readFile(join(root,'experimental/lexicon/'+name+'.json'),'utf8'));
 const report=await evaluateContextCorpus({corpus,core,latinGrammar});
 // Missing forms, if any, are reported as unavailable rather than successes.
 // Abstention and uncovered cases are measurements, not passing syntax claims.
-console.log('CONTEXT_SUMMARY '+JSON.stringify({...report.counts,distinctForms:cache.size,automaticConfirmations:report.automaticConfirmations,packageSha256:prepared.revision}));
-for(const d of report.details)console.log('CONTEXT_CASE '+JSON.stringify(d));
+console.log('CONTEXT_SUMMARY '+JSON.stringify({corpus:name,...report.counts,distinctForms:cache.size,automaticConfirmations:report.automaticConfirmations,packageSha256:prepared.revision}));
+for(const d of report.details)console.log('CONTEXT_CASE '+JSON.stringify({corpus:name,...d}));
+}
