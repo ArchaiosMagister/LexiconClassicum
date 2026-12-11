@@ -40,7 +40,7 @@ function buildProjection(journal,base){
   set.add(JSON.stringify([e.value.parentKind,e.value.parentId]));definitionParents.set(k,set);
  }
  const get=(target,field,locale=null)=>byKey.get(correctionKey(rec(target,field,locale)))??null;
- const details=t=>({citation:get(t,'citation'),translations:Object.fromEntries(locales.map(l=>[l,get(t,'translation',l)])),paradigm:get(t,'paradigm')});
+ const details=t=>({citation:get(t,'citation'),translations:Object.fromEntries(locales.map(l=>[l,get(t,'translation',l)])),paradigm:['lemma','name','teacher-entry'].includes(t.kind)&&validLexicalParent(t)?get(t,'paradigm'):null});
  for(const p of projections.filter(p=>p.record.field==='lexicalDefinition')){
   const t=targetOnly(p.record),x={...t,state:p.state,definition:p,...details(t)};
   own.set(targetKey(t),x);entries.push(x);
