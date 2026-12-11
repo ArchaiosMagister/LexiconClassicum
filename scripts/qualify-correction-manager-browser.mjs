@@ -55,7 +55,9 @@ try{
  await scope().check();await act('create-sense').click();await waitSaved();assert.equal((await page.evaluate(()=>fixture.state())).senses.length,1);
  // Old scalar journal strings must remain text, never DOM markup.
  await other.evaluate(()=>fixture.legacyEdit('<img src=x onerror=alert(1)>'));
- await act('refresh').click();await act('record').first().waitFor();
+ assert.equal((await page.evaluate(()=>fixture.projection())).value,'<img src=x onerror=alert(1)>');
+ await act('refresh').click();
+ await page.waitForFunction(()=>document.querySelector('.lc-corrections .lc-records')?.textContent.includes('<img src=x')&&document.querySelector('.lc-corrections').getAttribute('aria-busy')==='false');
  assert.equal(await a.locator('img').count(),0);
  assert.ok((await a.locator('.lc-records').textContent()).includes('<img src=x'));
  const width=await a.evaluate(el=>({width:el.getBoundingClientRect().width,viewport:innerWidth,scroll:el.scrollWidth,client:el.clientWidth}));

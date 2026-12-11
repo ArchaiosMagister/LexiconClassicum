@@ -95,11 +95,12 @@ export function createCorrectionManagerDialog(editor,{document:doc=globalThis.do
  }
  async function refresh(){
   if(disposed||busy)return false;
-  const ticket=++serial;
+  const ticket=++serial;setBusy(true);setStatus('Actualizando…');
   try{
    const next=await editor.inspect();if(disposed||ticket!==serial)return false;
-   view=next;model=managerRows(view,targets);list();setStatus('');return true;
+   view=next;model=managerRows(view,targets);setBusy(false);list();setStatus('');return true;
   }catch(error){if(ticket===serial)setStatus('No se ha podido leer el léxico. '+String(error?.message??error));return false;}
+  finally{if(busy)setBusy(false);}
  }
  async function detail(p){
   const ticket=++serial;mode='detail';body.replaceChildren();back.hidden=false;
