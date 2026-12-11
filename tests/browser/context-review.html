@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Context review fixture</title>
+<link rel="stylesheet" href="/experimental/lexicon/context-review-panel.css"><div id="root"></div><script type="module">
+import {createLatinPhraseology} from '/experimental/phraseology/lexicon-phraseology.mjs';
+import {createGreekLexicalPilot} from '/experimental/phraseology/greek-lexical-pilot.mjs';
+import {createExperimentalDocumentReview} from '/experimental/lexicon/document-review.mjs';
+import {mountContextReviewPanel} from '/experimental/lexicon/context-review-panel.mjs';
+import {normalizeEngineCandidates,makeAnalysis} from '/lexicon-contract.mjs';
+const read=n=>fetch('/experimental/phraseology/'+n+'.json').then(r=>r.json());
+const api=createExperimentalDocumentReview({latin:createLatinPhraseology({phraseData:await read('phrases'),nameData:await read('names')}),
+ greek:createGreekLexicalPilot({phraseData:await read('greek-phrases'),nameData:await read('greek-onomastics')})});
+const lat=(lemma,id,pos,values)=>({lemma,sourceId:String(id),pos,readings:values.map(([forme,morpho,tagId])=>({forme,morpho,tag:'synthetic '+tagId,tagId,enclitic:''}))});
+const gr=(lemma,id,forme,tag,tagId)=>({lemma,base:lemma,sourceId:String(id),readings:[{forme,tag,tagId,morpho:'',exact:true}]});
+const core={async analyzeMany(words,{language}){return words.map(word=>{
+ const rows=language==='la'?({in:[lat('in',1,'r',[['in','invariable',1]])],summa:[lat('summus',2,'a',[['summa','acusativo neutro plural',2],['summa','ablativo femenino singular',3]])]}[word]??[]):
+ ({'τῷ':[gr('ὁ',65371,'τῷ','masc/neut dat sg',257)],'μέσῳ':[gr('μέσος',60665,'μέσῳ','masc/neut dat sg',257)]}[word]??[]);
+ return makeAnalysis({language,word,candidates:normalizeEngineCandidates(language,rows)});
+});}};
+let session,panel;
+async function open(language,text){panel?.dispose();session?.close();session=await api.openDocument({language,text,documentId:'fixture',revision:language,core});
+ panel=mountContextReviewPanel({root:document.getElementById('root'),review:session,text});}
+await open('la','in summa');
+window.fixture={open,choices:()=>session.contextChoices(),proposals:()=>session.contextProposals(),evidence:()=>session.evidence(),groups:()=>session.plan({mode:'all'}).groups,snapshot:()=>session.contextSnapshot()};
+</script></html>

@@ -1,0 +1,116 @@
+// Optional compact native DOM panel; a host injects an open document review.
+// It does not initialize engines, call external services or write corrections.
+const labels={'adjacent-preposition-case':'Régimen preposicional','adjacent-latin-nominal-agreement':'Concordancia nominal',
+ 'adjacent-greek-article-agreement':'Concordancia del artículo','adjacent-latin-perfect-construction':'Perfecto perifrástico'};
+const es={nominative:'nominativo',genitive:'genitivo',dative:'dativo',accusative:'acusativo',ablative:'ablativo',vocative:'vocativo',
+ masculine:'masculino',feminine:'femenino',neuter:'neutro',singular:'singular',plural:'plural',dual:'dual',perfect:'perfecto',pluperfect:'pluscuamperfecto',
+ 'future-perfect':'futuro perfecto',indicative:'indicativo',subjunctive:'subjuntivo'};
+const translate=v=>es[v]??v;
+function traits(t){
+ if(t.case)return translate(t.case);
+ if(t.possibleTense)return [t.possibleTense,t.mood,t.number].map(translate).join(' · ');
+ return [t.gender,t.number,...(t.cases??[])].filter(Boolean).map(translate).join(' · ');
+}
+function optionLabel(p){return p.leftReading.lemma+' ['+p.leftReading.sourceId+':'+p.leftReading.sourceTagId+'] + '+p.rightReading.lemma+' ['+p.rightReading.sourceId+':'+p.rightReading.sourceTagId+'] · '+traits(p.traits);}
+export function mountContextReviewPanel({root,review,text,onChange=()=>{},onOpenCorrections=null}={}){
+ if(!root?.ownerDocument||typeof review?.reviewAt!=='function'||typeof review?.contextSnapshot!=='function'||typeof text!=='string'||
+  review.contextSnapshot().text!==text||typeof onChange!=='function'||onOpenCorrections!==null&&typeof onOpenCorrections!=='function')throw TypeError('Open document review and exact text required');
+ const doc=root.ownerDocument,lang=review.language==='la'?'la':'el';
+ const el=(tag,value,cls)=>{const n=doc.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n;};
+ const button=(label,action,id)=>{const b=el('button',label);b.type='button';if(id)b.dataset.action=id;b.addEventListener('click',action);return b;};
+ const frame=el('section',undefined,'lc-context-review');frame.dataset.language=review.language;frame.setAttribute('aria-label','Revisión léxica contextual');
+ const nav=el('nav',undefined,'lc-context-tabs'),passage=el('div',undefined,'lc-context-passage'),body=el('div',undefined,'lc-context-body'),status=el('p',undefined,'lc-context-status');
+ status.setAttribute('role','status');status.setAttribute('aria-live','polite');passage.lang=lang;
+ const tokens=review.evidence();let offset=tokens[0]?.start??null,mode='context',disposed=false;
+ const modes=[['lemmas','Lemas'],['context','Contexto'],['phrases','Locuciones'],['review','Revisión']];
+ const tabs=new Map(modes.map(([k,label])=>[k,button(label,()=>{mode=k;render();},'tab-'+k)]));
+ nav.setAttribute('aria-label','Secciones de revisión');nav.append(...tabs.values());
+ if(onOpenCorrections)nav.append(button('Correcciones',()=>onOpenCorrections(),'open-corrections'));
+ const tokenButtons=new Map();let cursor=0;
+ for(const t of tokens){
+  if(!Number.isInteger(t.start)||t.start<cursor||t.end<=t.start||text.slice(t.start,t.end)!==t.exact)continue;
+  passage.append(doc.createTextNode(text.slice(cursor,t.start)));
+  const b=button(t.exact,()=>{offset=t.start;status.textContent='';render();},'token');b.lang=lang;b.dataset.offset=String(t.start);tokenButtons.set(t.start,b);passage.append(b);cursor=t.end;
+ }
+ passage.append(doc.createTextNode(text.slice(cursor)));frame.append(nav,passage,body,status);root.replaceChildren(frame);
+ function notify(message){
+  status.textContent=message;
+  try{onChange({language:review.language,contextChoices:review.contextChoices(),contextSnapshot:review.contextSnapshot()});}
+  catch{status.textContent=message+' No se ha actualizado el anfitrión.';}
+ }
+ function action(work,message){try{work();notify(message);render();}catch(e){status.textContent=String(e?.message??e);}}
+ function header(t){body.append(el('h3',t));}
+ function latinSpan(value){const n=el('span',value,'lc-context-lemma');n.lang=lang;return n;}
+ function renderLemmas(r){
+  header(r.evidence?.exact??'Forma');
+  const a=r.evidence?.analysis;
+  if(!a?.candidates?.length){body.append(el('p','Sin análisis morfológico disponible.'));return;}
+  for(const c of a.candidates){
+   const d=el('details'),s=el('summary');s.append(latinSpan(c.lemma??c.rawLemma??'Sin lema'),doc.createTextNode(' · '+c.source+' '+(c.sourceId??'sin ID')));d.append(s);
+   const ul=el('ul');for(const v of c.readings??[])ul.append(el('li',(v.raw||v.sourceTag||'Lectura sin etiqueta')+' ['+(v.sourceTagId??'—')+']'));d.append(ul);body.append(d);
+  }
+ }
+ function renderContext(r){
+  header('Evidencias de '+(r.evidence?.exact??'la forma'));
+  if(!r.contextProposals.length){body.append(el('p','Sin propuesta contextual en esta aparición.'));return;}
+  const groups=new Map();
+  for(const p of r.contextProposals){if(!groups.has(p.scope))groups.set(p.scope,[]);groups.get(p.scope).push(p);}
+  for(const options of groups.values()){
+   const p=options[0],current=options.find(v=>v.confirmed),card=el('section',undefined,'lc-context-relation');
+   card.append(el('h4',labels[p.rule]??p.rule),latinSpan(p.left.exact+' '+p.right.exact),el('p',p.note,'lc-context-note'));
+   const select=el('select');select.setAttribute('aria-label','Lectura de '+(labels[p.rule]??p.rule));
+   const empty=el('option','Elegir lectura…');empty.value='';select.append(empty);
+   for(const [i,v] of options.entries()){const o=el('option',optionLabel(v));o.value=String(i);select.append(o);}
+   select.value=current?String(options.indexOf(current)):'';
+   const chosen=()=>select.value===''?null:options[Number(select.value)];
+   const confirm=button('Confirmar relación',()=>{
+    const v=chosen();if(!v)return;
+    action(()=>review.confirmContext({proposalId:v.proposalId,confirmed:true,replace:Boolean(current&&v.proposalId!==current.proposalId)}),'Confirmación local guardada.');
+   },'confirm-context');
+   function state(){const v=chosen();confirm.disabled=!v||v.confirmed;confirm.textContent=current&&v&&!v.confirmed?'Sustituir confirmación':'Confirmar relación';}
+   select.addEventListener('change',state);state();card.append(select,confirm);
+   if(current)card.append(el('p','Confirmada en esta aparición.','lc-context-note'));
+   body.append(card);
+  }
+  body.append(el('p','Estas decisiones no modifican el diccionario ni eliminan otras lecturas.','lc-context-note'));
+ }
+ function renderPhrases(r){
+  header('Locuciones y nombres propios');
+  const l=r.lexical??{},items=l.suggestions??[];
+  if(l.confirmed){
+   const h=l.confirmed,card=el('section',undefined,'lc-context-relation');card.append(latinSpan(h.headword??h.lemma),el('p',h.meaning??''),button('Separar',()=>action(()=>review.separate(h.occurrenceId),'Agrupación separada.'),'separate-phrase'));body.append(card);
+  }
+  for(const h of items){
+   const card=el('section',undefined,'lc-context-relation');card.append(latinSpan(h.headword??h.lemma??h.exact),el('p',h.meaning??''));
+   if(typeof review.accept==='function')card.append(button('Confirmar agrupación',()=>action(()=>review.accept(h.occurrenceId),'Agrupación confirmada.'),'confirm-phrase'));body.append(card);
+  }
+  const n=l.properName;
+  if(n)for(const c of n.candidates??[]){
+   const card=el('section',undefined,'lc-context-relation');card.append(latinSpan(c.citation?.headword??c.lemma),el('p',c.translations?.es??'Sin traducción'));
+   if(typeof review.acceptName==='function'&&!n.suppressedByGroup&&c.citation?.headword&&c.translations?.es)
+    card.append(button('Confirmar nombre',()=>action(()=>review.acceptName({occurrenceId:n.occurrenceId,entryId:c.entryId,locale:'es'}),'Nombre confirmado.'),'confirm-name'));
+   body.append(card);
+  }
+  if(!items.length&&!l.confirmed&&!n)body.append(el('p','Sin locuciones o nombres propuestos.'));
+ }
+ function renderReview(){
+  header('Confirmaciones locales');
+  const values=review.contextChoices();
+  if(!values.length)body.append(el('p','No hay relaciones contextuales confirmadas.'));
+  for(const p of values){
+   const c=el('section',undefined,'lc-context-relation');c.append(el('h4',labels[p.rule]??p.rule),latinSpan(p.left.exact+' '+p.right.exact),el('p',optionLabel(p)),
+    button('Retirar confirmación',()=>action(()=>review.revokeContext({proposalId:p.proposalId,confirmed:true}),'Confirmación retirada.'),'revoke-context'));body.append(c);
+  }
+  body.append(el('p','El anfitrión puede guardar el estado exacto del documento. No se sincroniza como corrección global.','lc-context-note'));
+ }
+ function render(){
+  if(disposed)return;body.replaceChildren();
+  for(const [k,b] of tabs)b.setAttribute('aria-pressed',String(k===mode));
+  for(const [k,b] of tokenButtons)b.setAttribute('aria-pressed',String(k===offset));
+  if(mode==='review'){renderReview();return;}
+  if(offset===null){body.append(el('p','Selecciona una forma del texto.'));return;}
+  const r=review.reviewAt(offset);if(mode==='lemmas')renderLemmas(r);else if(mode==='phrases')renderPhrases(r);else renderContext(r);
+ }
+ render();
+ return Object.freeze({refresh:render,dispose(){disposed=true;frame.remove();}});
+}
