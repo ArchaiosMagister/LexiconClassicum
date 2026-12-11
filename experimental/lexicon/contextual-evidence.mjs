@@ -161,6 +161,7 @@ function appendContextRisks(hints,rows,language){
    const all=rows.get(h.governor.start)??[];
    if(language==='la'&&all.some(({c})=>['d','c','rd','cr'].includes(c.posRaw)))risks.push('governor-category-ambiguous');
    if(h.allowedCases?.length>1)risks.push('multiple-regimes');
+   if(hints.some(o=>o!==h&&o.governor?.start===h.governor.start&&o.dependent?.start!==h.dependent.start&&(o.gapKind==='genitive-dependent'||h.gapKind==='genitive-dependent')))risks.push('competing-governed-head');
   }
   if(h.rule==='gapped-latin-nominal-agreement')risks.push('gapped-nominal-attachment-unresolved');
   if(h.rule.endsWith('-latin-nominal-agreement')){
@@ -210,7 +211,7 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
   return ev?.end===t.end&&ev.exact===t.word&&ev.status==='ok'&&a?.status==='ok'&&a.language===language&&a.input===t.word.normalize('NFC')&&Array.isArray(a.candidates)?a:null;
  }
  const hints=[],activeProfiles=extended?[...profiles[language],...extraProfiles[language]]:profiles[language];
- function prepositionHints(g,d,ga,da,gap=null,orthography=null){
+ function prepositionHints(g,d,ga,da,gap=null,orthography=null,gapKind=null){
   const queryToken=orthography?{...g,word:orthography.query}:g;
   for(const [lemma,surfaces,regime] of activeProfiles){
    if(!surfaces.split(' ').map(key).includes(key(queryToken.word)))continue;
@@ -222,25 +223,26 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
     if(!identity||![lemma,...surfaces.split(' ')].map(key).includes(key(c.lemma)))return;
     c.readings.forEach((r,ri)=>{
      if(!alignedReading(r,queryToken,key,language))return;
-     if(language==='la'?(c.posRaw==='r'||extended&&((lemma==='post'&&c.posRaw==='rd')||(lemma==='praeter'&&c.posRaw==='cr'))):Array.isArray(r.partsOfSpeech)&&r.partsOfSpeech.includes('preposition'))
+     if(language==='la'?(c.posRaw==='r'||extended&&(((lemma==='post'||lemma==='cum')&&c.posRaw==='rd')||(lemma==='praeter'&&c.posRaw==='cr'))):Array.isArray(r.partsOfSpeech)&&r.partsOfSpeech.includes('preposition'))
       governors.push({...ref(c,ci,r,ri,identity),...(orthography?{query:orthography.query,sourceSurface:r.surface}:{})});
     });
    });
    if(!governors.length)continue;
    for(const expectedCase of allowedCases){
+   if(gapKind==='genitive-dependent'&&expectedCase==='genitive')continue;
    const dependents=[];
    da.candidates.forEach((c,ci)=>{
     const identity=directKey(c,language);if(!identity)return;
     c.readings.forEach((r,ri)=>{
-     if(alignedReading(r,d,key,language)&&Array.isArray(r.grammaticalCases)&&r.grammaticalCases.includes(expectedCase))
+     if(alignedReading(r,d,key,language)&&Array.isArray(r.grammaticalCases)&&r.grammaticalCases.includes(expectedCase)&&(!gapKind||nominal(r)&&r.genders?.length&&r.numbers?.length))
       dependents.push(ref(c,ci,r,ri,identity));
     });
    });
    if(!dependents.length)continue;
-   hints.push({rule:orthography?'elided-preposition-case':gap?'gapped-preposition-case':'adjacent-preposition-case',expectedCase,...(orthography?{orthography}:{}),...(gap?{gap}:{}),...(allowedCases.length>1?{allowedCases:[...allowedCases]}:{}),
+   hints.push({rule:orthography?'elided-preposition-case':gap?'gapped-preposition-case':'adjacent-preposition-case',expectedCase,...(orthography?{orthography}:{}),...(gap?{gap}:{}),...(gapKind?{gapKind}:{}),...(allowedCases.length>1?{allowedCases:[...allowedCases]}:{}),
     governor:{start:g.start,end:g.end,exact:g.word,readings:governors},
     dependent:{start:d.start,end:d.end,exact:d.word,readings:dependents},
-    note:orthography?'Consulta separada de la preposición plena compatible con esta elisión; no es una lectura directa de la forma escrita.':gap?'Régimen compatible a través de partículas documentadas; no se determina la dependencia ni se descartan otras lecturas.':extended&&language==='la'&&lemma==='praeter'?'Posible uso preposicional de praeter; conservar la alternativa conjuntiva.':extended&&language==='la'&&lemma==='post'?'Posible uso preposicional de post; conservar la lectura adverbial.':allowedCases.length>1?'Régimen múltiple: caso compatible, no selección de caso, sentido ni valor espacial.':'La lectura es compatible con el régimen de esta preposición si ambas formas están vinculadas sintácticamente. La proximidad no demuestra esa relación.',
+    note:orthography?'Consulta separada de la preposición plena compatible con esta elisión; no es una lectura directa de la forma escrita.':gapKind==='genitive-dependent'?'Posible régimen de un núcleo posterior con genitivo interpuesto. Compite con el régimen directo del genitivo; requiere revisión sintáctica.':gap?'Régimen compatible a través de partículas documentadas; no se determina la dependencia ni se descartan otras lecturas.':extended&&language==='la'&&lemma==='praeter'?'Posible uso preposicional de praeter; conservar la alternativa conjuntiva.':extended&&language==='la'&&lemma==='post'?'Posible uso preposicional de post; conservar la lectura adverbial.':allowedCases.length>1?'Régimen múltiple: caso compatible, no selección de caso, sentido ni valor espacial.':'La lectura es compatible con el régimen de esta preposición si ambas formas están vinculadas sintácticamente. La proximidad no demuestra esa relación.',
     selected:null,requiresConfirmation:true});
    }
   }
@@ -310,6 +312,14 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
    }else if(!greekPrepParticles.has(key(mid.word))){
     const ms=(rows.get(mid.start)??[]).filter(m=>nominal(m.r)&&!article(m,mid)&&m.r.genders?.length&&m.r.grammaticalCases?.length&&m.r.numbers?.length);
     if(ms.length)hints.push(...pairRelations(g,d,ga,da,key,language,latinGrammar,{modifierRows:{anchor:anchorOf(mid),rows:ms}}));
+    // A verified adjacent genitive regime may compete with a later governed
+    // nominal head. The genitive is not declared to depend on that head.
+    // Retain BOTH hypotheses, and never cross an article or punctuation.
+    const middle=rows.get(mid.start)??[];
+    if(middle.length&&!middle.some(m=>article(m,mid))&&hints.some(h=>h.governor?.start===g.start&&h.dependent?.start===mid.start&&h.expectedCase==='genitive')){
+     const gen=middle.filter(m=>nominal(m.r)&&includes(m.r,'grammaticalCases','genitive')&&m.r.genders?.length&&m.r.numbers?.length);
+     if(gen.length)prepositionHints(g,d,ga,da,[{...anchorOf(mid),readings:gen.map(m=>m.reference)}],null,'genitive-dependent');
+    }
    }
   }
  }
