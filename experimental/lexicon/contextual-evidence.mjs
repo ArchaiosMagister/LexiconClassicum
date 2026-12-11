@@ -171,7 +171,7 @@ function appendContextRisks(hints,rows,language){
   if(h.gapKind==='latin-genitive-dependent'||h.pairs?.some(p=>['embedded-genitive-np','bare-genitive'].includes(p.traits.gapKind)))risks.push('embedded-genitive-attachment-unresolved');
   if(h.rule.endsWith('-latin-nominal-agreement')){
    const modifier=h.pairs.flatMap(p=>p.traits.leftRole==='adjective'||p.traits.leftRole==='participle'?[h.left.start]:p.traits.rightRole==='adjective'||p.traits.rightRole==='participle'?[h.right.start]:[]);
-   if(hints.some(o=>o!==h&&o.rule.endsWith('-latin-nominal-agreement')&&[o.left.start,o.right.start].some(n=>modifier.includes(n))))risks.push('competing-nominal-neighbour');
+   if(hints.some(o=>o!==h&&o.rule.endsWith('-latin-nominal-agreement')&&(o.left.start!==h.left.start||o.right.start!==h.right.start)&&[o.left.start,o.right.start].some(n=>modifier.includes(n))))risks.push('competing-nominal-neighbour');
   }
   if(risks.length)h.risks=risks;
  }
