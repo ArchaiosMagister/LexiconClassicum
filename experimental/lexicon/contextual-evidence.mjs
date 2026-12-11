@@ -76,6 +76,11 @@ function latinNominalRole(row){
  if(row.c.posRaw==='v'&&singleton(row.r,'moods')==='participle'&&nominal(row.r))return 'participle';
  return null;
 }
+const latinDemonstratives=new Set(['hic','ille','iste'].map(fold));
+const latinIndefiniteDeterminers=new Set(['quidam'].map(fold));
+function latinDeterminer(row,allow){
+ return ['p','ap','a'].includes(row.c.posRaw)&&allow.has(fold(row.c.lemma))&&nominal(row.r)&&!row.r.moods?.length&&row.r.genders?.length&&row.r.numbers?.length&&row.r.grammaticalCases?.length;
+}
 const deponentModels=new Set(['imitor','uereor','sequor','patior','morior','potior']);
 function nativeDeponentModel(c){
  const g=c.gloss;
@@ -95,7 +100,7 @@ function perfectPair(part,aux,key){
  // inferred from a morphological passive tag. Predicative uses remain possible.
  return {number,person,mood,possibleTense:possible[tense],participleVoice:voice,...(voice==='active'&&model?{nativeDeponentModel:model}:{})};
 }
-function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRows=null,nominalGap=null,genitiveGap=null,clauseWitness=null}={}){
+function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRows=null,nominalGap=null,genitiveGap=null,clauseWitness=null,greekBridge=null}={}){
  const left=readingRows(ga,g,key,language),right=readingRows(da,d,key,language),relations=new Map();
  function add(rule,l,r,traits,note){
   let h=relations.get(rule);
@@ -107,7 +112,18 @@ function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRow
   if(language==='grc'){
    if(article(l,g)&&!article(r,d)&&nominal(r.r)){
     for(const traits of agreement(l.r,r.r,{article:true})){
-     if(genitiveGap){
+     if(greekBridge){
+      if(r.r.moods?.length)continue;
+      if(greekBridge.kind==='embedded-preposition-np'){
+       const cases=traits.cases.filter(c=>!greekBridge.blocked.some(b=>b.case===c&&(!b.gender||b.gender===traits.gender&&b.number===traits.number)));
+       if(cases.length)add('gapped-greek-article-agreement',l,r,{...traits,cases,gap:greekBridge.gap,gapKind:greekBridge.kind,embedded:greekBridge.embedded},'Posible concordancia externa con sintagma preposicional interpuesto, acreditado por las lecturas originales; no se determina la dependencia ni el valor del sintagma.');
+      }else if(greekBridge.kind==='particle-nominal-chain'){
+       for(const c of traits.cases){
+        const supporting=greekBridge.modifiers.filter(m=>includes(m.r,'grammaticalCases',c)&&includes(m.r,'genders',traits.gender)&&includes(m.r,'numbers',traits.number));
+        if(supporting.length)add('gapped-greek-article-agreement',l,r,{...traits,cases:[c],gap:[greekBridge.particle,{...greekBridge.anchor,readings:supporting.map(m=>m.reference)}],gapKind:greekBridge.kind},'Cadena nominal compatible tras partícula pospositiva; las etiquetas no garantizan la distinción sustantivo/adjetivo ni el núcleo.');
+       }
+      }
+     }else if(genitiveGap){
       const cases=genitiveGap.kind==='bare-genitive'?traits.cases.filter(c=>c!=='genitive'):traits.cases;
       if(cases.length)add('gapped-greek-article-agreement',l,r,{...traits,cases,gap:genitiveGap.gap,gapKind:genitiveGap.kind,...(genitiveGap.embedded?{embedded:genitiveGap.embedded}:{})},'Posible concordancia externa con genitivo interpuesto documentado; no determina la dependencia de ese genitivo ni excluye otras lecturas.');
      }else if(modifierRows){
@@ -121,13 +137,14 @@ function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRow
     }
    }
   }else{
-   const a=latinNominalRole(l),b=latinNominalRole(r);
-   if((!gap||nominalGap)&&((a==='noun'&&['adjective','participle'].includes(b))||(b==='noun'&&['adjective','participle'].includes(a)))){
+   const a=latinNominalRole(l)??(nominalGap?.kind==='personal-pronoun'&&latinDeterminer(l,latinDemonstratives)?'demonstrative':null),b=latinNominalRole(r);
+   if((!gap||nominalGap)&&((a==='noun'&&['adjective','participle'].includes(b))||(b==='noun'&&['adjective','participle','demonstrative'].includes(a)))){
     const leftGender=a==='noun'&&!l.r.genders?.length?latinGrammar?.genderFor(l.c):null,
      rightGender=b==='noun'&&!r.r.genders?.length?latinGrammar?.genderFor(r.c):null;
     for(const traits of agreement(l.r,r.r,{leftGender,rightGender})){
      if(nominalGap?.kind==='preposition'&&a==='noun')continue;
-     if(nominalGap?.kind==='personal-pronoun'&&(a!=='adjective'||b!=='noun'))continue;
+     if(nominalGap?.kind==='personal-pronoun'&&(!['adjective','demonstrative'].includes(a)||b!=='noun'))continue;
+     if(nominalGap?.kind==='indefinite-determiner'&&(a!=='adjective'||b!=='noun'||!includes(nominalGap.modifier.r,'genders',traits.gender)||!includes(nominalGap.modifier.r,'numbers',traits.number)))continue;
      const cases=nominalGap?.cases?traits.cases.filter(c=>nominalGap.cases.includes(c)):traits.cases;
      if(cases.length)add(nominalGap?'gapped-latin-nominal-agreement':'adjacent-latin-nominal-agreement',l,r,{...traits,cases,leftRole:a,rightRole:b,...(nominalGap?{gap:nominalGap.gap,gapKind:nominalGap.kind,...(nominalGap.embedded?{embedded:nominalGap.embedded}:{}),...(nominalGap.gapCase?{gapCase:nominalGap.gapCase,contextWitness:nominalGap.contextWitness}:{})}:{})},nominalGap?'Concordancia discontinua compatible con lecturas verificadas; no demuestra la dependencia ni excluye otras construcciones.':'Concordancia morfológica posible; no prueba dependencia, aposición ni función sintáctica.');
     }
@@ -174,8 +191,12 @@ function appendContextRisks(hints,rows,language){
   if(h.gapKind==='latin-genitive-dependent'||h.pairs?.some(p=>['embedded-genitive-np','bare-genitive'].includes(p.traits.gapKind)))risks.push('embedded-genitive-attachment-unresolved');
   if(h.rule==='gapped-greek-article-agreement'&&h.pairs?.some(p=>p.traits.contextWitness))risks.push('postpositive-article-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='personal-pronoun'))risks.push('personal-pronoun-attachment-unresolved');
+  if(h.pairs?.some(p=>p.traits.leftRole==='demonstrative'))risks.push('demonstrative-pronominal-use-unresolved');
+  if(h.pairs?.some(p=>p.traits.gapKind==='indefinite-determiner'))risks.push('indefinite-determiner-attachment-unresolved');
+  if(h.pairs?.some(p=>p.traits.gapKind==='embedded-preposition-np'))risks.push('embedded-preposition-attachment-unresolved');
+  if(h.pairs?.some(p=>p.traits.gapKind==='particle-nominal-chain'))risks.push('postpositive-nominal-head-unresolved');
   if(h.rule.endsWith('-latin-nominal-agreement')){
-   const modifier=h.pairs.flatMap(p=>p.traits.leftRole==='adjective'||p.traits.leftRole==='participle'?[h.left.start]:p.traits.rightRole==='adjective'||p.traits.rightRole==='participle'?[h.right.start]:[]);
+   const modifier=h.pairs.flatMap(p=>p.traits.leftRole==='adjective'||p.traits.leftRole==='participle'||p.traits.leftRole==='demonstrative'?[h.left.start]:p.traits.rightRole==='adjective'||p.traits.rightRole==='participle'?[h.right.start]:[]);
    if(hints.some(o=>o!==h&&o.rule.endsWith('-latin-nominal-agreement')&&(o.left.start!==h.left.start||o.right.start!==h.right.start)&&[o.left.start,o.right.start].some(n=>modifier.includes(n))))risks.push('competing-nominal-neighbour');
   }
   if(risks.length)h.risks=risks;
@@ -343,7 +364,13 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
      hints.push(...pairRelations(g,d,ga,da,key,language,latinGrammar,{gap,nominalGap:{kind:'personal-pronoun',gap,gapCase,contextWitness,cases}}));
     }
    }
-   // A nominal genitive may intervene before the governed noun only if
+   // An explicitly identified indefinite determiner is a three-way
+    // agreement witness, not a decision about adjectival/pronominal use.
+    if(!nominalGap)for(const m of middle.filter(m=>latinDeterminer(m,latinIndefiniteDeterminers))){
+     const gap=[refs([m])];
+     hints.push(...pairRelations(g,d,ga,da,key,language,latinGrammar,{gap,nominalGap:{kind:'indefinite-determiner',gap,modifier:m,cases:m.r.grammaticalCases}}));
+    }
+    // A nominal genitive may intervene before the governed noun only if
    // none of its readings has any case admitted by that preposition.
    const regime=activeProfiles.find(([,surfaces])=>surfaces.split(' ').map(key).includes(key(g.word)))?.[2];
    if(regime&&middle.length&&middle.every(m=>m.c.posRaw==='n'&&nominal(m.r))){
@@ -387,7 +414,14 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
      const second=transparent(d,da,key,language,greekPrepParticles),end=tokens[i+3],ea=evidenceFor(end);
      if(second&&ea)prepositionHints(g,end,ga,ea,[proof,second]);
     }
-   }else if(!greekPrepParticles.has(key(mid.word))){
+    // Exactly one documented postpositive particle plus one nominal
+     // modifier. Eulexis does not reliably distinguish nominal roles.
+     if(['δέ','μέν','γάρ'].map(key).includes(key(mid.word))&&tokens[i+3]&&safeSpan(i,i+3)){
+      const end=tokens[i+3],ea=evidenceFor(end);
+      const modifiers=(rows.get(d.start)??[]).filter(m=>nominal(m.r)&&!article(m,d)&&!m.r.moods?.length&&m.r.genders?.length&&m.r.numbers?.length&&m.r.grammaticalCases?.length);
+      if(ea&&modifiers.length)hints.push(...pairRelations(g,end,ga,ea,key,language,latinGrammar,{greekBridge:{kind:'particle-nominal-chain',particle:proof,anchor:anchorOf(d),modifiers}}));
+     }
+    }else if(!greekPrepParticles.has(key(mid.word))){
     const ms=(rows.get(mid.start)??[]).filter(m=>nominal(m.r)&&!article(m,mid)&&m.r.genders?.length&&m.r.grammaticalCases?.length&&m.r.numbers?.length);
     if(ms.length)hints.push(...pairRelations(g,d,ga,da,key,language,latinGrammar,{modifierRows:{anchor:anchorOf(mid),rows:ms}}));
     // A verified adjacent genitive regime may compete with a later governed
@@ -415,6 +449,45 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
      if(gen.length)prepositionHints(g,d,ga,da,[{...anchorOf(mid),readings:gen.map(m=>m.reference)}],null,'genitive-dependent');
     }
    }
+    // Article + exactly one directly attested preposition + a nominal
+    // (optionally with its own agreeing article) + external nominal.
+    // No elision, nested PP, coordination, or arbitrary gap. In the bare
+    // case abstain when the inner nominal can itself carry the outer case.
+    const outer=rows.get(g.start)??[],prepRows=rows.get(mid.start)??[],inner=rows.get(d.start)??[];
+    if(outer.some(m=>article(m,g)))for(const [lemma,surfaces,regime] of activeProfiles){
+     const surfaceKeys=surfaces.split(' ').map(key);
+     if(!surfaceKeys.includes(key(mid.word)))continue;
+     const prep=prepRows.filter(m=>[key(lemma),...surfaceKeys].includes(key(m.c.lemma))&&includes(m.r,'partsOfSpeech','preposition'));
+     if(!prep.length)continue;
+     const allowed=Array.isArray(regime)?regime:[regime],prepAnchor={...anchorOf(mid),readings:prep.map(m=>m.reference)};
+     const isInnerNominal=(m,t)=>nominal(m.r)&&!article(m,t)&&!m.r.moods?.length&&m.r.genders?.length&&m.r.numbers?.length&&m.r.grammaticalCases?.length;
+     if(inner.some(m=>article(m,d))){
+      if(!tokens[i+4]||!safeSpan(i,i+4))continue;
+      const obj=tokens[i+3],end=tokens[i+4],oa=evidenceFor(obj),ea=evidenceFor(end);
+      if(!oa||!ea)continue;
+      const objectRows=(rows.get(obj.start)??[]).filter(m=>isInnerNominal(m,obj));
+      const witnesses=[];
+      for(const a of inner.filter(m=>article(m,d)))for(const b of objectRows)for(const t of agreement(a.r,b.r,{article:true}))for(const c of t.cases){
+       if(allowed.includes(c))witnesses.push({a,b,traits:{case:c,gender:t.gender,number:t.number}});
+      }
+      const blocked=witnesses.map(w=>w.traits);
+      for(const w of witnesses){
+       const gap=[prepAnchor,{...anchorOf(d),readings:[w.a.reference]},{...anchorOf(obj),readings:[w.b.reference]}];
+       hints.push(...pairRelations(g,end,ga,ea,key,language,latinGrammar,{greekBridge:{kind:'embedded-preposition-np',gap,embedded:w.traits,blocked}}));
+      }
+     }else{
+      if(!tokens[i+3]||!safeSpan(i,i+3))continue;
+      const end=tokens[i+3],ea=evidenceFor(end);
+      if(!ea)continue;
+      const objectRows=inner.filter(m=>isInnerNominal(m,d));
+      const blocked=objectRows.flatMap(m=>m.r.grammaticalCases.map(c=>({case:c})));
+      for(const m of objectRows)for(const c of allowed){
+       if(!includes(m.r,'grammaticalCases',c))continue;
+       const gap=[prepAnchor,{...anchorOf(d),readings:[m.reference]}];
+       for(const gender of m.r.genders)for(const number of m.r.numbers)hints.push(...pairRelations(g,end,ga,ea,key,language,latinGrammar,{greekBridge:{kind:'embedded-preposition-np',gap,embedded:{case:c,gender,number},blocked}}));
+      }
+     }
+    }
   }
  }
  if(extended)appendContextRisks(hints,rows,language);
