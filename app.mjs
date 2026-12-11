@@ -8,7 +8,7 @@ import {createPdfViewer} from './pdf-viewer.mjs';
 import {createReaderTools} from './reader-ui.mjs';
 import {stripQuantity} from './reading-tools.mjs';
 import {lexicon} from './app-lexicon.mjs';
-import {latinSourceSpelling,displayMorphology,latinSearchDisplayCandidates} from './lexicon-contract.mjs';
+import {latinSourceSpelling,displayMorphology,latinSearchDisplayCandidates,projectEffectiveParadigm} from './lexicon-contract.mjs';
 const $=id=>document.getElementById(id);
 const {core}=lexicon;
 let morphPending=0;
@@ -26,7 +26,7 @@ async function witnessLatin(head){
   const {candidates}=await core.analyze(word);
   const ids=[...new Set(candidates.filter(candidate=>candidate.sourceId&&candidate.lemma&&
     candidate.readings.some(reading=>reading.persons.includes(1)&&reading.tenses.includes('present'))).map(candidate=>candidate.sourceId))];
-  return ids.length?lexicon.paradigms.latinMany(ids.slice(0,40)):[];
+  return ids.length?(await lexicon.paradigms.latinMany(ids.slice(0,40))).map(p=>projectEffectiveParadigm(p)):[];
 }
 function setSettings(open){$('settings').hidden=!open;$('settings-toggle').setAttribute('aria-expanded',String(open));}
 function status(text){$('status').textContent=text;}

@@ -257,5 +257,6 @@ test('prendo preserves the documented late perfect and supplements only independ
  assert.equal(c.citation.entry,'prendo, prendi / prendidi, prensum (3ª)');assert.match(c.note,/Vulgata/);
  const anchor=nativeAnchor(p,p.readings[1]);assert.equal(supplementPrincipalReadings('prendi',[],p,anchor)[0].readings[0].surface,'prendi');
  assert.deepEqual(supplementPrincipalReadings('prendit',[],p,anchor),[]);
+ assert.deepEqual(principalSupplementRequests('la','prendi'),[{sourceId:'81890',lemma:'prendo',anchorQuery:'prendidi'}]);
  assert.deepEqual(supplementPrincipalReadings('prendi',[],{...p,rawGrammar:'different'},anchor),[]);
 });

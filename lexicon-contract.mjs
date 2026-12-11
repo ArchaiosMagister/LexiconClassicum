@@ -211,7 +211,7 @@ export function latinSearchDisplayCandidates(analysis){
 const principalErrata=Object.freeze({
  '21239':{id:'LC-LA-0006',lemma:'subjicio',model:'capio',grammar:'is, ere, ieci, iectum',oldStem:'subjiciav',newStem:'subjec',oldPerfect:'subjiciavi',oldEntry:'subjicio, subjiciavi (mx.)',newEntry:'subjicio, subjeci, subjectum (mx.)',supine:'subjectum',ordinal:63470,authority:'Gaffiot 2016; Lewis & Short, subicio',reference:'https://alatius.com/ls/index.php?l=subjectos',kind:'perfect-stem'},
  '4847':{id:'LC-LA-0007',lemma:'concustodio',model:'audio',grammar:'is, ire, iui, itum',oldStem:'concustodi(',newStem:'concustodit',oldSupine:'concustodi(um',oldEntry:'concustodio, concustodivi, concustodi(um (4ª)',newEntry:'concustodio, concustodivi, concustoditum (4ª)',ordinal:15127,authority:'Gaffiot 2016, concustodio',reference:'https://github.com/Gaffiot/digital-gaffiot-json/tree/f88dc7480d44e6f3713e46770ef2c473fee77694',kind:'malformed-radical'},
- '81890':{id:'LC-LA-0009',lemma:'prendo',model:'lego',grammar:'is, ere, i, prensum',oldPerfect:'prendidi',oldEntry:'prendo, prendidi (3ª)',newEntry:'prendo, prendi / prendidi, prensum (3ª)',supine:'prensum',additionalPerfect:'prendi',ordinal:52992,authority:'Gaffiot 2016, prendo → prehendo; Lewis & Short, prehendo',reference:'https://www.gaffiot.org/77317',kind:'attested-variant-supplement'},
+ '81890':{id:'LC-LA-0009',lemma:'prendo',anchorQuery:'prendidi',model:'lego',grammar:'is, ere, i, prensum',oldPerfect:'prendidi',oldEntry:'prendo, prendidi (3ª)',newEntry:'prendo, prendi / prendidi, prensum (3ª)',supine:'prensum',additionalPerfect:'prendi',ordinal:52992,authority:'Gaffiot 2016, prendo → prehendo; Lewis & Short, prehendo',reference:'https://www.gaffiot.org/77317',kind:'attested-variant-supplement'},
  '1204':{id:'LC-LA-0008',lemma:'ambigo',model:'lego',grammar:'is, ere, igi, actum',oldStem:'ambigav',oldPerfect:'ambigavi',oldEntry:'ambigo, ambigavi (3ª)',newEntry:'ambigo (3ª)',ordinal:3538,authority:'Gaffiot 2016; Lewis & Short, ambigo (perfect not used)',reference:'https://alatius.com/ls/index.php?l=ambigis',kind:'unsupported-classical-perfect'}
 });
 const foldPrincipal=s=>latinForm(s).replaceAll('j','i').replaceAll('v','u').replaceAll('æ','ae').replaceAll('œ','oe');
@@ -276,7 +276,7 @@ export function correctEditorialSchoolCitation(original){
 export function principalSupplementRequests(language,query){
  if(language!=='la')return [];
  const q=foldPrincipal(query);
- return Object.entries(principalErrata).filter(([,s])=>s.newStem&&q.startsWith(foldPrincipal(s.newStem))||s.supine&&q===foldPrincipal(s.supine)||s.additionalPerfect&&q===foldPrincipal(s.additionalPerfect)).map(([sourceId,s])=>({sourceId,lemma:s.lemma}));
+ return Object.entries(principalErrata).filter(([,s])=>s.newStem&&q.startsWith(foldPrincipal(s.newStem))||s.supine&&q===foldPrincipal(s.supine)||s.additionalPerfect&&q===foldPrincipal(s.additionalPerfect)).map(([sourceId,s])=>({sourceId,lemma:s.lemma,...(s.anchorQuery?{anchorQuery:s.anchorQuery}:{})}));
 }
 export function supplementPrincipalReadings(query,candidates,original,anchorCandidates){
  const spec=principalOriginal(original);

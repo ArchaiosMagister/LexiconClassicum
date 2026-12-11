@@ -83,7 +83,7 @@ export function createLexiconCore({workerFactory=(url,options)=>new Worker(url,o
     for(const request of principalSupplementRequests(language,word)){
       if(!cache.has(request.sourceId))cache.set(request.sourceId,(async()=>{
         try{
-          const [original,raw]=await Promise.all([rpc('latin','latinParadigm',{sourceId:request.sourceId}),rpc('latin','analyze',{query:request.lemma})]);
+          const [original,raw]=await Promise.all([rpc('latin','latinParadigm',{sourceId:request.sourceId}),rpc('latin','analyze',{query:request.anchorQuery??request.lemma})]);
           return {original,anchors:normalizeEngineCandidates('la',raw)};
         }catch{return null;}
       })());
