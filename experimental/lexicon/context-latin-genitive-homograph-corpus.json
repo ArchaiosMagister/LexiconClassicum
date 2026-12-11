@@ -1,0 +1,338 @@
+{
+  "schema": "lexicon-context-corpus/1",
+  "annotationStatus": "constructed-boundary-contrasts-frozen-before-rules",
+  "frozenAgainst": "f8891b7edb2fb3c73fc15d3e267dec375a7618fc",
+  "scope": "Independent constructed Latin preposition + nominal genitive homographic with a finite verb + noun. Positive evidence is a hypothesis, not a dependency decision. Controls preserve an immediately governable nominal reading, punctuation, and non-nominal gaps or heads.",
+  "sources": [
+    {
+      "id": "constructed-latin-genitive-homograph",
+      "author": "Lexicon Classicum contributors",
+      "work": "Prepositional genitive/finite-verb homograph contrasts",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "latin-genitive-homograph:1",
+      "language": "la",
+      "text": "ad regis domum",
+      "source": "constructed-latin-genitive-homograph",
+      "ref": "case-1",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "ad",
+          "rightExact": "domum",
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "latin-genitive-homograph:2",
+      "language": "la",
+      "text": "ex regis domo",
+      "source": "constructed-latin-genitive-homograph",
+      "ref": "case-2",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "ex",
+          "rightExact": "domo",
+          "case": "ablative"
+        }
+      ]
+    },
+    {
+      "id": "latin-genitive-homograph:3",
+      "language": "la",
+      "text": "per ducis agros",
+      "source": "constructed-latin-genitive-homograph",
+      "ref": "case-3",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "per",
+          "rightExact": "agros",
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "latin-genitive-homograph:4",
+      "language": "la",
+      "text": "in ducis castris",
+      "source": "constructed-latin-genitive-homograph",
+      "ref": "case-4",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "in",
+          "rightExact": "castris",
+          "case": "ablative"
+        }
+      ]
+    },
+    {
+      "id": "latin-genitive-homograph:5",
+      "language": "la",
+      "text": "ad legis auctorem",
+      "source": "constructed-latin-genitive-homograph",
+      "ref": "case-5",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "ad",
+          "rightExact": "auctorem",
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "latin-genitive-homograph:6",
+      "language": "la",
+      "text": "in legis verbis",
+      "source": "constructed-latin-genitive-homograph",
+      "ref": "case-6",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "in",
+          "rightExact": "verbis",
+          "case": "ablative"
+        }
+      ]
+    },
+    {
+      "id": "latin-genitive-homograph:7",
+      "language": "la",
+      "text": "de regis morte",
+      "source": "constructed-latin-genitive-homograph",
+      "ref": "case-7",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "de",
+          "rightExact": "morte",
+          "case": "ablative"
+        }
+      ]
+    },
+    {
+      "id": "latin-genitive-homograph:8",
+      "language": "la",
+      "text": "propter ducis consilium",
+      "source": "constructed-latin-genitive-homograph",
+      "ref": "case-8",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "propter",
+          "rightExact": "consilium",
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "latin-genitive-homograph:9",
+      "language": "la",
+      "text": "in puellae domo",
+      "source": "constructed-latin-genitive-homograph",
+      "ref": "case-9",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "in",
+          "rightExact": "domo",
+          "case": "ablative"
+        }
+      ]
+    },
+    {
+      "id": "latin-genitive-homograph:10",
+      "language": "la",
+      "text": "ex patris villa",
+      "source": "constructed-latin-genitive-homograph",
+      "ref": "case-10",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "ex",
+          "rightExact": "villa",
+          "case": "ablative"
+        }
+      ]
+    },
+    {
+      "id": "latin-genitive-homograph:11",
+      "language": "la",
+      "text": "in urbe domo",
+      "source": "constructed-latin-genitive-homograph",
+      "ref": "case-11",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "in",
+          "rightExact": "domo",
+          "case": "ablative",
+          "absent": true,
+          "reason": "immediate ablative blocks the bridge"
+        }
+      ]
+    },
+    {
+      "id": "latin-genitive-homograph:12",
+      "language": "la",
+      "text": "ad virum domum",
+      "source": "constructed-latin-genitive-homograph",
+      "ref": "case-12",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "ad",
+          "rightExact": "domum",
+          "case": "accusative",
+          "absent": true,
+          "reason": "immediate accusative blocks the bridge"
+        }
+      ]
+    },
+    {
+      "id": "latin-genitive-homograph:13",
+      "language": "la",
+      "text": "in regis, domo",
+      "source": "constructed-latin-genitive-homograph",
+      "ref": "case-13",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "in",
+          "rightExact": "domo",
+          "case": "ablative",
+          "absent": true,
+          "reason": "punctuation boundary"
+        }
+      ]
+    },
+    {
+      "id": "latin-genitive-homograph:14",
+      "language": "la",
+      "text": "ad regis domo",
+      "source": "constructed-latin-genitive-homograph",
+      "ref": "case-14",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "ad",
+          "rightExact": "domo",
+          "case": "accusative",
+          "absent": true,
+          "reason": "incompatible exterior case"
+        }
+      ]
+    },
+    {
+      "id": "latin-genitive-homograph:15",
+      "language": "la",
+      "text": "in regis celeriter",
+      "source": "constructed-latin-genitive-homograph",
+      "ref": "case-15",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "in",
+          "rightExact": "celeriter",
+          "case": "ablative",
+          "absent": true,
+          "reason": "no exterior noun"
+        }
+      ]
+    },
+    {
+      "id": "latin-genitive-homograph:16",
+      "language": "la",
+      "text": "in amat domo",
+      "source": "constructed-latin-genitive-homograph",
+      "ref": "case-16",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "in",
+          "rightExact": "domo",
+          "case": "ablative",
+          "absent": true,
+          "reason": "finite verb alone is not a genitive witness"
+        }
+      ]
+    },
+    {
+      "id": "latin-genitive-homograph:17",
+      "language": "la",
+      "text": "per ducis, agros",
+      "source": "constructed-latin-genitive-homograph",
+      "ref": "case-17",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "per",
+          "rightExact": "agros",
+          "case": "accusative",
+          "absent": true,
+          "reason": "punctuation boundary"
+        }
+      ]
+    },
+    {
+      "id": "latin-genitive-homograph:18",
+      "language": "la",
+      "text": "in legis venit",
+      "source": "constructed-latin-genitive-homograph",
+      "ref": "case-18",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "in",
+          "rightExact": "venit",
+          "case": "ablative",
+          "absent": true,
+          "reason": "finite verb is not the governed nominal"
+        }
+      ]
+    }
+  ]
+}
