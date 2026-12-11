@@ -1,0 +1,107 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {webcrypto} from 'node:crypto';
+import {candidateKey} from '../../portable-identity.mjs';
+import {createTeacherLexicalEditor,projectTeacherLexicon,createTeacherLexicalLookup} from '../../experimental/corrections/teacher-lexicon.mjs';
+import {createReverseLexicon} from '../../experimental/lexicon/reverse-search.mjs';
+import {createLocalCorrectionStore} from '../../experimental/corrections/local-store.mjs';
+import {createMemoryCorrectionBackend} from '../../experimental/corrections/local-backend.mjs';
+import {appendCorrection,mergeJournals,readCorrection,emptyJournal} from '../../experimental/corrections/journal.mjs';
+const uid=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
+const opts={cryptoImpl:webcrypto},date='2026-12-11T12:00:00.000Z';
+const parent={language:'la',kind:'lemma',targetId:candidateKey({source:'Collatinus',sourceId:21486})};
+const baseRows=[{...parent,headword:'sumo',translations:{es:'tomar','ca-valencia':null},provenance:{type:'fixture'},review:'fixture',details:{}}];
+const approveGeneralScope=true,definition={lemma:'sumo',entryType:'word',partOfSpeech:'verb',gender:null,number:null};
+const rec=(t,field,locale=null)=>({language:t.language,kind:t.kind,targetId:t.targetId,field,locale});
+let serial=1000;
+async function setup(backend=createMemoryCorrectionBackend()){
+ const store=createLocalCorrectionStore({backend,...opts});await store.initialize({datasetId:uid(999)});
+ const editor=createTeacherLexicalEditor({store,app:'lexicon',deviceId:uid(300),baseRows,newId:()=>uid(++serial),now:()=>new Date(date),...opts});
+ return {store,editor};
+}
+const journal=async s=>(await s.read()).state.envelope.journal;
+test('new entry and explicit forms atomically created, independent same-spelling identities and locales',async()=>{
+ const {store,editor}=await setup();
+ await assert.rejects(editor.createEntry({language:'la',definition}));
+ const a=await editor.createEntry({language:'la',definition,citation:'sumo, sumpsi, sumptum (3ª)',translations:{es:'escoger','ca-valencia':'triar'},paradigm:{forms:[{surface:'sumpsi',features:{mood:'indicative',tense:'perfect',person:'1'}}]},approveGeneralScope});
+ const b=await editor.createEntry({language:'la',definition,translations:{es:'adoptar'},approveGeneralScope});
+ assert.notEqual(a.targetId,b.targetId);
+ const j=await journal(store),view=projectTeacherLexicon(j,{baseRows});
+ assert.equal(view.entries.length,2);assert.equal(view.rows.length,2);assert.equal(view.paradigms.length,1);
+ const x=createReverseLexicon(baseRows,{journal:j});
+ assert.equal(x.search('tomar').matches[0].targetId,parent.targetId);
+ assert.equal(x.search('escoger').matches[0].targetId,a.targetId);
+ assert.equal(x.search('triar',{locale:'ca-valencia'}).matches[0].targetId,a.targetId);
+ assert.equal(x.search('adoptar').matches[0].targetId,b.targetId);
+ assert.equal(x.stats.unmappedCorrections,0);
+ const lookup=createTeacherLexicalLookup(j,{baseRows});
+ assert.equal(lookup.lookup('sumo',{language:'la'}).matches.length,2);
+ assert.equal(lookup.lookup('sumpsi',{language:'la'}).matches[0].targetId,a.targetId);
+ assert.equal(lookup.lookup('sumpsi',{language:'la'}).selected,null);
+});
+test('failed batch never partially creates definition or one locale',async()=>{
+ const {store,editor}=await setup(),before=await store.read();
+ await assert.rejects(editor.createEntry({language:'la',definition,translations:{es:'tomar',fr:'prendre'},approveGeneralScope}));
+ await assert.rejects(editor.createEntry({language:'la',definition,translations:{es:'tomar'},paradigm:{forms:[{surface:'λόγος',features:{case:'nominative'}}]},approveGeneralScope}));
+ assert.deepEqual(await store.read(),before);
+});
+test('own senses are independent of source translation and each other',async()=>{
+ const {store,editor}=await setup(),a=await editor.createSense({parent,label:'acepción propia',translations:{es:'adoptar'},approveGeneralScope}),b=await editor.createSense({parent,translations:{es:'escoger'},approveGeneralScope});
+ assert.notEqual(a.targetId,b.targetId);
+ const x=createReverseLexicon(baseRows,{journal:await journal(store)});
+ assert.equal(x.search('tomar').matches[0].targetId,parent.targetId);
+ assert.equal(x.search('adoptar').matches[0].targetId,a.targetId);
+ assert.equal(x.search('escoger').matches[0].targetId,b.targetId);
+ assert.equal(x.search('adoptar').matches[0].details.parent.targetId,parent.targetId);
+ const r=rec(a,'senseDefinition'),old=readCorrection(await journal(store),r);
+ await editor.edit({record:r,operation:'delete',expectedHeads:old.heads,approveGeneralScope});
+ const y=createReverseLexicon(baseRows,{journal:await journal(store)});
+ assert.equal(y.search('adoptar').total,0);assert.equal(y.search('escoger').total,1);
+ assert.equal(y.teacherStatus().senses.find(s=>s.targetId===a.targetId).state,'deleted');
+});
+test('teacher parent retirement hides but preserves own senses; restoring parent reactivates them',async()=>{
+ const {store,editor}=await setup();
+ const a=await editor.createEntry({language:'la',definition,translations:{es:'adoptar'},approveGeneralScope});
+ const s=await editor.createSense({parent:a,translations:{es:'escoger'},approveGeneralScope});
+ const r=rec(a,'lexicalDefinition'),old=readCorrection(await journal(store),r);
+ await editor.edit({record:r,operation:'delete',expectedHeads:old.heads,approveGeneralScope});
+ let j=await journal(store),x=createReverseLexicon(baseRows,{journal:j});
+ assert.equal(x.search('adoptar').total,0);assert.equal(x.search('escoger').total,0);
+ assert.equal(x.teacherStatus().senses[0].state,'parent-unavailable');
+ const deleted=readCorrection(j,r);
+ await editor.restoreEvent({record:r,eventId:old.heads[0],expectedHeads:deleted.heads,approveGeneralScope});
+ x=createReverseLexicon(baseRows,{journal:await journal(store)});
+ assert.equal(x.search('escoger').matches[0].targetId,s.targetId);assert.equal(x.search('adoptar').total,1);
+ assert.equal((await editor.history(r)).length,3);
+});
+test('sense parent must be explicit, known, active and immutable',async()=>{
+ const {store,editor}=await setup();
+ await assert.rejects(editor.createSense({parent:{...parent,targetId:'sumo'},translations:{es:'x'},approveGeneralScope}));
+ const s=await editor.createSense({parent,translations:{es:'x'},approveGeneralScope}),r=rec(s,'senseDefinition');
+ const old=readCorrection(await journal(store),r);
+ await assert.rejects(editor.edit({record:r,value:{...old.value,parentId:candidateKey({source:'Collatinus',sourceId:3})},expectedHeads:old.heads,approveGeneralScope}),/reparented/);
+ await editor.edit({record:r,value:{...old.value,label:'nuevo rótulo'},expectedHeads:old.heads,approveGeneralScope});
+ assert.equal(readCorrection(await journal(store),r).value.label,'nuevo rótulo');
+});
+test('stale edits, unresolved conflicts and explicit history restoration',async()=>{
+ const {store,editor}=await setup(),r=rec(parent,'translation','es');
+ const first=await editor.edit({record:r,value:'asir',expectedHeads:[],approveGeneralScope});
+ await assert.rejects(editor.edit({record:r,value:'coger',expectedHeads:[],approveGeneralScope}));
+ const j=await journal(store),other=appendCorrection(emptyJournal(),{id:uid(8),record:r,operation:'set',value:'coger',origin:{app:'scrinium',deviceId:uid(4)},at:date,expectedHeads:[]});
+ const merged=mergeJournals(j,other),x=await store.read();
+ const {makeEnvelope}=await import('../../experimental/corrections/envelope.mjs');
+ await store.transition(x.version,{...x.state,envelope:await makeEnvelope(x.state.envelope.datasetId,merged,opts)});
+ const p=readCorrection(await journal(store),r);
+ await assert.rejects(editor.edit({record:r,value:'asir',expectedHeads:p.heads,approveGeneralScope}));
+ await editor.restoreEvent({record:r,eventId:first.projection.heads[0],expectedHeads:p.heads,resolveConflict:true,approveGeneralScope});
+ assert.equal(readCorrection(await journal(store),r).value,'asir');assert.equal((await editor.history(r)).length,3);
+});
+test('own definitions survive reopened local store; conflicting definitions are not searchable',async()=>{
+ const backend=createMemoryCorrectionBackend(),{store,editor}=await setup(backend);
+ const a=await editor.createEntry({language:'grc',definition:{lemma:'λόγος',entryType:'word',partOfSpeech:'noun',gender:'m',number:'singular'},translations:{es:'discurso'},approveGeneralScope});
+ const reopened=await setup(backend);assert.equal((await reopened.editor.inspect()).entries[0].targetId,a.targetId);
+ const r=rec(a,'lexicalDefinition'),j=await journal(store),p=readCorrection(j,r);
+ const other=appendCorrection(emptyJournal(),{id:uid(11),record:r,operation:'set',value:{...p.value,lemma:'μῦθος'},origin:{app:'scrinium',deviceId:uid(4)},at:date,expectedHeads:[]});
+ const merged=mergeJournals(j,other),x=createReverseLexicon(baseRows,{journal:merged});
+ assert.equal(x.search('discurso').total,0);assert.equal(x.teacherStatus().entries[0].state,'conflict');
+});

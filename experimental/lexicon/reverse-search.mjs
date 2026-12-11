@@ -1,6 +1,7 @@
 // Local reverse search; only existing source glosses, reviewed local translations
 // and effective teacher corrections. No dictionary bulk translation or network.
 import {listCorrections,emptyJournal,correctionKey} from '../corrections/journal.mjs';
+import {projectTeacherLexicon} from '../corrections/teacher-lexicon.mjs';
 import {pinnedCandidateIdentity,pinnedDictionaryIdentity,parseSenseReference,resolveSenseReference,openPinnedGeneradorCatalogue} from '../corrections/migration-identities.mjs';
 import {createLatinPhraseology} from '../phraseology/lexicon-phraseology.mjs';
 import {createGreekPhraseology} from '../phraseology/greek-phraseology.mjs';
@@ -168,7 +169,9 @@ export function createReverseLexicon(rows,{journal=emptyJournal()}={}){
  assert(Array.isArray(rows)&&rows.length<=150000,'Invalid reverse corpus');
  const unique=new Set();
  for(const r of rows){const k=JSON.stringify([r.language,r.kind,r.targetId]);assert(!unique.has(k),'Duplicate reverse identity');unique.add(k);}
- const {entries,unmapped,candidates}=indexOf(rows,journal);
+ const teacher=projectTeacherLexicon(journal,{baseRows:rows});
+ const {entries,unmapped:allUnmapped,candidates}=indexOf([...rows,...teacher.rows],journal);
+ const consumed=new Set(teacher.consumedKeys),unmapped=allUnmapped.filter(p=>!consumed.has(p.key));
  const stats={entries:entries.length,byLanguage:Object.fromEntries(languages.map(l=>[l,entries.filter(e=>e.r.language===l).length])),
   byLocale:Object.fromEntries(locales.map(l=>[l,entries.filter(e=>e.r.glosses[l].effective!==null).length])),
   conflicts:entries.filter(e=>locales.some(l=>e.r.glosses[l].state==='conflict')).length,unmappedCorrections:unmapped.length};
@@ -196,5 +199,5 @@ export function createReverseLexicon(rows,{journal=emptyJournal()}={}){
   hits.sort((a,b)=>b.score-a.score||cmp(a.headword,b.headword)||cmp(a.targetId,b.targetId));
   return {schema:REVERSE_SCHEMA,query:query.trim(),locale,language,total:hits.length,offset,limit,truncated:offset+limit<hits.length,selected:null,matches:copy(hits.slice(offset,offset+limit))};
  }
- return Object.freeze({schema:REVERSE_SCHEMA,stats:copy(stats),search,unmapped:()=>copy(unmapped)});
+ return Object.freeze({schema:REVERSE_SCHEMA,stats:copy(stats),search,unmapped:()=>copy(unmapped),teacherStatus:()=>copy({entries:teacher.entries,senses:teacher.senses,paradigms:teacher.paradigms})});
 }
