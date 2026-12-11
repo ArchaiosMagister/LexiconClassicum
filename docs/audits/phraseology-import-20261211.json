@@ -1,0 +1,2211 @@
+{
+  "schema": "lexicon-phraseology-import-audit/1",
+  "source": {
+    "repository": "ArchaiosMagister/ThesaurusScriptorumLatinorum",
+    "commit": "68babcafd6c059ad890a699433407be003f96cea",
+    "files": {
+      "recognizer.mjs": "eb16a9ff3025219b5e9fe2b4ba9e6efae544138a",
+      "selection.mjs": "143de089feb7e943c62471c432837a0276fbc14f",
+      "integration.mjs": "35fc919a423435180cbf5d6927f77f4803b9a9da",
+      "vocabulary-format.mjs": "0ce85c0a9854e29e4343dacada64891afc5ec3e0",
+      "phrases.json": "09856319fc19898a5b935758d57b0f6b5cb049af",
+      "names.json": "ac10c3d6ae393ebc516de73d723b75ff855befa3"
+    },
+    "tests": {
+      "recognizer.test.mjs": "77c0f5220c88605b6f277273227e65a31041cc22",
+      "v03.test.mjs": "f345b0e597ddda950f080980f74fb2b76a8ddad8",
+      "v04.test.mjs": "57de80e6c5bb6e92c44b36d2a45bc4afcbf4ee21",
+      "vocabulary-format.test.mjs": "0ddab8547387f3b3b22b6647bbc95aba158c5db4"
+    }
+  },
+  "entries": {
+    "phrases": 214,
+    "names": 142,
+    "uniqueIds": 356,
+    "phraseReview": {
+      "provisional": 205,
+      "contextChecked": 9
+    },
+    "nameReview": {
+      "provisional": 127,
+      "contextChecked": 15
+    },
+    "legacyModes": {
+      "auto": 120,
+      "suggest": 94
+    },
+    "missingNameSource": [
+      "name:lucius-caesar",
+      "name:gaius-iulius-caesar",
+      "name:gaius-caesar",
+      "name:marcus-tullius-cicero",
+      "name:tullius-cicero",
+      "name:cornelius-nepos",
+      "name:lucius-ualerius-flaccus",
+      "name:publius-scipio-africanus",
+      "name:publius-cornelius-scipio-africanus",
+      "name:marcus-crassus",
+      "name:marcus-licinius-crassus",
+      "name:gaius-fabricius",
+      "name:quintus-fabius-sanga",
+      "name:gaius-trebonius",
+      "name:quintus-fabius-maximus",
+      "name:marcus-lollius",
+      "name:lucius-lentulus",
+      "name:gnaeus-domitius",
+      "name:gaius-duilius",
+      "name:gaius-duillius",
+      "name:gnaeus-cornelius-asina",
+      "name:quintus-titurius-sabinus",
+      "name:lucius-catilina",
+      "name:quintus-marcius",
+      "name:gaius-fufius-cita",
+      "name:lucius-petrosidius",
+      "name:lucius-quinctius-cincinnatus",
+      "name:appius-claudius",
+      "name:lucius-opimius",
+      "name:gaius-gracchus",
+      "name:marcus-fuluius-flaccus",
+      "name:titus-sextius",
+      "name:marcus-messala",
+      "name:marcus-piso",
+      "name:marcus-aemilius-paulus",
+      "name:seruius-fuluius-nobilior",
+      "name:marcus-manlius",
+      "name:gnaeus-pompeius",
+      "name:gnaeus-pompeius-magnus",
+      "name:marcus-iunius-brutus",
+      "name:gaius-cassius-longinus",
+      "name:titus-labienus",
+      "name:gaius-fabius",
+      "name:lucius-flaccus",
+      "name:gaius-pomptinus",
+      "name:quintus-caepio",
+      "name:lucius-cotta",
+      "name:marcus-tullius",
+      "name:quintus-hortensius",
+      "name:titus-otacilius",
+      "name:gaius-flaminius",
+      "name:lucius-manlius",
+      "name:marcus-agrippa",
+      "name:marcus-cato",
+      "name:marcus-laeca",
+      "name:publius-cornelius-scipio",
+      "name:marcus-antoninus",
+      "name:gaius-scribonius-curio",
+      "name:gaius-cornelius",
+      "name:lucius-uargunteius",
+      "name:publius-ualerius-laeuinus",
+      "name:publius-crassus",
+      "name:quintus-titurius",
+      "name:publius-lentulus",
+      "name:quintus-metellus",
+      "name:titus-quinctius",
+      "name:decimus-silanus",
+      "name:gnaeus-octauius",
+      "name:publius-scipio",
+      "name:tiberius-gracchus",
+      "name:lucius-afranius",
+      "name:quintus-atrius",
+      "name:gaius-sallustius-crispus",
+      "name:marcus-brutus",
+      "name:quintus-metellus-celer",
+      "name:marcus-ualerius",
+      "name:quintus-pedius",
+      "name:gaius-uolusenus",
+      "name:marcus-antonius",
+      "name:lucius-tarquinius-superbus",
+      "name:titus-manlius",
+      "name:marcus-petreius",
+      "name:marcus-uarro",
+      "name:publius-claudius-pulcher",
+      "name:lucius-iunius",
+      "name:quintus-minucius",
+      "name:publius-africanus",
+      "name:marcus-curius-dentatus",
+      "name:publius-considius",
+      "name:lucius-sulla",
+      "name:gaius-heluius",
+      "name:quintus-ennius",
+      "name:gaius-antonius",
+      "name:lucius-sergius-catilina",
+      "name:marcus-cispius",
+      "name:sextus-clodius",
+      "name:lucius-metellus",
+      "name:numa-pompilius",
+      "name:tullus-hostilius",
+      "name:seruius-tullius",
+      "name:septimius-seuerus",
+      "name:tarquinius-superbus",
+      "name:tarquinius-priscus",
+      "name:tarquinius-collatinus",
+      "name:licinius-crassus",
+      "name:pompeius-magnus",
+      "name:fabius-maximus",
+      "name:scipio-africanus",
+      "name:ualerius-flaccus",
+      "name:titurius-sabinus",
+      "name:cornelius-asina",
+      "name:aemilius-paulus",
+      "name:fuluius-nobilior",
+      "name:scribonius-curio",
+      "name:seruius-galba",
+      "name:alexander-macedo",
+      "name:titus-quintius",
+      "name:iunius-brutus",
+      "name:cornelius-scipio",
+      "name:sempronius-gracchus",
+      "name:curius-dentatus",
+      "name:cornelius-lentulus",
+      "name:seruilius-caepio",
+      "name:gaius-sempronius-blaesus",
+      "name:sempronius-blaesus",
+      "name:cornelius-cinna",
+      "name:gaius-cassius"
+    ]
+  },
+  "patterns": {
+    "total": 657,
+    "uniqueNormalized": 652,
+    "crossIdentity": [
+      {
+        "pattern": "non modo",
+        "ids": [
+          "phrase:non-solum",
+          "phrase:non-modo"
+        ]
+      }
+    ],
+    "sameIdentity": [
+      {
+        "pattern": "terga uerterunt",
+        "ids": [
+          "phrase:terga-uertere",
+          "phrase:terga-uertere"
+        ]
+      },
+      {
+        "pattern": "nauali certamine",
+        "ids": [
+          "phrase:nauali-certamine",
+          "phrase:nauali-certamine"
+        ]
+      },
+      {
+        "pattern": "nauali proelio",
+        "ids": [
+          "phrase:nauale-proelium",
+          "phrase:nauale-proelium"
+        ]
+      },
+      {
+        "pattern": "eius modi",
+        "ids": [
+          "phrase:eius-modi",
+          "phrase:eius-modi"
+        ]
+      }
+    ]
+  },
+  "policy": "suggest-only; no certification; no silent merging",
+  "reviewQueue": [
+    {
+      "id": "phrase:prima-luce",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:magnis-itineribus",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:magno-itinere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:postero-die",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:proximo-die",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:sequenti-die",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:media-nocte",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:ante-lucem",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:sub-noctem",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:sub-uesperum",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:ad-uesperum",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:multo-mane",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:prima-nocte",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:eodem-die",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:hesterno-die",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:priore-nocte",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:post-paucos-dies",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:eo-die",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:paulo-post",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:paulo-ante",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:non-multo-post",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:non-multo-ante",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:postridie-eius-diei",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:in-dies",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:in-perpetuum",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:in-posterum",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:ad-extremum",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:ad-tempus",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:interea-temporis",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:quam-primum",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:quam-celerrime",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:quam-maxime",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:quam-plurimi",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:quam-plurimum",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:sua-sponte",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:mea-sponte",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:tua-sponte",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:magna-ex-parte",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:maxima-ex-parte",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:ex-parte",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:inter-se",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:per-se",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:per-uim",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:per-dolum",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:ex-improuiso",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:de-integro",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:in-primis",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:in-summa",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:ad-summam",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:id-est",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:hoc-est",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:ut-ita-dicam",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:ut-supra-diximus",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:sine-dubio",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:procul-dubio",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:pro-certo",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:praeter-spem",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:contra-spem",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:praeter-opinionem",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:contra-opinionem",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:more-maiorum",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:pro-uiribus",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:ex-more",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:ex-sententia",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:haud-procul",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:non-procul",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:post-tergum",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:a-tergo",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:a-fronte",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:in-conspectu",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:obuiam-ire",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:qua-de-causa",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:quam-ob-rem",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:ob-eam-causam",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:hac-de-causa",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:eadem-de-causa",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:hac-re",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:qua-re",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU; v0.5: exclusión contextual del relativo con participio concordado"
+    },
+    {
+      "id": "phrase:quo-facto",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:quibus-rebus-cognitis",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:re-bene-gesta",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:si-quidem",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:quo-minus",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:non-solum",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:simul-atque",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:ubi-primum",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:ut-primum",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:in-fugam",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:in-acie",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:ad-arma",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:pro-castris",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:ex-itinere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:in-potestatem",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:in-fidem",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:in-medium",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:in-utramque-partem",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:ultro-citroque",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:longe-lateque",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:huc-et-illuc",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:plus-minus",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:paene-ad-unum",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:nihil-aliud",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:minime-uero",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:bona-fide",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:mala-fide",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:magno-opere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:summo-opere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:ex-animi-sententia",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:res-publica",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:res-militaris",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:res-familiaris",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:res-frumentaria",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:res-nouae",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:res-gestae",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:ius-ciuile",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:ius-gentium",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:senatus-consultum",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:tribunus-plebis",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:tribunus-militum",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:magister-equitum",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:pontifex-maximus",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:pater-familias",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:populus-romanus",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:gratias-agere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:iter-facere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:castra-ponere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:castra-mouere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:consilium-capere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:consilium-inire",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:in-animo-habere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:fidem-dare",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:fidem-seruare",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:fugam-capere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:in-fugam-uertere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:in-fugam-dare",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:in-fugam-se-dare",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:signum-dare",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:aciem-instruere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:proelium-committere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:proelium-facere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:bellum-gerere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:bellum-inferre",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:pacem-petere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:auxilium-ferre",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:auxilio-uenire",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:operam-dare",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:manum-conserere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:manus-dare",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:certiorem-facere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:certior-fieri",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:rationem-habere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:mentionem-facere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:memoriam-tenere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:magni-aestimare",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:nihili-facere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:uerba-facere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:ludos-facere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:consulatum-gerere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:triumphum-deportare",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:triumphum-agere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:in-matrimonium-ducere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:mortem-obire",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:uitam-agere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:poenas-dare",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:supplicium-sumere",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:legem-ferre",
+      "language": "la",
+      "review": "provisional",
+      "source": "glosa didáctica original; repertorio inicial orientado al corpus PAU"
+    },
+    {
+      "id": "phrase:eodem-tempore",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:uno-die",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:superiore-anno",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:superiore-tempore",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:circa-eadem-tempora",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:usque-ad",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:non-modo",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:sed-etiam",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:non-minus",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:in-dies-singulos",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:milia-passuum",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:terga-uertere",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:impetum-facere",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:impetum-sustinere",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:in-custodiam-tradere",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:in-uincula-conicere",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:nauali-certamine",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:nauale-proelium",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:bellum-punicum",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:orbis-romanus",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:castra-hiberna",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:in-hiberna",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:ex-uoluntate",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:singulare-certamen",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:pater-patriae",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:circus-maximus",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:campus-martius",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:gallia-citerior",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:gallia-ulterior",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:hispania-citerior",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:hispania-ulterior",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.3: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:per-insidias",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.5: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:de-improuiso",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.5: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:ad-unum",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.5: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:ad-hunc-modum",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.5: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:eius-modi",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.5: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:sine-mora",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.5: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:nihilo-minus",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.5: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "phrase:in-animo-esse",
+      "language": "la",
+      "review": "provisional",
+      "source": "ampliación v0.5: concordancias del banco PAU y glosas didácticas originales; no certificación contextual"
+    },
+    {
+      "id": "name:lucius-caesar",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gaius-iulius-caesar",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gaius-caesar",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:marcus-tullius-cicero",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:tullius-cicero",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:cornelius-nepos",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:lucius-ualerius-flaccus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:publius-scipio-africanus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:publius-cornelius-scipio-africanus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:marcus-crassus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:marcus-licinius-crassus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gaius-fabricius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:quintus-fabius-sanga",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gaius-trebonius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:quintus-fabius-maximus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:marcus-lollius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:lucius-lentulus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gnaeus-domitius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gaius-duilius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gaius-duillius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gnaeus-cornelius-asina",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:quintus-titurius-sabinus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:lucius-catilina",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:quintus-marcius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gaius-fufius-cita",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:lucius-petrosidius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:lucius-quinctius-cincinnatus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:appius-claudius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:lucius-opimius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gaius-gracchus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:marcus-fuluius-flaccus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:titus-sextius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:marcus-messala",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:marcus-piso",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:marcus-aemilius-paulus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:seruius-fuluius-nobilior",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:marcus-manlius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gnaeus-pompeius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gnaeus-pompeius-magnus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:marcus-iunius-brutus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gaius-cassius-longinus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:titus-labienus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gaius-fabius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:lucius-flaccus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gaius-pomptinus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:quintus-caepio",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:lucius-cotta",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:marcus-tullius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:quintus-hortensius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:titus-otacilius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gaius-flaminius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:lucius-manlius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:marcus-agrippa",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:marcus-cato",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:marcus-laeca",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:publius-cornelius-scipio",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:marcus-antoninus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gaius-scribonius-curio",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gaius-cornelius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:lucius-uargunteius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:publius-ualerius-laeuinus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:publius-crassus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:quintus-titurius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:publius-lentulus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:quintus-metellus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:titus-quinctius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:decimus-silanus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gnaeus-octauius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:publius-scipio",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:tiberius-gracchus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:lucius-afranius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:quintus-atrius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gaius-sallustius-crispus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:marcus-brutus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:quintus-metellus-celer",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:marcus-ualerius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:quintus-pedius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gaius-uolusenus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:marcus-antonius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:lucius-tarquinius-superbus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:titus-manlius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:marcus-petreius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:marcus-uarro",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:publius-claudius-pulcher",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:lucius-iunius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:quintus-minucius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:publius-africanus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:marcus-curius-dentatus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:publius-considius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:lucius-sulla",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gaius-heluius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:quintus-ennius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gaius-antonius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:lucius-sergius-catilina",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:marcus-cispius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:sextus-clodius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:lucius-metellus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:numa-pompilius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:tullus-hostilius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:seruius-tullius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:septimius-seuerus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:tarquinius-superbus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:tarquinius-priscus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:tarquinius-collatinus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:licinius-crassus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:pompeius-magnus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:fabius-maximus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:scipio-africanus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:ualerius-flaccus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:titurius-sabinus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:cornelius-asina",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:aemilius-paulus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:fuluius-nobilior",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:scribonius-curio",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:seruius-galba",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:alexander-macedo",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:titus-quintius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:iunius-brutus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:cornelius-scipio",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:sempronius-gracchus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:curius-dentatus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:cornelius-lentulus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:seruilius-caepio",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gaius-sempronius-blaesus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:sempronius-blaesus",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:cornelius-cinna",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    },
+    {
+      "id": "name:gaius-cassius",
+      "language": "la",
+      "review": "provisional",
+      "source": null
+    }
+  ],
+  "notes": [
+    "No entry or source dictionary has been modified.",
+    "An occurrence-level context check is not a universal semantic certification.",
+    "127 names lack an individual source locator.",
+    "Category spelling politica/política is retained until explicit migration."
+  ]
+}
