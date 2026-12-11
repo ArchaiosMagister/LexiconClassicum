@@ -1,0 +1,412 @@
+{
+  "schema": "lexicon-context-corpus/1",
+  "annotationStatus": "constructed-boundary-contrasts-frozen-before-rules",
+  "frozenAgainst": "e46fbdf244ef814600de250d2fd74aa7fcb019dd",
+  "scope": "Constructed outer Greek article agreement with one interposed prepositional phrase. Elision must be independently verified against immediate following breathing and original full-preposition reading. Do not select attachment. Same-feature inner competition is intentionally a negative control for the restricted new rule.",
+  "sources": [
+    {
+      "id": "constructed-elided-embedded",
+      "author": "Lexicon Classicum contributors",
+      "work": "Elided embedded preposition contrasts",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "elided-embedded:1",
+      "language": "grc",
+      "text": "τῆς παρʼ ἐκείνων βοηθείας",
+      "source": "constructed-elided-embedded",
+      "ref": "case-1",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τῆς",
+          "rightExact": "βοηθείας",
+          "case": "genitive",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "elided-embedded:2",
+      "language": "grc",
+      "text": "τὴν ἀπʼ ἐκείνων βοήθειαν",
+      "source": "constructed-elided-embedded",
+      "ref": "case-2",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τὴν",
+          "rightExact": "βοήθειαν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "elided-embedded:3",
+      "language": "grc",
+      "text": "τὴν ἀφʼ ἑταίρων βοήθειαν",
+      "source": "constructed-elided-embedded",
+      "ref": "case-3",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τὴν",
+          "rightExact": "βοήθειαν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "elided-embedded:4",
+      "language": "grc",
+      "text": "τὴν ἐπʼ ἄνδρας στρατείαν",
+      "source": "constructed-elided-embedded",
+      "ref": "case-4",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τὴν",
+          "rightExact": "στρατείαν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "elided-embedded:5",
+      "language": "grc",
+      "text": "τὴν ἐφʼ ἵππους στρατείαν",
+      "source": "constructed-elided-embedded",
+      "ref": "case-5",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τὴν",
+          "rightExact": "στρατείαν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "elided-embedded:6",
+      "language": "grc",
+      "text": "τὴν μετʼ ἐκείνων πορείαν",
+      "source": "constructed-elided-embedded",
+      "ref": "case-6",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τὴν",
+          "rightExact": "πορείαν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "elided-embedded:7",
+      "language": "grc",
+      "text": "ἡ διʼ ἀγγέλων ἀγγελία",
+      "source": "constructed-elided-embedded",
+      "ref": "case-7",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "ἡ",
+          "rightExact": "ἀγγελία",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "elided-embedded:8",
+      "language": "grc",
+      "text": "τὰς ἐπʼ ἄνδρας στρατείας",
+      "source": "constructed-elided-embedded",
+      "ref": "case-8",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τὰς",
+          "rightExact": "στρατείας",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "elided-embedded:9",
+      "language": "grc",
+      "text": "τῆς ἀπʼ ἀνδρὸς εὐνοίας",
+      "source": "constructed-elided-embedded",
+      "ref": "case-9",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τῆς",
+          "rightExact": "εὐνοίας",
+          "case": "genitive",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "elided-embedded:10",
+      "language": "grc",
+      "text": "τὴν ἀπʼ ἐκείνης βοήθειαν",
+      "source": "constructed-elided-embedded",
+      "ref": "case-10",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τὴν",
+          "rightExact": "βοήθειαν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "elided-embedded:11",
+      "language": "grc",
+      "text": "ἡ ἀπʼ ἐκείνων εὔνοια",
+      "source": "constructed-elided-embedded",
+      "ref": "case-11",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "ἡ",
+          "rightExact": "εὔνοια",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "elided-embedded:12",
+      "language": "grc",
+      "text": "τὴν ἀπʼ ἐκείνων βοηθείας",
+      "source": "constructed-elided-embedded",
+      "ref": "case-12",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τὴν",
+          "rightExact": "βοηθείας",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "external number and case incompatible"
+        }
+      ]
+    },
+    {
+      "id": "elided-embedded:13",
+      "language": "grc",
+      "text": "τὴν ἀφʼ ἐκείνων βοήθειαν",
+      "source": "constructed-elided-embedded",
+      "ref": "case-13",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τὴν",
+          "rightExact": "βοήθειαν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "rough elision before smooth breathing"
+        }
+      ]
+    },
+    {
+      "id": "elided-embedded:14",
+      "language": "grc",
+      "text": "τὴν ἀπʼ ἑταίρων βοήθειαν",
+      "source": "constructed-elided-embedded",
+      "ref": "case-14",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τὴν",
+          "rightExact": "βοήθειαν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "smooth elision before rough breathing"
+        }
+      ]
+    },
+    {
+      "id": "elided-embedded:15",
+      "language": "grc",
+      "text": "τὴν ἀπʼ, ἐκείνων βοήθειαν",
+      "source": "constructed-elided-embedded",
+      "ref": "case-15",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τὴν",
+          "rightExact": "βοήθειαν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "punctuation boundary"
+        }
+      ]
+    },
+    {
+      "id": "elided-embedded:16",
+      "language": "grc",
+      "text": "τὴν ἀλλʼ ἐκείνων βοήθειαν",
+      "source": "constructed-elided-embedded",
+      "ref": "case-16",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τὴν",
+          "rightExact": "βοήθειαν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "conjunction not preposition"
+        }
+      ]
+    },
+    {
+      "id": "elided-embedded:17",
+      "language": "grc",
+      "text": "τὴν ἀπʼ ἐκεῖνος βοήθειαν",
+      "source": "constructed-elided-embedded",
+      "ref": "case-17",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τὴν",
+          "rightExact": "βοήθειαν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "no genitive object"
+        }
+      ]
+    },
+    {
+      "id": "elided-embedded:18",
+      "language": "grc",
+      "text": "τῆς παρʼ ἐκείνης εὐνοίας",
+      "source": "constructed-elided-embedded",
+      "ref": "case-18",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τῆς",
+          "rightExact": "εὐνοίας",
+          "case": "genitive",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "inner nominal also agrees with the outer features"
+        }
+      ]
+    },
+    {
+      "id": "elided-embedded:19",
+      "language": "grc",
+      "text": "τὴν ἐπʼ ἄνδρα λόγον",
+      "source": "constructed-elided-embedded",
+      "ref": "case-19",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τὴν",
+          "rightExact": "λόγον",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "outer gender incompatible"
+        }
+      ]
+    },
+    {
+      "id": "elided-embedded:20",
+      "language": "grc",
+      "text": "τὴν ἀπὸ ἀνδρὸς βοήθειαν",
+      "source": "constructed-elided-embedded",
+      "ref": "case-20",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τὴν",
+          "rightExact": "βοήθειαν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    }
+  ]
+}
