@@ -1,0 +1,3181 @@
+{
+  "schema": "lexicon-context-qualification/1",
+  "date": "2026-12-11",
+  "frozenCorpus": "f550ab42d9a0d784a4a9367366ce195aa7232260",
+  "qualifiedCode": "32dff65bcbeacc14603793c7020a8831350b07dd",
+  "baseline": {
+    "runId": 48870184652,
+    "jobId": 150284245312,
+    "summary": {
+      "corpus": "context-latin-genitive-homograph-corpus",
+      "fixtures": 18,
+      "positive": 10,
+      "controls": 8,
+      "baselineMatched": 0,
+      "extendedMatched": 1,
+      "uncovered": 9,
+      "unavailable": 0,
+      "controlAbstained": 8,
+      "controlHint": 0,
+      "controlUnavailable": 0,
+      "distinctForms": 1123,
+      "automaticConfirmations": 0,
+      "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+    },
+    "details": [
+      {
+        "corpus": "context-latin-genitive-homograph-corpus",
+        "id": "latin-genitive-homograph:1",
+        "language": "la",
+        "source": "constructed-latin-genitive-homograph",
+        "ref": "case-1",
+        "text": "ad regis domum",
+        "target": {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "ad",
+          "rightExact": "domum",
+          "case": "accusative"
+        },
+        "outcome": "uncovered",
+        "baselineMatched": false,
+        "risks": [],
+        "alternatives": [],
+        "editorialCorrections": [],
+        "evidence": [
+          {
+            "exact": "ad",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "406",
+                "lemma": "ad",
+                "posRaw": "r",
+                "model": "inv",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "ăd",
+                    "sourceTag": "inv.",
+                    "sourceTagId": 416,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "exact": "regis",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "19239",
+                "lemma": "rex",
+                "posRaw": "n",
+                "model": "miles",
+                "genderEvidence": {
+                  "genders": [
+                    "masculine"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"19239\"]",
+                    "sourceId": "19239",
+                    "sourceKey": "rex",
+                    "rawGrammar": "regis, m."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "rēgĭs",
+                    "sourceTag": "genitive singular",
+                    "sourceTagId": 4,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "18944",
+                "lemma": "regius",
+                "posRaw": "a",
+                "model": "doctus",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "neuter ablative plural",
+                    "sourceTagId": 48,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "neuter dative plural",
+                    "sourceTagId": 47,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "feminine ablative plural",
+                    "sourceTagId": 36,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "feminine dative plural",
+                    "sourceTagId": 35,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "masculine ablative plural",
+                    "sourceTagId": 24,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "masculine dative plural",
+                    "sourceTagId": 23,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "18950",
+                "lemma": "rego",
+                "posRaw": "v",
+                "model": "lego",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "rĕgĭs",
+                    "sourceTag": "present indicative active 2nd singular",
+                    "sourceTagId": 122,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "18931",
+                "lemma": "regia",
+                "posRaw": "n",
+                "model": "uita",
+                "genderEvidence": {
+                  "genders": [
+                    "feminine"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"18931\"]",
+                    "sourceId": "18931",
+                    "sourceKey": "regia",
+                    "rawGrammar": "ae, f."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "ablative plural",
+                    "sourceTagId": 12,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "dative plural",
+                    "sourceTagId": 11,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "exact": "domum",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "7062",
+                "lemma": "domus",
+                "posRaw": "n",
+                "model": "domus",
+                "genderEvidence": {
+                  "genders": [
+                    "feminine"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"7062\"]",
+                    "sourceId": "7062",
+                    "sourceKey": "domus",
+                    "rawGrammar": "us o i, f."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "dŏmŭm",
+                    "sourceTag": "accusative singular",
+                    "sourceTagId": 3,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "corpus": "context-latin-genitive-homograph-corpus",
+        "id": "latin-genitive-homograph:2",
+        "language": "la",
+        "source": "constructed-latin-genitive-homograph",
+        "ref": "case-2",
+        "text": "ex regis domo",
+        "target": {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "ex",
+          "rightExact": "domo",
+          "case": "ablative"
+        },
+        "outcome": "uncovered",
+        "baselineMatched": false,
+        "risks": [],
+        "alternatives": [],
+        "editorialCorrections": [],
+        "evidence": [
+          {
+            "exact": "ex",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "8016",
+                "lemma": "ex",
+                "posRaw": "r",
+                "model": "inv",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "ēx",
+                    "sourceTag": "inv.",
+                    "sourceTagId": 416,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "exact": "regis",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "19239",
+                "lemma": "rex",
+                "posRaw": "n",
+                "model": "miles",
+                "genderEvidence": {
+                  "genders": [
+                    "masculine"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"19239\"]",
+                    "sourceId": "19239",
+                    "sourceKey": "rex",
+                    "rawGrammar": "regis, m."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "rēgĭs",
+                    "sourceTag": "genitive singular",
+                    "sourceTagId": 4,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "18944",
+                "lemma": "regius",
+                "posRaw": "a",
+                "model": "doctus",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "neuter ablative plural",
+                    "sourceTagId": 48,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "neuter dative plural",
+                    "sourceTagId": 47,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "feminine ablative plural",
+                    "sourceTagId": 36,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "feminine dative plural",
+                    "sourceTagId": 35,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "masculine ablative plural",
+                    "sourceTagId": 24,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "masculine dative plural",
+                    "sourceTagId": 23,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "18950",
+                "lemma": "rego",
+                "posRaw": "v",
+                "model": "lego",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "rĕgĭs",
+                    "sourceTag": "present indicative active 2nd singular",
+                    "sourceTagId": 122,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "18931",
+                "lemma": "regia",
+                "posRaw": "n",
+                "model": "uita",
+                "genderEvidence": {
+                  "genders": [
+                    "feminine"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"18931\"]",
+                    "sourceId": "18931",
+                    "sourceKey": "regia",
+                    "rawGrammar": "ae, f."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "ablative plural",
+                    "sourceTagId": 12,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "dative plural",
+                    "sourceTagId": 11,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "exact": "domo",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "7062",
+                "lemma": "domus",
+                "posRaw": "n",
+                "model": "domus",
+                "genderEvidence": {
+                  "genders": [
+                    "feminine"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"7062\"]",
+                    "sourceId": "7062",
+                    "sourceKey": "domus",
+                    "rawGrammar": "us o i, f."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "dŏmō",
+                    "sourceTag": "ablative singular",
+                    "sourceTagId": 6,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "7060",
+                "lemma": "domo",
+                "posRaw": "v",
+                "model": "amo",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "dŏmō̆",
+                    "sourceTag": "present indicative active 1st singular",
+                    "sourceTagId": 121,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "corpus": "context-latin-genitive-homograph-corpus",
+        "id": "latin-genitive-homograph:3",
+        "language": "la",
+        "source": "constructed-latin-genitive-homograph",
+        "ref": "case-3",
+        "text": "per ducis agros",
+        "target": {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "per",
+          "rightExact": "agros",
+          "case": "accusative"
+        },
+        "outcome": "uncovered",
+        "baselineMatched": false,
+        "risks": [],
+        "alternatives": [],
+        "editorialCorrections": [],
+        "evidence": [
+          {
+            "exact": "per",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "16424",
+                "lemma": "per",
+                "posRaw": "r",
+                "model": "inv",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "pĕr",
+                    "sourceTag": "inv.",
+                    "sourceTagId": 416,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "exact": "ducis",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "7136",
+                "lemma": "duco",
+                "posRaw": "v",
+                "model": "dico",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "dūcĭs",
+                    "sourceTag": "present indicative active 2nd singular",
+                    "sourceTagId": 122,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "7207",
+                "lemma": "dux",
+                "posRaw": "n",
+                "model": "miles",
+                "genderEvidence": {
+                  "genders": [
+                    "masculine"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"7207\"]",
+                    "sourceId": "7207",
+                    "sourceKey": "dux",
+                    "rawGrammar": "ducis, m."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "dŭcĭs",
+                    "sourceTag": "genitive singular",
+                    "sourceTagId": 4,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "exact": "agros",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "881",
+                "lemma": "ager",
+                "posRaw": "n",
+                "model": "ager",
+                "genderEvidence": {
+                  "genders": [
+                    "masculine"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"881\"]",
+                    "sourceId": "881",
+                    "sourceKey": "ager",
+                    "rawGrammar": "agri, m."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "āgrōs",
+                    "sourceTag": "accusative plural",
+                    "sourceTagId": 9,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "corpus": "context-latin-genitive-homograph-corpus",
+        "id": "latin-genitive-homograph:4",
+        "language": "la",
+        "source": "constructed-latin-genitive-homograph",
+        "ref": "case-4",
+        "text": "in ducis castris",
+        "target": {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "in",
+          "rightExact": "castris",
+          "case": "ablative"
+        },
+        "outcome": "uncovered",
+        "baselineMatched": false,
+        "risks": [],
+        "alternatives": [],
+        "editorialCorrections": [],
+        "evidence": [
+          {
+            "exact": "in",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "10541",
+                "lemma": "in",
+                "posRaw": "r",
+                "model": "inv",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "ĭn",
+                    "sourceTag": "inv.",
+                    "sourceTagId": 416,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "exact": "ducis",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "7136",
+                "lemma": "duco",
+                "posRaw": "v",
+                "model": "dico",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "dūcĭs",
+                    "sourceTag": "present indicative active 2nd singular",
+                    "sourceTagId": 122,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "7207",
+                "lemma": "dux",
+                "posRaw": "n",
+                "model": "miles",
+                "genderEvidence": {
+                  "genders": [
+                    "masculine"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"7207\"]",
+                    "sourceId": "7207",
+                    "sourceKey": "dux",
+                    "rawGrammar": "ducis, m."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "dŭcĭs",
+                    "sourceTag": "genitive singular",
+                    "sourceTagId": 4,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "exact": "castris",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "3568",
+                "lemma": "castra",
+                "posRaw": "n",
+                "model": "castra",
+                "genderEvidence": {
+                  "genders": [
+                    "neuter"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"3568\"]",
+                    "sourceId": "3568",
+                    "sourceKey": "castra",
+                    "rawGrammar": "orum, n. pl."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "cāstrīs",
+                    "sourceTag": "ablative plural",
+                    "sourceTagId": 12,
+                    "exact": null
+                  },
+                  {
+                    "surface": "cāstrīs",
+                    "sourceTag": "dative plural",
+                    "sourceTagId": 11,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "3566",
+                "lemma": "castra",
+                "posRaw": "n",
+                "model": "uita",
+                "genderEvidence": {
+                  "genders": [
+                    "feminine"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"3566\"]",
+                    "sourceId": "3566",
+                    "sourceKey": "castra2",
+                    "rawGrammar": "ae, f."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "cāstrīs",
+                    "sourceTag": "ablative plural",
+                    "sourceTagId": 12,
+                    "exact": null
+                  },
+                  {
+                    "surface": "cāstrīs",
+                    "sourceTag": "dative plural",
+                    "sourceTagId": 11,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "3574",
+                "lemma": "castrum",
+                "posRaw": "n",
+                "model": "templum",
+                "genderEvidence": {
+                  "genders": [
+                    "neuter"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"3574\"]",
+                    "sourceId": "3574",
+                    "sourceKey": "castrum",
+                    "rawGrammar": "i, n."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "cāstrīs",
+                    "sourceTag": "ablative plural",
+                    "sourceTagId": 12,
+                    "exact": null
+                  },
+                  {
+                    "surface": "cāstrīs",
+                    "sourceTag": "dative plural",
+                    "sourceTagId": 11,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "corpus": "context-latin-genitive-homograph-corpus",
+        "id": "latin-genitive-homograph:5",
+        "language": "la",
+        "source": "constructed-latin-genitive-homograph",
+        "ref": "case-5",
+        "text": "ad legis auctorem",
+        "target": {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "ad",
+          "rightExact": "auctorem",
+          "case": "accusative"
+        },
+        "outcome": "uncovered",
+        "baselineMatched": false,
+        "risks": [],
+        "alternatives": [],
+        "editorialCorrections": [],
+        "evidence": [
+          {
+            "exact": "ad",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "406",
+                "lemma": "ad",
+                "posRaw": "r",
+                "model": "inv",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "ăd",
+                    "sourceTag": "inv.",
+                    "sourceTagId": 416,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "exact": "legis",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "12450",
+                "lemma": "lex",
+                "posRaw": "n",
+                "model": "miles",
+                "genderEvidence": {
+                  "genders": [
+                    "feminine"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"12450\"]",
+                    "sourceId": "12450",
+                    "sourceKey": "lex",
+                    "rawGrammar": "legis, f."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "lēgĭs",
+                    "sourceTag": "genitive singular",
+                    "sourceTagId": 4,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "12337",
+                "lemma": "lego",
+                "posRaw": "v",
+                "model": "lego",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "lĕgĭs",
+                    "sourceTag": "present indicative active 2nd singular",
+                    "sourceTagId": 122,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "exact": "auctorem",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "2287",
+                "lemma": "auctor",
+                "posRaw": "n",
+                "model": "miles",
+                "genderEvidence": {
+                  "genders": [
+                    "masculine"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"2287\"]",
+                    "sourceId": "2287",
+                    "sourceKey": "auctor",
+                    "rawGrammar": "oris, m."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "āuctōrĕm",
+                    "sourceTag": "accusative singular",
+                    "sourceTagId": 3,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "2289",
+                "lemma": "auctoro",
+                "posRaw": "v",
+                "model": "amo",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "āuctōrĕm",
+                    "sourceTag": "present subjunctive active 1st singular",
+                    "sourceTagId": 157,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "corpus": "context-latin-genitive-homograph-corpus",
+        "id": "latin-genitive-homograph:6",
+        "language": "la",
+        "source": "constructed-latin-genitive-homograph",
+        "ref": "case-6",
+        "text": "in legis verbis",
+        "target": {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "in",
+          "rightExact": "verbis",
+          "case": "ablative"
+        },
+        "outcome": "uncovered",
+        "baselineMatched": false,
+        "risks": [],
+        "alternatives": [],
+        "editorialCorrections": [],
+        "evidence": [
+          {
+            "exact": "in",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "10541",
+                "lemma": "in",
+                "posRaw": "r",
+                "model": "inv",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "ĭn",
+                    "sourceTag": "inv.",
+                    "sourceTagId": 416,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "exact": "legis",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "12450",
+                "lemma": "lex",
+                "posRaw": "n",
+                "model": "miles",
+                "genderEvidence": {
+                  "genders": [
+                    "feminine"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"12450\"]",
+                    "sourceId": "12450",
+                    "sourceKey": "lex",
+                    "rawGrammar": "legis, f."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "lēgĭs",
+                    "sourceTag": "genitive singular",
+                    "sourceTagId": 4,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "12337",
+                "lemma": "lego",
+                "posRaw": "v",
+                "model": "lego",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "lĕgĭs",
+                    "sourceTag": "present indicative active 2nd singular",
+                    "sourceTagId": 122,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "exact": "verbis",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "23476",
+                "lemma": "verbum",
+                "posRaw": "n",
+                "model": "templum",
+                "genderEvidence": {
+                  "genders": [
+                    "neuter"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"23476\"]",
+                    "sourceId": "23476",
+                    "sourceKey": "uerbum",
+                    "rawGrammar": "i, n."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "vērbīs",
+                    "sourceTag": "ablative plural",
+                    "sourceTagId": 12,
+                    "exact": null
+                  },
+                  {
+                    "surface": "vērbīs",
+                    "sourceTag": "dative plural",
+                    "sourceTagId": 11,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "corpus": "context-latin-genitive-homograph-corpus",
+        "id": "latin-genitive-homograph:7",
+        "language": "la",
+        "source": "constructed-latin-genitive-homograph",
+        "ref": "case-7",
+        "text": "de regis morte",
+        "target": {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "de",
+          "rightExact": "morte",
+          "case": "ablative"
+        },
+        "outcome": "uncovered",
+        "baselineMatched": false,
+        "risks": [],
+        "alternatives": [],
+        "editorialCorrections": [],
+        "evidence": [
+          {
+            "exact": "de",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "6202",
+                "lemma": "de",
+                "posRaw": "r",
+                "model": "inv",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "dē",
+                    "sourceTag": "inv.",
+                    "sourceTagId": 416,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "exact": "regis",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "19239",
+                "lemma": "rex",
+                "posRaw": "n",
+                "model": "miles",
+                "genderEvidence": {
+                  "genders": [
+                    "masculine"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"19239\"]",
+                    "sourceId": "19239",
+                    "sourceKey": "rex",
+                    "rawGrammar": "regis, m."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "rēgĭs",
+                    "sourceTag": "genitive singular",
+                    "sourceTagId": 4,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "18944",
+                "lemma": "regius",
+                "posRaw": "a",
+                "model": "doctus",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "neuter ablative plural",
+                    "sourceTagId": 48,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "neuter dative plural",
+                    "sourceTagId": 47,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "feminine ablative plural",
+                    "sourceTagId": 36,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "feminine dative plural",
+                    "sourceTagId": 35,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "masculine ablative plural",
+                    "sourceTagId": 24,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "masculine dative plural",
+                    "sourceTagId": 23,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "18950",
+                "lemma": "rego",
+                "posRaw": "v",
+                "model": "lego",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "rĕgĭs",
+                    "sourceTag": "present indicative active 2nd singular",
+                    "sourceTagId": 122,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "18931",
+                "lemma": "regia",
+                "posRaw": "n",
+                "model": "uita",
+                "genderEvidence": {
+                  "genders": [
+                    "feminine"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"18931\"]",
+                    "sourceId": "18931",
+                    "sourceKey": "regia",
+                    "rawGrammar": "ae, f."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "ablative plural",
+                    "sourceTagId": 12,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "dative plural",
+                    "sourceTagId": 11,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "exact": "morte",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "13974",
+                "lemma": "mors",
+                "posRaw": "n",
+                "model": "ciuis",
+                "genderEvidence": {
+                  "genders": [
+                    "feminine"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"13974\"]",
+                    "sourceId": "13974",
+                    "sourceKey": "mors",
+                    "rawGrammar": "mortis, f."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "mōrtĕ",
+                    "sourceTag": "ablative singular",
+                    "sourceTagId": 6,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "corpus": "context-latin-genitive-homograph-corpus",
+        "id": "latin-genitive-homograph:8",
+        "language": "la",
+        "source": "constructed-latin-genitive-homograph",
+        "ref": "case-8",
+        "text": "propter ducis consilium",
+        "target": {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "propter",
+          "rightExact": "consilium",
+          "case": "accusative"
+        },
+        "outcome": "uncovered",
+        "baselineMatched": false,
+        "risks": [],
+        "alternatives": [],
+        "editorialCorrections": [],
+        "evidence": [
+          {
+            "exact": "propter",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "18052",
+                "lemma": "propter",
+                "posRaw": "r",
+                "model": "inv",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "prōptĕr",
+                    "sourceTag": "inv.",
+                    "sourceTagId": 416,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "exact": "ducis",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "7136",
+                "lemma": "duco",
+                "posRaw": "v",
+                "model": "dico",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "dūcĭs",
+                    "sourceTag": "present indicative active 2nd singular",
+                    "sourceTagId": 122,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "7207",
+                "lemma": "dux",
+                "posRaw": "n",
+                "model": "miles",
+                "genderEvidence": {
+                  "genders": [
+                    "masculine"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"7207\"]",
+                    "sourceId": "7207",
+                    "sourceKey": "dux",
+                    "rawGrammar": "ducis, m."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "dŭcĭs",
+                    "sourceTag": "genitive singular",
+                    "sourceTagId": 4,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "exact": "consilium",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "5092",
+                "lemma": "consilium",
+                "posRaw": "n",
+                "model": "templum",
+                "genderEvidence": {
+                  "genders": [
+                    "neuter"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"5092\"]",
+                    "sourceId": "5092",
+                    "sourceKey": "consilium",
+                    "rawGrammar": "ii, n."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "cōnsĭlĭŭm",
+                    "sourceTag": "accusative singular",
+                    "sourceTagId": 3,
+                    "exact": null
+                  },
+                  {
+                    "surface": "cōnsĭlĭŭm",
+                    "sourceTag": "vocative singular",
+                    "sourceTagId": 2,
+                    "exact": null
+                  },
+                  {
+                    "surface": "cōnsĭlĭŭm",
+                    "sourceTag": "nominative singular",
+                    "sourceTagId": 1,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "corpus": "context-latin-genitive-homograph-corpus",
+        "id": "latin-genitive-homograph:9",
+        "language": "la",
+        "source": "constructed-latin-genitive-homograph",
+        "ref": "case-9",
+        "text": "in puellae domo",
+        "target": {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "in",
+          "rightExact": "domo",
+          "case": "ablative"
+        },
+        "outcome": "matched",
+        "baselineMatched": false,
+        "risks": [
+          "multiple-regimes",
+          "embedded-genitive-attachment-unresolved"
+        ],
+        "alternatives": [
+          "ablative"
+        ],
+        "editorialCorrections": []
+      },
+      {
+        "corpus": "context-latin-genitive-homograph-corpus",
+        "id": "latin-genitive-homograph:10",
+        "language": "la",
+        "source": "constructed-latin-genitive-homograph",
+        "ref": "case-10",
+        "text": "ex patris villa",
+        "target": {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "ex",
+          "rightExact": "villa",
+          "case": "ablative"
+        },
+        "outcome": "uncovered",
+        "baselineMatched": false,
+        "risks": [],
+        "alternatives": [],
+        "editorialCorrections": [],
+        "evidence": [
+          {
+            "exact": "ex",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "8016",
+                "lemma": "ex",
+                "posRaw": "r",
+                "model": "inv",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "ēx",
+                    "sourceTag": "inv.",
+                    "sourceTagId": 416,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "exact": "patris",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "15877",
+                "lemma": "pater",
+                "posRaw": "n",
+                "model": "miles",
+                "genderEvidence": {
+                  "genders": [
+                    "masculine"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"15877\"]",
+                    "sourceId": "15877",
+                    "sourceKey": "pater",
+                    "rawGrammar": "tris, m."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "pā̆trĭs",
+                    "sourceTag": "genitive singular",
+                    "sourceTagId": 4,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "15892",
+                "lemma": "patria",
+                "posRaw": "n",
+                "model": "uita",
+                "genderEvidence": {
+                  "genders": [
+                    "feminine"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"15892\"]",
+                    "sourceId": "15892",
+                    "sourceKey": "patria",
+                    "rawGrammar": "ae, f. sing."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "pā̆trīs",
+                    "sourceTag": "ablative plural",
+                    "sourceTagId": 12,
+                    "exact": null
+                  },
+                  {
+                    "surface": "pā̆trīs",
+                    "sourceTag": "dative plural",
+                    "sourceTagId": 11,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "15899",
+                "lemma": "patrius",
+                "posRaw": "a",
+                "model": "doctus",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "pā̆trīs",
+                    "sourceTag": "neuter ablative plural",
+                    "sourceTagId": 48,
+                    "exact": null
+                  },
+                  {
+                    "surface": "pā̆trīs",
+                    "sourceTag": "neuter dative plural",
+                    "sourceTagId": 47,
+                    "exact": null
+                  },
+                  {
+                    "surface": "pā̆trīs",
+                    "sourceTag": "feminine ablative plural",
+                    "sourceTagId": 36,
+                    "exact": null
+                  },
+                  {
+                    "surface": "pā̆trīs",
+                    "sourceTag": "feminine dative plural",
+                    "sourceTagId": 35,
+                    "exact": null
+                  },
+                  {
+                    "surface": "pā̆trīs",
+                    "sourceTag": "masculine ablative plural",
+                    "sourceTagId": 24,
+                    "exact": null
+                  },
+                  {
+                    "surface": "pā̆trīs",
+                    "sourceTag": "masculine dative plural",
+                    "sourceTagId": 23,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "exact": "villa",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "23723",
+                "lemma": "villa",
+                "posRaw": "n",
+                "model": "uita",
+                "genderEvidence": {
+                  "genders": [
+                    "feminine"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"23723\"]",
+                    "sourceId": "23723",
+                    "sourceKey": "uilla",
+                    "rawGrammar": "ae, f."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "vīllā",
+                    "sourceTag": "ablative singular",
+                    "sourceTagId": 6,
+                    "exact": null
+                  },
+                  {
+                    "surface": "vīllă",
+                    "sourceTag": "vocative singular",
+                    "sourceTagId": 2,
+                    "exact": null
+                  },
+                  {
+                    "surface": "vīllă",
+                    "sourceTag": "nominative singular",
+                    "sourceTagId": 1,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "corpus": "context-latin-genitive-homograph-corpus",
+        "id": "latin-genitive-homograph:11",
+        "language": "la",
+        "source": "constructed-latin-genitive-homograph",
+        "ref": "case-11",
+        "text": "in urbe domo",
+        "target": {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "in",
+          "rightExact": "domo",
+          "case": "ablative",
+          "absent": true,
+          "reason": "immediate ablative blocks the bridge"
+        },
+        "outcome": "control-abstained",
+        "baselineMatched": false,
+        "risks": [],
+        "alternatives": [],
+        "editorialCorrections": []
+      },
+      {
+        "corpus": "context-latin-genitive-homograph-corpus",
+        "id": "latin-genitive-homograph:12",
+        "language": "la",
+        "source": "constructed-latin-genitive-homograph",
+        "ref": "case-12",
+        "text": "ad virum domum",
+        "target": {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "ad",
+          "rightExact": "domum",
+          "case": "accusative",
+          "absent": true,
+          "reason": "immediate accusative blocks the bridge"
+        },
+        "outcome": "control-abstained",
+        "baselineMatched": false,
+        "risks": [],
+        "alternatives": [],
+        "editorialCorrections": []
+      },
+      {
+        "corpus": "context-latin-genitive-homograph-corpus",
+        "id": "latin-genitive-homograph:13",
+        "language": "la",
+        "source": "constructed-latin-genitive-homograph",
+        "ref": "case-13",
+        "text": "in regis, domo",
+        "target": {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "in",
+          "rightExact": "domo",
+          "case": "ablative",
+          "absent": true,
+          "reason": "punctuation boundary"
+        },
+        "outcome": "control-abstained",
+        "baselineMatched": false,
+        "risks": [],
+        "alternatives": [],
+        "editorialCorrections": []
+      },
+      {
+        "corpus": "context-latin-genitive-homograph-corpus",
+        "id": "latin-genitive-homograph:14",
+        "language": "la",
+        "source": "constructed-latin-genitive-homograph",
+        "ref": "case-14",
+        "text": "ad regis domo",
+        "target": {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "ad",
+          "rightExact": "domo",
+          "case": "accusative",
+          "absent": true,
+          "reason": "incompatible exterior case"
+        },
+        "outcome": "control-abstained",
+        "baselineMatched": false,
+        "risks": [],
+        "alternatives": [],
+        "editorialCorrections": []
+      },
+      {
+        "corpus": "context-latin-genitive-homograph-corpus",
+        "id": "latin-genitive-homograph:15",
+        "language": "la",
+        "source": "constructed-latin-genitive-homograph",
+        "ref": "case-15",
+        "text": "in regis celeriter",
+        "target": {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "in",
+          "rightExact": "celeriter",
+          "case": "ablative",
+          "absent": true,
+          "reason": "no exterior noun"
+        },
+        "outcome": "control-abstained",
+        "baselineMatched": false,
+        "risks": [],
+        "alternatives": [],
+        "editorialCorrections": []
+      },
+      {
+        "corpus": "context-latin-genitive-homograph-corpus",
+        "id": "latin-genitive-homograph:16",
+        "language": "la",
+        "source": "constructed-latin-genitive-homograph",
+        "ref": "case-16",
+        "text": "in amat domo",
+        "target": {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "in",
+          "rightExact": "domo",
+          "case": "ablative",
+          "absent": true,
+          "reason": "finite verb alone is not a genitive witness"
+        },
+        "outcome": "control-abstained",
+        "baselineMatched": false,
+        "risks": [],
+        "alternatives": [],
+        "editorialCorrections": []
+      },
+      {
+        "corpus": "context-latin-genitive-homograph-corpus",
+        "id": "latin-genitive-homograph:17",
+        "language": "la",
+        "source": "constructed-latin-genitive-homograph",
+        "ref": "case-17",
+        "text": "per ducis, agros",
+        "target": {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "per",
+          "rightExact": "agros",
+          "case": "accusative",
+          "absent": true,
+          "reason": "punctuation boundary"
+        },
+        "outcome": "control-abstained",
+        "baselineMatched": false,
+        "risks": [],
+        "alternatives": [],
+        "editorialCorrections": []
+      },
+      {
+        "corpus": "context-latin-genitive-homograph-corpus",
+        "id": "latin-genitive-homograph:18",
+        "language": "la",
+        "source": "constructed-latin-genitive-homograph",
+        "ref": "case-18",
+        "text": "in legis venit",
+        "target": {
+          "rule": "gapped-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "in",
+          "rightExact": "venit",
+          "case": "ablative",
+          "absent": true,
+          "reason": "finite verb is not the governed nominal"
+        },
+        "outcome": "control-abstained",
+        "baselineMatched": false,
+        "risks": [],
+        "alternatives": [],
+        "editorialCorrections": []
+      }
+    ]
+  },
+  "check": {
+    "runId": 48870388743,
+    "jobId": 150284960643,
+    "passed": 611,
+    "failed": 0
+  },
+  "browser": {
+    "runId": 48870388646,
+    "chromium": "success",
+    "webkit": "success"
+  },
+  "actual": {
+    "runId": 48870388630,
+    "jobId": 150284960037,
+    "status": "completed",
+    "conclusion": "success",
+    "contextStep": "success",
+    "results": {
+      "corpora": 17,
+      "positive": 481,
+      "matched": 465,
+      "controls": 117,
+      "abstained": 106,
+      "automaticConfirmations": 0,
+      "newCorpus": {
+        "corpus": "context-latin-genitive-homograph-corpus",
+        "fixtures": 18,
+        "positive": 10,
+        "controls": 8,
+        "baselineMatched": 0,
+        "extendedMatched": 6,
+        "uncovered": 4,
+        "unavailable": 0,
+        "controlAbstained": 8,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 1123,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      "details": [
+        {
+          "corpus": "context-latin-genitive-homograph-corpus",
+          "id": "latin-genitive-homograph:1",
+          "language": "la",
+          "source": "constructed-latin-genitive-homograph",
+          "ref": "case-1",
+          "text": "ad regis domum",
+          "target": {
+            "rule": "gapped-preposition-case",
+            "leftIndex": 0,
+            "rightIndex": 2,
+            "leftExact": "ad",
+            "rightExact": "domum",
+            "case": "accusative"
+          },
+          "outcome": "uncovered",
+          "baselineMatched": false,
+          "risks": [],
+          "alternatives": [],
+          "editorialCorrections": [],
+          "evidence": [
+            {
+              "exact": "ad",
+              "status": "ok",
+              "candidates": [
+                {
+                  "sourceId": "406",
+                  "lemma": "ad",
+                  "posRaw": "r",
+                  "model": "inv",
+                  "genderEvidence": null,
+                  "readings": [
+                    {
+                      "surface": "ăd",
+                      "sourceTag": "inv.",
+                      "sourceTagId": 416,
+                      "exact": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "exact": "regis",
+              "status": "ok",
+              "candidates": [
+                {
+                  "sourceId": "19239",
+                  "lemma": "rex",
+                  "posRaw": "n",
+                  "model": "miles",
+                  "genderEvidence": {
+                    "genders": [
+                      "masculine"
+                    ],
+                    "provenance": {
+                      "type": "native-noun-grammar",
+                      "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"19239\"]",
+                      "sourceId": "19239",
+                      "sourceKey": "rex",
+                      "rawGrammar": "regis, m."
+                    }
+                  },
+                  "readings": [
+                    {
+                      "surface": "rēgĭs",
+                      "sourceTag": "genitive singular",
+                      "sourceTagId": 4,
+                      "exact": null
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "18944",
+                  "lemma": "regius",
+                  "posRaw": "a",
+                  "model": "doctus",
+                  "genderEvidence": null,
+                  "readings": [
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "neuter ablative plural",
+                      "sourceTagId": 48,
+                      "exact": null
+                    },
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "neuter dative plural",
+                      "sourceTagId": 47,
+                      "exact": null
+                    },
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "feminine ablative plural",
+                      "sourceTagId": 36,
+                      "exact": null
+                    },
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "feminine dative plural",
+                      "sourceTagId": 35,
+                      "exact": null
+                    },
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "masculine ablative plural",
+                      "sourceTagId": 24,
+                      "exact": null
+                    },
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "masculine dative plural",
+                      "sourceTagId": 23,
+                      "exact": null
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "18950",
+                  "lemma": "rego",
+                  "posRaw": "v",
+                  "model": "lego",
+                  "genderEvidence": null,
+                  "readings": [
+                    {
+                      "surface": "rĕgĭs",
+                      "sourceTag": "present indicative active 2nd singular",
+                      "sourceTagId": 122,
+                      "exact": null
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "18931",
+                  "lemma": "regia",
+                  "posRaw": "n",
+                  "model": "uita",
+                  "genderEvidence": {
+                    "genders": [
+                      "feminine"
+                    ],
+                    "provenance": {
+                      "type": "native-noun-grammar",
+                      "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"18931\"]",
+                      "sourceId": "18931",
+                      "sourceKey": "regia",
+                      "rawGrammar": "ae, f."
+                    }
+                  },
+                  "readings": [
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "ablative plural",
+                      "sourceTagId": 12,
+                      "exact": null
+                    },
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "dative plural",
+                      "sourceTagId": 11,
+                      "exact": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "exact": "domum",
+              "status": "ok",
+              "candidates": [
+                {
+                  "sourceId": "7062",
+                  "lemma": "domus",
+                  "posRaw": "n",
+                  "model": "domus",
+                  "genderEvidence": {
+                    "genders": [
+                      "feminine"
+                    ],
+                    "provenance": {
+                      "type": "native-noun-grammar",
+                      "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"7062\"]",
+                      "sourceId": "7062",
+                      "sourceKey": "domus",
+                      "rawGrammar": "us o i, f."
+                    }
+                  },
+                  "readings": [
+                    {
+                      "surface": "dŏmŭm",
+                      "sourceTag": "accusative singular",
+                      "sourceTagId": 3,
+                      "exact": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "corpus": "context-latin-genitive-homograph-corpus",
+          "id": "latin-genitive-homograph:2",
+          "language": "la",
+          "source": "constructed-latin-genitive-homograph",
+          "ref": "case-2",
+          "text": "ex regis domo",
+          "target": {
+            "rule": "gapped-preposition-case",
+            "leftIndex": 0,
+            "rightIndex": 2,
+            "leftExact": "ex",
+            "rightExact": "domo",
+            "case": "ablative"
+          },
+          "outcome": "uncovered",
+          "baselineMatched": false,
+          "risks": [],
+          "alternatives": [],
+          "editorialCorrections": [],
+          "evidence": [
+            {
+              "exact": "ex",
+              "status": "ok",
+              "candidates": [
+                {
+                  "sourceId": "8016",
+                  "lemma": "ex",
+                  "posRaw": "r",
+                  "model": "inv",
+                  "genderEvidence": null,
+                  "readings": [
+                    {
+                      "surface": "ēx",
+                      "sourceTag": "inv.",
+                      "sourceTagId": 416,
+                      "exact": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "exact": "regis",
+              "status": "ok",
+              "candidates": [
+                {
+                  "sourceId": "19239",
+                  "lemma": "rex",
+                  "posRaw": "n",
+                  "model": "miles",
+                  "genderEvidence": {
+                    "genders": [
+                      "masculine"
+                    ],
+                    "provenance": {
+                      "type": "native-noun-grammar",
+                      "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"19239\"]",
+                      "sourceId": "19239",
+                      "sourceKey": "rex",
+                      "rawGrammar": "regis, m."
+                    }
+                  },
+                  "readings": [
+                    {
+                      "surface": "rēgĭs",
+                      "sourceTag": "genitive singular",
+                      "sourceTagId": 4,
+                      "exact": null
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "18944",
+                  "lemma": "regius",
+                  "posRaw": "a",
+                  "model": "doctus",
+                  "genderEvidence": null,
+                  "readings": [
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "neuter ablative plural",
+                      "sourceTagId": 48,
+                      "exact": null
+                    },
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "neuter dative plural",
+                      "sourceTagId": 47,
+                      "exact": null
+                    },
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "feminine ablative plural",
+                      "sourceTagId": 36,
+                      "exact": null
+                    },
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "feminine dative plural",
+                      "sourceTagId": 35,
+                      "exact": null
+                    },
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "masculine ablative plural",
+                      "sourceTagId": 24,
+                      "exact": null
+                    },
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "masculine dative plural",
+                      "sourceTagId": 23,
+                      "exact": null
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "18950",
+                  "lemma": "rego",
+                  "posRaw": "v",
+                  "model": "lego",
+                  "genderEvidence": null,
+                  "readings": [
+                    {
+                      "surface": "rĕgĭs",
+                      "sourceTag": "present indicative active 2nd singular",
+                      "sourceTagId": 122,
+                      "exact": null
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "18931",
+                  "lemma": "regia",
+                  "posRaw": "n",
+                  "model": "uita",
+                  "genderEvidence": {
+                    "genders": [
+                      "feminine"
+                    ],
+                    "provenance": {
+                      "type": "native-noun-grammar",
+                      "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"18931\"]",
+                      "sourceId": "18931",
+                      "sourceKey": "regia",
+                      "rawGrammar": "ae, f."
+                    }
+                  },
+                  "readings": [
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "ablative plural",
+                      "sourceTagId": 12,
+                      "exact": null
+                    },
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "dative plural",
+                      "sourceTagId": 11,
+                      "exact": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "exact": "domo",
+              "status": "ok",
+              "candidates": [
+                {
+                  "sourceId": "7062",
+                  "lemma": "domus",
+                  "posRaw": "n",
+                  "model": "domus",
+                  "genderEvidence": {
+                    "genders": [
+                      "feminine"
+                    ],
+                    "provenance": {
+                      "type": "native-noun-grammar",
+                      "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"7062\"]",
+                      "sourceId": "7062",
+                      "sourceKey": "domus",
+                      "rawGrammar": "us o i, f."
+                    }
+                  },
+                  "readings": [
+                    {
+                      "surface": "dŏmō",
+                      "sourceTag": "ablative singular",
+                      "sourceTagId": 6,
+                      "exact": null
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "7060",
+                  "lemma": "domo",
+                  "posRaw": "v",
+                  "model": "amo",
+                  "genderEvidence": null,
+                  "readings": [
+                    {
+                      "surface": "dŏmō̆",
+                      "sourceTag": "present indicative active 1st singular",
+                      "sourceTagId": 121,
+                      "exact": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "corpus": "context-latin-genitive-homograph-corpus",
+          "id": "latin-genitive-homograph:3",
+          "language": "la",
+          "source": "constructed-latin-genitive-homograph",
+          "ref": "case-3",
+          "text": "per ducis agros",
+          "target": {
+            "rule": "gapped-preposition-case",
+            "leftIndex": 0,
+            "rightIndex": 2,
+            "leftExact": "per",
+            "rightExact": "agros",
+            "case": "accusative"
+          },
+          "outcome": "matched",
+          "baselineMatched": false,
+          "risks": [
+            "embedded-genitive-attachment-unresolved",
+            "interposed-category-ambiguous"
+          ],
+          "alternatives": [
+            "accusative"
+          ],
+          "editorialCorrections": []
+        },
+        {
+          "corpus": "context-latin-genitive-homograph-corpus",
+          "id": "latin-genitive-homograph:4",
+          "language": "la",
+          "source": "constructed-latin-genitive-homograph",
+          "ref": "case-4",
+          "text": "in ducis castris",
+          "target": {
+            "rule": "gapped-preposition-case",
+            "leftIndex": 0,
+            "rightIndex": 2,
+            "leftExact": "in",
+            "rightExact": "castris",
+            "case": "ablative"
+          },
+          "outcome": "matched",
+          "baselineMatched": false,
+          "risks": [
+            "multiple-regimes",
+            "embedded-genitive-attachment-unresolved",
+            "interposed-category-ambiguous"
+          ],
+          "alternatives": [
+            "ablative"
+          ],
+          "editorialCorrections": []
+        },
+        {
+          "corpus": "context-latin-genitive-homograph-corpus",
+          "id": "latin-genitive-homograph:5",
+          "language": "la",
+          "source": "constructed-latin-genitive-homograph",
+          "ref": "case-5",
+          "text": "ad legis auctorem",
+          "target": {
+            "rule": "gapped-preposition-case",
+            "leftIndex": 0,
+            "rightIndex": 2,
+            "leftExact": "ad",
+            "rightExact": "auctorem",
+            "case": "accusative"
+          },
+          "outcome": "matched",
+          "baselineMatched": false,
+          "risks": [
+            "embedded-genitive-attachment-unresolved",
+            "interposed-category-ambiguous"
+          ],
+          "alternatives": [
+            "accusative"
+          ],
+          "editorialCorrections": []
+        },
+        {
+          "corpus": "context-latin-genitive-homograph-corpus",
+          "id": "latin-genitive-homograph:6",
+          "language": "la",
+          "source": "constructed-latin-genitive-homograph",
+          "ref": "case-6",
+          "text": "in legis verbis",
+          "target": {
+            "rule": "gapped-preposition-case",
+            "leftIndex": 0,
+            "rightIndex": 2,
+            "leftExact": "in",
+            "rightExact": "verbis",
+            "case": "ablative"
+          },
+          "outcome": "matched",
+          "baselineMatched": false,
+          "risks": [
+            "multiple-regimes",
+            "embedded-genitive-attachment-unresolved",
+            "interposed-category-ambiguous"
+          ],
+          "alternatives": [
+            "ablative"
+          ],
+          "editorialCorrections": []
+        },
+        {
+          "corpus": "context-latin-genitive-homograph-corpus",
+          "id": "latin-genitive-homograph:7",
+          "language": "la",
+          "source": "constructed-latin-genitive-homograph",
+          "ref": "case-7",
+          "text": "de regis morte",
+          "target": {
+            "rule": "gapped-preposition-case",
+            "leftIndex": 0,
+            "rightIndex": 2,
+            "leftExact": "de",
+            "rightExact": "morte",
+            "case": "ablative"
+          },
+          "outcome": "uncovered",
+          "baselineMatched": false,
+          "risks": [],
+          "alternatives": [],
+          "editorialCorrections": [],
+          "evidence": [
+            {
+              "exact": "de",
+              "status": "ok",
+              "candidates": [
+                {
+                  "sourceId": "6202",
+                  "lemma": "de",
+                  "posRaw": "r",
+                  "model": "inv",
+                  "genderEvidence": null,
+                  "readings": [
+                    {
+                      "surface": "dē",
+                      "sourceTag": "inv.",
+                      "sourceTagId": 416,
+                      "exact": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "exact": "regis",
+              "status": "ok",
+              "candidates": [
+                {
+                  "sourceId": "19239",
+                  "lemma": "rex",
+                  "posRaw": "n",
+                  "model": "miles",
+                  "genderEvidence": {
+                    "genders": [
+                      "masculine"
+                    ],
+                    "provenance": {
+                      "type": "native-noun-grammar",
+                      "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"19239\"]",
+                      "sourceId": "19239",
+                      "sourceKey": "rex",
+                      "rawGrammar": "regis, m."
+                    }
+                  },
+                  "readings": [
+                    {
+                      "surface": "rēgĭs",
+                      "sourceTag": "genitive singular",
+                      "sourceTagId": 4,
+                      "exact": null
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "18944",
+                  "lemma": "regius",
+                  "posRaw": "a",
+                  "model": "doctus",
+                  "genderEvidence": null,
+                  "readings": [
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "neuter ablative plural",
+                      "sourceTagId": 48,
+                      "exact": null
+                    },
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "neuter dative plural",
+                      "sourceTagId": 47,
+                      "exact": null
+                    },
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "feminine ablative plural",
+                      "sourceTagId": 36,
+                      "exact": null
+                    },
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "feminine dative plural",
+                      "sourceTagId": 35,
+                      "exact": null
+                    },
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "masculine ablative plural",
+                      "sourceTagId": 24,
+                      "exact": null
+                    },
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "masculine dative plural",
+                      "sourceTagId": 23,
+                      "exact": null
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "18950",
+                  "lemma": "rego",
+                  "posRaw": "v",
+                  "model": "lego",
+                  "genderEvidence": null,
+                  "readings": [
+                    {
+                      "surface": "rĕgĭs",
+                      "sourceTag": "present indicative active 2nd singular",
+                      "sourceTagId": 122,
+                      "exact": null
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "18931",
+                  "lemma": "regia",
+                  "posRaw": "n",
+                  "model": "uita",
+                  "genderEvidence": {
+                    "genders": [
+                      "feminine"
+                    ],
+                    "provenance": {
+                      "type": "native-noun-grammar",
+                      "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"18931\"]",
+                      "sourceId": "18931",
+                      "sourceKey": "regia",
+                      "rawGrammar": "ae, f."
+                    }
+                  },
+                  "readings": [
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "ablative plural",
+                      "sourceTagId": 12,
+                      "exact": null
+                    },
+                    {
+                      "surface": "rēgīs",
+                      "sourceTag": "dative plural",
+                      "sourceTagId": 11,
+                      "exact": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "exact": "morte",
+              "status": "ok",
+              "candidates": [
+                {
+                  "sourceId": "13974",
+                  "lemma": "mors",
+                  "posRaw": "n",
+                  "model": "ciuis",
+                  "genderEvidence": {
+                    "genders": [
+                      "feminine"
+                    ],
+                    "provenance": {
+                      "type": "native-noun-grammar",
+                      "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"13974\"]",
+                      "sourceId": "13974",
+                      "sourceKey": "mors",
+                      "rawGrammar": "mortis, f."
+                    }
+                  },
+                  "readings": [
+                    {
+                      "surface": "mōrtĕ",
+                      "sourceTag": "ablative singular",
+                      "sourceTagId": 6,
+                      "exact": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "corpus": "context-latin-genitive-homograph-corpus",
+          "id": "latin-genitive-homograph:8",
+          "language": "la",
+          "source": "constructed-latin-genitive-homograph",
+          "ref": "case-8",
+          "text": "propter ducis consilium",
+          "target": {
+            "rule": "gapped-preposition-case",
+            "leftIndex": 0,
+            "rightIndex": 2,
+            "leftExact": "propter",
+            "rightExact": "consilium",
+            "case": "accusative"
+          },
+          "outcome": "matched",
+          "baselineMatched": false,
+          "risks": [
+            "embedded-genitive-attachment-unresolved",
+            "interposed-category-ambiguous"
+          ],
+          "alternatives": [
+            "accusative"
+          ],
+          "editorialCorrections": []
+        },
+        {
+          "corpus": "context-latin-genitive-homograph-corpus",
+          "id": "latin-genitive-homograph:9",
+          "language": "la",
+          "source": "constructed-latin-genitive-homograph",
+          "ref": "case-9",
+          "text": "in puellae domo",
+          "target": {
+            "rule": "gapped-preposition-case",
+            "leftIndex": 0,
+            "rightIndex": 2,
+            "leftExact": "in",
+            "rightExact": "domo",
+            "case": "ablative"
+          },
+          "outcome": "matched",
+          "baselineMatched": false,
+          "risks": [
+            "multiple-regimes",
+            "embedded-genitive-attachment-unresolved"
+          ],
+          "alternatives": [
+            "ablative"
+          ],
+          "editorialCorrections": []
+        },
+        {
+          "corpus": "context-latin-genitive-homograph-corpus",
+          "id": "latin-genitive-homograph:10",
+          "language": "la",
+          "source": "constructed-latin-genitive-homograph",
+          "ref": "case-10",
+          "text": "ex patris villa",
+          "target": {
+            "rule": "gapped-preposition-case",
+            "leftIndex": 0,
+            "rightIndex": 2,
+            "leftExact": "ex",
+            "rightExact": "villa",
+            "case": "ablative"
+          },
+          "outcome": "uncovered",
+          "baselineMatched": false,
+          "risks": [],
+          "alternatives": [],
+          "editorialCorrections": [],
+          "evidence": [
+            {
+              "exact": "ex",
+              "status": "ok",
+              "candidates": [
+                {
+                  "sourceId": "8016",
+                  "lemma": "ex",
+                  "posRaw": "r",
+                  "model": "inv",
+                  "genderEvidence": null,
+                  "readings": [
+                    {
+                      "surface": "ēx",
+                      "sourceTag": "inv.",
+                      "sourceTagId": 416,
+                      "exact": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "exact": "patris",
+              "status": "ok",
+              "candidates": [
+                {
+                  "sourceId": "15877",
+                  "lemma": "pater",
+                  "posRaw": "n",
+                  "model": "miles",
+                  "genderEvidence": {
+                    "genders": [
+                      "masculine"
+                    ],
+                    "provenance": {
+                      "type": "native-noun-grammar",
+                      "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"15877\"]",
+                      "sourceId": "15877",
+                      "sourceKey": "pater",
+                      "rawGrammar": "tris, m."
+                    }
+                  },
+                  "readings": [
+                    {
+                      "surface": "pā̆trĭs",
+                      "sourceTag": "genitive singular",
+                      "sourceTagId": 4,
+                      "exact": null
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "15892",
+                  "lemma": "patria",
+                  "posRaw": "n",
+                  "model": "uita",
+                  "genderEvidence": {
+                    "genders": [
+                      "feminine"
+                    ],
+                    "provenance": {
+                      "type": "native-noun-grammar",
+                      "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"15892\"]",
+                      "sourceId": "15892",
+                      "sourceKey": "patria",
+                      "rawGrammar": "ae, f. sing."
+                    }
+                  },
+                  "readings": [
+                    {
+                      "surface": "pā̆trīs",
+                      "sourceTag": "ablative plural",
+                      "sourceTagId": 12,
+                      "exact": null
+                    },
+                    {
+                      "surface": "pā̆trīs",
+                      "sourceTag": "dative plural",
+                      "sourceTagId": 11,
+                      "exact": null
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "15899",
+                  "lemma": "patrius",
+                  "posRaw": "a",
+                  "model": "doctus",
+                  "genderEvidence": null,
+                  "readings": [
+                    {
+                      "surface": "pā̆trīs",
+                      "sourceTag": "neuter ablative plural",
+                      "sourceTagId": 48,
+                      "exact": null
+                    },
+                    {
+                      "surface": "pā̆trīs",
+                      "sourceTag": "neuter dative plural",
+                      "sourceTagId": 47,
+                      "exact": null
+                    },
+                    {
+                      "surface": "pā̆trīs",
+                      "sourceTag": "feminine ablative plural",
+                      "sourceTagId": 36,
+                      "exact": null
+                    },
+                    {
+                      "surface": "pā̆trīs",
+                      "sourceTag": "feminine dative plural",
+                      "sourceTagId": 35,
+                      "exact": null
+                    },
+                    {
+                      "surface": "pā̆trīs",
+                      "sourceTag": "masculine ablative plural",
+                      "sourceTagId": 24,
+                      "exact": null
+                    },
+                    {
+                      "surface": "pā̆trīs",
+                      "sourceTag": "masculine dative plural",
+                      "sourceTagId": 23,
+                      "exact": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "exact": "villa",
+              "status": "ok",
+              "candidates": [
+                {
+                  "sourceId": "23723",
+                  "lemma": "villa",
+                  "posRaw": "n",
+                  "model": "uita",
+                  "genderEvidence": {
+                    "genders": [
+                      "feminine"
+                    ],
+                    "provenance": {
+                      "type": "native-noun-grammar",
+                      "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"23723\"]",
+                      "sourceId": "23723",
+                      "sourceKey": "uilla",
+                      "rawGrammar": "ae, f."
+                    }
+                  },
+                  "readings": [
+                    {
+                      "surface": "vīllā",
+                      "sourceTag": "ablative singular",
+                      "sourceTagId": 6,
+                      "exact": null
+                    },
+                    {
+                      "surface": "vīllă",
+                      "sourceTag": "vocative singular",
+                      "sourceTagId": 2,
+                      "exact": null
+                    },
+                    {
+                      "surface": "vīllă",
+                      "sourceTag": "nominative singular",
+                      "sourceTagId": 1,
+                      "exact": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "corpus": "context-latin-genitive-homograph-corpus",
+          "id": "latin-genitive-homograph:11",
+          "language": "la",
+          "source": "constructed-latin-genitive-homograph",
+          "ref": "case-11",
+          "text": "in urbe domo",
+          "target": {
+            "rule": "gapped-preposition-case",
+            "leftIndex": 0,
+            "rightIndex": 2,
+            "leftExact": "in",
+            "rightExact": "domo",
+            "case": "ablative",
+            "absent": true,
+            "reason": "immediate ablative blocks the bridge"
+          },
+          "outcome": "control-abstained",
+          "baselineMatched": false,
+          "risks": [],
+          "alternatives": [],
+          "editorialCorrections": []
+        },
+        {
+          "corpus": "context-latin-genitive-homograph-corpus",
+          "id": "latin-genitive-homograph:12",
+          "language": "la",
+          "source": "constructed-latin-genitive-homograph",
+          "ref": "case-12",
+          "text": "ad virum domum",
+          "target": {
+            "rule": "gapped-preposition-case",
+            "leftIndex": 0,
+            "rightIndex": 2,
+            "leftExact": "ad",
+            "rightExact": "domum",
+            "case": "accusative",
+            "absent": true,
+            "reason": "immediate accusative blocks the bridge"
+          },
+          "outcome": "control-abstained",
+          "baselineMatched": false,
+          "risks": [],
+          "alternatives": [],
+          "editorialCorrections": []
+        },
+        {
+          "corpus": "context-latin-genitive-homograph-corpus",
+          "id": "latin-genitive-homograph:13",
+          "language": "la",
+          "source": "constructed-latin-genitive-homograph",
+          "ref": "case-13",
+          "text": "in regis, domo",
+          "target": {
+            "rule": "gapped-preposition-case",
+            "leftIndex": 0,
+            "rightIndex": 2,
+            "leftExact": "in",
+            "rightExact": "domo",
+            "case": "ablative",
+            "absent": true,
+            "reason": "punctuation boundary"
+          },
+          "outcome": "control-abstained",
+          "baselineMatched": false,
+          "risks": [],
+          "alternatives": [],
+          "editorialCorrections": []
+        },
+        {
+          "corpus": "context-latin-genitive-homograph-corpus",
+          "id": "latin-genitive-homograph:14",
+          "language": "la",
+          "source": "constructed-latin-genitive-homograph",
+          "ref": "case-14",
+          "text": "ad regis domo",
+          "target": {
+            "rule": "gapped-preposition-case",
+            "leftIndex": 0,
+            "rightIndex": 2,
+            "leftExact": "ad",
+            "rightExact": "domo",
+            "case": "accusative",
+            "absent": true,
+            "reason": "incompatible exterior case"
+          },
+          "outcome": "control-abstained",
+          "baselineMatched": false,
+          "risks": [],
+          "alternatives": [],
+          "editorialCorrections": []
+        },
+        {
+          "corpus": "context-latin-genitive-homograph-corpus",
+          "id": "latin-genitive-homograph:15",
+          "language": "la",
+          "source": "constructed-latin-genitive-homograph",
+          "ref": "case-15",
+          "text": "in regis celeriter",
+          "target": {
+            "rule": "gapped-preposition-case",
+            "leftIndex": 0,
+            "rightIndex": 2,
+            "leftExact": "in",
+            "rightExact": "celeriter",
+            "case": "ablative",
+            "absent": true,
+            "reason": "no exterior noun"
+          },
+          "outcome": "control-abstained",
+          "baselineMatched": false,
+          "risks": [],
+          "alternatives": [],
+          "editorialCorrections": []
+        },
+        {
+          "corpus": "context-latin-genitive-homograph-corpus",
+          "id": "latin-genitive-homograph:16",
+          "language": "la",
+          "source": "constructed-latin-genitive-homograph",
+          "ref": "case-16",
+          "text": "in amat domo",
+          "target": {
+            "rule": "gapped-preposition-case",
+            "leftIndex": 0,
+            "rightIndex": 2,
+            "leftExact": "in",
+            "rightExact": "domo",
+            "case": "ablative",
+            "absent": true,
+            "reason": "finite verb alone is not a genitive witness"
+          },
+          "outcome": "control-abstained",
+          "baselineMatched": false,
+          "risks": [],
+          "alternatives": [],
+          "editorialCorrections": []
+        },
+        {
+          "corpus": "context-latin-genitive-homograph-corpus",
+          "id": "latin-genitive-homograph:17",
+          "language": "la",
+          "source": "constructed-latin-genitive-homograph",
+          "ref": "case-17",
+          "text": "per ducis, agros",
+          "target": {
+            "rule": "gapped-preposition-case",
+            "leftIndex": 0,
+            "rightIndex": 2,
+            "leftExact": "per",
+            "rightExact": "agros",
+            "case": "accusative",
+            "absent": true,
+            "reason": "punctuation boundary"
+          },
+          "outcome": "control-abstained",
+          "baselineMatched": false,
+          "risks": [],
+          "alternatives": [],
+          "editorialCorrections": []
+        },
+        {
+          "corpus": "context-latin-genitive-homograph-corpus",
+          "id": "latin-genitive-homograph:18",
+          "language": "la",
+          "source": "constructed-latin-genitive-homograph",
+          "ref": "case-18",
+          "text": "in legis venit",
+          "target": {
+            "rule": "gapped-preposition-case",
+            "leftIndex": 0,
+            "rightIndex": 2,
+            "leftExact": "in",
+            "rightExact": "venit",
+            "case": "ablative",
+            "absent": true,
+            "reason": "finite verb is not the governed nominal"
+          },
+          "outcome": "control-abstained",
+          "baselineMatched": false,
+          "risks": [],
+          "alternatives": [],
+          "editorialCorrections": []
+        }
+      ],
+      "originalTarget": {
+        "corpus": "context-embedded-corpus",
+        "id": "embedded:13",
+        "language": "la",
+        "source": "constructed-embedded",
+        "ref": "case-13",
+        "text": "in regis domo manet",
+        "target": {
+          "rule": "gapped-preposition-case",
+          "leftExact": "in",
+          "rightExact": "domo",
+          "case": "ablative",
+          "leftIndex": 0,
+          "rightIndex": 2
+        },
+        "outcome": "uncovered",
+        "baselineMatched": false,
+        "risks": [],
+        "alternatives": [],
+        "editorialCorrections": [],
+        "evidence": [
+          {
+            "exact": "in",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "10541",
+                "lemma": "in",
+                "posRaw": "r",
+                "model": "inv",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "ĭn",
+                    "sourceTag": "inv.",
+                    "sourceTagId": 416,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "exact": "regis",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "19239",
+                "lemma": "rex",
+                "posRaw": "n",
+                "model": "miles",
+                "genderEvidence": {
+                  "genders": [
+                    "masculine"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"19239\"]",
+                    "sourceId": "19239",
+                    "sourceKey": "rex",
+                    "rawGrammar": "regis, m."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "rēgĭs",
+                    "sourceTag": "genitive singular",
+                    "sourceTagId": 4,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "18944",
+                "lemma": "regius",
+                "posRaw": "a",
+                "model": "doctus",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "neuter ablative plural",
+                    "sourceTagId": 48,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "neuter dative plural",
+                    "sourceTagId": 47,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "feminine ablative plural",
+                    "sourceTagId": 36,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "feminine dative plural",
+                    "sourceTagId": 35,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "masculine ablative plural",
+                    "sourceTagId": 24,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "masculine dative plural",
+                    "sourceTagId": 23,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "18950",
+                "lemma": "rego",
+                "posRaw": "v",
+                "model": "lego",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "rĕgĭs",
+                    "sourceTag": "present indicative active 2nd singular",
+                    "sourceTagId": 122,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "18931",
+                "lemma": "regia",
+                "posRaw": "n",
+                "model": "uita",
+                "genderEvidence": {
+                  "genders": [
+                    "feminine"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"18931\"]",
+                    "sourceId": "18931",
+                    "sourceKey": "regia",
+                    "rawGrammar": "ae, f."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "ablative plural",
+                    "sourceTagId": 12,
+                    "exact": null
+                  },
+                  {
+                    "surface": "rēgīs",
+                    "sourceTag": "dative plural",
+                    "sourceTagId": 11,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "exact": "domo",
+            "status": "ok",
+            "candidates": [
+              {
+                "sourceId": "7062",
+                "lemma": "domus",
+                "posRaw": "n",
+                "model": "domus",
+                "genderEvidence": {
+                  "genders": [
+                    "feminine"
+                  ],
+                  "provenance": {
+                    "type": "native-noun-grammar",
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"7062\"]",
+                    "sourceId": "7062",
+                    "sourceKey": "domus",
+                    "rawGrammar": "us o i, f."
+                  }
+                },
+                "readings": [
+                  {
+                    "surface": "dŏmō",
+                    "sourceTag": "ablative singular",
+                    "sourceTagId": 6,
+                    "exact": null
+                  }
+                ]
+              },
+              {
+                "sourceId": "7060",
+                "lemma": "domo",
+                "posRaw": "v",
+                "model": "amo",
+                "genderEvidence": null,
+                "readings": [
+                  {
+                    "surface": "dŏmō̆",
+                    "sourceTag": "present indicative active 1st singular",
+                    "sourceTagId": 121,
+                    "exact": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
