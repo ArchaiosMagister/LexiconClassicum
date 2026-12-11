@@ -28,7 +28,7 @@ export function createContextDecisionSession({language,documentId,revision,text,
  for(const h of review.hints){
   if(h.selected!==null||h.requiresConfirmation!==true)throw Error('Unconfirmed review required');
   if(h.rule.endsWith('-preposition-case')){
-   for(const a of h.governor.readings)for(const b of h.dependent.readings)add(h,h.governor,h.dependent,a,b,{case:h.expectedCase,allowedCases:h.allowedCases??[h.expectedCase],...(h.gap?{gap:h.gap}:{})});
+   for(const a of h.governor.readings)for(const b of h.dependent.readings)add(h,h.governor,h.dependent,a,b,{case:h.expectedCase,allowedCases:h.allowedCases??[h.expectedCase],...(h.gap?{gap:h.gap}:{}),...(h.orthography?{orthography:h.orthography}:{})});
   }else if(Array.isArray(h.pairs)){
    for(const p of h.pairs)add(h,h.left,h.right,p.left,p.right,p.traits);
   }
