@@ -61,6 +61,30 @@ function verbEvidence(d,row,input){
  }
  return forms.map(f=>({kind:'dictionary-supine-review',entry:p.surface+', '+perf.surface+', '+f.supine+' ('+m[3]+')',method:f.method,rule:f.rule,corroborations:f.corroborations,sourceNotation:{perfect:parts[0],supine:parts[1],infinitive:parts[2]},nativeEvidence:{present:p,perfect:perf}}));
 }
+function verbVariantEvidence(d,row,input){
+ if(d.pos!=='v'||d.diagnostic!=='present-perfect-without-supine-evidence'||d.slots.supineInUm?.length!==0||d.slots.perfectParticipleNomMasc?.length!==0)return [];
+ const p=uniqueSlot(d,'presentFirstActive',[121]),m=d.entry.match(/^([^,]+), ([^,]+) \((1ª|2ª|3ª|4ª|mx\.|irr\.)\)$/u),rs=d.slots?.perfectFirstActive;
+ if(!p||!m||m[1]!==p.surface||head(row.latin_raw)!==strict(p.surface)||head(input.head)!==strict(p.surface)||input.genders.length||!input.des.length||input.des.length>3||input.desConnectors?.some(c=>c!==', ')||!Array.isArray(rs)||!rs.length||rs.some(r=>r.sourceTagId!==139||typeof r.sourceTag!=='string'||!word.test(r.surface)))return [];
+ const forms=m[2].split(' / '),native=new Set(rs.map(r=>strict(r.surface)));
+ if(forms.some(f=>!word.test(f)||!native.has(strict(f)))||native.size!==new Set(forms.map(strict)).size)return [];
+ const parts=input.des.flatMap(v=>v.split(/\s*,\s*/u));if(parts.length!==3||!word.test(parts[2])||!inflectionClass(parts[2],m[3],strict(p.surface)))return [];
+ const dash=/^(?:-|–|—)$/u.test(parts[1].trim());
+ if(!dash&&forms.length<2)return [];
+ const printed=parts[0].split(/\s+(?:ou|et|o)\s+|\//u).map(v=>clean(v.trim()));
+ if(!printed.length||printed.some(v=>!word.test(v)))return [];
+ const matches=(f,s)=>{f=strict(f);s=strict(s);return f===s||f.endsWith(s)&&f.length-s.length>=2&&strict(p.surface).startsWith(f.slice(0,-s.length));};
+ if(forms.some(f=>!printed.some(s=>matches(f,s)))||printed.some(s=>!forms.some(f=>matches(f,s))))return [];
+ const base={sourceNotation:{perfect:parts[0],supine:parts[1],infinitive:parts[2]},nativeEvidence:{present:p,perfect:{surfaces:forms,readings:structuredClone(rs)}}};
+ if(dash)return [{...base,kind:'dictionary-explicit-supine-omission-review',entry:p.surface+', '+forms.join(' / ')+' – ('+m[3]+')',method:'explicit-dictionary-dash-with-corroborated-perfects',note:'Raya impresa por esta identidad lexicográfica, no prueba de ausencia universal.'}];
+ const sp=clean(parts[1]);if(!word.test(sp)||!strict(sp).endsWith('um'))return [];
+ let candidate=null;
+ if(sp.length>=5&&strict(sp).startsWith(strict(p.surface).slice(0,2)))candidate=sp;
+ else if(sp.length>=3&&sp.length<=8&&!strict(sp).startsWith(strict(p.surface).slice(0,2))){
+  const prefixes=forms.map(f=>[...new Set(printed.filter(s=>matches(f,s)&&strict(f)!==strict(s)).map(s=>f.slice(0,-s.length)))]);
+  if(prefixes.every(a=>a.length===1)&&new Set(prefixes.flat()).size===1&&prefixes[0][0].length>=2&&!sp.startsWith(prefixes[0][0]))candidate=prefixes[0][0]+sp;
+ }
+ return candidate?[{...base,kind:'dictionary-supine-review',entry:p.surface+', '+forms.join(' / ')+', '+candidate+' ('+m[3]+')',method:'explicit-dictionary-variant-parts'}]:[];
+}
 function printedGenderFields(fields){
  if(!Array.isArray(fields)||!fields.length)return null;
  const genders=[];
@@ -116,7 +140,7 @@ export function compareGaffiotCitation(d,index){
    explicitDash:fields.some(s=>/^(?:-|–|—)$/u.test(s.trim())),
    explicitSupineAbsence:/(?:^|[^\p{L}])(?:sans supin|pas de supin|s\. sup\.|supin inusité)(?:$|[^\p{L}])/iu.test(row.french),
    fieldShape:fields.map(s=>{const v=s.trim();return word.test(v)?(/um$/u.test(clean(v))?'word-um':/re$/u.test(clean(v))?'word-re':'word'):/^(?:-|–|—)$/u.test(v)?'dash':v?'other':'empty';}).join('+')};
-  for(const p of [...verbEvidence(d,row,input),...nounEvidence(d,row,input)])
+  for(const p of [...verbEvidence(d,row,input),...verbVariantEvidence(d,row,input),...nounEvidence(d,row,input)])
    proposals.push({...p,dictionaryIdentity,ordinal:h.ordinal,sourceHead:row.latin_raw,originalIdentity:d.identity,identityRelation:'spelling-and-native-form-corroboration-only',selected:null,certified:false,requiresConfirmation:true});
  }
  return {...base,status:!matches.length?'no-dictionary-match':!proposals.length?'no-supported-supplement':matches.length>1?'multiple-dictionary-identities':new Set(proposals.map(p=>p.entry)).size>1?'multiple-source-proposals':'review-candidate',matches,proposals};

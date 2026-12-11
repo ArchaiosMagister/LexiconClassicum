@@ -53,7 +53,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "582",
@@ -170,7 +171,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "1415",
@@ -229,7 +231,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "2056",
@@ -331,7 +334,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "2306",
@@ -378,7 +382,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "3049",
@@ -423,7 +428,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "4088",
@@ -459,7 +465,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "4100",
@@ -519,7 +526,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "4135",
@@ -677,7 +685,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "4327",
@@ -713,7 +722,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "4614",
@@ -749,7 +759,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "4725",
@@ -776,7 +787,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "4766",
@@ -812,7 +824,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "4837",
@@ -849,7 +862,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "4847",
@@ -998,7 +1012,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "5312",
@@ -1035,7 +1050,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "6149",
@@ -1070,7 +1086,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "6157",
@@ -1117,7 +1134,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "6253",
@@ -1154,7 +1172,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "6254",
@@ -1298,7 +1317,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "6374",
@@ -1334,7 +1354,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "6446",
@@ -1488,7 +1509,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "6703",
@@ -1524,7 +1546,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "6832",
@@ -1560,7 +1583,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "6883",
@@ -1587,7 +1611,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "6899",
@@ -1624,7 +1649,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "6918",
@@ -1649,7 +1675,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "6963",
@@ -1686,7 +1713,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "6964",
@@ -1769,7 +1797,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "7399",
@@ -1842,7 +1871,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "7870",
@@ -1880,7 +1910,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "7880",
@@ -1918,7 +1949,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "7884",
@@ -1954,7 +1986,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "7887",
@@ -2035,7 +2068,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "8085",
@@ -2119,7 +2153,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "8163",
@@ -2155,7 +2190,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "8167",
@@ -2181,7 +2217,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "8193",
@@ -2218,7 +2255,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "8202",
@@ -2315,7 +2353,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "8272",
@@ -2351,7 +2390,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "8662",
@@ -2396,7 +2436,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "9090",
@@ -2442,7 +2483,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "10422",
@@ -2470,7 +2512,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "10718",
@@ -2504,7 +2547,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "10840",
@@ -2549,7 +2593,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "11182",
@@ -2586,7 +2631,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "11237",
@@ -2623,7 +2669,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "11245",
@@ -2660,7 +2707,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "11270",
@@ -2721,7 +2769,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "11361",
@@ -2747,7 +2796,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "11436",
@@ -2773,7 +2823,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "11453",
@@ -2810,7 +2861,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "11998",
@@ -2846,7 +2898,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "12196",
@@ -2934,7 +2987,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "12981",
@@ -3024,7 +3078,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "13728",
@@ -3107,7 +3162,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "14978",
@@ -3143,7 +3199,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "14982",
@@ -3179,7 +3236,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "15011",
@@ -3205,7 +3263,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "15956",
@@ -3265,7 +3324,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "16355",
@@ -3324,7 +3384,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "16623",
@@ -3361,7 +3422,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "16928",
@@ -3436,7 +3498,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "17260",
@@ -3462,7 +3525,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "17368",
@@ -3536,7 +3600,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "17521",
@@ -3715,7 +3780,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "18528",
@@ -3895,7 +3961,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "19110",
@@ -3968,7 +4035,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "19126",
@@ -4004,7 +4072,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "19177",
@@ -4147,7 +4216,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "19602",
@@ -4175,7 +4245,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "19671",
@@ -4212,7 +4283,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "19710",
@@ -4282,7 +4354,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "20329",
@@ -4320,7 +4393,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "20615",
@@ -4355,7 +4429,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "21007",
@@ -4426,7 +4501,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "21239",
@@ -4499,7 +4575,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "21365",
@@ -4526,7 +4603,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "21544",
@@ -4562,7 +4640,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "21944",
@@ -4599,7 +4678,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "22475",
@@ -4635,7 +4715,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "22519",
@@ -4670,7 +4751,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "23525",
@@ -4706,7 +4788,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "23549",
@@ -4733,7 +4816,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "23597",
@@ -4770,7 +4854,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "40224",
@@ -4807,7 +4892,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "40926",
@@ -4929,7 +5015,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "44543",
@@ -4954,7 +5041,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "45126",
@@ -5204,7 +5292,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "47196",
@@ -6106,7 +6195,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "48930",
@@ -6286,7 +6376,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "49250",
@@ -6392,7 +6483,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "49487",
@@ -6464,7 +6556,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "49572",
@@ -6849,7 +6942,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "51227",
@@ -7163,7 +7257,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "51830",
@@ -7887,7 +7982,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "54661",
@@ -7923,7 +8019,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "55301",
@@ -8388,7 +8485,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "59029",
@@ -8661,7 +8759,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "66351",
@@ -8973,7 +9072,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "69408",
@@ -9173,7 +9273,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "70401",
@@ -9245,7 +9346,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "70488",
@@ -9594,7 +9696,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "70867",
@@ -11189,7 +11292,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "77769",
@@ -11297,7 +11401,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "77801",
@@ -11430,7 +11535,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "77934",
@@ -11466,7 +11572,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "78288",
@@ -11694,7 +11801,8 @@
       "reviewId": null,
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "sourceId": "81890",
@@ -11810,5 +11918,121 @@
       "reference": "https://logeion.org/renodo",
       "note": "Georges indica el perfecto entre paréntesis, mientras L&S lo omite expresamente. Se conserva renodavi como lectura original pendiente; los testimonios de Horacio y Valerio Flaco no prueban el perfecto activo."
     }
-  ]
+  ],
+  "runtimeAdvisories": {
+    "status": "implemented-awaiting-qualification",
+    "identities": [
+      "471",
+      "1210",
+      "1686",
+      "2139",
+      "2306",
+      "3049",
+      "4088",
+      "4127",
+      "4288",
+      "4327",
+      "4614",
+      "4725",
+      "4766",
+      "4837",
+      "5048",
+      "5312",
+      "6149",
+      "6157",
+      "6253",
+      "6362",
+      "6374",
+      "6664",
+      "6703",
+      "6832",
+      "6883",
+      "6899",
+      "6918",
+      "6963",
+      "7079",
+      "7540",
+      "7870",
+      "7880",
+      "7884",
+      "7929",
+      "8090",
+      "8163",
+      "8167",
+      "8193",
+      "8255",
+      "8272",
+      "8662",
+      "9090",
+      "10422",
+      "10718",
+      "10840",
+      "11182",
+      "11237",
+      "11245",
+      "11307",
+      "11361",
+      "11436",
+      "11453",
+      "11998",
+      "12360",
+      "13654",
+      "14099",
+      "14978",
+      "14982",
+      "15011",
+      "16178",
+      "16596",
+      "16623",
+      "17140",
+      "17260",
+      "17464",
+      "18456",
+      "19061",
+      "19123",
+      "19126",
+      "19424",
+      "19602",
+      "19671",
+      "20218",
+      "20329",
+      "20615",
+      "21175",
+      "21316",
+      "21365",
+      "21544",
+      "21944",
+      "22475",
+      "22519",
+      "23525",
+      "23549",
+      "23597",
+      "40224",
+      "44530",
+      "44543",
+      "47153",
+      "48899",
+      "49173",
+      "49341",
+      "49544",
+      "51133",
+      "51811",
+      "54582",
+      "54661",
+      "59009",
+      "65946",
+      "68968",
+      "70280",
+      "70421",
+      "70828",
+      "77760",
+      "77799",
+      "77843",
+      "77934",
+      "81289"
+    ],
+    "citationFormatUnchanged": true,
+    "selected": 0,
+    "certified": 0
+  }
 }

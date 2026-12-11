@@ -821,7 +821,7 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
    const blocked=[obj1,obj2,obj3].flatMap(t=>(rows.get(t.start)??[]).filter(m=>nominal(m.r)&&m.r.grammaticalCases?.length).flatMap(m=>m.r.grammaticalCases.flatMap(c=>m.r.genders?.length&&m.r.numbers?.length?m.r.genders.flatMap(gender=>m.r.numbers.map(number=>({case:c,gender,number}))):[{case:c}])));
    const same=(a,b)=>a.identity===b.identity&&a.readingIndex===b.readingIndex&&a.sourceTagId===b.sourceTagId;
    for(const a of first)for(const b of second){
-    const choices=[ps,a.governor.readings,a.dependent.readings.filter(r=>rs1.some(m=>same(r,m.reference))),...others.slice(0,4),b.governor.readings,b.dependent.readings.filter(r=>rs3.some(m=>same(r,m.reference))),...others.slice(4)];
+    const choices=[ps,a.governor.readings.filter(r=>r.sourceTag==='indeclform (prep)'),a.dependent.readings.filter(r=>rs1.some(m=>same(r,m.reference))),...others.slice(0,4),b.governor.readings.filter(r=>r.sourceId==='76688'&&r.sourceTagId===112&&r.sourceTag==='indeclform (prep)'),b.dependent.readings.filter(r=>rs3.some(m=>same(r,m.reference))),...others.slice(4)];
     if(choices.some(x=>!x.length)||choices.reduce((n,x)=>n*x.length,1)>128)continue;
     let combinations=[[]];for(const c of choices)combinations=combinations.flatMap(x=>c.map(r=>[...x,r]));
     for(const c of combinations){

@@ -14,7 +14,7 @@ const count=(o,k)=>{o[k]=(o[k]??0)+1;};
 const report={schema:'lexicon-gaffiot-cross-check-qualification/1',sourceRevision:source.revision,dictionaryEntries:source.entries,nativeIdentities:0,incomplete:0,byStatus:{},proposals:0,identitiesWithProposals:0,uniqueDictionaryIdentityWithProposal:0,ambiguousDictionaryIdentityWithProposal:0,additionalIdentitiesWithProposals:0,overlapNativeSupplement:0,byKind:{},byMethod:{},selected:0,certified:0,correctionWrites:0,sourceDataWrites:0};
 const notationDiagnostics={nativeShapes:{},nativeMarkers:{},dictionaryShapes:{},dictionaryMarkers:{},nativeExamples:[],printedReviewInputs:[]};
 const editorial={changed:0,correctedIncomplete:0,alreadyComplete:0,stillIncomplete:0,overlapReview:0,examples:[]};
-const privateRows=[],combined={proposedIdentities:0,remainingWithoutProposal:0,bySourceSet:{},remainingByDiagnostic:{},remainingByModel:{},remainingByPOS:{},exceptionalByKind:{},exceptionalExamples:[],printedByKind:{},printedExamples:[]};
+const privateRows=[],dispositions={},combined={proposedIdentities:0,remainingWithoutProposal:0,bySourceSet:{},remainingByDiagnostic:{},remainingByModel:{},remainingByPOS:{},exceptionalByKind:{},exceptionalExamples:[],printedByKind:{},printedExamples:[]};
 for(let offset=0;offset!==null;){
  const page=await api.latinCatalogue({offset,limit:1000});assert.equal(page.total,81981);
  for(let start=0;start<page.rows.length;start+=100){
@@ -52,13 +52,15 @@ for(let offset=0;offset!==null;){
     if(native)report.overlapNativeSupplement++;else report.additionalIdentitiesWithProposals++;
     for(const p of review.proposals){assert.equal(p.selected,null);assert.equal(p.certified,false);report.proposals++;count(report.byKind,p.kind);count(report.byMethod,p.method);}
    }
-   if(process.argv[3])privateRows.push({identity:d.identity,nativeSupplement:native,pluralSupplement:plural,exceptionalSupplement:exceptional,printedSupplement:printed,review});
+   const disposition=sourceSet.length?'documented-review-proposal':effective.editorialCorrection&&effective.citation.complete?'editorial-completion-candidate':review.status==='no-dictionary-match'?'no-independent-dictionary-match':review.status==='no-unique-native-query'?'ambiguous-or-missing-native-query':'insufficient-independent-principal-or-gender-evidence';
+   count(dispositions,disposition);
+   if(process.argv[3])privateRows.push({identity:d.identity,sourceId:d.sourceId,head:d.head,sourceKey:r.sourceKey,rawGrammar:d.rawGrammar,model:d.model,originalEntry:d.entry,diagnostic:d.diagnostic,disposition,selected:null,certified:false,requiresConfirmation:true,slots:d.slots,nativeSupplement:native,pluralSupplement:plural,exceptionalSupplement:exceptional,printedSupplement:printed,review});
   }
  }
  offset=page.nextOffset;
 }
 assert.equal(report.nativeIdentities,81981);assert.equal(report.incomplete,2469);
 assert.equal(combined.proposedIdentities+combined.remainingWithoutProposal,report.incomplete);
-report.combined=combined;report.notationDiagnostics=notationDiagnostics;report.editorial=editorial;report.remainingWithoutProposalOrEditorialCompletion=combined.remainingWithoutProposal-editorial.correctedIncomplete+editorial.overlapReview;
+report.dispositions=dispositions;assert.equal(Object.values(dispositions).reduce((a,b)=>a+b,0),report.incomplete);report.combined=combined;report.notationDiagnostics=notationDiagnostics;report.editorial=editorial;report.remainingWithoutProposalOrEditorialCompletion=combined.remainingWithoutProposal-editorial.correctedIncomplete+editorial.overlapReview;
 if(process.argv[3])await writeFile(process.argv[3],JSON.stringify({schema:'lexicon-private-gaffiot-review/1',report,rows:privateRows},null,2)+'\n',{flag:'wx'});
 console.log('GAFFIOT_CROSS_CHECK '+JSON.stringify(report));

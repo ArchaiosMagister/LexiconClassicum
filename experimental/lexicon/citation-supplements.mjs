@@ -58,6 +58,12 @@ export function proposeNativeExceptionalCitation(d){
  if(d.sourceId==='8994'&&d.pos==='n'&&d.model==='inv'&&d.diagnostic==='no-matching-nom-gen-number'&&d.rawGrammar==='n. pr. indecl.'&&plain(d.head)==='Frugi'&&d.entry==='Frugi'&&['nomSingular','nomPlural','genSingular','genPlural'].every(k=>d.slots?.[k]?.length===0)){
   return {...base,kind:'explicit-source-indeclinable-proper-name',entry:'Frugi (nombre propio indecl.)',evidence:{declaration:d.rawGrammar,nativeHead:d.head},note:'La indicación indeclinable y de nombre propio procede de la gramática original; no se atribuye género ni se inventa genitivo.'};
  }
+ if(d.sourceId==='23931'&&d.pos==='an'&&d.model==='doctus'&&d.rawGrammar==='a, um, nombre y adj.'&&plain(d.head)==='Volscus'&&d.entry==='Volscus'){
+  const singular=(slot,id)=>singleSurface({...d,slots:{...d.slots,[slot]:d.slots?.[slot]?.filter(r=>r.sourceTagId===id)}},slot,[id]);
+  const masc=singular('adjectiveNomMasc',13),fem=singular('adjectiveNomFem',25),neut=singular('adjectiveNomNeut',37);
+  if(masc?.surface!=='Volscus'||fem?.surface!=='Volsca'||neut?.surface!=='Volscum')return null;
+  return {...base,kind:'native-mixed-noun-adjective-review',entry:'Volscus, Volsca, Volscum',evidence:{declaration:d.rawGrammar,masculine:masc,feminine:fem,neuter:neut},note:'Enunciado adjetival de la identidad mixta original; se conserva su uso nominal y no se fusiona con otras entradas.'};
+ }
  if(d.sourceId==='23837'&&d.pos==='n'&&d.model==='uis'&&d.diagnostic==='nom-gen-present-format-review'&&d.rawGrammar==='-, f.'&&plain(d.head)==='vis'&&d.entry==='vis (f.)'&&d.slots?.genSingular?.length===0){
   const nom=singleSurface(d,'nomSingular',[1]),plural=singleSurface(d,'nomPlural',[7]),gen=singleSurface(d,'genPlural',[10]);
   if(nom?.surface!=='vis'||plural?.surface!=='vires'||gen?.surface!=='virium')return null;

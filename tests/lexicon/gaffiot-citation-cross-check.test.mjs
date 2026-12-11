@@ -87,3 +87,19 @@ test('consecutive source descriptors support explicit parts but not alternative 
  const result=compareGaffiotCitation(verb,index(g));assert.equal(result.proposals[0].entry,'abhorreo, abhorrui, abhorritum (2ª)');
  assert.equal(compareGaffiotCitation(verb,index(row('abhorreo','abhorreo','\\des{abhorrui} ou \\des{abhorritum}, \\des{ēre} def'))).proposals.length,0);
 });
+
+test('explicit independent dictionary dash does not invent an unattested supine',()=>{
+ const d={...verb,entry:'audio, audivi / audii (4ª)',slots:{...verb.slots,presentFirstActive:[form('audio',121)],perfectFirstActive:[form('audivi',139),form('audii',139)]}};
+ const r=compareGaffiotCitation(d,index(row('audio','audio','\\des{audivi ou audii, –, īre} def')));
+ const p=r.proposals.find(p=>p.kind==='dictionary-explicit-supine-omission-review');assert.ok(p);assert.equal(p.entry,'audio, audivi / audii – (4ª)');assert.equal(p.selected,null);
+ assert.equal(compareGaffiotCitation(d,index(row('audio','audio','\\des{audivi, –, īre} def'))).proposals.length,0);
+ assert.equal(compareGaffiotCitation(d,index(row('audio','audio','\\des{audivi ou audii, īre} def'))).proposals.length,0);
+ const parts=compareGaffiotCitation(d,index(row('audio','audio','\\des{audivi ou audii, auditum, īre} def')));
+ assert.ok(parts.proposals.some(p=>p.entry==='audio, audivi / audii, auditum (4ª)'&&p.method==='explicit-dictionary-variant-parts'));
+});
+test('mixed native nominal/adjectival entry retains exact singular witnesses',()=>{
+ const d={...common,sourceId:'23931',identity:candidateKey({source:'Collatinus',sourceId:'23931'}),pos:'an',model:'doctus',head:'Volscus',entry:'Volscus',rawGrammar:'a, um, nombre y adj.',slots:{adjectiveNomMasc:[form('Volscus',13),form('Volsci',19)],adjectiveNomFem:[form('Volsca',25),form('Volscae',31)],adjectiveNomNeut:[form('Volscum',37),form('Volsca',43)]}};
+ const p=proposeNativeExceptionalCitation(d);assert.ok(p);assert.equal(p.entry,'Volscus, Volsca, Volscum');assert.equal(p.certified,false);
+ assert.equal(proposeNativeExceptionalCitation({...d,rawGrammar:'nombre'}),null);
+ assert.equal(proposeNativeExceptionalCitation({...d,slots:{...d.slots,adjectiveNomNeut:[form('Volsca',43)]}}),null);
+});

@@ -13,7 +13,10 @@ test('all frozen discrepancy identities retain original source key, grammar and 
   for(let j=0;j<group.length;j++){const w=group[j],c=cs[j],p=await api.principalEvidence(w.sourceId);
    assert.equal(c.sourceKey,w.sourceKey,w.head);assert.equal(c.rawGrammar,w.rawGrammar,w.head);assert.equal(c.citation.entry,w.citation,w.head);
    assert.deepEqual(canon(p.slots[139].readings.map(r=>r.surface)),canon(w.perfect),w.head);assert.deepEqual(canon(p.slots[265].readings.map(r=>r.surface)),canon(w.supine),w.head);
-   assert.equal(w.certified,false);assert.equal(w.selected,null);queries++;
+   assert.equal(w.certified,false);assert.equal(w.selected,null);
+   if(!w.priority&&!['qualified-existing-overlay','implemented-new-overlay-pending-check'].includes(w.reviewState)){
+    const effective=correctEditorialSchoolCitation(c);assert.equal(effective.citation.entry,c.citation.entry,w.head);assert.equal(effective.citation.complete,c.citation.complete,w.head);assert.equal(effective.status,c.status,w.head);assert.equal(effective.principalReview?.reviewState,w.reviewState,w.head);assert.equal(effective.requiresConfirmation,true);assert.equal(correctEditorialSchoolCitation({...c,rawGrammar:'different'}).principalReview,undefined);
+   }queries++;
   }
  }console.log('COMPREHENSIVE_PRINCIPAL_REVIEW '+JSON.stringify({identities:queries,states:ledger.summary.byReviewState,selected:0,certified:0}));
 });
