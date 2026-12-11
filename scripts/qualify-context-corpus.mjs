@@ -56,11 +56,22 @@ const core={async analyzeMany(words,{language}){const out=[];for(const word of w
 for(const [word,language] of [['amavi','la'],['λόγου','grc']]){
  const a=await analyze(word,language);assert.ok(a.candidates.some(c=>c.readings.some(r=>Number.isInteger(r.sourceTagId)&&r.sourceTag)),word+' tagged source reading');
 }
-for(const name of ['context-corpus','context-challenge-corpus','context-third-corpus','context-contrast-corpus','context-ambiguity-corpus','context-cum-corpus','context-classical-fourth-corpus','context-embedded-corpus','context-classical-fifth-corpus','context-personal-pronoun-corpus','context-attributive-corpus']){
+for(const name of ['context-corpus','context-challenge-corpus','context-third-corpus','context-contrast-corpus','context-ambiguity-corpus','context-cum-corpus','context-classical-fourth-corpus','context-embedded-corpus','context-classical-fifth-corpus','context-personal-pronoun-corpus','context-attributive-corpus','context-errata-genitive-corpus']){
 const corpus=JSON.parse(await readFile(join(root,'experimental/lexicon/'+name+'.json'),'utf8'));
 const report=await evaluateContextCorpus({corpus,core,latinGrammar});
 // Missing forms, if any, are reported as unavailable rather than successes.
 // Abstention and uncovered cases are measurements, not passing syntax claims.
 console.log('CONTEXT_SUMMARY '+JSON.stringify({corpus:name,...report.counts,distinctForms:cache.size,automaticConfirmations:report.automaticConfirmations,packageSha256:prepared.revision}));
 for(const d of report.details)console.log('CONTEXT_CASE '+JSON.stringify({corpus:name,...d}));
+}
+
+// Native paradigm diagnostics, independent of contextual gold. Report only
+// the exact queried identity and source tags; no blanket correction.
+for(const word of ['quidam','quaedam','quiddam','quoddam','cuiusdam','cuidam','quendam','quandam','quodam','quadam','quorundam','quarundam','quibusdam','quosdam','quasdam']){
+ const a=await analyze(word,'la');
+ console.log('ERRATA_NATIVE '+JSON.stringify({word,readings:a.candidates.filter(c=>c.sourceId==='18556').flatMap(c=>c.readings.map(r=>({surface:r.surface,raw:r.raw,sourceTag:r.sourceTag,sourceTagId:r.sourceTagId,cases:r.grammaticalCases,genders:r.genders,numbers:r.numbers,enclitic:r.enclitic,erratum:r.editorialCorrection??null})))}));
+}
+for(const word of ['τριήρης','τριήρεις','τριήρων','τριήρεσιν']){
+ const a=await analyze(word,'grc');
+ console.log('ERRATA_GREEK_NATIVE '+JSON.stringify({word,candidates:a.candidates.filter(c=>c.sourceId==='91725').map(c=>({lemma:c.lemma,readings:c.readings.map(r=>({surface:r.surface,sourceTag:r.sourceTag,sourceTagId:r.sourceTagId,exact:r.exact,cases:r.grammaticalCases}))}))}));
 }

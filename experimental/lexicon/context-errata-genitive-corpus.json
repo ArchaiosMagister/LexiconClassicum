@@ -1,0 +1,313 @@
+{
+  "schema": "lexicon-context-corpus/1",
+  "annotationStatus": "constructed-boundary-contrasts-frozen-before-rules",
+  "frozenAgainst": "35e7a204bd020a6de14a58f235ff048c952ee613",
+  "scope": "Independent constructed erratum and bounded genitive/participle bridge contrasts; negative controls define intended scope, not ungrammaticality.",
+  "sources": [
+    {
+      "id": "constructed-errata-genitive",
+      "author": "Lexicon Classicum contributors",
+      "work": "Indefinite determiner and genitive/participle contrasts",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "errata-genitive:1",
+      "language": "la",
+      "text": "certam quandam rationem secutus est",
+      "source": "constructed-errata-genitive",
+      "ref": "case-1",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "certam",
+          "rightExact": "rationem",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "errata-genitive:2",
+      "language": "la",
+      "text": "magnam quandam vim habet",
+      "source": "constructed-errata-genitive",
+      "ref": "case-2",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "magnam",
+          "rightExact": "vim",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "errata-genitive:3",
+      "language": "la",
+      "text": "magna quaedam cura manet",
+      "source": "constructed-errata-genitive",
+      "ref": "case-3",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "magna",
+          "rightExact": "cura",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "errata-genitive:4",
+      "language": "la",
+      "text": "magno quodam metu tenetur",
+      "source": "constructed-errata-genitive",
+      "ref": "case-4",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "magno",
+          "rightExact": "metu",
+          "case": "ablative",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "errata-genitive:5",
+      "language": "la",
+      "text": "magnum quendam metum habet",
+      "source": "constructed-errata-genitive",
+      "ref": "case-5",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "magnum",
+          "rightExact": "metum",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "errata-genitive:6",
+      "language": "la",
+      "text": "magna quandam cura manet",
+      "source": "constructed-errata-genitive",
+      "ref": "case-6",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "magna",
+          "rightExact": "cura",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "quandam is not a nominative feminine singular"
+        }
+      ]
+    },
+    {
+      "id": "errata-genitive:7",
+      "language": "la",
+      "text": "certam quandam, rationem secutus est",
+      "source": "constructed-errata-genitive",
+      "ref": "case-7",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "certam",
+          "rightExact": "rationem",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "punctuation boundary"
+        }
+      ]
+    },
+    {
+      "id": "errata-genitive:8",
+      "language": "la",
+      "text": "magna damnatorum turba venit",
+      "source": "constructed-errata-genitive",
+      "ref": "case-8",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "magna",
+          "rightExact": "turba",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "errata-genitive:9",
+      "language": "la",
+      "text": "parva captivorum manus advenit",
+      "source": "constructed-errata-genitive",
+      "ref": "case-9",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "parva",
+          "rightExact": "manus",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "errata-genitive:10",
+      "language": "la",
+      "text": "multae vulneratorum lacrimae",
+      "source": "constructed-errata-genitive",
+      "ref": "case-10",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "multae",
+          "rightExact": "lacrimae",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "errata-genitive:11",
+      "language": "la",
+      "text": "magnum militum numerum vidit",
+      "source": "constructed-errata-genitive",
+      "ref": "case-11",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "magnum",
+          "rightExact": "numerum",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "errata-genitive:12",
+      "language": "la",
+      "text": "magna bonorum turba venit",
+      "source": "constructed-errata-genitive",
+      "ref": "case-12",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "magna",
+          "rightExact": "turba",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "adjectival genitive without a qualifying nominal/participle-only bridge may require separate evidence"
+        }
+      ]
+    },
+    {
+      "id": "errata-genitive:13",
+      "language": "la",
+      "text": "magna damnatorum, turba venit",
+      "source": "constructed-errata-genitive",
+      "ref": "case-13",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "magna",
+          "rightExact": "turba",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "punctuation boundary"
+        }
+      ]
+    },
+    {
+      "id": "errata-genitive:14",
+      "language": "la",
+      "text": "magna damnatos turba vidit",
+      "source": "constructed-errata-genitive",
+      "ref": "case-14",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "magna",
+          "rightExact": "turba",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "intervening accusative is not a genitive witness"
+        }
+      ]
+    },
+    {
+      "id": "errata-genitive:15",
+      "language": "la",
+      "text": "magna damnatorum turba venit",
+      "source": "constructed-errata-genitive",
+      "ref": "case-15",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "magna",
+          "rightExact": "turba",
+          "case": "genitive",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "no genitive agreement of outer forms"
+        }
+      ]
+    }
+  ]
+}
