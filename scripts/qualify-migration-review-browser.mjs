@@ -28,7 +28,7 @@ try{
  await page.locator('#open').click();assert.equal((await state()).reads,0);assert.equal(await act('capture').isDisabled(),true);
  await d.locator('[data-app=lexicon]').check();await d.locator('[data-app=notebook]').check();await act('capture').click();await waitStage('mapping');
  assert.equal((await state()).reads,1);assert.equal((await state()).corrections.length,0);
- const map=d.locator('.lc-review-row').filter({has:act('map')});
+ const map=d.locator('.lc-review-row').filter({has:page.locator('[data-action=map]')});
  const select=map.locator('select');assert.equal(await select.inputValue(),'');assert.equal(await select.locator('option').count(),3);
  // Homograph selection is explicit; automatic head cannot be promoted.
  await select.selectOption('1');await map.getByLabel('Significado',{exact:true}).check();await map.locator('[data-action=map]').click();
