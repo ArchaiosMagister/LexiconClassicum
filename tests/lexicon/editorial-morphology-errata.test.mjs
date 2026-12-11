@@ -67,3 +67,29 @@ test('documented missing forms require exact native same-case variant witnesses,
  }
  assert.equal(needsDocumentedLatinSupplement('grc','quendam',[]),false);assert.equal(needsDocumentedLatinSupplement('la','quendamque',[]),false);
 });
+
+
+test('native Latin y with breve has a normalized spelling while its original tag and surface survive',()=>{
+ const raw=la('Scўthae','19977','n','Scўthīs','ablativo plural','ablative plural',12),before=structuredClone(raw);
+ const candidate=normalizeEngineCandidates('la',[raw])[0],r=candidate.readings[0];
+ assert.deepEqual(raw,before);assert.equal(candidate.rawLemma,'Scўthae');assert.equal(candidate.lemma,'Scythae');
+ assert.equal(candidate.sourceId,'19977');assert.equal(r.surface,'Scy\u0306thīs');assert.equal(r.sourceTagId,12);
+ assert.equal(r.sourceOrthography.originalSurface,'Scўthīs');assert.equal(r.sourceOrthography.nativeReading,true);
+ const f=fixture('la','ab Scythis',[['ab',[la('ab','1','r','ab','preposición','preposition',1)]],['Scythis',[raw]]]);
+ const h=reviewGrammaticalContext(f).hints.find(h=>h.rule==='adjacent-preposition-case'&&h.allowedCases.includes('ablative'));
+ assert.ok(h);
+ const unrelated=normalizeEngineCandidates('la',[la('Scа','2','n','Scа','ablativo plural','ablative plural',12)])[0];
+ assert.equal(unrelated.readings[0].surface,'Scа');assert.equal(unrelated.readings[0].sourceOrthography,undefined);
+});
+test('accented Greek article before native enclitic te does not conflate relative pronouns',()=>{
+ const a=gr('ὁ','65371','αἵ','fem nom/voc pl (attic epic ionic)',144);
+ const rel=gr('ὅς','65424','αἵ','fem nom pl',2754);
+ const te=gr('τε','89994','τε','enclitic indeclform (particle)',8278);
+ const noun=gr('δύναμις','31144','δυνάμεις','fem nom/acc pl',552);
+ const make=(particle,word='τε',article=a,comma='')=>fixture('grc','αἵ'+comma+' '+word+' δυνάμεις',[['αἵ',[article,rel]], [word,[particle]],['δυνάμεις',[noun]]]);
+ const find=f=>reviewGrammaticalContext(f).hints.find(h=>h.rule==='gapped-greek-article-agreement');
+ const h=find(make(te));assert.ok(h);assert.ok(h.pairs.every(p=>p.left.sourceId==='65371'));assert.equal(h.selected,null);
+ assert.equal(find(make({...te,sourceId:'999'})),undefined);
+ assert.equal(find(make(te,'τε',gr('ὁ','65371','αἵ','fem nom/voc pl (attic epic ionic)',144,false))),undefined);
+ assert.equal(find(make(te,'τε',a,',')),undefined);
+});

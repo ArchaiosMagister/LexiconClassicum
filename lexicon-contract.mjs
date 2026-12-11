@@ -42,12 +42,20 @@ export function parseMorphology(raw,dialect=''){
 }
 const string=(v)=>typeof v==='string'?v:'';
 function sourceNumber(value){return string(value).match(/^\s*(\d+)\s+/u)?.[1]??string(value).match(/#(\d+)\s*$/u)?.[1]??null;}
+// Collatinus encodes Latin y with breve as Cyrillic short u. Restore only this known source convention.
+function latinSourceSpelling(value){
+ if(typeof value!=='string'||!/[ўЎ]/u.test(value))return value;
+ const corrected=value.replaceAll('ў','y\u0306').replaceAll('Ў','Y\u0306').normalize('NFC');
+ return /\p{Script=Cyrillic}/u.test(corrected)?value:corrected;
+}
 export function dictionaryLemma(value,language){
-  if(language==='la')return string(value).trim().split(/[,;(]/u)[0].replace(/^\d+\s+/u,'').replace(/#\d+$/u,'').normalize('NFD').replace(/([aAeEiIoOuUyYæÆœŒ])[\u0304\u0306]+/gu,'$1').normalize('NFC').trim();
+  if(language==='la')return latinSourceSpelling(string(value)).trim().split(/[,;(]/u)[0].replace(/^\d+\s+/u,'').replace(/#\d+$/u,'').normalize('NFD').replace(/([aAeEiIoOuUyYæÆœŒ])[\u0304\u0306]+/gu,'$1').normalize('NFC').trim();
   return string(value).replace(/\s+[⁰¹²³⁴⁵⁶⁷⁸⁹]+$/u,'').trim();
 }
 function reading(raw,surface,exact,dialect='',tag=null,tagId=null,language='grc'){
-  return {...parseMorphology(raw,dialect),...(language==='grc'&&typeof tag==='string'&&tag?decodeGreekTag(tag):{}),sourceTag:typeof tag==='string'?tag:null,sourceTagId:Number.isInteger(tagId)?tagId:null,surface:surface??null,exact:typeof exact==='boolean'?exact:null};
+  const corrected=language==='la'?latinSourceSpelling(surface):surface;
+  const sourceOrthography=corrected!==surface&&typeof corrected==='string'&&/^\p{Script=Latin}[\p{Script=Latin}\p{M}]*$/u.test(corrected)?{id:'LC-ORTH-LA-0001',kind:'source-encoding',originalSurface:surface,normalizedSurface:corrected,nativeReading:true}:null;
+  return {...parseMorphology(raw,dialect),...(language==='grc'&&typeof tag==='string'&&tag?decodeGreekTag(tag):{}),sourceTag:typeof tag==='string'?tag:null,sourceTagId:Number.isInteger(tagId)?tagId:null,surface:(sourceOrthography?corrected:surface)??null,exact:typeof exact==='boolean'?exact:null,...(sourceOrthography?{sourceOrthography}:{})};
 }
 // Editorial errata in normalized analysis, separate from the source record.
 // Original tag IDs remain provenance anchors, not editorial tags.

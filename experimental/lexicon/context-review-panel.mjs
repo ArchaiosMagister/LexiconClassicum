@@ -52,7 +52,7 @@ export function mountContextReviewPanel({root,review,text,onChange=()=>{},onOpen
    const d=el('details'),s=el('summary');s.append(latinSpan(c.lemma??c.rawLemma??'Sin lema'),doc.createTextNode(' · '+c.source+' '+(c.sourceId??'sin ID')));d.append(s);
    const ul=el('ul');for(const v of c.readings??[]){
     const original=(v.raw||v.sourceTag||'Lectura sin etiqueta')+' ['+(v.sourceTagId??'—')+']';
-    ul.append(el('li',v.editorialCorrection?v.effectiveMorphology+' · Enmienda '+v.editorialCorrection.id+' (original: '+(v.editorialCorrection.originalSurface?v.editorialCorrection.originalSurface+' · ':'')+original+') · '+v.editorialCorrection.authority:original));
+    ul.append(el('li',v.editorialCorrection?v.effectiveMorphology+' · Enmienda '+v.editorialCorrection.id+' (original: '+(v.editorialCorrection.originalSurface?v.editorialCorrection.originalSurface+' · ':'')+original+') · '+v.editorialCorrection.authority:original+(v.sourceOrthography?' · Grafía de origen: '+v.sourceOrthography.originalSurface+' → '+v.sourceOrthography.normalizedSurface:'')));
    }d.append(ul);body.append(d);
   }
  }

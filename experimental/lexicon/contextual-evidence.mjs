@@ -66,8 +66,10 @@ function nominal(r){
  return (!r.moods?.length||r.moods.every(m=>m==='participle'))&&!r.persons?.length&&
   !r.partsOfSpeech?.some(p=>['preposition','conjunction','adverb','particle','interjection','letter'].includes(p));
 }
-function article(row,t){
- return foldGreek(row.c.lemma)===foldGreek('ὁ')&&articleForms.has(foldGreek(t.word))&&nominal(row.r);
+const accentedProcliticArticles=new Set(['ὅ','ἥ','οἵ','αἵ'].map(foldGreek));
+function article(row,t,allowAccentedProclitic=false){
+ return foldGreek(row.c.lemma)===foldGreek('ὁ')&&nominal(row.r)&&(articleForms.has(foldGreek(t.word))||
+  (allowAccentedProclitic&&row.c.sourceId==='65371'&&row.r.exact===true&&accentedProcliticArticles.has(foldGreek(t.word))));
 }
 const possessiveAdjectives=new Set(['meus','tuus','suus','noster','uester','vester'].map(fold));
 function latinNominalRole(row){
@@ -110,7 +112,8 @@ function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRow
  }
  for(const l of left)for(const r of right){
   if(language==='grc'){
-   if(article(l,g)&&!article(r,d)&&nominal(r.r)){
+   const encliticTe=gap?.length===1&&foldGreek(gap[0].exact)===foldGreek('τε')&&gap[0].readings.some(v=>v.source==='Eulexis'&&v.sourceId==='89994'&&v.sourceTagId===8278&&v.sourceTag==='enclitic indeclform (particle)');
+   if(article(l,g,encliticTe)&&!article(r,d)&&nominal(r.r)){
     for(const traits of agreement(l.r,r.r,{article:true})){
      if(greekBridge){
       if(r.r.moods?.length)continue;
@@ -223,7 +226,7 @@ function alignedReading(r,t,key,language){
 }
 function ref(c,ci,r,ri,identity){
  return {candidateIndex:ci,readingIndex:ri,identity,source:c.source,sourceId:c.sourceId,
-  lemma:c.lemma,sourceTagId:r.sourceTagId,sourceTag:r.sourceTag,...(r.editorialCorrection?{editorialCorrection:structuredClone(r.editorialCorrection),effectiveMorphology:r.effectiveMorphology}:{})};
+  lemma:c.lemma,sourceTagId:r.sourceTagId,sourceTag:r.sourceTag,...(r.editorialCorrection?{editorialCorrection:structuredClone(r.editorialCorrection),effectiveMorphology:r.effectiveMorphology}:{}),...(r.sourceOrthography?{sourceOrthography:structuredClone(r.sourceOrthography)}:{})};
 }
 function checkedRanges(text,ranges){
  if(!Array.isArray(ranges)||ranges.some(r=>!r||!Number.isInteger(r.start)||!Number.isInteger(r.end)||r.start<0||r.end<=r.start||r.end>text.length))throw TypeError('Invalid protected ranges');
