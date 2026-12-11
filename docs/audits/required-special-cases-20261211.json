@@ -1,0 +1,558 @@
+{
+  "schema": "lexicon-required-special-cases-audit/1",
+  "date": "2026-12-11",
+  "qualification": {
+    "commit": "3979cf9a1f4a85b9dd61f670ba35239329b08eeb",
+    "run": 48815430376,
+    "job": 150089717205
+  },
+  "snapshotRows": 416,
+  "indexSize": 181448,
+  "nativeLatin": {
+    "identities": 81981,
+    "spanish": 10504,
+    "withoutSpanish": 71477,
+    "numbered": 4726,
+    "ambiguousFingerprints": 14
+  },
+  "results": {
+    "latin1": {
+      "previous": {
+        "rows": 117,
+        "confirmed": 0,
+        "singleSpelling": 111,
+        "multipleSpellings": 5,
+        "notFound": 1,
+        "identityUnresolved": 0
+      },
+      "all": {
+        "rows": 117,
+        "confirmed": 0,
+        "singleSpelling": 87,
+        "multipleSpellings": 30,
+        "notFound": 0,
+        "identityUnresolved": 0
+      },
+      "nonReserve": {
+        "rows": 117,
+        "confirmed": 0,
+        "singleSpelling": 87,
+        "multipleSpellings": 30,
+        "notFound": 0,
+        "identityUnresolved": 0
+      },
+      "excludedReserve": 0
+    },
+    "latin4": {
+      "previous": {
+        "rows": 127,
+        "confirmed": 0,
+        "singleSpelling": 119,
+        "multipleSpellings": 2,
+        "notFound": 6,
+        "identityUnresolved": 0
+      },
+      "all": {
+        "rows": 127,
+        "confirmed": 0,
+        "singleSpelling": 96,
+        "multipleSpellings": 30,
+        "notFound": 1,
+        "identityUnresolved": 0
+      },
+      "nonReserve": {
+        "rows": 104,
+        "confirmed": 0,
+        "singleSpelling": 78,
+        "multipleSpellings": 26,
+        "notFound": 0,
+        "identityUnresolved": 0
+      },
+      "excludedReserve": 23
+    },
+    "greek1": {
+      "previous": {
+        "rows": 172,
+        "confirmed": 0,
+        "singleSpelling": 123,
+        "multipleSpellings": 43,
+        "notFound": 6,
+        "identityUnresolved": 0
+      },
+      "all": {
+        "rows": 172,
+        "confirmed": 0,
+        "singleSpelling": 123,
+        "multipleSpellings": 43,
+        "notFound": 6,
+        "identityUnresolved": 0
+      },
+      "nonReserve": {
+        "rows": 172,
+        "confirmed": 0,
+        "singleSpelling": 123,
+        "multipleSpellings": 43,
+        "notFound": 6,
+        "identityUnresolved": 0
+      },
+      "excludedReserve": 0
+    }
+  },
+  "latin1UD4": {
+    "rows": 74,
+    "confirmed": 0,
+    "singleSpelling": 58,
+    "multipleSpellings": 16,
+    "notFound": 0,
+    "identityUnresolved": 0
+  },
+  "unmatched": [
+    {
+      "course": "latin4",
+      "unit": "UD10",
+      "entry": "lavor, lavatus sum (1ª)",
+      "rowId": "6e5252b10282073450e64c9f3e93d83d09e83c82dbb7ee8694b7b0b7604dc393"
+    },
+    {
+      "course": "greek1",
+      "unit": "Básicas",
+      "entry": "πρῶτον (adv.)",
+      "rowId": "0647e349830cffbd0566371ddc1eca479b17792d08a0ac5dd62de200336a84ca"
+    },
+    {
+      "course": "greek1",
+      "unit": "Preposiciones",
+      "entry": "ἐκ/ἐξ + genitivo",
+      "rowId": "ab2012c45fa5cfc0e61c282e03cb8e75d5a7d7d5de3245270e6683a231f28851"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "θάλαττα, –ης",
+      "rowId": "fc7781fc9326651b996c7b751c111e41dc2d775de8b00866a09dca9a3106ba5f"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "νεανίας, –ου",
+      "rowId": "37f1fc13bfdf294000ccd31c6054d513ff289dc15e3d6d81a0cc1b8c8d684114"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD9",
+      "entry": "ἀποθνῄσκω",
+      "rowId": "0007e26586dcf197400c5c9eec1a88f064ebe30eefd9a009312117ba33f74618"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD9",
+      "entry": "σῴζω",
+      "rowId": "47f78347b6a701258e28792b791bd0f39f581910240e934e4a779c847f40245d"
+    }
+  ],
+  "automaticConfirmations": 0,
+  "reviewCases": [
+    {
+      "entry": "lavor, lavatus sum (1ª)",
+      "relation": "inflected-passive-citation",
+      "candidates": [
+        {
+          "head": "lăvo",
+          "id": "12294"
+        },
+        {
+          "head": "lăvo",
+          "id": "12295"
+        }
+      ]
+    },
+    {
+      "entry": "πρῶτον (adv.)",
+      "relation": "adverbial-neuter",
+      "candidates": [
+        {
+          "head": "πρῶτος",
+          "id": "79572"
+        }
+      ]
+    },
+    {
+      "entry": "ἐκ/ἐξ + genitivo",
+      "relation": "prepositional-variants",
+      "candidates": [
+        {
+          "head": "ἐκ",
+          "id": "35494"
+        },
+        {
+          "head": "ἐξ",
+          "id": "34004"
+        }
+      ]
+    },
+    {
+      "entry": "θάλαττα, –ης",
+      "relation": "attic-variant",
+      "candidates": [
+        {
+          "head": "θάλασσα",
+          "id": "80440"
+        }
+      ]
+    },
+    {
+      "entry": "νεανίας, –ου",
+      "relation": "related-head-needs-review",
+      "candidates": [
+        {
+          "head": "νεανίης",
+          "id": "64244"
+        }
+      ]
+    },
+    {
+      "entry": "ἀποθνῄσκω",
+      "relation": "orthographic-variant",
+      "candidates": [
+        {
+          "head": "ἀποθνήσκω",
+          "id": "21233"
+        }
+      ]
+    },
+    {
+      "entry": "σῴζω",
+      "relation": "orthographic-variant",
+      "candidates": [
+        {
+          "head": "σώζω",
+          "id": "89286"
+        }
+      ]
+    }
+  ],
+  "latinForms": [
+    {
+      "sourceId": "12294",
+      "model": "amo",
+      "readings": [
+        {
+          "surface": "lăvŏr",
+          "raw": "presente de indicativo pasivo, 1ª pers. singular",
+          "sourceTag": "present indicative passive 1st singular",
+          "sourceTagId": 267
+        },
+        {
+          "surface": "lăvātŭs",
+          "raw": "participio de perfecto pasivo: nominativo masculino singular",
+          "sourceTag": "participle perfect passive masculine nominative singular",
+          "sourceTagId": 303
+        }
+      ]
+    },
+    {
+      "sourceId": "12295",
+      "model": "lego",
+      "readings": [
+        {
+          "surface": "lăvŏr",
+          "raw": "presente de indicativo pasivo, 1ª pers. singular",
+          "sourceTag": "present indicative passive 1st singular",
+          "sourceTagId": 267
+        }
+      ]
+    }
+  ],
+  "greekForms": [
+    {
+      "head": "πρῶτον",
+      "relation": "adverbial-neuter",
+      "targets": [
+        {
+          "source": "Eulexis",
+          "id": "79572",
+          "head": "πρῶτος",
+          "forms": [
+            {
+              "surface": "πρῶτον",
+              "readings": [
+                {
+                  "sourceTagId": 183,
+                  "sourceTag": "masc acc sg",
+                  "sourceLocation": {
+                    "shard": 5,
+                    "line": 5654
+                  }
+                },
+                {
+                  "sourceTagId": 2,
+                  "sourceTag": "neut nom/voc/acc sg",
+                  "sourceLocation": {
+                    "shard": 5,
+                    "line": 5654
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "head": "ἐκ/ἐξ",
+      "relation": "prepositional-variants",
+      "targets": [
+        {
+          "source": "Eulexis",
+          "id": "35494",
+          "head": "ἐκ",
+          "forms": [
+            {
+              "surface": "ἐκ",
+              "readings": [
+                {
+                  "sourceTagId": 9,
+                  "sourceTag": "proclitic indeclform (prep)",
+                  "sourceLocation": {
+                    "shard": 43,
+                    "line": 2083
+                  }
+                }
+              ]
+            },
+            {
+              "surface": "ἐξ",
+              "readings": [
+                {
+                  "sourceTagId": 9,
+                  "sourceTag": "proclitic indeclform (prep)",
+                  "sourceLocation": {
+                    "shard": 35,
+                    "line": 1696
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source": "Eulexis",
+          "id": "34004",
+          "head": "ἐξ",
+          "forms": [
+            {
+              "surface": "ἐκ",
+              "readings": []
+            },
+            {
+              "surface": "ἐξ",
+              "readings": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "head": "θάλαττα",
+      "relation": "attic-variant",
+      "targets": [
+        {
+          "source": "Eulexis",
+          "id": "80440",
+          "head": "θάλασσα",
+          "forms": [
+            {
+              "surface": "θάλαττα",
+              "readings": [
+                {
+                  "sourceTagId": 1365,
+                  "sourceTag": "fem nom/voc sg (attic)",
+                  "sourceLocation": {
+                    "shard": 89,
+                    "line": 5796
+                  }
+                }
+              ]
+            },
+            {
+              "surface": "θάλατταν",
+              "readings": [
+                {
+                  "sourceTagId": 3737,
+                  "sourceTag": "fem acc sg (attic)",
+                  "sourceLocation": {
+                    "shard": 23,
+                    "line": 5945
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "head": "νεανίας",
+      "relation": "related-head-needs-review",
+      "targets": [
+        {
+          "source": "Eulexis",
+          "id": "64244",
+          "head": "νεανίης",
+          "forms": [
+            {
+              "surface": "νεανίας",
+              "readings": [
+                {
+                  "sourceTagId": 184,
+                  "sourceTag": "masc acc pl",
+                  "sourceLocation": {
+                    "shard": 26,
+                    "line": 4588
+                  }
+                },
+                {
+                  "sourceTagId": 582,
+                  "sourceTag": "masc nom sg (attic epic doric aeolic)",
+                  "sourceLocation": {
+                    "shard": 26,
+                    "line": 4588
+                  }
+                }
+              ]
+            },
+            {
+              "surface": "νεανίου",
+              "readings": [
+                {
+                  "sourceTagId": 96,
+                  "sourceTag": "masc gen sg",
+                  "sourceLocation": {
+                    "shard": 82,
+                    "line": 4524
+                  }
+                }
+              ]
+            },
+            {
+              "surface": "νεανίης",
+              "readings": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "head": "ἀποθνῄσκω",
+      "relation": "orthographic-variant",
+      "targets": [
+        {
+          "source": "Eulexis",
+          "id": "21233",
+          "head": "ἀποθνήσκω",
+          "forms": [
+            {
+              "surface": "ἀποθνῄσκω",
+              "readings": [
+                {
+                  "sourceTagId": 125,
+                  "sourceTag": "pres subj act 1st sg",
+                  "sourceLocation": {
+                    "shard": 67,
+                    "line": 895
+                  }
+                },
+                {
+                  "sourceTagId": 126,
+                  "sourceTag": "pres ind act 1st sg",
+                  "sourceLocation": {
+                    "shard": 67,
+                    "line": 895
+                  }
+                }
+              ]
+            },
+            {
+              "surface": "ἀποθνήσκω",
+              "readings": [
+                {
+                  "sourceTagId": 125,
+                  "sourceTag": "pres subj act 1st sg",
+                  "sourceLocation": {
+                    "shard": 67,
+                    "line": 896
+                  }
+                },
+                {
+                  "sourceTagId": 126,
+                  "sourceTag": "pres ind act 1st sg",
+                  "sourceLocation": {
+                    "shard": 67,
+                    "line": 896
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "head": "σῴζω",
+      "relation": "orthographic-variant",
+      "targets": [
+        {
+          "source": "Eulexis",
+          "id": "89286",
+          "head": "σώζω",
+          "forms": [
+            {
+              "surface": "σῴζω",
+              "readings": [
+                {
+                  "sourceTagId": 125,
+                  "sourceTag": "pres subj act 1st sg",
+                  "sourceLocation": {
+                    "shard": 44,
+                    "line": 6422
+                  }
+                },
+                {
+                  "sourceTagId": 126,
+                  "sourceTag": "pres ind act 1st sg",
+                  "sourceLocation": {
+                    "shard": 44,
+                    "line": 6422
+                  }
+                }
+              ]
+            },
+            {
+              "surface": "σώζω",
+              "readings": [
+                {
+                  "sourceTagId": 125,
+                  "sourceTag": "pres subj act 1st sg",
+                  "sourceLocation": {
+                    "shard": 44,
+                    "line": 6423
+                  }
+                },
+                {
+                  "sourceTagId": 126,
+                  "sourceTag": "pres ind act 1st sg",
+                  "sourceLocation": {
+                    "shard": 44,
+                    "line": 6423
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewCoverage": 416,
+  "policy": "Direct spelling and special review candidates are separate; no automatic identity confirmation. Empty readings mean no direct record for the exact queried surface and identity, not no other forms."
+}
