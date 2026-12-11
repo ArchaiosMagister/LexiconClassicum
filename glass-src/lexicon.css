@@ -1,0 +1,99 @@
+/* Compiled-edition presentation only. Retain the flat dictionary, fonts,
+   article structure and native controls. Original optical shader locally
+   imported by the adapter; native fills are never removed. */
+.lexicon-glass-setting select{font:inherit;min-height:44px;max-width:100%;padding:.4rem .7rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
+@media screen{
+ html[data-lexicon-style="glass"] body{
+  --lex-rim:var(--line);--lex-rim:color-mix(in srgb,var(--accent) 27%,var(--line));
+  --lex-shine:rgb(255 255 255 / .64);--lex-gloss:rgb(255 255 255 / .17);
+  --lex-shadow:rgb(20 49 34 / .12);
+ }
+ html[data-theme="dark"][data-lexicon-style="glass"] body{--lex-shine:rgb(255 255 255 / .17);--lex-gloss:rgb(255 255 255 / .09);--lex-shadow:rgb(0 0 0 / .26)}
+ @media(prefers-color-scheme:dark){html:not([data-theme])[data-lexicon-style="glass"] body{--lex-shine:rgb(255 255 255 / .17);--lex-gloss:rgb(255 255 255 / .09);--lex-shadow:rgb(0 0 0 / .26)}}
+ html[data-lexicon-style="glass"] :is(header>button,.lex-language-switch>button,.lex-search>button,#setup,#copy-head,#copy-with-meaning,#copy-reference,#entry-prev,#entry-next,#favorite,#grc-favorite,#grc-copy-head,#grc-open-copy,#grc-open-translation,#find-toggle,#find-prev,#find-next,#zoom-in,#zoom-out,#library-close,#grc-library-close,#copy-close){
+  border-radius:999px;
+  box-shadow:inset 0 1px 0 var(--lex-shine),0 2px 8px var(--lex-shadow);
+ }
+ html[data-lexicon-style="glass"] header>button{background:var(--soft);color:var(--accent);min-height:40px}
+ html[data-lexicon-style="glass"] .lex-language-switch{width:fit-content;max-width:100%;padding:3px;gap:3px;border-radius:999px;background:var(--soft);box-shadow:inset 0 1px 0 var(--lex-shine),0 4px 15px var(--lex-shadow)}
+ html[data-lexicon-style="glass"] .lex-language-switch>button{min-height:44px;background:var(--surface);border-color:var(--rim,var(--line));color:var(--fg)}
+ html[data-lexicon-style="glass"] .lex-language-switch>button[aria-pressed="true"]{background:var(--soft);color:var(--accent);border-color:var(--accent)}
+ html[data-lexicon-style="glass"] :is(#search-gaffiot,#search-back,#grc-analyze,#setup){background:var(--soft);color:var(--accent)}
+ html[data-lexicon-style="glass"] :is(#settings,#grc-settings,.utility-dialog[open],#translation-panel){
+  border:1px solid var(--lex-rim);border-radius:18px;
+  box-shadow:inset 0 1px 0 var(--lex-shine),0 8px 26px var(--lex-shadow);
+ }
+ html[data-lexicon-style="glass"] #settings{padding:.6rem .8rem;background:var(--surface)}
+ html[data-lexicon-style="glass"] .utility-dialog[open]{border-radius:22px}
+ html[data-lexicon-style="glass"] .utility-head{background:var(--soft);box-shadow:inset 0 1px 0 var(--lex-shine)}
+ html[data-lexicon-style="glass"] .settings-group>summary,html[data-lexicon-style="glass"] #grc-settings>summary{border-radius:12px;padding:.3rem .5rem;background:var(--soft);box-shadow:inset 0 1px 0 var(--lex-shine)}
+ html[data-lexicon-style="glass"] :is(#query,#grc-query,#article-find,#copy-filter),html[data-lexicon-style="glass"] select:not([multiple]):not([size]){
+  border-color:var(--lex-rim);border-radius:12px;box-shadow:inset 0 1px 3px var(--lex-shadow),0 1px 0 var(--lex-shine)
+ }
+ html[data-lexicon-style="glass"] select:not([multiple]):not([size]){
+  appearance:none;-webkit-appearance:none;box-sizing:border-box;max-width:100%;
+  background-color:var(--surface);color:var(--fg);
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-repeat:no-repeat;background-position:calc(100% - 13px) center,calc(100% - 9px) center;background-size:4px 4px;padding-inline-end:23px;
+ }
+ html[data-lexicon-style="glass"] .lex-query:focus-within{
+  outline:2px solid var(--lex-rim);outline-offset:3px;border-radius:12px;
+ }
+ html[data-lexicon-style="glass"] :is(#query,#grc-query,#article-find,#copy-filter,select):focus{
+  box-shadow:inset 0 1px 1px var(--lex-shine),0 0 0 3px var(--lex-rim);
+ }
+ html[data-lexicon-style="glass"] input.switch[role="switch"]{box-shadow:inset 0 2px 5px var(--lex-shadow),0 1px 0 var(--lex-shine)}
+ /* Existing single native CSS thumb, not a second switch. */
+ html[data-lexicon-style="glass"] input.switch[role="switch"]::before{
+  background:radial-gradient(circle at 30% 23%,#fff 0%,#f3f8f6 38%,#cadbd4 86%,#afc6be 100%);box-shadow:0 1px 4px #0005,inset 0 1px 1px white;
+ }
+ html[data-lexicon-style="glass"] :is(#status,#grc-status):not(:empty){border-radius:10px;box-shadow:inset 0 1px 0 var(--lex-shine);background:var(--soft);padding:.25rem .4rem}
+ html[data-lexicon-style="glass"] .lex-suggestions{border-radius:12px;box-shadow:0 7px 22px var(--lex-shadow)}
+ html[data-lexicon-style="glass"] [data-schola-glass-active][data-schola-optics-host]{isolation:isolate}
+ html[data-lexicon-style="glass"] [data-schola-glass-active][data-schola-position-static]{position:relative}
+ html[data-lexicon-style="glass"] [data-schola-glass-active]>[data-schola-optics-canvas]{
+  position:absolute;z-index:-1;pointer-events:none;width:0;height:0;
+  max-width:calc(100% + 28px);max-height:calc(100% + 48px);opacity:var(--lex-optical-alpha,0);
+ }
+ /* Prevent obsolete green/blue or light/dark shader frames during a
+    native theme/language switch. Preserve the underlying native fill. */
+ html[data-theme="light"] [data-lexicon-optical-theme="dark"]>[data-schola-optics-canvas],
+ html[data-theme="dark"] [data-lexicon-optical-theme="light"]>[data-schola-optics-canvas],
+ body[data-language="grc"] [data-lexicon-optical-language="la"]>[data-schola-optics-canvas],
+ body:not([data-language="grc"]) [data-lexicon-optical-language="grc"]>[data-schola-optics-canvas]{visibility:hidden!important}
+ @media(prefers-color-scheme:dark){html:not([data-theme]) [data-lexicon-optical-theme="light"]>[data-schola-optics-canvas]{visibility:hidden!important}}
+ @media(prefers-color-scheme:light){html:not([data-theme]) [data-lexicon-optical-theme="dark"]>[data-schola-optics-canvas]{visibility:hidden!important}}
+ html[data-lexicon-style="glass"] [data-lexicon-rim]{position:relative}
+ html[data-lexicon-style="glass"] [data-lexicon-rim]>[data-lexicon-rim-clip]{
+  display:block;position:absolute;inset:0;min-width:0;min-height:0;
+  overflow:hidden;overflow:clip;contain:paint;pointer-events:none;z-index:2;
+ }
+ html[data-lexicon-style="glass"] [data-lexicon-rim]>[data-lexicon-rim-clip]::after{
+  content:"";position:absolute;left:0;top:0;pointer-events:none;box-sizing:border-box;
+  width:var(--lex-rim-w);height:var(--lex-rim-h);border-radius:var(--lex-rim-radius,999px);
+  transform:translate3d(var(--lex-rim-x),var(--lex-rim-y),0);
+  border:1px solid var(--lex-shine);box-shadow:0 0 0 1px var(--lex-rim),inset 0 1px 1px var(--lex-shine),0 3px 8px var(--lex-shadow);
+ }
+ @media(prefers-reduced-motion:no-preference){
+  html[data-lexicon-style="glass"] :is(header>button,.lex-language-switch>button,.lex-search>button,#setup,#copy-head,#copy-with-meaning,#copy-reference,#entry-prev,#entry-next,#favorite,#grc-favorite,#grc-copy-head,#grc-open-copy,#grc-open-translation,#find-toggle,#find-prev,#find-next,#zoom-in,#zoom-out,#library-close,#grc-library-close,#copy-close):not([data-schola-optics-host]){
+   transition:scale .34s var(--lex-press-spring,cubic-bezier(.2,.8,.2,1.15)),box-shadow .24s ease;
+  }
+  html[data-lexicon-style="glass"] :is(header>button,.lex-language-switch>button,.lex-search>button,#setup,#copy-head,#copy-with-meaning,#copy-reference,#entry-prev,#entry-next,#favorite,#grc-favorite,#grc-copy-head,#grc-open-copy,#grc-open-translation,#find-toggle,#find-prev,#find-next,#zoom-in,#zoom-out,#library-close,#grc-library-close,#copy-close):not([data-schola-optics-host],:disabled):active{scale:.98}
+  html[data-lexicon-style="glass"] [data-lexicon-gleam]:not([data-schola-optics-ready]){
+   background-image:radial-gradient(ellipse at var(--lex-gleam-x,50%) var(--lex-gleam-y,25%),var(--lex-gloss),transparent 74%);
+   box-shadow:inset 0 1px 0 var(--lex-shine),0 4px 12px var(--lex-shadow)
+  }
+  html[data-lexicon-style="glass"] .lex-query{outline-offset:0;transition:outline-offset .34s var(--lex-press-spring,ease)}
+  html[data-lexicon-style="glass"] .lex-query:focus-within{outline-offset:3px}
+  html[data-lexicon-style="glass"] input.switch[role="switch"]::before{transition:transform .34s var(--lex-press-spring,cubic-bezier(.2,.8,.2,1.15)),scale .2s ease}
+  html[data-lexicon-style="glass"] input.switch[role="switch"]:active::before{scale:1.13}
+  html[data-lexicon-style="glass"] [data-lexicon-rim-slide]>[data-lexicon-rim-clip]::after{
+   transition:transform .45s var(--lex-slide-spring,ease),width .45s var(--lex-slide-spring,ease),height .45s var(--lex-slide-spring,ease)
+  }
+ }
+ @media(prefers-reduced-motion:reduce),(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
+  [data-schola-optics-canvas]{display:none!important}
+ }
+ @media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){[data-lexicon-rim-clip]{display:none!important}}
+}
+@media print{[data-schola-optics-canvas],[data-lexicon-rim-clip],.lexicon-glass-setting{display:none!important}}

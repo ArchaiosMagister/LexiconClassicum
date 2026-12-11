@@ -4,6 +4,7 @@ import {resolve,join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {copyCollatinus} from './collatinus-assets.mjs';
+import {buildLexiconGlass} from './build-lexicon-glass.mjs';
 const root=fileURLToPath(new URL('..',import.meta.url));
 const out=resolve(process.argv[2]??'site');
 const localInput=process.argv[3]==='--local-resources'?resolve(process.argv[4]??join(root,'.lexicon-local')):null;
@@ -24,6 +25,7 @@ for(const path of [...new Set([...paths,'sw.js'])]){
   await mkdir(dirname(join(out,path)),{recursive:true});
   await copyFile(join(root,path),join(out,path));
 }
+await buildLexiconGlass(out,root);
 await copyCollatinus(root,out);
 const launcher='Abrir Lexicon Classicum.command';
 await copyFile(join(root,'scripts',launcher),join(out,launcher));
