@@ -53,6 +53,20 @@ try{
  await act('close').click();await page.evaluate(()=>fixture.showTarget());await act('new-sense').waitFor();
  await act('new-sense').click();await a.getByLabel('Rótulo (opcional)').fill('Acepción propia');await a.getByLabel('Castellano',{exact:true}).fill('adoptar');
  await scope().check();await act('create-sense').click();await waitSaved();assert.equal((await page.evaluate(()=>fixture.state())).senses.length,1);
+ // Structured paradigm editing, original engine evidence remains read-only.
+ await act('close').click();await page.evaluate(()=>fixture.showParadigm());
+ await a.getByText('Comparar con el motor original',{exact:true}).click();
+ await a.getByText('Perfecto del motor',{exact:true}).waitFor();
+ assert.equal((await page.evaluate(()=>fixture.state())).paradigms.length,0);
+ await a.getByLabel('Forma 1',{exact:true}).fill('sumpsi');
+ await a.getByLabel('Rasgos predefinidos 1',{exact:true}).selectOption({label:'Perfecto activo'});
+ await act('add-paradigm-form').click();await a.getByLabel('Forma 2',{exact:true}).fill('sumptum');
+ await a.getByLabel('Rasgos predefinidos 2',{exact:true}).selectOption({label:'Supino'});
+ assert.equal(await act('save-paradigm').isDisabled(),true);
+ await scope().check();await act('save-paradigm').click();await waitSaved();
+ let savedParadigm=(await page.evaluate(()=>fixture.state())).paradigms[0].projection.value.forms;
+ assert.equal(savedParadigm.length,2);assert.ok(savedParadigm.some(f=>f.surface==='sumpsi'&&f.features.tense==='perfect'));
+ assert.ok(savedParadigm.some(f=>f.surface==='sumptum'&&f.features.mood==='supine'));
  // Old scalar journal strings must remain text, never DOM markup.
  await other.evaluate(()=>fixture.legacyEdit('<img src=x onerror=alert(1)>'));
  assert.equal((await page.evaluate(()=>fixture.projection())).value,'<img src=x onerror=alert(1)>');
@@ -64,10 +78,10 @@ try{
  assert.ok(width.width<=width.viewport&&width.scroll<=width.client+2,JSON.stringify(width));
  // All modules already loaded; block network while closing and reopening IDB.
  await act('close').click();await context.setOffline(true);
- const persisted=await page.evaluate(()=>fixture.reopen());assert.equal(persisted.entries.length,1);assert.equal(persisted.senses.length,1);
+ const persisted=await page.evaluate(()=>fixture.reopen());assert.equal(persisted.entries.length,1);assert.equal(persisted.senses.length,1);assert.equal(persisted.paradigms[0].projection.value.forms.length,2);
  await page.evaluate(()=>fixture.edit('tomar offline'));
  assert.equal((await page.evaluate(()=>fixture.projection())).value,'tomar offline');
  await page.evaluate(()=>fixture.reopen());assert.equal((await page.evaluate(()=>fixture.projection())).value,'tomar offline');
  assert.deepEqual(errors,[]);
- console.log(JSON.stringify({browser:process.argv[2],conflictResolution:true,historyRestore:true,staleTabRejected:true,typedEntryAndSense:true,legacyMarkupLiteral:true,smallViewport:true,indexedDbOfflineReopen:true,network:'offline for final operations'}));
+ console.log(JSON.stringify({browser:process.argv[2],conflictResolution:true,historyRestore:true,staleTabRejected:true,typedEntryAndSense:true,typedParadigm:true,originalParadigmReadOnly:true,legacyMarkupLiteral:true,smallViewport:true,indexedDbOfflineReopen:true,network:'offline for final operations'}));
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

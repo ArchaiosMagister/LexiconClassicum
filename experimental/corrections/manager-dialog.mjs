@@ -2,11 +2,12 @@
 // All strings inserted as text; no HTML interpolation or online calls.
 import {managerRows,filterManagerRows,displayCorrectionValue,fieldLabels,localeLabels,stateLabels,grammarLabels,targetKey} from './manager-model.mjs';
 import {validLexicalParent} from './teacher-schema.mjs';
+import {mountTeacherParadigmFields} from './paradigm-editor.mjs';
 const uuidFields=['noun','adjective','verb','adverb','pronoun','preposition','conjunction','particle','interjection','numeral','proper-name','phrase','other'];
 const assert=(ok,msg)=>{if(!ok)throw Error(msg);};
 const targetOf=r=>({language:r.language,kind:r.kind,targetId:r.targetId});
 const plainText=v=>typeof v==='string'?v:'';
-export function createCorrectionManagerDialog(editor,{document:doc=globalThis.document,targets=[],onChange=()=>{}}={}){
+export function createCorrectionManagerDialog(editor,{document:doc=globalThis.document,targets=[],paradigms=null,onChange=()=>{}}={}){
  assert(doc?.createElement&&doc.body&&['inspect','history','edit','restoreEvent','createEntry','createSense'].every(k=>typeof editor?.[k]==='function')&&Array.isArray(targets)&&typeof onChange==='function','Teacher correction editor and DOM required');
  const el=(tag,text,className)=>{const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;if(className)n.className=className;return n;};
  const button=(label,action,id)=>{const b=el('button',label);b.type='button';if(id)b.dataset.action=id;b.addEventListener('click',()=>{if(!busy&&!disposed)void action();});return b;};
@@ -122,6 +123,14 @@ export function createCorrectionManagerDialog(editor,{document:doc=globalThis.do
    const [label,edit]=input('Nuevo valor',{textarea:true,initial:p.state==='active'?plainText(p.value):''});
    const b=button('Guardar valor',()=>apply('set',edit.value.trim()),'save-value');actions.push(b);body.append(label,b);
   }
+  if(record.field==='paradigm'){
+   const fields=mountTeacherParadigmFields(body,{record,initial:p.state==='active'?p.value:null,paradigms,document:doc});
+   const b=button('Guardar paradigma',()=>save(()=>editor.edit({record,operation:'set',value:fields.value(),expectedHeads:p.heads,resolveConflict:p.state==='conflict',approveGeneralScope:scopeCheck.checked})),'save-paradigm');
+   actions.push(b);body.append(b);
+  }else if(['lemma','name','teacher-entry'].includes(record.kind)&&validLexicalParent(record)){
+   const open=button('Editar paradigma',()=>openRegisteredField(targetOf(record),'paradigm',null),'edit-paradigm');
+   body.append(open);
+  }
   if(p.state!=='deleted'&&p.state!=='absent'){
    const reset=button('Restablecer original',()=>apply('delete'),'reset');actions.push(reset);body.append(reset);
   }
@@ -168,9 +177,7 @@ export function createCorrectionManagerDialog(editor,{document:doc=globalThis.do
   assert(!disposed,'Disposed correction manager');if(busy)return false;
   if(!d.open)d.showModal();return refresh();
  }
- async function showTarget(target,{field='translation',locale='es'}={}){
-  assert(target&&typeof target.targetId==='string'&&['citation','translation'].includes(field)&&['es','ca-valencia',null].includes(locale)&&(field==='citation')===(locale===null),'Explicit target field required');
-  if(!await show())return false;
+ async function openRegisteredField(target,field,locale){
   const r={...targetOf(target),field,locale},k=JSON.stringify([r.language,r.kind,r.targetId,r.field,r.locale]);
   const existing=view.corrections.find(p=>p.key===k);
   // No synthetic source identity is created. The editor verifies the target again.
@@ -179,6 +186,12 @@ export function createCorrectionManagerDialog(editor,{document:doc=globalThis.do
   if(!existing&&!label&&!view.entries.some(t=>targetKey(t)===targetKey(r))&&!view.senses.some(t=>targetKey(t)===targetKey(r)))throw Error('Target not registered');
   if(!existing&&label)model.rows.push({projection:{key:k},label});
   await detail(existing??{key:k,record:r,state:'absent',heads:[],alternatives:[]});return true;
+ }
+ async function showTarget(target,{field='translation',locale=field==='translation'?'es':null}={}){
+  assert(target&&typeof target.targetId==='string'&&['citation','translation','paradigm'].includes(field)&&['es','ca-valencia',null].includes(locale)&&(field==='translation')===(locale!==null),'Explicit target field required');
+  if(field==='paradigm')assert(['lemma','name','teacher-entry'].includes(target.kind)&&validLexicalParent(target),'Paradigm belongs to a lexical entry');
+  if(!await show())return false;
+  return openRegisteredField(target,field,locale);
  }
  return Object.freeze({element:d,show,showTarget,refresh,close:hide,dispose(){assert(!busy,'Correction operation in progress');disposed=true;serial++;d.remove();}});
 }

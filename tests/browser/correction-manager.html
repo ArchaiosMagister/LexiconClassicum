@@ -14,7 +14,7 @@ async function openStore(){
  backend=await openIndexedDbCorrectionBackend({namespace:'manager-fixture'});
  store=createLocalCorrectionStore({backend});await store.initialize({datasetId:uid(999)});
  editor=createTeacherLexicalEditor({store,app:'lexicon',deviceId:uid(900),baseRows:targets});
- manager=createCorrectionManagerDialog(editor,{targets});
+ manager=createCorrectionManagerDialog(editor,{targets,paradigms:{latin:async sourceId=>({source:'Collatinus',sourceId,status:'ok',total:2,readings:[{surface:'sumo',sourceTagId:121,raw:'Presente del motor'},{surface:'sumpsi',sourceTagId:139,raw:'Perfecto del motor'}]})}});
 }
 await openStore();
 document.getElementById('open').onclick=()=>manager.show();
@@ -35,6 +35,7 @@ window.fixture={
   await store.transition(x.version,{...x.state,envelope:await makeEnvelope(x.state.envelope.datasetId,j)});
  },
  async reopen(){manager.dispose();backend.close();await openStore();return editor.inspect();},
- async showTarget(){return manager.showTarget(target);}
+ async showTarget(){return manager.showTarget(target);},
+ async showParadigm(){return manager.showTarget(target,{field:'paradigm'});}
 };
 </script></html>

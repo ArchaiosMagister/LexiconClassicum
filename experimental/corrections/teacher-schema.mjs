@@ -46,6 +46,14 @@ const features=Object.freeze({
  mood:['indicative','subjunctive','optative','imperative','infinitive','participle','gerund','gerundive','supine'],
  voice:['active','middle','passive','middle-passive'],degree:['positive','comparative','superlative']
 });
+// Expose the same language restrictions to the visual editor. No independent
+// UI grammar table that can accidentally accept an unsupported value.
+export function paradigmFeatureOptions(language){
+ assert(languages.includes(language),'Invalid paradigm language');
+ return Object.fromEntries(Object.entries(features).map(([field,values])=>[field,values.filter(value=>language==='la'?
+ !(field==='number'&&value==='dual'||field==='mood'&&value==='optative'||field==='voice'&&['middle','middle-passive'].includes(value)||field==='tense'&&value==='aorist'):
+ !(field==='case'&&['ablative','locative'].includes(value)||field==='mood'&&['gerund','gerundive','supine'].includes(value)))]));
+}
 export function validateTypedRecord(record){
  if(!TYPED_FIELDS.includes(record.field))return;
  assert(record.locale===null,'Typed lexical field is not locale-specific');

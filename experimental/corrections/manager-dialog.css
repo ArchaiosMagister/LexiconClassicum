@@ -29,3 +29,10 @@
 .lc-corrections .lc-page{display:flex;gap:.5rem;justify-content:space-between}
 .lc-corrections [hidden]{display:none!important}
 @media(max-width:480px){.lc-corrections .lc-toolbar,.lc-corrections .lc-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.lc-corrections header,.lc-corrections footer,.lc-corrections .lc-body{padding-inline:.65rem}.lc-corrections{max-height:calc(100dvh - 1rem)}}
+
+.lc-corrections .lc-paradigm-editor,.lc-corrections .lc-paradigm-forms,.lc-corrections .lc-paradigm-row{display:grid;gap:.45rem;min-width:0}
+.lc-corrections .lc-paradigm-row{border:1px solid color-mix(in srgb,CanvasText 18%,Canvas);border-radius:.5rem;padding:.5rem}
+.lc-corrections .lc-paradigm-row-head,.lc-corrections .lc-source-form{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-width:0;overflow-wrap:anywhere}
+.lc-corrections .lc-paradigm-row details[open]>*:not(summary){margin-top:.45rem}
+.lc-corrections .lc-paradigm-source summary,.lc-corrections .lc-paradigm-row summary{font-size:.88em;cursor:pointer;overflow-wrap:anywhere}
+.lc-corrections .lc-source-form{border-bottom:1px solid color-mix(in srgb,CanvasText 12%,Canvas);padding:.25rem 0}
