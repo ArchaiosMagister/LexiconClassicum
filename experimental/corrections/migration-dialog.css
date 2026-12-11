@@ -1,0 +1,6 @@
+
+.lc-migration footer{flex-wrap:wrap;justify-content:flex-end}
+.lc-migration .lc-review-row{border:1px solid color-mix(in srgb,CanvasText 18%,Canvas);border-radius:.5rem;padding:.65rem;overflow-wrap:anywhere;min-width:0}
+.lc-migration .lc-review-row>span,.lc-migration .lc-review-row>strong{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.lc-migration .lc-toolbar input{grid-column:span 2}
+.lc-migration .lc-records>button{justify-self:start}

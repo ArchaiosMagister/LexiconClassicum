@@ -25,10 +25,12 @@ export function createMigrationReviewController({store,storage=null,loadSnapshot
   reset();busy=true;
   try{
    sourceApps=[...apps];
-   snapshot=copy(await (loadSnapshot?loadSnapshot([...apps]):readLegacySnapshot({storage,apps})));
+   const supplied=copy(await (loadSnapshot?loadSnapshot([...apps]):readLegacySnapshot({storage,apps})));
+   assert(supplied&&typeof supplied==='object','Invalid local snapshot');
+   snapshot={lexicon:apps.includes('lexicon')?supplied.lexicon:[],generador:apps.includes('generador')?supplied.generador:null,examinator:apps.includes('examinator')?supplied.examinator:null,...(apps.includes('notebook')?{notebook:supplied.notebook??null}:{})};
    const next=await build([]);original=next.preview();plan=next;preview=copy(original);stage='mapping';
-   return view();
   }catch(e){snapshot=null;original=null;clearPlan();stage='source';throw e;}finally{busy=false;}
+  return view();
  }
  function setMapping({rowId,targetId,fields=[]}){
   requireIdle();assert(stage==='mapping'&&original,'Open identity review first');
@@ -44,8 +46,9 @@ export function createMigrationReviewController({store,storage=null,loadSnapshot
  async function prepare(){
   requireIdle();assert(stage==='mapping'&&snapshot&&original,'Capture a source first');
   clearPlan();busy=true;
-  try{const next=await build([...mappings.values()]);plan=next;preview=next.preview();assert(preview.sourceHash===original.sourceHash,'Captured source changed');stage='selection';return view();}
+  try{const next=await build([...mappings.values()]);plan=next;preview=next.preview();assert(preview.sourceHash===original.sourceHash,'Captured source changed');stage='selection';}
   catch(e){clearPlan();stage='mapping';throw e;}finally{busy=false;}
+  return view();
  }
  function reviewMappings(){requireIdle();assert(snapshot&&original&&stage!=='source','No captured migration');clearPlan();stage='mapping';return view();}
  function select(rowId,checked){

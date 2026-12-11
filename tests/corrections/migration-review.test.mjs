@@ -66,3 +66,12 @@ test('capture is immutable and returned view cannot change its source or approva
  await c.prepare();assert.equal(c.view().preview.rows[0].value,'tomar');
  assert.equal(JSON.parse(c.exportSnapshot()).lexicon[0][1],'tomar');c.reset();assert.throws(()=>c.exportSnapshot());
 });
+
+test('a broad host loader cannot import unselected sources',async()=>{
+ const snapshot={...fixture(),notebook:JSON.stringify([{lemma:'sumo',headword:'sumo',meaning:'tomar'}]),generador:'{"unselected":{"meaning":"no"}}'};
+ const {controller:c}=await setup({snapshot});
+ const view=await c.capture(['lexicon']);assert.equal(view.busy,false);
+ assert.equal(view.original.rows.length,2);
+ const prepared=await c.prepare();assert.equal(prepared.busy,false);
+ const exported=JSON.parse(c.exportSnapshot());assert.equal(exported.generador,null);assert.equal(Object.hasOwn(exported,'notebook'),false);
+});
