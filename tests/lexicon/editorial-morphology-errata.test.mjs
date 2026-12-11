@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {normalizeEngineCandidates,makeAnalysis} from '../../lexicon-contract.mjs';
+import {normalizeEngineCandidates,makeAnalysis,needsDocumentedLatinSupplement,supplementDocumentedLatinForms} from '../../lexicon-contract.mjs';
 import {reviewGrammaticalContext} from '../../experimental/lexicon/contextual-evidence.mjs';
 import {createContextDecisionSession} from '../../experimental/lexicon/context-decisions.mjs';
 const la=(lemma,sourceId,pos,forme,morpho,tag,tagId)=>({lemma,sourceId,pos,readings:[{forme,morpho,tag,tagId,enclitic:''}]});
@@ -44,4 +44,20 @@ test('corrected quandam supplies exact contextual evidence, never automatic conf
 test('Greek supplemented accusative supports article agreement with traceable provenance',()=>{
  const f=fixture('grc','τὰς τριήρεις',[['τὰς',[gr('ὁ','65371','τὰς','fem acc pl',176)]],['τριήρεις',[ship]]]);
  const review=reviewGrammaticalContext(f),p=review.hints.find(h=>h.rule==='adjacent-greek-article-agreement');assert.ok(p);assert.equal(p.selected,null);assert.ok(p.risks.includes('editorial-morphology-evidence'));assert.deepEqual(p.pairs[0].traits.cases,['accusative']);assert.equal(p.pairs[0].right.editorialCorrection.id,'LC-GRC-0001');
+});
+
+const anchor=normalizeEngineCandidates('la',[la('quidam','18556','p','quīdăm','nominativo masculino singular','masculine nominative singular',13)]);
+test('documented missing forms require exact live lemma identity; no fake native tag or unrelated form',()=>{
+ const old=structuredClone(anchor);
+ for(const [word,id,c,n,genders] of [['quendam','LC-LA-0002','accusative','singular',['masculine']],['quorundam','LC-LA-0003','genitive','plural',['masculine','neuter']],['quarundam','LC-LA-0004','genitive','plural',['feminine']]]){
+  assert.equal(needsDocumentedLatinSupplement('la',word,[]),true);
+  assert.deepEqual(supplementDocumentedLatinForms(word,[],[]),[]);
+  const wrong=structuredClone(anchor);wrong[0].sourceId='999';assert.deepEqual(supplementDocumentedLatinForms(word,[],wrong),[]);
+  const actual=supplementDocumentedLatinForms(word,[],anchor);assert.equal(actual[0].sourceId,'18556');assert.deepEqual(actual[0].readings.map(r=>r.genders[0]),genders);
+  for(const r of actual[0].readings){assert.equal(r.surface,word);assert.equal(r.sourceTagId,13);assert.equal(r.sourceTag,'masculine nominative singular');assert.deepEqual(r.grammaticalCases,[c]);assert.deepEqual(r.numbers,[n]);assert.equal(r.editorialCorrection.id,id);assert.equal(r.editorialCorrection.originalSurface,'quīdăm');assert.equal(r.editorialCorrection.nativeReading,false);}
+  assert.deepEqual(supplementDocumentedLatinForms(word,actual,anchor),actual);
+ }
+ assert.deepEqual(anchor,old);assert.equal(needsDocumentedLatinSupplement('grc','quendam',[]),false);assert.equal(needsDocumentedLatinSupplement('la','quendamque',[]),false);
+ const existing=normalizeEngineCandidates('la',[la('quidam','18556','p','quendam','acusativo masculino singular','masculine accusative singular',15)]);
+ assert.deepEqual(supplementDocumentedLatinForms('quendam',existing,anchor),existing);
 });

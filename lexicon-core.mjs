@@ -1,4 +1,4 @@
-import {CORE_VERSION,CORE_SCHEMA,requireLanguage,normalizeWord,normalizeEngineCandidates,makeAnalysis,dictionaryLemma} from './lexicon-contract.mjs';
+import {CORE_VERSION,CORE_SCHEMA,requireLanguage,normalizeWord,normalizeEngineCandidates,makeAnalysis,dictionaryLemma,needsDocumentedLatinSupplement,supplementDocumentedLatinForms} from './lexicon-contract.mjs';
 import {compoundProposals} from './lexicon-compounds-rho.mjs';
 import {entryEvidence} from './lexicon-entry-evidence.mjs';
 export {CORE_VERSION,CORE_SCHEMA} from './lexicon-contract.mjs';
@@ -72,8 +72,12 @@ export function createLexiconCore({workerFactory=(url,options)=>new Worker(url,o
       return candidates.map((candidate,index)=>dictionaryMatches(language,candidate,byCandidate[index],results));
     }catch(error){return candidates.map(c=>({...c,dictionaryStatus:'unavailable',dictionaryError:errorText(error)}));}
   }
+  async function documentedLatinAnchor(){
+    try{return normalizeEngineCandidates('la',await rpc('latin','analyze',{query:'quidam'}));}catch{return [];}
+  }
   async function makeResult(word,language,notation,raw,resolveDictionary){
     let candidates=normalizeEngineCandidates(language,raw);
+    if(needsDocumentedLatinSupplement(language,word,candidates))candidates=supplementDocumentedLatinForms(word,candidates,await documentedLatinAnchor());
     if(resolveDictionary&&candidates.length)candidates=await enrich(language,candidates);
     return makeAnalysis({language,word,notation,candidates});
   }
@@ -93,7 +97,12 @@ export function createLexiconCore({workerFactory=(url,options)=>new Worker(url,o
       try{
         const raw=await rpc(engine(language),'analyzeMany',{queries:batch});
         if(!Array.isArray(raw)||raw.length!==batch.length)throw Error('Invalid batch response');
-        const lists=raw.map(item=>item.error?[]:normalizeEngineCandidates(language,item.result));
+        let lists=raw.map(item=>item.error?[]:normalizeEngineCandidates(language,item.result));
+        if(batch.some((q,j)=>!raw[j].error&&needsDocumentedLatinSupplement(language,q,lists[j]))){
+          const existing=batch.indexOf('quidam');
+          const anchor=existing>=0&&!raw[existing].error?lists[existing]:await documentedLatinAnchor();
+          lists=lists.map((c,j)=>!raw[j].error&&needsDocumentedLatinSupplement(language,batch[j],c)?supplementDocumentedLatinForms(batch[j],c,anchor):c);
+        }
         const all=lists.flat();
         const resolved=resolveDictionary&&all.length?await enrich(language,all):all;
         let start=0;

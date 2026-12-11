@@ -11,7 +11,7 @@ import {createLatinContextGrammar} from '../experimental/lexicon/latin-context-g
 import {verifyCollatinus} from './collatinus-assets.mjs';
 import {recoverPackage} from './recover-eulexis-from-generador.mjs';
 import {prepareEulexisData} from '../eulexis-data.mjs';
-import {normalizeEngineCandidates,makeAnalysis} from '../lexicon-contract.mjs';
+import {normalizeEngineCandidates,makeAnalysis,needsDocumentedLatinSupplement,supplementDocumentedLatinForms} from '../lexicon-contract.mjs';
 import {evaluateContextCorpus} from '../experimental/lexicon/context-evaluation.mjs';
 import '../vendor/eulexis/greek-tagged.js';
 if(!process.argv[2])throw Error('Provide pinned local read-only host fixture');
@@ -50,7 +50,9 @@ async function analyze(word,language){
   const c=await gr.analyse(word.replaceAll('ϐ','β').replaceAll('ϲ','σ'));
   raw=c.map(c=>({lemma:c.lemme,base:c.base,sourceId:c.lid,homograph:c.homonyme,exact:c.exact,caseMatch:c.cm,prefixes:c.preverbes,readings:c.formes}));
  }
- const a=makeAnalysis({language,word,candidates:normalizeEngineCandidates(language,raw)});cache.set(k,a);return a;
+ let candidates=normalizeEngineCandidates(language,raw);
+ if(needsDocumentedLatinSupplement(language,word,candidates))candidates=supplementDocumentedLatinForms(word,candidates,(await analyze('quidam','la')).candidates);
+ const a=makeAnalysis({language,word,candidates});cache.set(k,a);return a;
 }
 const core={async analyzeMany(words,{language}){const out=[];for(const word of words)out.push(await analyze(word,language));return out;}};
 for(const [word,language] of [['amavi','la'],['λόγου','grc']]){
@@ -67,7 +69,7 @@ for(const d of report.details)console.log('CONTEXT_CASE '+JSON.stringify({corpus
 
 // Native paradigm diagnostics, independent of contextual gold. Report only
 // the exact queried identity and source tags; no blanket correction.
-for(const word of ['quidam','quaedam','quiddam','quoddam','cuiusdam','cuidam','quendam','quandam','quodam','quadam','quorundam','quarundam','quibusdam','quosdam','quasdam']){
+for(const word of ['quidam','quaedam','quiddam','quoddam','cuiusdam','cuidam','quendam','quandam','quodam','quadam','quorundam','quarundam','quemdam','quorumdam','quarumdam','quibusdam','quosdam','quasdam']){
  const a=await analyze(word,'la');
  console.log('ERRATA_NATIVE '+JSON.stringify({word,readings:a.candidates.filter(c=>c.sourceId==='18556').flatMap(c=>c.readings.map(r=>({surface:r.surface,raw:r.raw,sourceTag:r.sourceTag,sourceTagId:r.sourceTagId,cases:r.grammaticalCases,genders:r.genders,numbers:r.numbers,enclitic:r.enclitic,erratum:r.editorialCorrection??null})))}));
 }
@@ -75,3 +77,6 @@ for(const word of ['τριήρης','τριήρεις','τριήρων','τρι�
  const a=await analyze(word,'grc');
  console.log('ERRATA_GREEK_NATIVE '+JSON.stringify({word,candidates:a.candidates.filter(c=>c.sourceId==='91725').map(c=>({lemma:c.lemma,readings:c.readings.map(r=>({surface:r.surface,sourceTag:r.sourceTag,sourceTagId:r.sourceTagId,exact:r.exact,cases:r.grammaticalCases}))}))}));
 }
+
+const nativeQuidam=await ctx.api.call('latinParadigm',{sourceId:'18556'});
+console.log('ERRATA_NATIVE_PARADIGM '+JSON.stringify(nativeQuidam));
