@@ -16,7 +16,7 @@ export function projectVocabularyGroups(plan,formatter=formatVocabularyEntry){
     if(!['phrase','name'].includes(hit.kind)||typeof hit.id!=='string'||typeof hit.occurrenceId!=='string')throw Error('Agrupación léxica inválida.');
     const formatted=formatter(hit);
     const variantKey=JSON.stringify([hit.id,hit.headword,hit.meaning]);
-    const row=rows.get(variantKey)??{entryId:hit.id,variantKey,kind:hit.kind,headword:hit.headword,meaning:hit.meaning,...formatted,occurrences:[]};
+    const row=rows.get(variantKey)??{entryId:hit.id,variantKey,kind:hit.kind,...(hit.language?{language:hit.language}:{}),...(hit.identity?{identity:hit.identity}:{}),headword:hit.headword,meaning:hit.meaning,...formatted,occurrences:[]};
     row.occurrences.push({occurrenceId:hit.occurrenceId,start:hit.start,end:hit.end,exact:hit.exact,members:copy(hit.members),status:hit.status??'proposed',enclitics:copy(hit.enclitics??[])});
     rows.set(variantKey,row);
   }

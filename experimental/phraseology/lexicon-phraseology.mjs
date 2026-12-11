@@ -2,6 +2,7 @@
 import {fold,tokenize,makeRecognizer} from './recognizer.mjs';
 import {createSelectionSession} from './selection.mjs';
 import {projectVocabularyGroups} from './integration.mjs';
+import {reviewedLatinEngine} from './latin-context-review.mjs';
 
 export const PHRASEOLOGY_SCHEMA='lexicon-phraseology/1';
 const ORIGIN=Object.freeze({
@@ -72,7 +73,7 @@ export async function collectPhraseologyEvidence(core,tokens,protectedRanges,{la
 
 export function createLatinPhraseology({phraseData,nameData}={}){
   const phrases=copy(phraseData),names=copy(nameData);
-  const engine=makeRecognizer(phrases,names);
+  const engine=reviewedLatinEngine(makeRecognizer(phrases,names));
   const catalogue=new Map([...catalogEntries(phrases),...catalogEntries(names)].map(e=>[e.id,record(e)]));
   const byLemma=new Map();
   for(const entry of catalogue.values()){
