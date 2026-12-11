@@ -1,6 +1,7 @@
 // Document-scoped explicit confirmations; never a lexical correction or
 // automatic filtering of morphology. Snapshot is separate from shared journals.
 import {checkGreekElision} from './greek-elision-context.mjs';
+import {parseNativeNounGenders} from './latin-context-grammar.mjs';
 export const CONTEXT_DECISION_SCHEMA='lexicon-context-decisions/1';
 const copy=structuredClone;
 const nonempty=v=>typeof v==='string'&&v.trim().length>0;
@@ -16,7 +17,7 @@ function endpoints(p){
  // are explicit parts of this review proposal.
  if(t.gapKind==='embedded-genitive-np'&&t.embedded)for(const g of t.gap)result.push({anchor:g,reading:g.readings[0],cases:['genitive'],gender:t.embedded.gender,number:t.embedded.number});
  if(t.gapKind==='latin-genitive-quantity-homograph-dependent')result.push({anchor:t.gap[0],reading:t.gap[0].readings[0],cases:['genitive'],number:'singular'});
- if(t.gapKind==='disjoint-participle'){result.push({anchor:t.gap[0],reading:t.gap[0].readings[0],cases:[t.embedded.case],gender:t.embedded.gender,number:t.embedded.number});result.push({anchor:t.precedingGovernor,reading:t.precedingGovernor.readings[0]});}
+ if(['disjoint-participle','disjoint-participle-homograph'].includes(t.gapKind)){result.push({anchor:t.gap[0],reading:t.gap[0].readings[0],cases:[t.embedded.case],gender:t.embedded.gender,number:t.embedded.number});result.push({anchor:t.precedingGovernor,reading:t.precedingGovernor.readings[0]});}
  if(t.gapKind==='latin-genitive-homograph-dependent')result.push({anchor:t.gap[0],reading:t.gap[0].readings[0],cases:['genitive'],number:'singular'});
  if(t.gapKind==='personal-pronoun')result.push({anchor:t.gap[0],reading:t.gap[0].readings[0],cases:[t.gapCase]});
  if(t.gapKind==='embedded-preposition-np'){
@@ -74,9 +75,32 @@ export function createContextDecisionSession({language,documentId,revision,text,
    const exact={'regis':['19239','18931','18944','18950'],'patris':['15877','15892','15899']}[witness?.exact.toLowerCase()];
    if(language!=='la'||h.rule!=='gapped-preposition-case'||!exactGap(1)||!exact||gen?.source!=='Collatinus'||gen.sourceId!==exact[0]||gen.sourceTagId!==4||gen.sourceTag!=='genitive singular'||!['accusative','ablative'].includes(traits.case)||!Array.isArray(others)||!others.length||others.some(v=>!nonempty(v.identity)||v.source!=='Collatinus'||!exact.slice(1).includes(v.sourceId)||!Number.isInteger(v.sourceTagId)||!(/^(?:(?:masculine|feminine|neuter) )?(?:ablative|dative) plural$/u.test(v.sourceTag)||v.sourceTagId===122&&v.sourceTag==='present indicative active 2nd singular')))throw Error('Invalid Latin quantity homograph proof');
   }
-  if(traits.gapKind==='disjoint-participle'){
+  if(['disjoint-participle','disjoint-participle-homograph'].includes(traits.gapKind)){
    const p=traits.precedingGovernor,m=traits.gap?.[0]?.readings?.[0],e=traits.embedded;
    if(language!=='la'||h.rule!=='gapped-latin-nominal-agreement'||!exactGap(1)||!nominalTraits(e)||!nominalTraits(traits)||traits.leftRole!=='adjective'||traits.rightRole!=='noun'||!Array.isArray(traits.cases)||traits.cases.length!==1||!['accusative','ablative'].includes(traits.cases[0])||!valid(p)||p.end>l.start||!/^[\s]+$/u.test(text.slice(p.end,l.start))||p.expectedCase!==traits.cases[0]||!Array.isArray(p.readings)||p.readings.length!==1||p.readings[0].source!=='Collatinus'||!nonempty(p.readings[0].identity)||!Number.isInteger(p.readings[0].sourceTagId)||m?.source!=='Collatinus'||!new RegExp('^participle perfect (?:active|passive|deponent) '+e.gender+' '+e.case+' '+e.number+'$','u').test(m.sourceTag)||e.gender===traits.gender&&e.number===traits.number&&e.case===traits.cases[0])throw Error('Invalid disjoint participle proof');
+  }
+  if(traits.gapKind==='disjoint-participle-homograph'){
+   const t=traits.gap[0],p=t.readings[0],v=t.competingReadings,outerCase=traits.cases[0];
+   const allowed={
+    versatus:{participle:['23539','23540'],noun:[],adjective:['23534']},
+    profectus:{participle:['17904','17903'],noun:['17897'],adjective:[]},
+    progressus:{participle:['17929'],noun:['17931'],adjective:['17932']}
+   }[t.exact.toLowerCase()];
+   const tagParts={303:'participle perfect passive masculine nominative singular',375:'participle perfect active masculine nominative singular'},nounTags={1:['nominative','singular'],2:['vocative','singular'],4:['genitive','singular'],7:['nominative','plural'],8:['vocative','plural'],9:['accusative','plural']};
+   const one=(a,x)=>Array.isArray(a)&&a.length===1&&a[0]===x;
+   if(!allowed||!allowed.participle.includes(p.sourceId)||!Object.hasOwn(tagParts,p.sourceTagId)||tagParts[p.sourceTagId]!==p.sourceTag||!Array.isArray(v)||!v.length||!v.some(w=>w.sourceRole!=='participle'))throw Error('Invalid participial homograph proof');
+   for(const w of v){
+    if(w.source!=='Collatinus'||!nonempty(w.identity)||!allowed[w.sourceRole]?.includes(w.sourceId)||!Array.isArray(w.genders))throw Error('Invalid participial homograph competitor');
+    if(w.sourceRole==='noun'){
+     const n=nounTags[w.sourceTagId],g=w.genderEvidence;
+     if(!n||w.sourceTag!==n.join(' ')||!one(w.cases,n[0])||!one(w.numbers,n[1]))throw Error('Invalid participial homograph noun');
+     if(w.genders.length){
+      const genders=parseNativeNounGenders(g?.rawGrammar);
+      if(g?.type!=='native-noun-grammar'||g.identity!==w.identity||g.sourceId!==w.sourceId||genders.length!==w.genders.length||w.genders.some(x=>!genders.includes(x)))throw Error('Invalid participial homograph gender evidence');
+     }
+    }else if(!one(w.genders,'masculine')||!one(w.numbers,'singular')||!one(w.cases,'nominative')||(w.sourceRole==='adjective'?(w.sourceTagId!==13||w.sourceTag!=='masculine nominative singular'):tagParts[w.sourceTagId]!==w.sourceTag))throw Error('Invalid participial homograph features');
+    if(w.cases.includes(outerCase)&&w.numbers.includes(traits.number)&&(!w.genders.length||w.genders.includes(traits.gender)))throw Error('Compatible intervening nominal reading');
+   }
   }
   if(traits.gapKind==='latin-genitive-homograph-dependent'){
    const witness=traits.gap?.[0],gen=witness?.readings?.[0],verbs=witness?.competingReadings;

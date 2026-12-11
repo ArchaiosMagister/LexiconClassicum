@@ -203,3 +203,26 @@ test('preposition-anchored disjoint participle bridge uses an exact nonagreeing 
  const bad=fixture('la',base.text,[['ab',[p]],['exiguis',[a]],['profecta',[m,agreeing]],['initiis',[head]]]);bad.latinGrammar=base.latinGrammar;assert.equal(get(bad),undefined);
  assert.equal(get({...base,protectedRanges:[{start:0,end:2}]}),undefined);
 });
+
+test('native participial homographs preserve every competing reading and reject an agreeing noun or unknown gender',()=>{
+ const n=(lemma,sourceId,pos,forme,morpho,tagId,tag)=>({lemma,sourceId,pos,readings:[{forme,morpho,tagId,tag,enclitic:''}]});
+ const prep=n('per','10','r','per','invariable',500,'preposition'),adj=n('magnus','13062','a','magna','acusativo neutro plural',45,'neuter accusative plural'),part=n('proficiscor','17904','v','profectus','participio de perfecto activo nominativo masculino singular',375,'participle perfect active masculine nominative singular'),noun=n('profectus','17897','n','profectus','acusativo plural',9,'accusative plural'),head=n('periculum','16302','n','pericula','acusativo plural',9,'accusative plural');
+ const build=(mid=[part,noun])=>fixture('la','per magna profectus pericula',[['per',[prep]],['magna',[adj]],['profectus',mid],['pericula',[head]]]);
+ const f=build();
+ f.latinGrammar={genderFor(c){return c.sourceId==='16302'?{genders:['neuter'],provenance:{type:'native-noun-grammar'}}:c.sourceId==='17897'?{genders:['masculine'],provenance:{type:'native-noun-grammar',identity:'["lexicon-identity/1","candidate","Collatinus","17897"]',sourceId:'17897',sourceKey:'profectus',rawGrammar:'us, m.'}}:null;}};
+ // Construct the exact identity from the review's native reading reference
+ // rather than presuppose the opaque portable key format.
+ const first=reviewGrammaticalContext(f);
+ const pick=r=>r.hints.find(h=>h.pairs?.some(p=>p.traits.gapKind==='disjoint-participle-homograph'));
+ const firstHint=pick(first);assert.ok(firstHint);
+ const proof=firstHint.pairs.find(p=>p.traits.gapKind==='disjoint-participle-homograph').traits.gap[0].competingReadings[0];
+ assert.equal(proof.sourceId,'17897');assert.equal(proof.sourceTagId,9);assert.deepEqual(proof.genders,['masculine']);
+ const orig=f.latinGrammar.genderFor;
+ f.latinGrammar={genderFor(c,r){const g=orig(c,r);return g&&c.sourceId==='17897'?{...g,provenance:{...g.provenance,identity:proof.identity}}:g;}};
+ const review=reviewGrammaticalContext(f),h=pick(review);assert.ok(h.risks.includes('interposed-category-ambiguous'));assert.equal(h.selected,null);
+ const s=createContextDecisionSession({language:'la',text:f.text,documentId:'D',revision:'1',review}),v=s.list().find(p=>p.traits.gapKind==='disjoint-participle-homograph');assert.ok(v);assert.equal(s.confirmed().length,0);s.confirm({proposalId:v.proposalId,confirmed:true});
+ const corrupted=structuredClone(review),bad=pick(corrupted).pairs.find(p=>p.traits.gapKind==='disjoint-participle-homograph').traits.gap[0].competingReadings[0];
+ bad.genders=['neuter'];bad.genderEvidence.rawGrammar='us, n.';assert.throws(()=>createContextDecisionSession({language:'la',text:f.text,documentId:'D',revision:'1',review:corrupted}),/Compatible intervening nominal reading/);
+ const unknown={...f,latinGrammar:{genderFor(c,r){return c.sourceId==='17897'?null:orig(c,r);}}};assert.equal(pick(reviewGrammaticalContext(unknown)),undefined);
+ const wrong=build([part,{...noun,sourceId:'999'}]);wrong.latinGrammar=f.latinGrammar;assert.equal(pick(reviewGrammaticalContext(wrong)),undefined);
+});

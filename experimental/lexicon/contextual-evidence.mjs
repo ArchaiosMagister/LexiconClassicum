@@ -168,9 +168,9 @@ function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRow
      if(nominalGap?.kind==='adjective-dative-complement'&&!((a==='noun'&&dativeAdjective(r))||(b==='noun'&&dativeAdjective(l))))continue;
      if(nominalGap?.kind==='indefinite-determiner'&&(a!=='adjective'||b!=='noun'||!includes(nominalGap.modifier.r,'genders',traits.gender)||!includes(nominalGap.modifier.r,'numbers',traits.number)))continue;
      let cases=nominalGap?.cases?traits.cases.filter(c=>nominalGap.cases.includes(c)):traits.cases;
-     if(nominalGap?.kind==='disjoint-participle'){
+     if(['disjoint-participle','disjoint-participle-homograph'].includes(nominalGap?.kind)){
       if(a!=='adjective'||b!=='noun'||l.reference.identity!==nominalGap.leftReading.identity||l.reference.readingIndex!==nominalGap.leftReading.readingIndex)continue;
-      cases=cases.filter(c=>!nominalGap.competitors.some(m=>includes(m.r,'grammaticalCases',c)&&includes(m.r,'genders',traits.gender)&&includes(m.r,'numbers',traits.number)));
+      cases=cases.filter(c=>!nominalGap.competitors.some(m=>includes(m.r,'grammaticalCases',c)&&includes(m.r,'numbers',traits.number)&&(!m.r.genders?.length||includes(m.r,'genders',traits.gender))));
      }
      if(cases.length)add(nominalGap?'gapped-latin-nominal-agreement':'adjacent-latin-nominal-agreement',l,r,{...traits,cases,leftRole:a,rightRole:b,...(nominalGap?{gap:nominalGap.gap,gapKind:nominalGap.kind,...(nominalGap.embedded?{embedded:nominalGap.embedded}:{}),...(nominalGap.gapCase?{gapCase:nominalGap.gapCase,contextWitness:nominalGap.contextWitness}:{}),...(nominalGap.precedingGovernor?{precedingGovernor:nominalGap.precedingGovernor}:{})}:{})},nominalGap?'Concordancia discontinua compatible con lecturas verificadas; no demuestra la dependencia ni excluye otras construcciones.':'Concordancia morfológica posible; no prueba dependencia, aposición ni función sintáctica.');
     }
@@ -221,9 +221,9 @@ function appendContextRisks(hints,rows,language){
   if(h.pairs?.some(p=>p.traits.gapKind==='indefinite-determiner'))risks.push('indefinite-determiner-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='genitive-nominal-competition'))risks.push('genitive-nominal-role-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='adjective-dative-complement'))risks.push('adjective-dative-attachment-unresolved');
-  if(['latin-genitive-homograph-dependent','latin-genitive-quantity-homograph-dependent'].includes(h.gapKind)||h.pairs?.some(p=>p.traits.gapKind==='disjoint-genitive'&&p.traits.competingCategory))risks.push('interposed-category-ambiguous');
+  if(['latin-genitive-homograph-dependent','latin-genitive-quantity-homograph-dependent'].includes(h.gapKind)||h.pairs?.some(p=>p.traits.gapKind==='disjoint-participle-homograph'||p.traits.gapKind==='disjoint-genitive'&&p.traits.competingCategory))risks.push('interposed-category-ambiguous');
   if(h.gapKind==='latin-genitive-quantity-homograph-dependent')risks.push('quantity-homograph-unresolved');
-  if(h.pairs?.some(p=>p.traits.gapKind==='disjoint-participle'))risks.push('interposed-participle-attachment-unresolved');
+  if(h.pairs?.some(p=>['disjoint-participle','disjoint-participle-homograph'].includes(p.traits.gapKind)))risks.push('interposed-participle-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='embedded-preposition-np'))risks.push('embedded-preposition-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.embeddedElision))risks.push('embedded-elision-expansion');
   if(h.pairs?.some(p=>p.traits.gapKind==='particle-nominal-chain'))risks.push('postpositive-nominal-head-unresolved');
@@ -477,6 +477,42 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
      const gap=[{...anchorOf(mid),readings:[m.reference]}],embedded={case:singleton(m.r,'grammaticalCases'),gender:singleton(m.r,'genders'),number:singleton(m.r,'numbers')};
      const precedingGovernor={...anchorOf(prev),readings:[pr],expectedCase:h.expectedCase};
      hints.push(...pairRelations(g,d,ga,da,key,language,latinGrammar,{gap,nominalGap:{kind:'disjoint-participle',gap,embedded,cases:[h.expectedCase],precedingGovernor,leftReading:lr,competitors:middle}}));
+    }
+   }
+   // Exact nominal homographs of independently observed nominative
+   // singular participles. Preserve every competing native reading, and
+   // block ANY compatible inner reading, even an unknown-gender noun.
+   // The lexical identities are deliberately bounded to the frozen audit.
+   const participialHomographs={
+    versatus:{verbs:{'23539':'versor','23540':'verso'},nouns:{},adjectives:{'23534':'versatus'}},
+    profectus:{verbs:{'17904':'proficiscor','17903':'proficio'},nouns:{'17897':'profectus'},adjectives:{}},
+    progressus:{verbs:{'17929':'progredior'},nouns:{'17931':'progressus'},adjectives:{'17932':'progressus'}}
+   };
+   const ph=participialHomographs[key(mid.word)];
+   if(i>0&&ph&&safeSpan(i-1,i+2)&&middle.length){
+    const proven=[];
+    for(const m of middle){
+     const role=latinNominalRole(m),r=m.r,id=m.c.sourceId;
+     const bucket=role==='participle'?'verbs':role==='noun'?'nouns':role==='adjective'?'adjectives':null;
+     if(!bucket||!Object.hasOwn(ph[bucket],id)||key(m.c.lemma)!==key(ph[bucket][id]))continue;
+     if(role==='participle'&&!(singleton(r,'tenses')==='perfect'&&[303,375].includes(r.sourceTagId)&&singleton(r,'grammaticalCases')==='nominative'&&singleton(r,'numbers')==='singular'&&singleton(r,'genders')==='masculine'))continue;
+     if(role==='adjective'&&!(r.sourceTagId===13&&singleton(r,'grammaticalCases')==='nominative'&&singleton(r,'numbers')==='singular'&&singleton(r,'genders')==='masculine'))continue;
+     if(role==='noun'&&(![1,2,4,7,8,9].includes(r.sourceTagId)||!singleton(r,'numbers')||!singleton(r,'grammaticalCases')))continue;
+     const ng=role==='noun'&&!r.genders?.length?latinGrammar?.genderFor(m.c,r):null;
+     const genders=r.genders?.length?r.genders:ng?.genders??[];
+     const proof={...m.reference,sourceRole:role,cases:[...r.grammaticalCases],numbers:[...r.numbers],genders:[...genders],...(ng?{genderEvidence:ng.provenance}:{})};
+     proven.push({...m,r:{...r,genders},proof});
+    }
+    const parts=proven.filter(m=>m.proof.sourceRole==='participle');
+    if(proven.length===middle.length&&parts.length&&parts.length<proven.length){
+     const prev=tokens[i-1];
+     const governed=hints.filter(h=>h.rule==='adjacent-preposition-case'&&h.governor.start===prev.start&&h.governor.end===prev.end&&h.dependent.start===g.start&&h.dependent.end===g.end);
+     for(const h of governed)for(const lr of h.dependent.readings)for(const pr of h.governor.readings)for(const m of parts){
+      const gap=[{...anchorOf(mid),readings:[m.reference],competingReadings:proven.filter(v=>v!==m).map(v=>v.proof)}];
+      const embedded={case:'nominative',gender:'masculine',number:'singular'};
+      const precedingGovernor={...anchorOf(prev),readings:[pr],expectedCase:h.expectedCase};
+      hints.push(...pairRelations(g,d,ga,da,key,language,latinGrammar,{gap,nominalGap:{kind:'disjoint-participle-homograph',gap,embedded,cases:[h.expectedCase],precedingGovernor,leftReading:lr,competitors:proven}}));
+     }
     }
    }
    // Exactly one embedded noun-adjective genitive pair, supported by
