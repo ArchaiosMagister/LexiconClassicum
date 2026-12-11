@@ -52,3 +52,25 @@ test('compatible article and governing preposition confirmations remain independ
  const t='διὰ τῆς πόλεως',s=create(t),p=s.list(),prep=p.find(x=>x.rule==='adjacent-preposition-case'),agreement=p.find(x=>x.rule==='adjacent-greek-article-agreement');
  assert(prep&&agreement);s.confirm({proposalId:prep.proposalId,confirmed:true});s.confirm({proposalId:agreement.proposalId,confirmed:true});assert.equal(s.confirmed().length,2);
 });
+
+test('mixed-category cum does not claim a nearby finite subjunctive clause as prepositional',()=>{
+ const la=(lemma,id,pos,forme,morpho,tagId)=>({lemma,sourceId:String(id),pos,readings:[{forme,morpho,tag:'synthetic '+tagId,tagId,enclitic:''}]});
+ const raw={
+  cum:[la('cum',11,'rd','cum','invariable',416),la('cum',12,'c','cum','invariable',416)],
+  magna:[la('magnus',13,'a','magna','ablativo femenino singular',30)],
+  cura:[la('cura',14,'n','cura','ablativo femenino singular',6)],
+  laborat:[la('laboro',15,'v','laborat','presente de indicativo activo, 3ª pers. singular',123)],
+  laboraverit:[la('laboro',15,'v','laboraverit','perfecto de subjuntivo activo, 3ª pers. singular',153)]
+ };
+ function get(text){
+  const evidence=tokenize(text).map(t=>{const analysis=makeAnalysis({language:'la',word:t.word,candidates:normalizeEngineCandidates('la',raw[t.word]??[])});return {start:t.start,end:t.end,exact:t.word,status:analysis.status,analysis};});
+  const before=structuredClone(evidence);
+  const review=reviewGrammaticalContext({language:'la',text,evidence,extended:true,discontinuous:true});
+  assert.deepEqual(evidence,before);return review.hints;
+ }
+ const prep=h=>h.rule==='adjacent-preposition-case'&&h.governor.exact==='cum';
+ assert(get('cum cura laborat').some(prep));
+ assert(!get('cum cura laboraverit').some(prep));
+ assert(get('magna cum cura laboraverit').some(prep));
+ assert(get('cum cura, laboraverit').some(prep));
+});
