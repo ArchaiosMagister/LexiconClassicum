@@ -32,6 +32,10 @@ export function checkGreekElision(left,right,text){
  const p=greekElisionProfile(left.word);
  if(!p?.preposition||!isWordGap(text.slice(left.end,right.start)))return null;
  const breathing=breathingOf(right.word);
+ // Smyth §124 D: Ionic retains smooth stops before rough breathing.
+ // The only new admitted surface is independently attested in Hdt. 1.7.3.
+ // This orthographic candidate still requires the exact native Ionic tag.
+ if(breathing==='rough'&&p.breathing==='smooth'&&foldGreek(left.word)===foldGreek('ἀπʼ')&&foldGreek(right.word)===foldGreek('ὅτευ'))return {kind:'bounded-ionic-elision',original:left.word,query:p.query,following:right.word,breathing,dialect:'ionic'};
  if(!breathing||p.breathing!=='either'&&p.breathing!==breathing)return null;
  return {kind:'bounded-attic-elision',original:left.word,query:p.query,following:right.word,breathing};
 }

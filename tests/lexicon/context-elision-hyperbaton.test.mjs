@@ -74,3 +74,13 @@ test('Latin agreement does not cross coordination, punctuation, protected spans 
  const f=fixture('la','magna iam cura',{magna:[a],iam:[adv],cura:[n]});
  assert(!reviewGrammaticalContext({...f,protectedRanges:[{start:6,end:9}]}).hints.some(h=>h.rule.startsWith('gapped')));
 });
+
+test('Ionic ἀπʼ ὅτευ retains separate full-form query and exact dialect witness',async()=>{
+ const rows={'ὅτευ':[gr('ὅστις',65430,'ὅτευ','masc/neut gen sg (epic ionic)',1260)]};
+ const f=fixture('grc','ἀπʼ ὅτευ',rows),ev=await collectGreekElisionEvidence({core,text:f.text});
+ const review=reviewGrammaticalContext({...f,elisionEvidence:ev}),h=review.hints.find(h=>h.orthography?.kind==='bounded-ionic-elision');
+ assert.ok(h);assert.equal(h.expectedCase,'genitive');assert.equal(h.dependent.readings[0].sourceTagId,1260);assert.equal(h.selected,null);
+ const s=createContextDecisionSession({language:f.language,text:f.text,documentId:'D',revision:'1',review});assert.equal(s.list()[0].confirmed,false);
+ const broken=structuredClone(review);broken.hints[0].dependent.readings[0].sourceTagId=1259;assert.throws(()=>createContextDecisionSession({language:f.language,text:f.text,documentId:'D',revision:'1',review:broken}),/Invalid Ionic elision witness/);
+ const falseWitness=fixture('grc',f.text,{'ὅτευ':[gr('ὅστις',65430,'ὅτευ','masc/neut gen sg',1259)]});assert.equal(reviewGrammaticalContext({...falseWitness,elisionEvidence:ev}).hints.length,0);
+});

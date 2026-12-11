@@ -271,3 +271,19 @@ test('embedded Greek genitive participle and personal dative use individually pi
  const bad=structuredClone(review);pick(bad).pairs[0].traits.gap[2].readings[0].sourceTagId=10005;assert.throws(()=>createContextDecisionSession({language:'grc',text:f.text,documentId:'D',revision:'1',review:bad}),/Invalid embedded genitive dative proof/);
  assert.equal(pick(reviewGrammaticalContext(build(undefined,999))),undefined);assert.equal(pick(reviewGrammaticalContext(build('τὴν τοῦ συμφέροντος ὑμῖν, αἵρεσιν'))),undefined);
 });
+
+test('coordinated genitives require exact noun tag and engine-attested enclitic',()=>{
+ const n=(lemma,sourceId,pos,forme,morpho,tagId,tag,enclitic='')=>({lemma,sourceId,pos,readings:[{forme,morpho,tagId,tag,enclitic}]});
+ const build=(enclitic='quĕ',tagId=4,text='suspecto senatus populique imperio')=>{const f=fixture('la',text,[['suspecto',[n('suspectus','21620','a','suspecto','ablativo neutro singular',42,'neuter ablative singular')]],['senatus',[n('senatus','20174','n','senatus','genitivo singular',4,'genitive singular')]],['populique',[n('populus','17247','n','populī·quĕ','genitivo singular',tagId,'genitive singular',enclitic)]],['imperio',[n('imperium','10446','n','imperio','ablativo singular',6,'ablative singular')]]]);f.latinGrammar={genderFor(c){return c.sourceId==='10446'?{genders:['neuter'],provenance:{type:'native-noun-grammar'}}:null;}};return f;};
+ const pick=r=>r.hints.find(h=>h.pairs?.some(p=>p.traits.gapKind==='coordinated-genitive-nouns'));
+ const f=build(),review=reviewGrammaticalContext(f);assert.ok(pick(review));
+ const s=createContextDecisionSession({language:f.language,text:f.text,documentId:'D',revision:'1',review}),p=s.list().find(p=>p.traits.gapKind==='coordinated-genitive-nouns');assert.ok(p);assert.equal(p.confirmed,false);s.confirm({proposalId:p.proposalId,confirmed:true});
+ for(const b of [build('ve'),build('que',5),build('que',4,'suspecto senatus populique, imperio')])assert.equal(pick(reviewGrammaticalContext(b)),undefined);
+});
+test('magis bridge does not skip an agreeing adjective',()=>{
+ const n=(lemma,sourceId,pos,forme,morpho,tagId,tag)=>({lemma,sourceId,pos,readings:[{forme,morpho,tagId,tag,enclitic:''}]});
+ const make=(agree=false)=>{const word=agree?'decoris':'decora',m=agree?'ablativo femenino plural':'nominativo neutro plural';const f=fixture('la','poeticis magis '+word+' fabulis',[['poeticis',[n('poeticus','17113','a','poeticis','ablativo femenino plural',36,'feminine ablative plural')]],['magis',[n('magis','13037','d','magis','invariable',416,'inv.')]], [word,[n('decorus','6088','a',word,m,agree?36:43,agree?'feminine ablative plural':'neuter nominative plural')]],['fabulis',[n('fabula','8310','n','fabulis','ablativo plural',12,'ablative plural')]]]);f.latinGrammar={genderFor(c){return c.sourceId==='8310'?{genders:['feminine'],provenance:{type:'native-noun-grammar'}}:null;}};return f;};
+ const pick=r=>r.hints.find(h=>h.pairs?.some(p=>p.traits.gapKind==='interposed-comparative-adverb'));
+ const f=make(),review=reviewGrammaticalContext(f);assert.ok(pick(review));
+ const s=createContextDecisionSession({language:f.language,text:f.text,documentId:'D',revision:'1',review});assert.ok(s.list().some(p=>p.traits.gapKind==='interposed-comparative-adverb'&&!p.confirmed));assert.equal(pick(reviewGrammaticalContext(make(true))),undefined);
+});

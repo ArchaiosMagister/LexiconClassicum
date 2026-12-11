@@ -169,6 +169,12 @@ function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRow
      if(nominalGap?.kind==='adjective-dative-complement'&&!((a==='noun'&&dativeAdjective(r))||(b==='noun'&&dativeAdjective(l))))continue;
      if(nominalGap?.kind==='indefinite-determiner'&&(a!=='adjective'||b!=='noun'||!includes(nominalGap.modifier.r,'genders',traits.gender)||!includes(nominalGap.modifier.r,'numbers',traits.number)))continue;
      let cases=nominalGap?.cases?traits.cases.filter(c=>nominalGap.cases.includes(c)):traits.cases;
+     if(nominalGap?.kind==='coordinated-genitive-nouns'&&(!['adjective','participle'].includes(a)||b!=='noun'))continue;
+     if(nominalGap?.kind==='interposed-comparative-adverb'){
+      if(a!=='adjective'||b!=='noun')continue;
+      cases=cases.filter(c=>!nominalGap.competitors.some(m=>includes(m.r,'grammaticalCases',c)&&includes(m.r,'numbers',traits.number)&&(!m.r.genders?.length||includes(m.r,'genders',traits.gender))));
+     }
+     if(nominalGap?.kind==='personal-pronoun'&&nominalGap.contextWitness?.contrast&&(traits.gender!=='neuter'||traits.number!=='singular'||a!=='adjective'||b!=='noun'))continue;
      if(nominalGap?.kind==='latin-interposed-cum-np'&&(a!=='participle'||b!=='noun'||l.reference.identity!==nominalGap.leftReading.identity||l.reference.readingIndex!==nominalGap.leftReading.readingIndex||l.r.sourceTag!=='participle perfect passive '+traits.gender+' accusative '+traits.number))continue;
      if(nominalGap?.kind==='coordinated-gerundive'){
       const m=nominalGap.modifier;
@@ -218,6 +224,7 @@ function appendContextRisks(hints,rows,language){
    const all=rows.get(h.governor.start)??[];
    if(language==='la'&&all.some(({c})=>['d','c','rd','cr'].includes(c.posRaw)))risks.push('governor-category-ambiguous');
    if(h.allowedCases?.length>1)risks.push('multiple-regimes');
+   if(h.orthography?.kind==='bounded-ionic-elision')risks.push('ionic-psilosis-hypothesis');
    if(hints.some(o=>o!==h&&o.governor?.start===h.governor.start&&o.dependent?.start!==h.dependent.start&&(['genitive-dependent','latin-genitive-quantity-homograph-dependent'].includes(o.gapKind)||['genitive-dependent','latin-genitive-quantity-homograph-dependent'].includes(h.gapKind))))risks.push('competing-governed-head');
   }
   if(h.rule==='gapped-latin-nominal-agreement')risks.push('gapped-nominal-attachment-unresolved');
@@ -231,6 +238,8 @@ function appendContextRisks(hints,rows,language){
   if(['latin-genitive-homograph-dependent','latin-genitive-quantity-homograph-dependent'].includes(h.gapKind)||h.pairs?.some(p=>p.traits.gapKind==='disjoint-participle-homograph'||p.traits.gapKind==='disjoint-genitive'&&p.traits.competingCategory))risks.push('interposed-category-ambiguous');
   if(h.gapKind==='latin-genitive-quantity-homograph-dependent')risks.push('quantity-homograph-unresolved');
   if(h.pairs?.some(p=>['disjoint-participle','disjoint-participle-homograph'].includes(p.traits.gapKind)))risks.push('interposed-participle-attachment-unresolved');
+  if(h.pairs?.some(p=>p.traits.gapKind==='coordinated-genitive-nouns'))risks.push('coordinated-genitive-attachment-unresolved');
+  if(h.pairs?.some(p=>p.traits.gapKind==='interposed-comparative-adverb'))risks.push('comparative-adverb-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='coordinated-gerundive'))risks.push('coordinated-gerundive-attachment-unresolved');
   if(h.pairs?.some(p=>['embedded-preposition-np','latin-interposed-cum-np'].includes(p.traits.gapKind)))risks.push('embedded-preposition-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='embedded-genitive-dative'))risks.push('embedded-genitive-dative-attachment-unresolved');
@@ -309,7 +318,7 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
    da.candidates.forEach((c,ci)=>{
     const identity=directKey(c,language);if(!identity)return;
     c.readings.forEach((r,ri)=>{
-     if(alignedReading(r,d,key,language)&&Array.isArray(r.grammaticalCases)&&r.grammaticalCases.includes(expectedCase)&&(!gapKind||nominal(r)&&r.numbers?.length&&(language==='la'?c.posRaw==='n'&&!r.moods?.length:r.genders?.length))&&(gapKind!=='latin-genitive-quantity-homograph-dependent'||singleton(r,'numbers')==='singular'))
+     if((orthography?.kind!=='bounded-ionic-elision'||c.sourceId==='65430'&&key(c.lemma)===key('ὅστις')&&r.sourceTagId===1260&&r.sourceTag==='masc/neut gen sg (epic ionic)')&&alignedReading(r,d,key,language)&&Array.isArray(r.grammaticalCases)&&r.grammaticalCases.includes(expectedCase)&&(!gapKind||nominal(r)&&r.numbers?.length&&(language==='la'?c.posRaw==='n'&&!r.moods?.length:r.genders?.length))&&(gapKind!=='latin-genitive-quantity-homograph-dependent'||singleton(r,'numbers')==='singular'))
       dependents.push(ref(c,ci,r,ri,identity));
     });
    });
@@ -425,9 +434,20 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
      const verbal=(rows.get(t.start)??[]).filter(m=>m.c.posRaw==='v'&&['indicative','subjunctive','imperative'].includes(singleton(m.r,'moods'))&&singleton(m.r,'persons')!==null);
      if(verbal.length){contextWitness={...anchorOf(t),readings:verbal.map(m=>m.reference)};break;}
     }
+    if(!contextWitness&&i>0&&key(tokens[i-1].word)===key('non')&&tokens[i+6]&&key(tokens[i+3].word)===key('sed')&&safeSpan(i-1,i+2)&&safeSpan(i+3,i+6)&&/^\s*,\s+$/u.test(text.slice(d.end,tokens[i+3].start))&&!ranges.some(r=>intersects({start:tokens[i-1].start,end:tokens[i+6].end},r))){
+     const neg=tokens[i-1],con=tokens[i+3],x=tokens[i+4],y=tokens[i+5],v=tokens[i+6];
+     const na=evidenceFor(neg),ca=evidenceFor(con),xa=evidenceFor(x),ya=evidenceFor(y),va=evidenceFor(v);
+     const negative=transparent(neg,na,key,language,latinNominalAdverbs);
+     const conjunction=(rows.get(con.start)??[]).find(m=>m.c.posRaw==='c'&&key(m.c.lemma)===key('sed')&&m.r.sourceTagId===416);
+     const verbal=(rows.get(v.start)??[]).filter(m=>m.c.posRaw==='v'&&singleton(m.r,'moods')==='indicative'&&singleton(m.r,'persons')===1&&singleton(m.r,'numbers')==='singular');
+     if(negative&&ca&&conjunction&&xa&&ya&&va&&verbal.length){
+      const witness=pairRelations(x,y,xa,ya,key,language,latinGrammar).flatMap(h=>h.pairs).find(p=>p.traits.leftRole==='adjective'&&p.traits.rightRole==='noun'&&p.traits.cases.includes('ablative'));
+      if(witness)contextWitness={...anchorOf(v),readings:verbal.map(m=>m.reference),contrast:{negative,conjunction:{...anchorOf(con),readings:[conjunction.reference]},nominal:[{...anchorOf(x),readings:[witness.left]},{...anchorOf(y),readings:[witness.right]}],gender:witness.traits.gender,number:witness.traits.number}};
+     }
+    }
     if(contextWitness)for(const m of middle)for(const gapCase of ['accusative','dative']){
-     if(!includes(m.r,'grammaticalCases',gapCase))continue;
-     const gap=[refs([m])],cases=['nominative','accusative','ablative','dative'].filter(c=>c!==gapCase);
+     if(!includes(m.r,'grammaticalCases',gapCase)||contextWitness.contrast&&(gapCase!=='accusative'||key(mid.word)!==key('me')||m.c.sourceId!=='7362'))continue;
+     const gap=[refs([m])],cases=contextWitness.contrast?['ablative']:['nominative','accusative','ablative','dative'].filter(c=>c!==gapCase);
      hints.push(...pairRelations(g,d,ga,da,key,language,latinGrammar,{gap,nominalGap:{kind:'personal-pronoun',gap,gapCase,contextWitness,cases}}));
     }
    }
@@ -567,6 +587,34 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
      for(const span of spans){if(!tokens[span.end]||!safeSpan(i-1,span.end))continue;const end=tokens[span.end],ea=evidenceFor(end);if(!ea)continue;
       for(const lr of h.dependent.readings)for(const or of h.governor.readings){const precedingGovernor={...anchorOf(prev),readings:[or],expectedCase:'accusative'};
        hints.push(...pairRelations(g,end,ga,ea,key,language,latinGrammar,{gap:span.gap,nominalGap:{kind:'latin-interposed-cum-np',gap:span.gap,embedded:{case:'ablative',number:'singular'},cases:['accusative'],precedingGovernor,leftReading:lr}}));
+      }
+     }
+    }
+   }
+   // Two independent genitives, second with explicitly tagged -que.
+   if(tokens[i+3]&&safeSpan(i,i+3)){
+    const end=tokens[i+3],ea=evidenceFor(end);
+    if(ea){
+     for(const m of middle.filter(m=>latinNominalRole(m)==='noun'&&m.r.sourceTagId===4&&m.r.sourceTag==='genitive singular'))for(const [ci,c] of da.candidates.entries()){
+      const identity=directKey(c,'la');if(!identity||c.posRaw!=='n')continue;
+      for(const [ri,r] of c.readings.entries()){
+       if(r.sourceTagId!==4||r.sourceTag!=='genitive singular'||r.editorialCorrection||typeof r.enclitic!=='string'||key(r.enclitic)!==key('que')||typeof r.surface!=='string')continue;
+       const parts=r.surface.split('·');
+       if(parts.length!==2||!parts.every(s=>validWord(s,'la'))||key(parts[1])!==key(r.enclitic)||key(parts.join(''))!==key(d.word))continue;
+       const proof={...ref(c,ci,r,ri,identity),encliticEvidence:{surface:r.surface,base:parts[0],enclitic:r.enclitic}};
+       const gap=[{...anchorOf(mid),readings:[m.reference]},{...anchorOf(d),readings:[proof]}];
+       hints.push(...pairRelations(g,end,ga,ea,key,language,latinGrammar,{gap,nominalGap:{kind:'coordinated-genitive-nouns',gap,embedded:{case:'genitive',number:'singular'},cases:['nominative','accusative','ablative','dative']}}));
+      }
+     }
+     // Comparative magis + independently attested adjective, with no
+     // intervening nominal reading compatible with the exterior pair.
+     if(key(mid.word)===key('magis')){
+      const adv=middle.filter(m=>m.c.sourceId==='13037'&&m.c.posRaw==='d'&&m.r.sourceTagId===416&&m.r.sourceTag==='inv.');
+      const second=rows.get(d.start)??[];
+      const competitors=second.filter(m=>latinNominalRole(m)).map(m=>{const ng=latinNominalRole(m)==='noun'&&!m.r.genders?.length?latinGrammar?.genderFor(m.c,m.r):null;return {...m,r:{...m.r,genders:m.r.genders?.length?m.r.genders:ng?.genders??[]}};});
+      for(const a of adv)for(const b of second.filter(m=>latinNominalRole(m)==='adjective'&&m.r.genders?.length&&m.r.numbers?.length&&m.r.grammaticalCases?.length)){
+       const gap=[{...anchorOf(mid),readings:[a.reference]},{...anchorOf(d),readings:[b.reference]}];
+       hints.push(...pairRelations(g,end,ga,ea,key,language,latinGrammar,{gap,nominalGap:{kind:'interposed-comparative-adverb',gap,competitors,cases:['ablative']}}));
       }
      }
     }

@@ -17,6 +17,9 @@ function endpoints(p){
  // pair. Unlike a generic multiple-reading bridge, their case/gender/number
  // are explicit parts of this review proposal.
  if(t.gapKind==='embedded-genitive-np'&&t.embedded)for(const g of t.gap)result.push({anchor:g,reading:g.readings[0],cases:['genitive'],gender:t.embedded.gender,number:t.embedded.number});
+ if(t.gapKind==='coordinated-genitive-nouns')for(const g of t.gap)result.push({anchor:g,reading:g.readings[0],cases:['genitive'],number:'singular'});
+ if(t.gapKind==='interposed-comparative-adverb')for(const g of t.gap)result.push({anchor:g,reading:g.readings[0]});
+ if(t.contextWitness?.contrast){const x=t.contextWitness.contrast;result.push({anchor:x.negative,reading:x.negative.readings[0]},{anchor:x.conjunction,reading:x.conjunction.readings[0]});for(const g of x.nominal)result.push({anchor:g,reading:g.readings[0],cases:['ablative'],gender:x.gender,number:x.number});}
  if(t.gapKind==='embedded-genitive-dative'){for(const g of t.gap.slice(0,2))result.push({anchor:g,reading:g.readings[0],cases:['genitive'],gender:t.embedded.gender,number:t.embedded.number});result.push({anchor:t.gap[2],reading:t.gap[2].readings[0],cases:['dative'],number:'plural'});}
  if(t.gapKind==='latin-interposed-cum-np'){result.push({anchor:t.gap[0],reading:t.gap[0].readings[0]});for(const g of t.gap.slice(1))result.push({anchor:g,reading:g.readings[0],cases:['ablative'],number:'singular'});result.push({anchor:t.precedingGovernor,reading:t.precedingGovernor.readings[0]});}
  if(t.gapKind==='latin-genitive-quantity-homograph-dependent')result.push({anchor:t.gap[0],reading:t.gap[0].readings[0],cases:['genitive'],number:'singular'});
@@ -66,6 +69,23 @@ export function createContextDecisionSession({language,documentId,revision,text,
   if(traits.gapKind==='personal-pronoun'&&(h.rule!=='gapped-latin-nominal-agreement'||!['accusative','dative'].includes(traits.gapCase)||!traits.contextWitness||traits.gap?.length!==1||traits.gap[0].readings.length!==1||!Array.isArray(traits.cases)||traits.cases.includes(traits.gapCase)||!['adjective','demonstrative'].includes(traits.leftRole)||traits.rightRole!=='noun'))throw Error('Invalid personal pronoun proof');
   const exactGap=n=>traits.gap?.length===n&&traits.gap.every(g=>g.readings.length===1);
   const nominalTraits=t=>t&&['masculine','feminine','neuter'].includes(t.gender)&&['singular','plural','dual'].includes(t.number);
+  if(traits.orthography?.kind==='bounded-ionic-elision'){
+   const v=checkGreekElision({...l,word:l.exact},{...r,word:r.exact},text),o=traits.orthography;
+   if(language!=='grc'||h.rule!=='elided-preposition-case'||traits.case!=='genitive'||!v||['kind','original','query','following','breathing','dialect'].some(k=>o[k]!==v[k])||a.source!=='Eulexis'||a.query!==v.query||typeof a.sourceSurface!=='string'||b.source!=='Eulexis'||b.sourceId!=='65430'||b.sourceTagId!==1260||b.sourceTag!=='masc/neut gen sg (epic ionic)')throw Error('Invalid Ionic elision witness');
+  }
+  if(traits.gapKind==='coordinated-genitive-nouns'){
+   const [x,y]=traits.gap??[],f=x?.readings?.[0],g=y?.readings?.[0],e=g?.encliticEvidence;
+   if(language!=='la'||h.rule!=='gapped-latin-nominal-agreement'||!exactGap(2)||!['adjective','participle'].includes(traits.leftRole)||traits.rightRole!=='noun'||!nominalTraits(traits)||!traits.cases?.length||traits.cases.includes('genitive')||[f,g].some(v=>v.source!=='Collatinus'||v.sourceTagId!==4||v.sourceTag!=='genitive singular')||!e||typeof e.surface!=='string'||typeof e.base!=='string'||typeof e.enclitic!=='string'||fold(e.enclitic)!==fold('que')||e.surface.split('·').length!==2||e.surface.split('·')[0]!==e.base||fold(e.surface.split('·')[1])!==fold(e.enclitic)||fold(e.base+e.enclitic)!==fold(y.exact)||[l,x,y].some((v,i)=>!/^\s+$/u.test(text.slice(v.end,[x,y,r][i].start))))throw Error('Invalid coordinated genitives proof');
+  }
+  if(traits.gapKind==='interposed-comparative-adverb'){
+   const [x,y]=traits.gap??[],p=x?.readings?.[0],m=y?.readings?.[0];
+   if(language!=='la'||h.rule!=='gapped-latin-nominal-agreement'||!exactGap(2)||!nominalTraits(traits)||traits.leftRole!=='adjective'||traits.rightRole!=='noun'||traits.cases?.length!==1||traits.cases[0]!=='ablative'||fold(x.exact)!==fold('magis')||p.source!=='Collatinus'||p.sourceId!=='13037'||p.sourceTagId!==416||p.sourceTag!=='inv.'||m.source!=='Collatinus'||!/^(masculine|feminine|neuter) (nominative|vocative|accusative|genitive|dative|ablative) (singular|plural)$/u.test(m.sourceTag)||m.sourceTag===traits.gender+' ablative '+traits.number||[l,x,y].some((v,i)=>!/^\s+$/u.test(text.slice(v.end,[x,y,r][i].start))))throw Error('Invalid comparative adverb proof');
+  }
+  if(traits.contextWitness?.contrast){
+   const x=traits.contextWitness.contrast,w=traits.contextWitness,neg=x.negative,con=x.conjunction,n=x.nominal;
+   const anchored=v=>valid(v)&&v.readings?.length===1&&v.readings.every(r=>r.source==='Collatinus'&&nonempty(r.identity)&&Number.isInteger(r.sourceTagId));
+   if(language!=='la'||traits.gapKind!=='personal-pronoun'||!exactGap(1)||traits.gapCase!=='accusative'||traits.gap[0].readings[0].sourceId!=='7362'||fold(traits.gap[0].exact)!==fold('me')||traits.gender!=='neuter'||traits.number!=='singular'||traits.cases?.length!==1||traits.cases[0]!=='ablative'||!anchored(neg)||fold(neg.exact)!==fold('non')||!anchored(con)||fold(con.exact)!==fold('sed')||con.readings[0].sourceTagId!==416||!Array.isArray(n)||n.length!==2||!n.every(anchored)||!nominalTraits(x)||!/^\s*,\s+$/u.test(text.slice(r.end,con.start))||[neg,l,traits.gap[0],con,n[0],n[1]].some((v,i)=>!/^\s+$/u.test(text.slice(v.end,[l,traits.gap[0],r,n[0],n[1],w][i].start)))||w.readings.some(v=>!/^.*indicative active 1st singular$/u.test(v.sourceTag)))throw Error('Invalid personal pronoun contrast proof');
+  }
   if(traits.gapKind==='embedded-genitive-dative'){
    const [x,y,z]=traits.gap??[],inner=traits.embedded;
    if(language!=='grc'||h.rule!=='gapped-greek-article-agreement'||!exactGap(3)||!nominalTraits(inner)||inner.case!=='genitive'||inner.number!=='singular'||!['masculine','neuter'].includes(inner.gender)||!traits.cases?.length||traits.cases.includes('genitive')||x.readings[0].source!=='Eulexis'||x.readings[0].sourceId!=='65371'||x.readings[0].sourceTagId!==256||y.readings[0].source!=='Eulexis'||y.readings[0].sourceId!=='87159'||y.readings[0].sourceTagId!==358||y.readings[0].sourceTag!=='pres part act masc/neut gen sg'||z.readings[0].source!=='Eulexis'||z.readings[0].sourceId!=='86276'||z.readings[0].sourceTagId!==10004||z.readings[0].sourceTag!=='dat 2nd pl'||[l,x,y,z].some((v,i)=>!/^\s+$/u.test(text.slice(v.end,[x,y,z,r][i].start))))throw Error('Invalid embedded genitive dative proof');
