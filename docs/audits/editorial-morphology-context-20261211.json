@@ -1,0 +1,587 @@
+{
+  "date": "2026-12-11",
+  "branch": "experiment/fraseologia-comun-20261211",
+  "implementationCommit": "4ca11683873755b3bb4473d5f2b4467db4c78a2b",
+  "scope": "Normalized analysis and advisory contextual evidence; vendor files, raw paradigm generation, native identity and teacher confirmations unchanged.",
+  "unit": {
+    "run": 48850040079,
+    "job": 150212699285,
+    "passed": 576,
+    "failed": 0
+  },
+  "browser": {
+    "run": 48849931747,
+    "implementationCommit": "215b626a6b041e7334244a3b1ffca64b6da41ce0",
+    "chromium": "success",
+    "webkit": "success",
+    "subsequentChange": "test assertion only"
+  },
+  "errata": [
+    {
+      "id": "LC-LA-0001",
+      "source": "Collatinus",
+      "sourceId": "18556",
+      "form": "quandam",
+      "sourceTagId": 25,
+      "old": "feminine nominative singular",
+      "effective": "feminine accusative singular"
+    },
+    {
+      "id": "LC-LA-0002",
+      "sourceId": "18556",
+      "form": "quendam",
+      "variant": "quemdam",
+      "sourceTagIds": [
+        15
+      ]
+    },
+    {
+      "id": "LC-LA-0003",
+      "sourceId": "18556",
+      "form": "quorundam",
+      "variant": "quorumdam",
+      "sourceTagIds": [
+        22,
+        46
+      ]
+    },
+    {
+      "id": "LC-LA-0004",
+      "sourceId": "18556",
+      "form": "quarundam",
+      "variant": "quarumdam",
+      "sourceTagIds": [
+        34
+      ]
+    },
+    {
+      "id": "LC-GRC-0001",
+      "source": "Eulexis",
+      "sourceId": "91725",
+      "form": "τριήρεις",
+      "sourceTagId": 5130,
+      "effective": "additional Attic feminine accusative plural",
+      "preservesNativeReadings": true
+    }
+  ],
+  "sourceOrthography": {
+    "cyrillicCounts": {
+      "ў": 2076
+    },
+    "examples": [
+      {
+        "sourceId": "13",
+        "rawLemma": "Ābdălōnўmus"
+      },
+      {
+        "sourceId": "653",
+        "rawLemma": "ădўtŭm"
+      },
+      {
+        "sourceId": "794",
+        "rawLemma": "Āeschўlēus"
+      },
+      {
+        "sourceId": "795",
+        "rawLemma": "Āeschўlus"
+      },
+      {
+        "sourceId": "932",
+        "rawLemma": "Ăgўīēus"
+      },
+      {
+        "sourceId": "1008",
+        "rawLemma": "ālcўōn"
+      },
+      {
+        "sourceId": "1009",
+        "rawLemma": "Ālcўŏnē"
+      },
+      {
+        "sourceId": "1290",
+        "rawLemma": "Āmphīctўŏnes"
+      },
+      {
+        "sourceId": "1300",
+        "rawLemma": "Āmphĭtrўōn,Āmphĭtrўo,Āmphĭtrŭo"
+      },
+      {
+        "sourceId": "1301",
+        "rawLemma": "Āmphī̆trўōnĭădēs"
+      },
+      {
+        "sourceId": "1339",
+        "rawLemma": "Ămўcus"
+      },
+      {
+        "sourceId": "1340",
+        "rawLemma": "Ămўdōn"
+      }
+    ]
+  },
+  "previousQualification": {
+    "commit": "3c60e365716df43d40549707c7f5e301e590d2e3",
+    "run": 48849513405,
+    "job": 150210864543,
+    "totals": {
+      "fixtures": 344,
+      "positive": 437,
+      "controls": 89,
+      "extendedMatched": 414,
+      "uncovered": 21,
+      "unavailable": 2,
+      "controlAbstained": 78,
+      "controlHint": 10,
+      "controlUnavailable": 1,
+      "automaticConfirmations": 0
+    },
+    "corpora": [
+      {
+        "corpus": "context-corpus",
+        "fixtures": 88,
+        "positive": 91,
+        "controls": 4,
+        "baselineMatched": 28,
+        "extendedMatched": 91,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 4,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 118,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-challenge-corpus",
+        "fixtures": 30,
+        "positive": 107,
+        "controls": 8,
+        "baselineMatched": 16,
+        "extendedMatched": 97,
+        "uncovered": 8,
+        "unavailable": 2,
+        "controlAbstained": 5,
+        "controlHint": 3,
+        "controlUnavailable": 0,
+        "distinctForms": 545,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-third-corpus",
+        "fixtures": 18,
+        "positive": 26,
+        "controls": 5,
+        "baselineMatched": 3,
+        "extendedMatched": 21,
+        "uncovered": 5,
+        "unavailable": 0,
+        "controlAbstained": 4,
+        "controlHint": 0,
+        "controlUnavailable": 1,
+        "distinctForms": 659,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-contrast-corpus",
+        "fixtures": 30,
+        "positive": 21,
+        "controls": 11,
+        "baselineMatched": 0,
+        "extendedMatched": 21,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 11,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 681,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-ambiguity-corpus",
+        "fixtures": 18,
+        "positive": 14,
+        "controls": 10,
+        "baselineMatched": 3,
+        "extendedMatched": 14,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 5,
+        "controlHint": 5,
+        "controlUnavailable": 0,
+        "distinctForms": 696,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-cum-corpus",
+        "fixtures": 8,
+        "positive": 10,
+        "controls": 2,
+        "baselineMatched": 0,
+        "extendedMatched": 10,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 2,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 706,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-classical-fourth-corpus",
+        "fixtures": 30,
+        "positive": 71,
+        "controls": 5,
+        "baselineMatched": 7,
+        "extendedMatched": 71,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 4,
+        "controlHint": 1,
+        "controlUnavailable": 0,
+        "distinctForms": 855,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-embedded-corpus",
+        "fixtures": 19,
+        "positive": 11,
+        "controls": 8,
+        "baselineMatched": 0,
+        "extendedMatched": 10,
+        "uncovered": 1,
+        "unavailable": 0,
+        "controlAbstained": 8,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 876,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-classical-fifth-corpus",
+        "fixtures": 24,
+        "positive": 42,
+        "controls": 1,
+        "baselineMatched": 2,
+        "extendedMatched": 41,
+        "uncovered": 1,
+        "unavailable": 0,
+        "controlAbstained": 1,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 982,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-personal-pronoun-corpus",
+        "fixtures": 13,
+        "positive": 6,
+        "controls": 7,
+        "baselineMatched": 0,
+        "extendedMatched": 6,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 7,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 993,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-attributive-corpus",
+        "fixtures": 40,
+        "positive": 23,
+        "controls": 17,
+        "baselineMatched": 0,
+        "extendedMatched": 23,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 16,
+        "controlHint": 1,
+        "controlUnavailable": 0,
+        "distinctForms": 1040,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-errata-genitive-corpus",
+        "fixtures": 15,
+        "positive": 9,
+        "controls": 6,
+        "baselineMatched": 0,
+        "extendedMatched": 9,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 6,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 1058,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-source-orthography-corpus",
+        "fixtures": 11,
+        "positive": 6,
+        "controls": 5,
+        "baselineMatched": 0,
+        "extendedMatched": 0,
+        "uncovered": 6,
+        "unavailable": 0,
+        "controlAbstained": 5,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 1064,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      }
+    ]
+  },
+  "finalQualification": {
+    "job": 150212326482,
+    "totals": {
+      "fixtures": 344,
+      "positive": 437,
+      "controls": 89,
+      "extendedMatched": 422,
+      "uncovered": 13,
+      "unavailable": 2,
+      "controlAbstained": 78,
+      "controlHint": 10,
+      "controlUnavailable": 1,
+      "automaticConfirmations": 0
+    },
+    "corpora": [
+      {
+        "corpus": "context-corpus",
+        "fixtures": 88,
+        "positive": 91,
+        "controls": 4,
+        "baselineMatched": 28,
+        "extendedMatched": 91,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 4,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 118,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-challenge-corpus",
+        "fixtures": 30,
+        "positive": 107,
+        "controls": 8,
+        "baselineMatched": 17,
+        "extendedMatched": 99,
+        "uncovered": 6,
+        "unavailable": 2,
+        "controlAbstained": 5,
+        "controlHint": 3,
+        "controlUnavailable": 0,
+        "distinctForms": 545,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-third-corpus",
+        "fixtures": 18,
+        "positive": 26,
+        "controls": 5,
+        "baselineMatched": 3,
+        "extendedMatched": 21,
+        "uncovered": 5,
+        "unavailable": 0,
+        "controlAbstained": 4,
+        "controlHint": 0,
+        "controlUnavailable": 1,
+        "distinctForms": 659,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-contrast-corpus",
+        "fixtures": 30,
+        "positive": 21,
+        "controls": 11,
+        "baselineMatched": 0,
+        "extendedMatched": 21,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 11,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 681,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-ambiguity-corpus",
+        "fixtures": 18,
+        "positive": 14,
+        "controls": 10,
+        "baselineMatched": 3,
+        "extendedMatched": 14,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 5,
+        "controlHint": 5,
+        "controlUnavailable": 0,
+        "distinctForms": 696,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-cum-corpus",
+        "fixtures": 8,
+        "positive": 10,
+        "controls": 2,
+        "baselineMatched": 0,
+        "extendedMatched": 10,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 2,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 706,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-classical-fourth-corpus",
+        "fixtures": 30,
+        "positive": 71,
+        "controls": 5,
+        "baselineMatched": 7,
+        "extendedMatched": 71,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 4,
+        "controlHint": 1,
+        "controlUnavailable": 0,
+        "distinctForms": 855,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-embedded-corpus",
+        "fixtures": 19,
+        "positive": 11,
+        "controls": 8,
+        "baselineMatched": 0,
+        "extendedMatched": 10,
+        "uncovered": 1,
+        "unavailable": 0,
+        "controlAbstained": 8,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 876,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-classical-fifth-corpus",
+        "fixtures": 24,
+        "positive": 42,
+        "controls": 1,
+        "baselineMatched": 2,
+        "extendedMatched": 41,
+        "uncovered": 1,
+        "unavailable": 0,
+        "controlAbstained": 1,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 982,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-personal-pronoun-corpus",
+        "fixtures": 13,
+        "positive": 6,
+        "controls": 7,
+        "baselineMatched": 0,
+        "extendedMatched": 6,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 7,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 993,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-attributive-corpus",
+        "fixtures": 40,
+        "positive": 23,
+        "controls": 17,
+        "baselineMatched": 0,
+        "extendedMatched": 23,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 16,
+        "controlHint": 1,
+        "controlUnavailable": 0,
+        "distinctForms": 1040,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-errata-genitive-corpus",
+        "fixtures": 15,
+        "positive": 9,
+        "controls": 6,
+        "baselineMatched": 0,
+        "extendedMatched": 9,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 6,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 1058,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-source-orthography-corpus",
+        "fixtures": 11,
+        "positive": 6,
+        "controls": 5,
+        "baselineMatched": 1,
+        "extendedMatched": 6,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 5,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 1064,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      }
+    ]
+  },
+  "finalRun": 48850039626,
+  "remainingLatinCitationReview": {
+    "proposals": 209,
+    "total": 2469,
+    "unresolved": 2260,
+    "changedInThisBatch": false
+  },
+  "notes": [
+    "Explicit editorial correction of incontrovertible morphology is authorized; contextual interpretation remains advisory.",
+    "New constructed corpora were frozen before their respective rules; their scores are not held-out literary accuracy.",
+    "Initial new orthography unit test used an optional property incorrectly; corrected in 4ca1168, full suite passes.",
+    "Private Bailly and Morpheus packages were not available."
+  ]
+}
