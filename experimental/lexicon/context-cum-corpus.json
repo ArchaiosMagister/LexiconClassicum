@@ -1,0 +1,196 @@
+{
+  "schema": "lexicon-context-corpus/1",
+  "annotationStatus": "constructed-cum-regression-frozen-before-restriction",
+  "frozenAgainst": "6acd8f3977537fcf31a01cdac7e0fc466757baaf",
+  "scope": "Independent constructed controls; includes bare positive prepositional uses, not only adjective-preposition-noun structures. Expected dependencies remain intended readings, not exhaustive parses.",
+  "sources": [
+    {
+      "id": "constructed-cum",
+      "author": "Lexicon Classicum contributors",
+      "work": "Constructed cum contrasts",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "cum-contrast:1",
+      "language": "la",
+      "source": "constructed-cum",
+      "ref": "case-1",
+      "text": "summa cum laude rediit.",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "cum",
+          "rightExact": "laude",
+          "case": "ablative",
+          "leftIndex": 1,
+          "rightIndex": 2
+        },
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "summa",
+          "rightExact": "laude",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "cum-contrast:2",
+      "language": "la",
+      "source": "constructed-cum",
+      "ref": "case-2",
+      "text": "magno cum gaudio rediit.",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "cum",
+          "rightExact": "gaudio",
+          "case": "ablative",
+          "leftIndex": 1,
+          "rightIndex": 2
+        },
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magno",
+          "rightExact": "gaudio",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "cum-contrast:3",
+      "language": "la",
+      "source": "constructed-cum",
+      "ref": "case-3",
+      "text": "cum virtute pugnavisset, victor rediit.",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "cum",
+          "rightExact": "virtute",
+          "case": "ablative",
+          "absent": true,
+          "reason": "cum introduces a subordinate clause; instrumental ablative is a competing formal reading",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "cum-contrast:4",
+      "language": "la",
+      "source": "constructed-cum",
+      "ref": "case-4",
+      "text": "cum puella studeret, magister intravit.",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "cum",
+          "rightExact": "puella",
+          "case": "ablative",
+          "absent": true,
+          "reason": "cum introduces a subordinate clause and puella is its nominative subject",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "cum-contrast:5",
+      "language": "la",
+      "source": "constructed-cum",
+      "ref": "case-5",
+      "text": "cum militibus venit.",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "cum",
+          "rightExact": "militibus",
+          "case": "ablative",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "cum-contrast:6",
+      "language": "la",
+      "source": "constructed-cum",
+      "ref": "case-6",
+      "text": "cum cura laborat.",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "cum",
+          "rightExact": "cura",
+          "case": "ablative",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "cum-contrast:7",
+      "language": "la",
+      "source": "constructed-cum",
+      "ref": "case-7",
+      "text": "magna cum cura laboraverit.",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "cum",
+          "rightExact": "cura",
+          "case": "ablative",
+          "leftIndex": 1,
+          "rightIndex": 2
+        },
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magna",
+          "rightExact": "cura",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "cum-contrast:8",
+      "language": "la",
+      "source": "constructed-cum",
+      "ref": "case-8",
+      "text": "magna cum cura puella laborat.",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "cum",
+          "rightExact": "cura",
+          "case": "ablative",
+          "leftIndex": 1,
+          "rightIndex": 2
+        },
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magna",
+          "rightExact": "cura",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    }
+  ]
+}
