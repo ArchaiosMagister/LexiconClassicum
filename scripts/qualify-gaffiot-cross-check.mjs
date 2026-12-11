@@ -11,6 +11,7 @@ if(!process.argv[2])throw Error('Explicit path to original pinned Gaffiot JSON r
 const source=await prepareGaffiotCrossCheck(await readFile(process.argv[2])),api=await openNativeLatinCatalogue();
 const count=(o,k)=>{o[k]=(o[k]??0)+1;};
 const report={schema:'lexicon-gaffiot-cross-check-qualification/1',sourceRevision:source.revision,dictionaryEntries:source.entries,nativeIdentities:0,incomplete:0,byStatus:{},proposals:0,identitiesWithProposals:0,uniqueDictionaryIdentityWithProposal:0,ambiguousDictionaryIdentityWithProposal:0,additionalIdentitiesWithProposals:0,overlapNativeSupplement:0,byKind:{},byMethod:{},selected:0,certified:0,correctionWrites:0,sourceDataWrites:0};
+const notationDiagnostics={nativeShapes:{},nativeMarkers:{},dictionaryShapes:{},dictionaryMarkers:{},nativeExamples:[]};
 const privateRows=[],combined={proposedIdentities:0,remainingWithoutProposal:0,bySourceSet:{},remainingByDiagnostic:{},remainingByModel:{},remainingByPOS:{},exceptionalByKind:{},exceptionalExamples:[]};
 for(let offset=0;offset!==null;){
  const page=await api.latinCatalogue({offset,limit:1000});assert.equal(page.total,81981);
@@ -27,7 +28,17 @@ for(let offset=0;offset!==null;){
    for(const p of [native,plural,exceptional].filter(Boolean)){assert.equal(p.identity,d.identity);assert.equal(p.selected,null);assert.equal(p.certified,false);}
    if(exceptional){count(combined.exceptionalByKind,exceptional.kind);combined.exceptionalExamples.push({sourceId:d.sourceId,original:d.entry,proposal:exceptional.entry,rawGrammar:d.rawGrammar});}
    if(sourceSet.length)combined.proposedIdentities++;
-   else{combined.remainingWithoutProposal++;count(combined.remainingByDiagnostic,d.diagnostic);count(combined.remainingByModel,d.model||'unknown');count(combined.remainingByPOS,d.pos||'unknown');}
+   else{combined.remainingWithoutProposal++;count(combined.remainingByDiagnostic,d.diagnostic);count(combined.remainingByModel,d.model||'unknown');count(combined.remainingByPOS,d.pos||'unknown');
+    if(d.diagnostic==='present-perfect-without-supine-evidence'){
+     const fields=d.rawGrammar.split(',').map(s=>s.trim());
+     const shape=fields.map(v=>/^[–—-]$/u.test(v)?'dash':/^[\\p{Script=Latin}\\p{M}]+$/u.test(v)?'word':!v?'empty':'other').join('+');
+     count(notationDiagnostics.nativeShapes,shape||'empty');
+     const marker=/(?:sans supin|pas de supin|s\\. sup\\.|supin inusité)/iu.test(d.rawGrammar)?'explicit-text':fields.some(v=>/^[–—-]$/u.test(v))?'dash':'none';
+     count(notationDiagnostics.nativeMarkers,marker);
+     if(notationDiagnostics.nativeExamples.filter(e=>e.shape===shape).length<3&&notationDiagnostics.nativeExamples.length<60)notationDiagnostics.nativeExamples.push({sourceId:d.sourceId,head:d.head,rawGrammar:d.rawGrammar,shape});
+     for(const m of review.matches){const p=m.notationProfile;if(!p)continue;count(notationDiagnostics.dictionaryShapes,p.descriptorCount+'|'+p.fieldShape);count(notationDiagnostics.dictionaryMarkers,p.explicitSupineAbsence?'explicit-text':p.explicitDash?'dash':'none');}
+    }
+   }
    count(report.byStatus,review.status);
    if(review.proposals.length){
     report.identitiesWithProposals++;if(review.matches.length===1)report.uniqueDictionaryIdentityWithProposal++;else report.ambiguousDictionaryIdentityWithProposal++;
@@ -41,6 +52,6 @@ for(let offset=0;offset!==null;){
 }
 assert.equal(report.nativeIdentities,81981);assert.equal(report.incomplete,2469);
 assert.equal(combined.proposedIdentities+combined.remainingWithoutProposal,report.incomplete);
-report.combined=combined;
+report.combined=combined;report.notationDiagnostics=notationDiagnostics;
 if(process.argv[3])await writeFile(process.argv[3],JSON.stringify({schema:'lexicon-private-gaffiot-review/1',report,rows:privateRows},null,2)+'\n',{flag:'wx'});
 console.log('GAFFIOT_CROSS_CHECK '+JSON.stringify(report));

@@ -58,7 +58,7 @@ const core={async analyzeMany(words,{language}){const out=[];for(const word of w
 for(const [word,language] of [['amavi','la'],['λόγου','grc']]){
  const a=await analyze(word,language);assert.ok(a.candidates.some(c=>c.readings.some(r=>Number.isInteger(r.sourceTagId)&&r.sourceTag)),word+' tagged source reading');
 }
-for(const name of ['context-corpus','context-challenge-corpus','context-third-corpus','context-contrast-corpus','context-ambiguity-corpus','context-cum-corpus','context-classical-fourth-corpus','context-embedded-corpus','context-classical-fifth-corpus','context-personal-pronoun-corpus','context-attributive-corpus','context-errata-genitive-corpus','context-source-orthography-corpus']){
+for(const name of ['context-corpus','context-challenge-corpus','context-third-corpus','context-contrast-corpus','context-ambiguity-corpus','context-cum-corpus','context-classical-fourth-corpus','context-embedded-corpus','context-classical-fifth-corpus','context-personal-pronoun-corpus','context-attributive-corpus','context-errata-genitive-corpus','context-source-orthography-corpus','context-dative-bridge-corpus']){
 const corpus=JSON.parse(await readFile(join(root,'experimental/lexicon/'+name+'.json'),'utf8'));
 const report=await evaluateContextCorpus({corpus,core,latinGrammar});
 // Missing forms, if any, are reported as unavailable rather than successes.
@@ -84,3 +84,8 @@ console.log('ERRATA_NATIVE_PARADIGM '+JSON.stringify(nativeQuidam));
 const cyrillicCounts={};const examples=[];for(const row of native)if(/\p{Script=Cyrillic}/u.test(row.rawLemma)){for(const ch of new Set([...row.rawLemma].filter(c=>/\p{Script=Cyrillic}/u.test(c))))cyrillicCounts[ch]=(cyrillicCounts[ch]??0)+1;if(examples.length<12)examples.push({sourceId:row.sourceId,rawLemma:row.rawLemma});}
 console.log('SOURCE_ORTHOGRAPHY_NATIVE '+JSON.stringify({cyrillicCounts,examples}));
 const scyth=await analyze('Scythis','la');console.log('SOURCE_ORTHOGRAPHY_ANALYSIS '+JSON.stringify(scyth.candidates.map(c=>({sourceId:c.sourceId,lemma:c.lemma,rawLemma:c.rawLemma,readings:c.readings.map(r=>({surface:r.surface,sourceTag:r.sourceTag,sourceTagId:r.sourceTagId,sourceOrthography:r.sourceOrthography??null}))}))));
+
+// Exact native evidence for the frozen dative-bridge fixtures; compact, no dictionary data.
+for(const word of ['locum','castris','idoneum','consilium','civibus','utile','vir','patri','similis','munera','pueris','grata','terram','militibus','idoneam','oppida','navibus','opportuna','idonea','loca','utilis','lex','filius','dona','castellis','militum','castra','cives','novum']){
+ const a=await analyze(word,'la');console.log('DATIVE_BRIDGE_NATIVE '+JSON.stringify({word,candidates:a.candidates.map(c=>({id:c.sourceId,lemma:c.lemma,pos:c.posRaw,gender:latinGrammar.genderFor(c)?.genders??null,readings:c.readings.map(r=>({surface:r.surface,tag:r.sourceTagId,cases:r.grammaticalCases,genders:r.genders,numbers:r.numbers,moods:r.moods}))}))}));
+}

@@ -1,0 +1,372 @@
+{
+  "schema": "lexicon-context-corpus/1",
+  "annotationStatus": "constructed-boundary-contrasts-frozen-before-rules",
+  "frozenAgainst": "26bbfaf5b17ca7ecbd16d026fb524c1b1116aa74",
+  "scope": "Constructed nominal hyperbaton through a potential adjective-dependent dative; also a genitive contrast. Agreement hypothesis only, never sole syntactic reading. A&G §§383–385 (https://grammars.alpheios.net/allen-greenough/caseuses.htm).",
+  "sources": [
+    {
+      "id": "constructed-dative-bridge",
+      "author": "Lexicon Classicum contributors",
+      "work": "Adjective-dependent dative contrasts",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "dative-bridge:1",
+      "language": "la",
+      "text": "locum castris idoneum",
+      "source": "constructed-dative-bridge",
+      "ref": "case-1",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "locum",
+          "rightExact": "idoneum",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "dative-bridge:2",
+      "language": "la",
+      "text": "consilium civibus utile",
+      "source": "constructed-dative-bridge",
+      "ref": "case-2",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "consilium",
+          "rightExact": "utile",
+          "case": "nominative",
+          "gender": "neuter",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "dative-bridge:3",
+      "language": "la",
+      "text": "vir patri similis",
+      "source": "constructed-dative-bridge",
+      "ref": "case-3",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "vir",
+          "rightExact": "similis",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "dative-bridge:4",
+      "language": "la",
+      "text": "munera pueris grata",
+      "source": "constructed-dative-bridge",
+      "ref": "case-4",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "munera",
+          "rightExact": "grata",
+          "case": "accusative",
+          "gender": "neuter",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "dative-bridge:5",
+      "language": "la",
+      "text": "terram militibus idoneam",
+      "source": "constructed-dative-bridge",
+      "ref": "case-5",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "terram",
+          "rightExact": "idoneam",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "dative-bridge:6",
+      "language": "la",
+      "text": "oppida navibus opportuna",
+      "source": "constructed-dative-bridge",
+      "ref": "case-6",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "oppida",
+          "rightExact": "opportuna",
+          "case": "nominative",
+          "gender": "neuter",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "dative-bridge:7",
+      "language": "la",
+      "text": "idonea castris loca",
+      "source": "constructed-dative-bridge",
+      "ref": "case-7",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "idonea",
+          "rightExact": "loca",
+          "case": "accusative",
+          "gender": "neuter",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "dative-bridge:8",
+      "language": "la",
+      "text": "utilis civibus lex",
+      "source": "constructed-dative-bridge",
+      "ref": "case-8",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "utilis",
+          "rightExact": "lex",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "dative-bridge:9",
+      "language": "la",
+      "text": "similis patri filius",
+      "source": "constructed-dative-bridge",
+      "ref": "case-9",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "similis",
+          "rightExact": "filius",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "dative-bridge:10",
+      "language": "la",
+      "text": "grata pueris dona",
+      "source": "constructed-dative-bridge",
+      "ref": "case-10",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "grata",
+          "rightExact": "dona",
+          "case": "nominative",
+          "gender": "neuter",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "dative-bridge:11",
+      "language": "la",
+      "text": "locum castris idonea",
+      "source": "constructed-dative-bridge",
+      "ref": "case-11",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "locum",
+          "rightExact": "idonea",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular",
+          "absent": true,
+          "reason": "outer gender or number incompatible"
+        }
+      ]
+    },
+    {
+      "id": "dative-bridge:12",
+      "language": "la",
+      "text": "vir patri simile",
+      "source": "constructed-dative-bridge",
+      "ref": "case-12",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "vir",
+          "rightExact": "simile",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "singular",
+          "absent": true,
+          "reason": "outer gender incompatible"
+        }
+      ]
+    },
+    {
+      "id": "dative-bridge:13",
+      "language": "la",
+      "text": "locum castra idoneum",
+      "source": "constructed-dative-bridge",
+      "ref": "case-13",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "locum",
+          "rightExact": "idoneum",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular",
+          "absent": true,
+          "reason": "intervening noun lacks dative"
+        }
+      ]
+    },
+    {
+      "id": "dative-bridge:14",
+      "language": "la",
+      "text": "locum, castris idoneum",
+      "source": "constructed-dative-bridge",
+      "ref": "case-14",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "locum",
+          "rightExact": "idoneum",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular",
+          "absent": true,
+          "reason": "punctuation boundary"
+        }
+      ]
+    },
+    {
+      "id": "dative-bridge:15",
+      "language": "la",
+      "text": "consilium civibus novum",
+      "source": "constructed-dative-bridge",
+      "ref": "case-15",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "consilium",
+          "rightExact": "novum",
+          "case": "nominative",
+          "gender": "neuter",
+          "number": "singular",
+          "absent": true,
+          "reason": "adjective outside the restricted dative lexeme set"
+        }
+      ]
+    },
+    {
+      "id": "dative-bridge:16",
+      "language": "la",
+      "text": "terram militum idoneam",
+      "source": "constructed-dative-bridge",
+      "ref": "case-16",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "terram",
+          "rightExact": "idoneam",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "dative-bridge:17",
+      "language": "la",
+      "text": "idonea, castris loca",
+      "source": "constructed-dative-bridge",
+      "ref": "case-17",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "idonea",
+          "rightExact": "loca",
+          "case": "accusative",
+          "gender": "neuter",
+          "number": "plural",
+          "absent": true,
+          "reason": "punctuation boundary"
+        }
+      ]
+    },
+    {
+      "id": "dative-bridge:18",
+      "language": "la",
+      "text": "utilis cives lex",
+      "source": "constructed-dative-bridge",
+      "ref": "case-18",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "utilis",
+          "rightExact": "lex",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "intervening noun lacks dative"
+        }
+      ]
+    }
+  ]
+}
