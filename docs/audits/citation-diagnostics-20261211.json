@@ -1,0 +1,622 @@
+{
+  "schema": "lexicon-citation-diagnostics-audit/1",
+  "date": "2026-12-11",
+  "run": 48831103406,
+  "job": 150145476054,
+  "commit": "7ea543645d4cf099d2ce671b566020c5af03e6f5",
+  "latin": {
+    "examined": 2469,
+    "byDiagnostic": {
+      "no-matching-nom-gen-number": 4,
+      "present-perfect-without-supine-evidence": 2207,
+      "nom-gen-present-gender-not-parsed": 110,
+      "restricted-or-missing-gender-evidence": 145,
+      "no-present-in-queried-slots": 1,
+      "no-perfect-in-queried-slots": 1,
+      "nom-gen-present-format-review": 1
+    },
+    "examples": {
+      "no-matching-nom-gen-number": [
+        {
+          "sourceId": "6",
+          "head": "Ăbarĭm",
+          "rawGrammar": "m. n. pr.",
+          "model": "inv",
+          "entry": "Abarim",
+          "slots": {
+            "presentFirstActive": 0,
+            "presentThirdActive": 0,
+            "presentFirstPassive": 0,
+            "perfectFirstActive": 0,
+            "perfectThirdActive": 0,
+            "perfectParticipleNomMasc": 0,
+            "supineInUm": 0,
+            "nomSingular": 0,
+            "nomPlural": 0,
+            "genSingular": 0,
+            "genPlural": 0,
+            "adjectiveNomMasc": 0,
+            "adjectiveNomFem": 0,
+            "adjectiveNomNeut": 0
+          }
+        },
+        {
+          "sourceId": "7252",
+          "head": "Ēchō",
+          "rawGrammar": "n. pr.",
+          "model": "inv",
+          "entry": "Echo",
+          "slots": {
+            "presentFirstActive": 0,
+            "presentThirdActive": 0,
+            "presentFirstPassive": 0,
+            "perfectFirstActive": 0,
+            "perfectThirdActive": 0,
+            "perfectParticipleNomMasc": 0,
+            "supineInUm": 0,
+            "nomSingular": 0,
+            "nomPlural": 0,
+            "genSingular": 0,
+            "genPlural": 0,
+            "adjectiveNomMasc": 0,
+            "adjectiveNomFem": 0,
+            "adjectiveNomNeut": 0
+          }
+        },
+        {
+          "sourceId": "8994",
+          "head": "Frūgi",
+          "rawGrammar": "n. pr. indecl.",
+          "model": "inv",
+          "entry": "Frugi",
+          "slots": {
+            "presentFirstActive": 0,
+            "presentThirdActive": 0,
+            "presentFirstPassive": 0,
+            "perfectFirstActive": 0,
+            "perfectThirdActive": 0,
+            "perfectParticipleNomMasc": 0,
+            "supineInUm": 0,
+            "nomSingular": 0,
+            "nomPlural": 0,
+            "genSingular": 0,
+            "genPlural": 0,
+            "adjectiveNomMasc": 0,
+            "adjectiveNomFem": 0,
+            "adjectiveNomNeut": 0
+          }
+        },
+        {
+          "sourceId": "23931",
+          "head": "Vōlscus",
+          "rawGrammar": "a, um, nombre y adj.",
+          "model": "doctus",
+          "entry": "Volscus",
+          "slots": {
+            "presentFirstActive": 0,
+            "presentThirdActive": 0,
+            "presentFirstPassive": 0,
+            "perfectFirstActive": 0,
+            "perfectThirdActive": 0,
+            "perfectParticipleNomMasc": 0,
+            "supineInUm": 0,
+            "nomSingular": 0,
+            "nomPlural": 0,
+            "genSingular": 0,
+            "genPlural": 0,
+            "adjectiveNomMasc": 2,
+            "adjectiveNomFem": 2,
+            "adjectiveNomNeut": 2
+          }
+        }
+      ],
+      "present-perfect-without-supine-evidence": [
+        {
+          "sourceId": "28",
+          "head": "ăbhōrrĕo",
+          "rawGrammar": "es, ere, horrui, -",
+          "model": "moneo",
+          "entry": "abhorreo, abhorrui (2ª)",
+          "slots": {
+            "presentFirstActive": 1,
+            "presentThirdActive": 1,
+            "presentFirstPassive": 1,
+            "perfectFirstActive": 1,
+            "perfectThirdActive": 1,
+            "perfectParticipleNomMasc": 0,
+            "supineInUm": 0,
+            "nomSingular": 0,
+            "nomPlural": 0,
+            "genSingular": 0,
+            "genPlural": 0,
+            "adjectiveNomMasc": 0,
+            "adjectiveNomFem": 0,
+            "adjectiveNomNeut": 0
+          }
+        },
+        {
+          "sourceId": "34",
+          "head": "ābīto",
+          "rawGrammar": "ĕre, 3, intr.",
+          "model": "lego",
+          "entry": "abito, abitavi (3ª)",
+          "slots": {
+            "presentFirstActive": 1,
+            "presentThirdActive": 1,
+            "presentFirstPassive": 1,
+            "perfectFirstActive": 1,
+            "perfectThirdActive": 1,
+            "perfectParticipleNomMasc": 0,
+            "supineInUm": 0,
+            "nomSingular": 0,
+            "nomPlural": 0,
+            "genSingular": 0,
+            "genPlural": 0,
+            "adjectiveNomMasc": 0,
+            "adjectiveNomFem": 0,
+            "adjectiveNomNeut": 0
+          }
+        },
+        {
+          "sourceId": "52",
+          "head": "ābnŭo",
+          "rawGrammar": "is, ere, abnui",
+          "model": "lego",
+          "entry": "abnuo, abnui (3ª)",
+          "slots": {
+            "presentFirstActive": 1,
+            "presentThirdActive": 1,
+            "presentFirstPassive": 1,
+            "perfectFirstActive": 1,
+            "perfectThirdActive": 1,
+            "perfectParticipleNomMasc": 0,
+            "supineInUm": 0,
+            "nomSingular": 0,
+            "nomPlural": 0,
+            "genSingular": 0,
+            "genPlural": 0,
+            "adjectiveNomMasc": 0,
+            "adjectiveNomFem": 0,
+            "adjectiveNomNeut": 0
+          }
+        },
+        {
+          "sourceId": "55",
+          "head": "ăbŏlēsco",
+          "rawGrammar": "ēvi, intr.",
+          "model": "lego",
+          "entry": "abolesco, abolevi (3ª)",
+          "slots": {
+            "presentFirstActive": 1,
+            "presentThirdActive": 1,
+            "presentFirstPassive": 1,
+            "perfectFirstActive": 1,
+            "perfectThirdActive": 1,
+            "perfectParticipleNomMasc": 0,
+            "supineInUm": 0,
+            "nomSingular": 0,
+            "nomPlural": 0,
+            "genSingular": 0,
+            "genPlural": 0,
+            "adjectiveNomMasc": 0,
+            "adjectiveNomFem": 0,
+            "adjectiveNomNeut": 0
+          }
+        }
+      ],
+      "nom-gen-present-gender-not-parsed": [
+        {
+          "sourceId": "87",
+          "head": "ābsĭs",
+          "rawGrammar": "absis (apsis), idis, f.",
+          "model": "miles",
+          "entry": "absis, absidis",
+          "slots": {
+            "presentFirstActive": 0,
+            "presentThirdActive": 0,
+            "presentFirstPassive": 0,
+            "perfectFirstActive": 0,
+            "perfectThirdActive": 0,
+            "perfectParticipleNomMasc": 0,
+            "supineInUm": 0,
+            "nomSingular": 1,
+            "nomPlural": 1,
+            "genSingular": 1,
+            "genPlural": 1,
+            "adjectiveNomMasc": 0,
+            "adjectiveNomFem": 0,
+            "adjectiveNomNeut": 0
+          }
+        },
+        {
+          "sourceId": "345",
+          "head": "ădēps",
+          "rawGrammar": "m. o f.",
+          "model": "ciuis",
+          "entry": "adeps, adipis",
+          "slots": {
+            "presentFirstActive": 0,
+            "presentThirdActive": 0,
+            "presentFirstPassive": 0,
+            "perfectFirstActive": 0,
+            "perfectThirdActive": 0,
+            "perfectParticipleNomMasc": 0,
+            "supineInUm": 0,
+            "nomSingular": 1,
+            "nomPlural": 1,
+            "genSingular": 1,
+            "genPlural": 1,
+            "adjectiveNomMasc": 0,
+            "adjectiveNomFem": 0,
+            "adjectiveNomNeut": 0
+          }
+        },
+        {
+          "sourceId": "1120",
+          "head": "āltăr",
+          "rawGrammar": "cf. altare",
+          "model": "animal",
+          "entry": "altar, altaris",
+          "slots": {
+            "presentFirstActive": 0,
+            "presentThirdActive": 0,
+            "presentFirstPassive": 0,
+            "perfectFirstActive": 0,
+            "perfectThirdActive": 0,
+            "perfectParticipleNomMasc": 0,
+            "supineInUm": 0,
+            "nomSingular": 1,
+            "nomPlural": 1,
+            "genSingular": 1,
+            "genPlural": 1,
+            "adjectiveNomMasc": 0,
+            "adjectiveNomFem": 0,
+            "adjectiveNomNeut": 0
+          }
+        },
+        {
+          "sourceId": "1764",
+          "head": "Ărăr",
+          "rawGrammar": "ris, , m.",
+          "model": "miles",
+          "entry": "Arar, Araris",
+          "slots": {
+            "presentFirstActive": 0,
+            "presentThirdActive": 0,
+            "presentFirstPassive": 0,
+            "perfectFirstActive": 0,
+            "perfectThirdActive": 0,
+            "perfectParticipleNomMasc": 0,
+            "supineInUm": 0,
+            "nomSingular": 1,
+            "nomPlural": 1,
+            "genSingular": 1,
+            "genPlural": 1,
+            "adjectiveNomMasc": 0,
+            "adjectiveNomFem": 0,
+            "adjectiveNomNeut": 0
+          }
+        }
+      ],
+      "restricted-or-missing-gender-evidence": [
+        {
+          "sourceId": "1042",
+          "head": "ălĭd",
+          "rawGrammar": "pron.",
+          "model": "inv",
+          "entry": "alid (pron.)",
+          "slots": {
+            "presentFirstActive": 0,
+            "presentThirdActive": 0,
+            "presentFirstPassive": 0,
+            "perfectFirstActive": 0,
+            "perfectThirdActive": 0,
+            "perfectParticipleNomMasc": 0,
+            "supineInUm": 0,
+            "nomSingular": 0,
+            "nomPlural": 0,
+            "genSingular": 0,
+            "genPlural": 0,
+            "adjectiveNomMasc": 0,
+            "adjectiveNomFem": 0,
+            "adjectiveNomNeut": 0
+          }
+        },
+        {
+          "sourceId": "2783",
+          "head": "bīni",
+          "rawGrammar": "ae, a, pl.",
+          "model": "deni",
+          "entry": "bini, binae",
+          "slots": {
+            "presentFirstActive": 0,
+            "presentThirdActive": 0,
+            "presentFirstPassive": 0,
+            "perfectFirstActive": 0,
+            "perfectThirdActive": 0,
+            "perfectParticipleNomMasc": 0,
+            "supineInUm": 0,
+            "nomSingular": 0,
+            "nomPlural": 0,
+            "genSingular": 0,
+            "genPlural": 0,
+            "adjectiveNomMasc": 1,
+            "adjectiveNomFem": 1,
+            "adjectiveNomNeut": 0
+          }
+        },
+        {
+          "sourceId": "3865",
+          "head": "cētĕri",
+          "rawGrammar": "ae, a pl.",
+          "model": "deni",
+          "entry": "ceteri, ceterae",
+          "slots": {
+            "presentFirstActive": 0,
+            "presentThirdActive": 0,
+            "presentFirstPassive": 0,
+            "perfectFirstActive": 0,
+            "perfectThirdActive": 0,
+            "perfectParticipleNomMasc": 0,
+            "supineInUm": 0,
+            "nomSingular": 0,
+            "nomPlural": 0,
+            "genSingular": 0,
+            "genPlural": 0,
+            "adjectiveNomMasc": 1,
+            "adjectiveNomFem": 1,
+            "adjectiveNomNeut": 0
+          }
+        },
+        {
+          "sourceId": "4003",
+          "head": "Cĭlīx",
+          "rawGrammar": "ĭcis, adj. m.",
+          "model": "miles",
+          "entry": "Cilix",
+          "slots": {
+            "presentFirstActive": 0,
+            "presentThirdActive": 0,
+            "presentFirstPassive": 0,
+            "perfectFirstActive": 0,
+            "perfectThirdActive": 0,
+            "perfectParticipleNomMasc": 0,
+            "supineInUm": 0,
+            "nomSingular": 1,
+            "nomPlural": 1,
+            "genSingular": 1,
+            "genPlural": 1,
+            "adjectiveNomMasc": 0,
+            "adjectiveNomFem": 0,
+            "adjectiveNomNeut": 0
+          }
+        }
+      ],
+      "no-present-in-queried-slots": [
+        {
+          "sourceId": "11176",
+          "head": "īnquĭēs",
+          "rawGrammar": "v.",
+          "model": "inv",
+          "entry": "inquies",
+          "slots": {
+            "presentFirstActive": 0,
+            "presentThirdActive": 0,
+            "presentFirstPassive": 0,
+            "perfectFirstActive": 0,
+            "perfectThirdActive": 0,
+            "perfectParticipleNomMasc": 0,
+            "supineInUm": 0,
+            "nomSingular": 0,
+            "nomPlural": 0,
+            "genSingular": 0,
+            "genPlural": 0,
+            "adjectiveNomMasc": 0,
+            "adjectiveNomFem": 0,
+            "adjectiveNomNeut": 0
+          }
+        }
+      ],
+      "no-perfect-in-queried-slots": [
+        {
+          "sourceId": "18461",
+          "head": "quāesō̆",
+          "rawGrammar": "v.",
+          "model": "inv",
+          "entry": "quaeso",
+          "slots": {
+            "presentFirstActive": 0,
+            "presentThirdActive": 2,
+            "presentFirstPassive": 0,
+            "perfectFirstActive": 0,
+            "perfectThirdActive": 0,
+            "perfectParticipleNomMasc": 0,
+            "supineInUm": 0,
+            "nomSingular": 0,
+            "nomPlural": 0,
+            "genSingular": 0,
+            "genPlural": 0,
+            "adjectiveNomMasc": 0,
+            "adjectiveNomFem": 0,
+            "adjectiveNomNeut": 0
+          }
+        }
+      ],
+      "nom-gen-present-format-review": [
+        {
+          "sourceId": "23837",
+          "head": "vīs",
+          "rawGrammar": "-, f.",
+          "model": "uis",
+          "entry": "vis (f.)",
+          "slots": {
+            "presentFirstActive": 0,
+            "presentThirdActive": 0,
+            "presentFirstPassive": 0,
+            "perfectFirstActive": 0,
+            "perfectThirdActive": 0,
+            "perfectParticipleNomMasc": 0,
+            "supineInUm": 0,
+            "nomSingular": 1,
+            "nomPlural": 1,
+            "genSingular": 0,
+            "genPlural": 1,
+            "adjectiveNomMasc": 0,
+            "adjectiveNomFem": 0,
+            "adjectiveNomNeut": 0
+          }
+        }
+      ]
+    },
+    "supplements": {
+      "count": 83,
+      "byKind": {
+        "explicit-source-supine-omission": 73,
+        "explicit-source-noun-gender": 10
+      },
+      "examples": {
+        "explicit-source-supine-omission": [
+          {
+            "sourceId": "28",
+            "original": "abhorreo, abhorrui (2ª)",
+            "proposal": "abhorreo, abhorrui – (2ª)",
+            "rawGrammar": "es, ere, horrui, -"
+          },
+          {
+            "sourceId": "88",
+            "original": "absisto, abstiti (3ª)",
+            "proposal": "absisto, abstiti – (3ª)",
+            "rawGrammar": "is, ere, stiti, -"
+          },
+          {
+            "sourceId": "391",
+            "original": "adhaeresco, adhaesi (3ª)",
+            "proposal": "adhaeresco, adhaesi – (3ª)",
+            "rawGrammar": "is, ere, haesi, -"
+          },
+          {
+            "sourceId": "411",
+            "original": "adjaceo, adjacui (2ª)",
+            "proposal": "adjaceo, adjacui – (2ª)",
+            "rawGrammar": "as, ere, cui, -"
+          }
+        ],
+        "explicit-source-noun-gender": [
+          {
+            "sourceId": "87",
+            "original": "absis, absidis",
+            "proposal": "absis, absidis (f.)",
+            "rawGrammar": "absis (apsis), idis, f."
+          },
+          {
+            "sourceId": "345",
+            "original": "adeps, adipis",
+            "proposal": "adeps, adipis (m. / f.)",
+            "rawGrammar": "m. o f."
+          },
+          {
+            "sourceId": "1764",
+            "original": "Arar, Araris",
+            "proposal": "Arar, Araris (m.)",
+            "rawGrammar": "ris, , m."
+          },
+          {
+            "sourceId": "10456",
+            "original": "impes, impetis",
+            "proposal": "impes, impetis (m.)",
+            "rawGrammar": "impĕs (= impetus), impetis, m."
+          }
+        ]
+      }
+    }
+  },
+  "greek": {
+    "direct": {
+      "slots": {
+        "present": {
+          "other-tense-voice-evidence": 12203,
+          "principal-part-recorded": 6489,
+          "no-matching-tense-voice-evidence": 2296
+        },
+        "future": {
+          "no-matching-tense-voice-evidence": 12879,
+          "other-tense-voice-evidence": 4514,
+          "principal-part-recorded": 3595
+        },
+        "aorist": {
+          "no-matching-tense-voice-evidence": 8783,
+          "principal-part-recorded": 3436,
+          "other-tense-voice-evidence": 8769
+        },
+        "perfectActive": {
+          "no-matching-tense-voice-evidence": 18087,
+          "other-tense-voice-evidence": 1976,
+          "principal-part-recorded": 925
+        },
+        "perfectMiddlePassive": {
+          "no-matching-tense-voice-evidence": 16236,
+          "other-tense-voice-evidence": 3806,
+          "principal-part-recorded": 946
+        },
+        "aoristPassive": {
+          "no-matching-tense-voice-evidence": 15128,
+          "other-tense-voice-evidence": 4863,
+          "principal-part-recorded": 997
+        }
+      },
+      "singularNomGenGap": 25885,
+      "pluralNomGenGap": 17677,
+      "dualNomGenGap": 17517,
+      "verbalWithoutPrincipalPartsWithOtherEvidence": 12529
+    },
+    "compound": {
+      "slots": {
+        "present": {
+          "no-matching-tense-voice-evidence": 10212,
+          "other-tense-voice-evidence": 8789,
+          "principal-part-recorded": 549
+        },
+        "future": {
+          "no-matching-tense-voice-evidence": 17793,
+          "other-tense-voice-evidence": 1563,
+          "principal-part-recorded": 194
+        },
+        "aorist": {
+          "no-matching-tense-voice-evidence": 12118,
+          "other-tense-voice-evidence": 6800,
+          "principal-part-recorded": 632
+        },
+        "perfectActive": {
+          "other-tense-voice-evidence": 812,
+          "no-matching-tense-voice-evidence": 18694,
+          "principal-part-recorded": 44
+        },
+        "perfectMiddlePassive": {
+          "no-matching-tense-voice-evidence": 16815,
+          "other-tense-voice-evidence": 2659,
+          "principal-part-recorded": 76
+        },
+        "aoristPassive": {
+          "no-matching-tense-voice-evidence": 17157,
+          "other-tense-voice-evidence": 2316,
+          "principal-part-recorded": 77
+        }
+      },
+      "singularNomGenGap": 0,
+      "pluralNomGenGap": 0,
+      "dualNomGenGap": 1,
+      "verbalWithoutPrincipalPartsWithOtherEvidence": 15965
+    }
+  },
+  "audit": {
+    "selected": 0,
+    "certified": 0,
+    "correctionWrites": 0,
+    "sourceDataWrites": 0
+  },
+  "limits": [
+    "The Latin supplements represent original source declarations and native forms, not certified missing forms or defective verbs.",
+    "Greek broad slot evidence is never converted into a principal part or merged across identities.",
+    "Only aggregate counts and bounded examples are committed; the optional full queue is generated locally on request."
+  ]
+}
