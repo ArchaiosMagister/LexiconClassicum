@@ -137,7 +137,8 @@ function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRow
        }
       }
      }else if(genitiveGap){
-      let cases=genitiveGap.kind==='bare-genitive'?traits.cases.filter(c=>c!=='genitive'):traits.cases;
+      let cases=['bare-genitive','embedded-genitive-dative'].includes(genitiveGap.kind)?traits.cases.filter(c=>c!=='genitive'):traits.cases;
+      if(genitiveGap.kind==='embedded-genitive-dative'&&r.r.moods?.length)continue;
       if(genitiveGap.kind==='disjoint-genitive'){
        // Both exterior and interior readings can be genitive, but none
        // of the aligned internal genitives may agree in gender/number
@@ -168,6 +169,7 @@ function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRow
      if(nominalGap?.kind==='adjective-dative-complement'&&!((a==='noun'&&dativeAdjective(r))||(b==='noun'&&dativeAdjective(l))))continue;
      if(nominalGap?.kind==='indefinite-determiner'&&(a!=='adjective'||b!=='noun'||!includes(nominalGap.modifier.r,'genders',traits.gender)||!includes(nominalGap.modifier.r,'numbers',traits.number)))continue;
      let cases=nominalGap?.cases?traits.cases.filter(c=>nominalGap.cases.includes(c)):traits.cases;
+     if(nominalGap?.kind==='latin-interposed-cum-np'&&(a!=='participle'||b!=='noun'||l.reference.identity!==nominalGap.leftReading.identity||l.reference.readingIndex!==nominalGap.leftReading.readingIndex||l.r.sourceTag!=='participle perfect passive '+traits.gender+' accusative '+traits.number))continue;
      if(nominalGap?.kind==='coordinated-gerundive'){
       const m=nominalGap.modifier;
       if(a!=='participle'||b!=='noun'||l.reference.identity!==m.reference.identity||l.reference.identity!==nominalGap.leftReading.identity||l.reference.readingIndex!==nominalGap.leftReading.readingIndex||singleton(l.r,'tenses')!=='perfect'||singleton(l.r,'voices')!=='passive'||!includes(m.r,'genders',traits.gender)||!includes(m.r,'numbers',traits.number))continue;
@@ -230,7 +232,8 @@ function appendContextRisks(hints,rows,language){
   if(h.gapKind==='latin-genitive-quantity-homograph-dependent')risks.push('quantity-homograph-unresolved');
   if(h.pairs?.some(p=>['disjoint-participle','disjoint-participle-homograph'].includes(p.traits.gapKind)))risks.push('interposed-participle-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='coordinated-gerundive'))risks.push('coordinated-gerundive-attachment-unresolved');
-  if(h.pairs?.some(p=>p.traits.gapKind==='embedded-preposition-np'))risks.push('embedded-preposition-attachment-unresolved');
+  if(h.pairs?.some(p=>['embedded-preposition-np','latin-interposed-cum-np'].includes(p.traits.gapKind)))risks.push('embedded-preposition-attachment-unresolved');
+  if(h.pairs?.some(p=>p.traits.gapKind==='embedded-genitive-dative'))risks.push('embedded-genitive-dative-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.embeddedElision))risks.push('embedded-elision-expansion');
   if(h.pairs?.some(p=>p.traits.gapKind==='particle-nominal-chain'))risks.push('postpositive-nominal-head-unresolved');
   if(h.rule.endsWith('-latin-nominal-agreement')){
@@ -544,6 +547,30 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
      hints.push(...pairRelations(g,d,ga,da,key,language,latinGrammar,{gap,nominalGap:{kind:'coordinated-gerundive',gap,cases:['accusative'],modifier:m,precedingGovernor,leftReading:lr}}));
     }
    }
+   // A passive perfect participle governed by ob, followed by cum + one
+   // singular ablative noun or the independently witnessed Roman name pair.
+   // Every intervening reading is anchored; never skip an arbitrary word.
+   if(i>0&&key(tokens[i-1].word)===key('ob')&&key(mid.word)===key('cum')){
+    const prev=tokens[i-1],outer=hints.filter(h=>h.rule==='adjacent-preposition-case'&&h.governor.start===prev.start&&h.dependent.start===g.start&&h.expectedCase==='accusative');
+    const inner=hints.filter(h=>h.rule==='adjacent-preposition-case'&&h.governor.start===mid.start&&h.dependent.start===d.start&&h.expectedCase==='ablative');
+    const nouns=(rows.get(d.start)??[]).filter(m=>latinNominalRole(m)==='noun'&&m.r.sourceTagId===6&&m.r.sourceTag==='ablative singular');
+    const same=(a,b)=>a.identity===b.identity&&a.readingIndex===b.readingIndex;
+    for(const h of outer)for(const k of inner)for(const pr of k.governor.readings.filter(r=>r.sourceId==='5754'&&r.sourceTagId===416&&r.sourceTag==='inv.'))for(const n of nouns.filter(n=>k.dependent.readings.some(r=>same(r,n.reference)))){
+     const gap=[{...anchorOf(mid),readings:[pr]},{...anchorOf(d),readings:[n.reference]}];
+     const spans=[{end:i+3,gap}];
+     // Exact Quintilius Varus witnesses from Tac. Ann. 1.3, retaining
+     // the alternative adjective varus in the original evidence.
+     if(n.reference.sourceId==='18613'&&key(d.word)===key('Quintilio')&&tokens[i+4]&&key(tokens[i+3].word)===key('Varo')){
+      const name=tokens[i+3];evidenceFor(name);
+      for(const v of (rows.get(name.start)??[]).filter(m=>latinNominalRole(m)==='noun'&&m.reference.sourceId==='23290'&&m.r.sourceTagId===6&&m.r.sourceTag==='ablative singular'))spans.push({end:i+4,gap:[...gap,{...anchorOf(name),readings:[v.reference]}]});
+     }
+     for(const span of spans){if(!tokens[span.end]||!safeSpan(i-1,span.end))continue;const end=tokens[span.end],ea=evidenceFor(end);if(!ea)continue;
+      for(const lr of h.dependent.readings)for(const or of h.governor.readings){const precedingGovernor={...anchorOf(prev),readings:[or],expectedCase:'accusative'};
+       hints.push(...pairRelations(g,end,ga,ea,key,language,latinGrammar,{gap:span.gap,nominalGap:{kind:'latin-interposed-cum-np',gap:span.gap,embedded:{case:'ablative',number:'singular'},cases:['accusative'],precedingGovernor,leftReading:lr}}));
+      }
+     }
+    }
+   }
    // Exactly one embedded noun-adjective genitive pair, supported by
    // original readings and native gender metadata, not arbitrary skipping.
    if(tokens[i+3]&&safeSpan(i,i+3)){
@@ -619,6 +646,17 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
       if(!t.cases.includes('genitive'))continue;
       const gap=[{...anchorOf(mid),readings:[a.reference]},{...anchorOf(d),readings:[b.reference]}],embedded={case:'genitive',gender:t.gender,number:t.number};
       hints.push(...pairRelations(g,end,ga,ea,key,language,latinGrammar,{gap,genitiveGap:{kind:'embedded-genitive-np',gap,embedded}}));
+     }
+    }
+    // Dem. Ol. 1: a substantivized genitive participle followed by its
+    // possible personal dative complement. Restrict to exact native
+    // συμφέρω and σύ witnesses; no general skip across arbitrary clauses.
+    if(tokens[i+4]&&safeSpan(i,i+4)){
+     const pron=tokens[i+3],end=tokens[i+4],pa=evidenceFor(pron),ea=evidenceFor(end);
+     if(pa&&ea)for(const a of middle.filter(m=>article(m,mid)&&m.reference.sourceId==='65371'&&m.r.sourceTagId===256))for(const b of (rows.get(d.start)??[]).filter(m=>m.reference.sourceId==='87159'&&m.r.sourceTagId===358&&m.r.sourceTag==='pres part act masc/neut gen sg'&&singleton(m.r,'moods')==='participle'))for(const p of (rows.get(pron.start)??[]).filter(m=>m.reference.sourceId==='86276'&&m.r.sourceTagId===10004&&m.r.sourceTag==='dat 2nd pl'&&includes(m.r,'grammaticalCases','dative')))for(const t of agreement(a.r,b.r,{article:true})){
+      if(!t.cases.includes('genitive'))continue;
+      const gap=[{...anchorOf(mid),readings:[a.reference]},{...anchorOf(d),readings:[b.reference]},{...anchorOf(pron),readings:[p.reference]}],embedded={case:'genitive',gender:t.gender,number:t.number};
+      hints.push(...pairRelations(g,end,ga,ea,key,language,latinGrammar,{gap,genitiveGap:{kind:'embedded-genitive-dative',gap,embedded}}));
      }
     }
     if(middle.length&&!middle.some(m=>article(m,mid))&&hints.some(h=>h.governor?.start===g.start&&h.dependent?.start===mid.start&&h.expectedCase==='genitive')){
