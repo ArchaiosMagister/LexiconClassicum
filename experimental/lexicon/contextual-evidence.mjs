@@ -488,7 +488,7 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
     profectus:{verbs:{'17904':'proficiscor','17903':'proficio'},nouns:{'17897':'profectus'},adjectives:{}},
     progressus:{verbs:{'17929':'progredior'},nouns:{'17931':'progressus'},adjectives:{'17932':'progressus'}}
    };
-   const ph=participialHomographs[key(mid.word)];
+   const ph=Object.hasOwn(participialHomographs,key(mid.word))?participialHomographs[key(mid.word)]:null;
    if(i>0&&ph&&safeSpan(i-1,i+2)&&middle.length){
     const proven=[];
     for(const m of middle){

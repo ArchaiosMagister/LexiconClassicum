@@ -81,11 +81,12 @@ export function createContextDecisionSession({language,documentId,revision,text,
   }
   if(traits.gapKind==='disjoint-participle-homograph'){
    const t=traits.gap[0],p=t.readings[0],v=t.competingReadings,outerCase=traits.cases[0];
-   const allowed={
+   const profiles={
     versatus:{participle:['23539','23540'],noun:[],adjective:['23534']},
     profectus:{participle:['17904','17903'],noun:['17897'],adjective:[]},
     progressus:{participle:['17929'],noun:['17931'],adjective:['17932']}
-   }[t.exact.toLowerCase()];
+   };
+   const allowed=Object.hasOwn(profiles,t.exact.toLowerCase())?profiles[t.exact.toLowerCase()]:null;
    const tagParts={303:'participle perfect passive masculine nominative singular',375:'participle perfect active masculine nominative singular'},nounTags={1:['nominative','singular'],2:['vocative','singular'],4:['genitive','singular'],7:['nominative','plural'],8:['vocative','plural'],9:['accusative','plural']};
    const one=(a,x)=>Array.isArray(a)&&a.length===1&&a[0]===x;
    if(!allowed||!allowed.participle.includes(p.sourceId)||!Object.hasOwn(tagParts,p.sourceTagId)||tagParts[p.sourceTagId]!==p.sourceTag||!Array.isArray(v)||!v.length||!v.some(w=>w.sourceRole!=='participle'))throw Error('Invalid participial homograph proof');

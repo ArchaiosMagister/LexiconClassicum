@@ -53,7 +53,20 @@ test('all frozen explicit-absence source conflicts are advisory only, exact orig
    const raw=normalizeEngineCandidates('la',rawCandidates(await api.analyze(w.oldPerfect))),a=makeAnalysis({language:'la',word:w.oldPerfect,candidates:raw});
    const anchor=a.candidates.find(c=>c.sourceId===w.sourceId);
    if(anchor){assert.ok(anchor.readings.some(r=>r.sourceTagId===139&&r.principalReview?.sourceId===w.sourceId),w.lemma);assert.ok(anchor.requiresConfirmation);queryMatched++;}
-   else unavailable.push({id:w.sourceId,word:w.oldPerfect});
+   else{
+    // Two pinned lexical heads use a dot below u. The school display and
+    // normal student query omit that sign. Test this exact alias only;
+    // no general normalization or new reading is inserted.
+    const aliases={'43790':'attinguavi','59029':'impinguavi'};
+    const q=aliases[w.sourceId];
+    if(q){
+     const result=makeAnalysis({language:'la',word:q,candidates:normalizeEngineCandidates('la',rawCandidates(await api.analyze(q)))});
+     const matching=result.candidates.find(c=>c.sourceId===w.sourceId);
+     if(matching){assert.ok(matching.readings.some(r=>r.principalReview?.sourceId===w.sourceId&&r.sourceTagId===139),q);queryMatched++;}
+     else unavailable.push({id:w.sourceId,word:w.oldPerfect,ordinaryQuery:q});
+     console.log('DOTTED_U_NATIVE_QUERY '+JSON.stringify({id:w.sourceId,original:w.oldPerfect,query:q,matched:!!matching,candidates:result.candidates.map(c=>({id:c.sourceId,lemma:c.lemma,readings:c.readings.map(r=>({surface:r.surface,tag:r.sourceTagId,review:!!r.principalReview}))}))}));
+    }else unavailable.push({id:w.sourceId,word:w.oldPerfect});
+   }
    assert.equal(a.selected,null);
   }
  }
