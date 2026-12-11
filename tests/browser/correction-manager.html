@@ -29,6 +29,11 @@ window.fixture={
  async state(){return editor.inspect();},
  async projection(){const x=await store.read();return readCorrection(x.state.envelope.journal,record);},
  async edit(value){const x=await store.read(),p=readCorrection(x.state.envelope.journal,record);return editor.edit({record,value,expectedHeads:p.heads,resolveConflict:p.state==='conflict',approveGeneralScope:true});},
+ async legacyEdit(value){
+  const x=await store.read(),p=readCorrection(x.state.envelope.journal,record);
+  const j=appendCorrection(x.state.envelope.journal,{record,id:crypto.randomUUID(),operation:'set',value,origin:{app:'migration',deviceId:uid(902)},at:'1970-01-01T00:00:00.000Z',expectedHeads:p.heads});
+  await store.transition(x.version,{...x.state,envelope:await makeEnvelope(x.state.envelope.datasetId,j)});
+ },
  async reopen(){manager.dispose();backend.close();await openStore();return editor.inspect();},
  async showTarget(){return manager.showTarget(target);}
 };

@@ -56,10 +56,12 @@ export function createCorrectionManagerDialog(editor,{document:doc=globalThis.do
   let result;
   try{result=await work();}
   catch(error){setStatus('No se ha guardado. '+String(error?.message??error)+'. Actualiza si ha cambiado la corrección.');setBusy(false);return;}
-  setBusy(false);
-  try{await refresh();setStatus('Guardado. El historial se conserva.');}
-  catch(error){setStatus('Guardado; no se ha podido actualizar la vista. '+String(error?.message??error));}
-  try{await onChange(result);}catch{setStatus('Guardado; el anfitrión debe actualizar su índice.');}
+  try{
+   const next=await editor.inspect();view=next;model=managerRows(view,targets);
+   serial++;setBusy(false);list();setStatus('Guardado. El historial se conserva.');
+  }catch(error){setBusy(false);setStatus('Guardado; no se ha podido actualizar la vista. '+String(error?.message??error));}
+  const ticket=serial;
+  try{await onChange(result);}catch{if(ticket===serial&&!busy)setStatus('Guardado; el anfitrión debe actualizar su índice.');}
  }
  function list(){
   mode='list';back.hidden=true;body.replaceChildren();
@@ -171,7 +173,8 @@ export function createCorrectionManagerDialog(editor,{document:doc=globalThis.do
   const r={...targetOf(target),field,locale},k=JSON.stringify([r.language,r.kind,r.targetId,r.field,r.locale]);
   const existing=view.corrections.find(p=>p.key===k);
   // No synthetic source identity is created. The editor verifies the target again.
-  const label=targets.find(t=>targetKey(t)===targetKey(r))?.headword;
+  const own=view.entries.find(t=>targetKey(t)===targetKey(r)),sense=view.senses.find(t=>targetKey(t)===targetKey(r));
+  const label=targets.find(t=>targetKey(t)===targetKey(r))?.headword??own?.definition?.value?.lemma??sense?.definition?.value?.label;
   if(!existing&&!label&&!view.entries.some(t=>targetKey(t)===targetKey(r))&&!view.senses.some(t=>targetKey(t)===targetKey(r)))throw Error('Target not registered');
   if(!existing&&label)model.rows.push({projection:{key:k},label});
   await detail(existing??{key:k,record:r,state:'absent',heads:[],alternatives:[]});return true;

@@ -11,8 +11,9 @@ const root=resolve('.'),server=createServer(async(req,res)=>{
   const path=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
   if(path.includes('..')||!/^\/[a-zA-Z0-9._/-]+$/u.test(path))throw Error('Path');
   const file=resolve(root,'.'+path);if(!file.startsWith(root+sep)||!['.mjs','.js','.css','.html'].includes(extname(file)))throw Error('Path');
+  const bytes=await readFile(file);
   res.writeHead(200,{'Content-Type':extname(file)==='.html'?'text/html':extname(file)==='.css'?'text/css':'text/javascript','Cache-Control':'no-store'});
-  res.end(await readFile(file));
+  res.end(bytes);
  }catch{res.writeHead(404);res.end();}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -53,7 +54,7 @@ try{
  await act('new-sense').click();await a.getByLabel('Rótulo (opcional)').fill('Acepción propia');await a.getByLabel('Castellano',{exact:true}).fill('adoptar');
  await scope().check();await act('create-sense').click();await waitSaved();assert.equal((await page.evaluate(()=>fixture.state())).senses.length,1);
  // Old scalar journal strings must remain text, never DOM markup.
- await other.evaluate(()=>fixture.edit('<img src=x onerror=alert(1)>'));
+ await other.evaluate(()=>fixture.legacyEdit('<img src=x onerror=alert(1)>'));
  await act('refresh').click();await act('record').first().waitFor();
  assert.equal(await a.locator('img').count(),0);
  assert.ok((await a.locator('.lc-records').textContent()).includes('<img src=x'));
