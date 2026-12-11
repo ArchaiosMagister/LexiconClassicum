@@ -1,0 +1,227 @@
+{
+  "schema": "lexicon-context-corpus/1",
+  "annotationStatus": "constructed-boundary-contrasts-frozen-before-rules",
+  "frozenAgainst": "9df9b7717ca82a1aba4ce52029be760ada083a14",
+  "scope": "Constructed independent source-spelling and accented proclitic contrasts. No invented literary citation; controls delimit rule scope.",
+  "sources": [
+    {
+      "id": "constructed-source-orthography",
+      "author": "Lexicon Classicum contributors",
+      "work": "Source orthography and enclitic article contrasts",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "source-orthography:1",
+      "language": "la",
+      "text": "cum Scythis pugnavit",
+      "source": "constructed-source-orthography",
+      "ref": "case-1",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 1,
+          "leftExact": "cum",
+          "rightExact": "Scythis",
+          "case": "ablative"
+        }
+      ]
+    },
+    {
+      "id": "source-orthography:2",
+      "language": "la",
+      "text": "ab Scythis discessit",
+      "source": "constructed-source-orthography",
+      "ref": "case-2",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 1,
+          "leftExact": "ab",
+          "rightExact": "Scythis",
+          "case": "ablative"
+        }
+      ]
+    },
+    {
+      "id": "source-orthography:3",
+      "language": "la",
+      "text": "ad Scythis",
+      "source": "constructed-source-orthography",
+      "ref": "case-3",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 1,
+          "leftExact": "ad",
+          "rightExact": "Scythis",
+          "case": "accusative",
+          "absent": true,
+          "reason": "native dative/ablative plural is not accusative"
+        }
+      ]
+    },
+    {
+      "id": "source-orthography:4",
+      "language": "la",
+      "text": "cum, Scythis",
+      "source": "constructed-source-orthography",
+      "ref": "case-4",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 1,
+          "leftExact": "cum",
+          "rightExact": "Scythis",
+          "case": "ablative",
+          "absent": true,
+          "reason": "punctuation boundary"
+        }
+      ]
+    },
+    {
+      "id": "source-orthography:5",
+      "language": "grc",
+      "text": "οἵ τε φίλοι",
+      "source": "constructed-source-orthography",
+      "ref": "case-5",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "οἵ",
+          "rightExact": "φίλοι",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "source-orthography:6",
+      "language": "grc",
+      "text": "αἵ τε γυναῖκες",
+      "source": "constructed-source-orthography",
+      "ref": "case-6",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "αἵ",
+          "rightExact": "γυναῖκες",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "source-orthography:7",
+      "language": "grc",
+      "text": "ὅ τε παῖς",
+      "source": "constructed-source-orthography",
+      "ref": "case-7",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "ὅ",
+          "rightExact": "παῖς",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "source-orthography:8",
+      "language": "grc",
+      "text": "ἥ τε γυνή",
+      "source": "constructed-source-orthography",
+      "ref": "case-8",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "ἥ",
+          "rightExact": "γυνή",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "source-orthography:9",
+      "language": "grc",
+      "text": "αἵ τε λόγοι",
+      "source": "constructed-source-orthography",
+      "ref": "case-9",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "αἵ",
+          "rightExact": "λόγοι",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "plural",
+          "absent": true,
+          "reason": "incompatible gender"
+        }
+      ]
+    },
+    {
+      "id": "source-orthography:10",
+      "language": "grc",
+      "text": "οἵ, τε φίλοι",
+      "source": "constructed-source-orthography",
+      "ref": "case-10",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "οἵ",
+          "rightExact": "φίλοι",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "plural",
+          "absent": true,
+          "reason": "punctuation boundary"
+        }
+      ]
+    },
+    {
+      "id": "source-orthography:11",
+      "language": "grc",
+      "text": "αἵ δὲ γυναῖκες",
+      "source": "constructed-source-orthography",
+      "ref": "case-11",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "αἵ",
+          "rightExact": "γυναῖκες",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "plural",
+          "absent": true,
+          "reason": "accented proclitic is not licensed by this rule before a non-enclitic particle"
+        }
+      ]
+    }
+  ]
+}
