@@ -11,12 +11,12 @@ export function createExperimentalDocumentReview({latin,greek}={}){
  }
  return Object.freeze({schema:REVIEW_SCHEMA,
   lookup(language,query){return engine(language).lookup(query);},
-  async openDocument({language,text,documentId,revision,core,protectedRanges=[],extended=true,...options}={}){
+  async openDocument({language,text,documentId,revision,core,protectedRanges=[],extended=true,latinGrammar=null,...options}={}){
    if(typeof extended!=='boolean'||typeof text!=='string')throw TypeError('Exact document and context policy required');
    const ranges=structuredClone(protectedRanges),base=await engine(language).openDocument({
     ...options,text,documentId,revision,core,protectedRanges:ranges});
    function grammaticalContext(){
-    return reviewGrammaticalContext({language,text,evidence:base.evidence(),protectedRanges:ranges,extended});
+    return reviewGrammaticalContext({language,text,evidence:base.evidence(),protectedRanges:ranges,extended,latinGrammar});
    }
    function reviewAt(offset){
     if(!Number.isInteger(offset)||offset<0||offset>=text.length)throw RangeError('Invalid document offset');

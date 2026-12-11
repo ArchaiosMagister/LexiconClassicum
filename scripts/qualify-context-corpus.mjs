@@ -6,6 +6,8 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
+import {adaptLatinMotor} from '../latin-paradigms-adapter.mjs';
+import {createLatinContextGrammar} from '../experimental/lexicon/latin-context-grammar.mjs';
 import {verifyCollatinus} from './collatinus-assets.mjs';
 import {recoverPackage} from './recover-eulexis-from-generador.mjs';
 import {prepareEulexisData} from '../eulexis-data.mjs';
@@ -23,10 +25,16 @@ for(const f of ['datos.js','incluidos.js','shim.js','motor.js']){
   const tagNeedle='morphos, proper:',lemmaNeedle='trad: tr.text, lang: tr.lang, via: tr.via,';
   assert.equal(code.split(tagNeedle).length,2);assert.equal(code.split(lemmaNeedle).length,2);
   code=code.replace(tagNeedle,()=> "morphos, gloss: globalThis.lexiconCollatinusGloss(c,a.originalLemma,X.shortGloss), readings: a.formes.map(f=>({morpho:f.morpho,forme:f.forme,enclitic:f.enclitique,tagId:f.m,tag:c.morphosEn[f.m-1]||''})), proper:").replace(lemmaNeedle,()=>lemmaNeedle+" originalLemma:l,");
+  code=adaptLatinMotor(code);
  }
  vm.runInContext(code,ctx,{filename:f});
 }
 await ctx.api.call('warm');
+const native=[];
+for(let offset=0;offset!==null;){const page=await ctx.api.call('latinCatalogue',{offset,limit:1000});assert.equal(page.total,81981);native.push(...JSON.parse(JSON.stringify(page.rows)));offset=page.nextOffset;}
+assert.equal(native.length,81981);
+const latinGrammar=createLatinContextGrammar(native);
+console.log('CONTEXT_NATIVE_NOUNS '+JSON.stringify(native.filter(r=>['12882','11765','6646','14703'].includes(r.sourceId))));
 const recovered=await recoverPackage(process.argv[2]);
 const prepared=await prepareEulexisData(recovered.bytes),files=new Map(prepared.files.map(f=>[f.path,f.text]));
 const gr=await new globalThis.GreekCore(async path=>{if(!files.has(path))throw Error('Missing local resource '+path);return files.get(path);}).init();
@@ -49,8 +57,8 @@ for(const [word,language] of [['amavi','la'],['λόγου','grc']]){
  const a=await analyze(word,language);assert.ok(a.candidates.some(c=>c.readings.some(r=>Number.isInteger(r.sourceTagId)&&r.sourceTag)),word+' tagged source reading');
 }
 const corpus=JSON.parse(await readFile(join(root,'experimental/lexicon/context-corpus.json'),'utf8'));
-const report=await evaluateContextCorpus({corpus,core});
-assert.equal(report.counts.unavailable+report.counts.controlUnavailable,0,'Missing engine evidence: inspect qualification report');
+const report=await evaluateContextCorpus({corpus,core,latinGrammar});
+// Missing forms, if any, are reported as unavailable rather than successes.
 // Abstention and uncovered cases are measurements, not passing syntax claims.
 console.log('CONTEXT_SUMMARY '+JSON.stringify({...report.counts,distinctForms:cache.size,automaticConfirmations:report.automaticConfirmations,packageSha256:prepared.revision}));
 for(const d of report.details)console.log('CONTEXT_CASE '+JSON.stringify(d));

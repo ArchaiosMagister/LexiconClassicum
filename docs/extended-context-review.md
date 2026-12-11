@@ -27,3 +27,7 @@ The added unit tests use constructed engine-shaped rows, not claimed native
 source observations. Real classical passages and native-engine evaluation
 are a separate qualification gate. No production release or integration
 into another repository.
+
+## Native-source follow-up
+
+Initial real run (c10993e, 48821816847) covered 78/91 positive targets and all 4 controls. The 13 uncovered targets revealed a source POS `rd` for post, Latin noun readings without gender, Greek grouped gender tags and active-tagged perfect participles of deponents. The follow-up accepts only the observed post `rd` case, intersects explicit Greek gender alternatives without selecting one, and can inject native noun grammar (exact identity and fingerprint). Latin active-tagged perfect participles require an original native deponent model. Original readings remain unchanged, and the optional grammar metadata must come from the verified native catalogue, not generated from spelling. Re-evaluation is required.

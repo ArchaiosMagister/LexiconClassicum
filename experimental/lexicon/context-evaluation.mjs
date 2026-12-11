@@ -12,7 +12,7 @@ function compatible(h,e){
   p.traits.cases?.includes(e.case)&&p.traits.gender===e.gender&&p.traits.number===e.number);
 }
 function span(h){return [h.governor??h.left,h.dependent??h.right];}
-export async function evaluateContextCorpus({corpus,core}={}){
+export async function evaluateContextCorpus({corpus,core,latinGrammar=null}={}){
  if(corpus?.schema!=='lexicon-context-corpus/1'||!Array.isArray(corpus.fixtures)||typeof core?.analyzeMany!=='function')throw TypeError('Expected corpus and local engine');
  const ids=new Set(),details=[],counts={fixtures:0,positive:0,controls:0,baselineMatched:0,extendedMatched:0,uncovered:0,unavailable:0,controlAbstained:0,controlHint:0,controlUnavailable:0};
  for(const f of corpus.fixtures){
@@ -21,7 +21,7 @@ export async function evaluateContextCorpus({corpus,core}={}){
   ids.add(f.id);counts.fixtures++;
   const tokens=(f.language==='la'?tokenize:tokenizeGreek)(f.text),wordPattern=f.language==='la'?/^\p{Script=Latin}[\p{Script=Latin}\p{M}]*$/u:/^\p{Script=Greek}[\p{Script=Greek}\p{M}]*$/u;
   const {evidence}=await collectPhraseologyEvidence(core,tokens,[],{language:f.language,wordPattern});
-  const args={language:f.language,text:f.text,evidence},before=structuredClone(evidence);
+  const args={language:f.language,text:f.text,evidence,latinGrammar},before=structuredClone(evidence);
   const base=reviewGrammaticalContext(args),extended=reviewGrammaticalContext({...args,extended:true});
   if(base.selected!==null||extended.selected!==null||[...base.hints,...extended.hints].some(h=>h.selected!==null||!h.requiresConfirmation)||JSON.stringify(evidence)!==JSON.stringify(before))
    throw Error('Review policy violation '+f.id);
@@ -42,7 +42,7 @@ export async function evaluateContextCorpus({corpus,core}={}){
    }
    details.push({id:f.id,language:f.language,source:f.source,ref:f.ref,text:f.text,target:e,outcome,
     baselineMatched:old.some(h=>compatible(h,e)),alternatives:actual.map(h=>h.expectedCase??h.pairs?.map(p=>p.traits)),
-    ...(outcome==='uncovered'||outcome==='unavailable'||outcome==='control-hint'?{evidence:evidence.filter(v=>[a.start,b.start].includes(v.start)).map(v=>({exact:v.exact,status:v.status,candidates:v.analysis?.candidates.map(c=>({sourceId:c.sourceId,lemma:c.lemma,posRaw:c.posRaw,readings:c.readings.map(r=>({surface:r.surface,sourceTag:r.sourceTag,sourceTagId:r.sourceTagId,exact:r.exact}))}))}))}:{})});
+    ...(outcome==='uncovered'||outcome==='unavailable'||outcome==='control-hint'?{evidence:evidence.filter(v=>[a.start,b.start].includes(v.start)).map(v=>({exact:v.exact,status:v.status,candidates:v.analysis?.candidates.map(c=>({sourceId:c.sourceId,lemma:c.lemma,posRaw:c.posRaw,model:c.gloss?.model??null,genderEvidence:latinGrammar?.genderFor(c)??null,readings:c.readings.map(r=>({surface:r.surface,sourceTag:r.sourceTag,sourceTagId:r.sourceTagId,exact:r.exact}))}))}))}:{})});
   }
  }
  return {schema:'lexicon-context-evaluation/1',annotationStatus:corpus.annotationStatus,counts,details,automaticConfirmations:0,
