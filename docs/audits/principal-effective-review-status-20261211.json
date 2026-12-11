@@ -2,15 +2,17 @@
   "schema": "lexicon-principal-effective-review-status/1",
   "date": "2026-12-11",
   "baseAudit": "docs/audits/principal-notation-expanded-20261211.json",
-  "qualifiedEditorialCommit": "b4257a3afcbc3cab3aa7db391f789a2efc62f4f9",
+  "qualifiedEditorialCommit": "b85b7761524e6d943b121f9bc44178dae63c1c3b",
   "scope": "An editorial overlay is not a certification or proof that all discrepancies on an identity are resolved.",
   "summary": {
     "rawDiscrepancies": 332,
     "rawPriority": 211,
-    "withOverlay": 40,
-    "priorityWithOverlay": 30,
-    "withoutOverlay": 292,
-    "priorityWithoutOverlay": 181
+    "withOverlay": 52,
+    "priorityWithOverlay": 42,
+    "withoutOverlay": 280,
+    "priorityWithoutOverlay": 169,
+    "priorityPendingWarning": 160,
+    "priorityWithoutOverlayOrWarning": 9
   },
   "rows": [
     {
@@ -451,10 +453,13 @@
       "sourceKey": "desero2",
       "rawGrammar": "is, ere, -, sĭtum",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0046",
+      "reviewKind": "documented-perfect-absence",
+      "requiresConfirmation": false
     },
     {
       "id": "6522",
@@ -638,7 +643,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "7929",
@@ -714,10 +722,13 @@
       "sourceKey": "exspargo",
       "rawGrammar": "is, ere, -, spersum",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0047",
+      "reviewKind": "source-conflict-parts",
+      "requiresConfirmation": true
     },
     {
       "id": "8221",
@@ -1103,10 +1114,13 @@
       "sourceKey": "praeacuo",
       "rawGrammar": "is, ere, -, ūtum",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0048",
+      "reviewKind": "source-conflict-parts",
+      "requiresConfirmation": true
     },
     {
       "id": "17464",
@@ -1149,10 +1163,13 @@
       "sourceKey": "praeterfluo",
       "rawGrammar": "is, ere, -, -",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|dash-and-empty|generated-only|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0049",
+      "reviewKind": "unsupported-classical-perfect",
+      "requiresConfirmation": false
     },
     {
       "id": "17862",
@@ -1195,10 +1212,13 @@
       "sourceKey": "recompono",
       "rawGrammar": "is, ere, -, pŏsĭtum",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0050",
+      "reviewKind": "documented-perfect-absence",
+      "requiresConfirmation": false
     },
     {
       "id": "19007",
@@ -1206,10 +1226,13 @@
       "sourceKey": "remollio",
       "rawGrammar": "is, ire, -, itum",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0051",
+      "reviewKind": "source-conflict-parts",
+      "requiresConfirmation": true
     },
     {
       "id": "19030",
@@ -1220,7 +1243,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "19061",
@@ -1285,10 +1311,13 @@
       "sourceKey": "retrudo",
       "rawGrammar": "is, ere, -, trusum",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0052",
+      "reviewKind": "source-conflict-parts",
+      "requiresConfirmation": true
     },
     {
       "id": "19288",
@@ -1390,7 +1419,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "21175",
@@ -1533,7 +1565,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "43790",
@@ -1544,7 +1579,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "43807",
@@ -1555,7 +1593,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "44530",
@@ -1588,7 +1629,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|unclassified-notation|generated-only|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "45413",
@@ -1599,7 +1643,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "46528",
@@ -1610,7 +1657,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "46935",
@@ -1621,7 +1671,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "47076",
@@ -1629,10 +1682,13 @@
       "sourceKey": "circumnecto",
       "rawGrammar": "no perf., nexum, ĕre",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0053",
+      "reviewKind": "historical-lexicon-parts",
+      "requiresConfirmation": true
     },
     {
       "id": "47151",
@@ -1640,10 +1696,13 @@
       "sourceKey": "circumstringo",
       "rawGrammar": "no perf., strictum, 3",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0054",
+      "reviewKind": "documented-perfect-absence",
+      "requiresConfirmation": true
     },
     {
       "id": "47153",
@@ -1662,10 +1721,13 @@
       "sourceKey": "circumuincio",
       "rawGrammar": "no perf., vinctum, 4",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0055",
+      "reviewKind": "documented-perfect-absence",
+      "requiresConfirmation": true
     },
     {
       "id": "47286",
@@ -1676,7 +1738,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "47295",
@@ -1687,7 +1752,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "47296",
@@ -1698,7 +1766,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "47316",
@@ -1709,7 +1780,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "47428",
@@ -1720,7 +1794,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "47477",
@@ -1731,7 +1808,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "47493",
@@ -1742,7 +1822,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "47496",
@@ -1753,7 +1836,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "47520",
@@ -1764,7 +1850,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "47994",
@@ -1775,7 +1864,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "48050",
@@ -1799,7 +1891,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "48069",
@@ -1810,7 +1905,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "48211",
@@ -1821,7 +1919,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "48278",
@@ -1829,10 +1930,13 @@
       "sourceKey": "compasco",
       "rawGrammar": "no perf., pastum, ĕre",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0056",
+      "reviewKind": "source-conflict-parts",
+      "requiresConfirmation": true
     },
     {
       "id": "48351",
@@ -1843,7 +1947,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "48423",
@@ -1854,7 +1961,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "48472",
@@ -1865,7 +1975,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "48498",
@@ -1876,7 +1989,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "48504",
@@ -1887,7 +2003,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "48648",
@@ -1898,7 +2017,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "48834",
@@ -1909,7 +2031,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "48852",
@@ -1920,7 +2045,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "48893",
@@ -1931,7 +2059,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "48899",
@@ -1953,7 +2084,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "48969",
@@ -1964,7 +2098,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "48992",
@@ -1975,7 +2112,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "49119",
@@ -1986,7 +2126,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "49173",
@@ -2008,7 +2151,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "49306",
@@ -2019,7 +2165,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "49341",
@@ -2041,7 +2190,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "49544",
@@ -2063,7 +2215,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "49678",
@@ -2074,7 +2229,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "50057",
@@ -2085,7 +2243,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "50147",
@@ -2096,7 +2257,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "50163",
@@ -2107,7 +2271,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "50364",
@@ -2118,7 +2285,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "50523",
@@ -2129,7 +2299,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "50913",
@@ -2140,7 +2313,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "50917",
@@ -2151,7 +2327,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "51132",
@@ -2162,7 +2341,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "51133",
@@ -2184,7 +2366,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-partial-match|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "51323",
@@ -2195,7 +2380,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "51392",
@@ -2206,7 +2394,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "51560",
@@ -2217,7 +2408,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "51665",
@@ -2228,7 +2422,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "51669",
@@ -2239,7 +2436,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "51706",
@@ -2250,7 +2450,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "51767",
@@ -2261,7 +2464,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "51811",
@@ -2283,7 +2489,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "51857",
@@ -2294,7 +2503,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "51883",
@@ -2305,7 +2517,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "52219",
@@ -2313,10 +2528,13 @@
       "sourceKey": "difringo",
       "rawGrammar": "no perf., fractum, 3",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0057",
+      "reviewKind": "cross-reference-principal-parts",
+      "requiresConfirmation": true
     },
     {
       "id": "52265",
@@ -2327,7 +2545,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "52544",
@@ -2338,7 +2559,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "53307",
@@ -2349,7 +2573,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "53308",
@@ -2360,7 +2587,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "53521",
@@ -2371,7 +2601,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "53659",
@@ -2382,7 +2615,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "53665",
@@ -2393,7 +2629,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "53719",
@@ -2404,7 +2643,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "53784",
@@ -2415,7 +2657,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "53830",
@@ -2426,7 +2671,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "54270",
@@ -2437,7 +2685,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "54358",
@@ -2448,7 +2699,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "54368",
@@ -2459,7 +2713,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "54374",
@@ -2470,7 +2727,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "54412",
@@ -2481,7 +2741,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "54573",
@@ -2492,7 +2755,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "54582",
@@ -2525,7 +2791,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "55368",
@@ -2536,7 +2805,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "55389",
@@ -2547,7 +2819,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "55500",
@@ -2558,7 +2833,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|unclassified-notation|generated-only|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "55643",
@@ -2569,7 +2847,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "55717",
@@ -2580,7 +2861,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "56013",
@@ -2591,7 +2875,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "56022",
@@ -2602,7 +2889,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "56269",
@@ -2613,7 +2903,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "58776",
@@ -2624,7 +2917,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "58787",
@@ -2635,7 +2931,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "58792",
@@ -2646,7 +2945,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "59009",
@@ -2668,7 +2970,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "59069",
@@ -2679,7 +2984,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "62361",
@@ -2690,7 +2998,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "63890",
@@ -2701,7 +3012,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "64314",
@@ -2712,7 +3026,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "64331",
@@ -2723,7 +3040,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "65585",
@@ -2759,7 +3079,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "66368",
@@ -2770,7 +3093,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "66895",
@@ -2781,7 +3107,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "67370",
@@ -2792,7 +3121,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "68448",
@@ -2803,7 +3135,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "68473",
@@ -2814,7 +3149,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "68620",
@@ -2825,7 +3163,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "68953",
@@ -2836,7 +3177,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "68968",
@@ -2858,7 +3202,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "69919",
@@ -2869,7 +3216,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "70260",
@@ -2880,7 +3230,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "70273",
@@ -2891,7 +3244,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "70280",
@@ -2913,7 +3269,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "70421",
@@ -2935,7 +3294,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "70549",
@@ -2946,7 +3308,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "70565",
@@ -2957,7 +3322,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "70580",
@@ -2968,7 +3336,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "70624",
@@ -2979,7 +3350,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "70649",
@@ -3003,7 +3377,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "70718",
@@ -3014,7 +3391,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "70814",
@@ -3025,7 +3405,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "70828",
@@ -3047,7 +3430,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "70922",
@@ -3058,7 +3444,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "71117",
@@ -3069,7 +3458,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "71119",
@@ -3080,7 +3472,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "71419",
@@ -3091,7 +3486,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "71421",
@@ -3102,7 +3500,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "71460",
@@ -3113,7 +3514,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "71510",
@@ -3124,7 +3528,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "71602",
@@ -3185,7 +3592,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "72279",
@@ -3196,7 +3606,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "72657",
@@ -3246,7 +3659,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "73267",
@@ -3257,7 +3673,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "73281",
@@ -3268,7 +3687,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "73316",
@@ -3279,7 +3701,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "73513",
@@ -3290,7 +3715,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "73622",
@@ -3312,7 +3740,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "74027",
@@ -3323,7 +3754,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "74134",
@@ -3334,7 +3768,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "74188",
@@ -3345,7 +3782,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "74429",
@@ -3356,7 +3796,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "74722",
@@ -3367,7 +3810,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "75218",
@@ -3378,7 +3824,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "75239",
@@ -3389,7 +3838,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "75812",
@@ -3411,7 +3863,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "76238",
@@ -3422,7 +3877,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "76669",
@@ -3433,7 +3891,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "76829",
@@ -3444,7 +3905,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "76836",
@@ -3455,7 +3919,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "76857",
@@ -3466,7 +3933,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "76880",
@@ -3477,7 +3947,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "76943",
@@ -3488,7 +3961,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "76953",
@@ -3499,7 +3975,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "77011",
@@ -3523,7 +4002,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "77349",
@@ -3534,7 +4016,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|unclassified-notation|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "77381",
@@ -3545,7 +4030,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "77760",
@@ -3567,7 +4055,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "77776",
@@ -3578,7 +4069,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "77799",
@@ -3600,7 +4094,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "77807",
@@ -3611,7 +4108,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "77814",
@@ -3622,7 +4122,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "77843",
@@ -3655,7 +4158,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "79292",
@@ -3666,7 +4172,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "80017",
@@ -3677,7 +4186,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "80455",
@@ -3688,7 +4200,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "80738",
@@ -3699,7 +4214,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
     },
     {
       "id": "80994",

@@ -2704,5 +2704,73 @@
     "individualOverlays": 12,
     "pendingSourceContradictions": 160
   },
-  "status": "implemented-awaiting-qualification"
+  "status": "native-and-real-query-qualified",
+  "qualification": {
+    "commit": "b85b7761524e6d943b121f9bc44178dae63c1c3b",
+    "runId": 48874372341,
+    "jobId": 150299055114,
+    "tests": 620,
+    "individual": {
+      "identities": 12,
+      "excluded": 384,
+      "supplements": 7,
+      "queries": 19,
+      "selected": 0,
+      "certified": 0
+    },
+    "pending": {
+      "identities": 160,
+      "marked": 5120,
+      "queryMatched": 160,
+      "unavailable": [],
+      "excluded": 0,
+      "selected": 0,
+      "certified": 0
+    },
+    "ordinarySpellingChecks": [
+      {
+        "id": "43790",
+        "original": "attingụavi",
+        "query": "attinguavi",
+        "matched": true,
+        "candidates": [
+          {
+            "id": "43790",
+            "lemma": "attingụo",
+            "readings": [
+              {
+                "surface": "āttīngụāvī",
+                "tag": 139,
+                "review": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "59029",
+        "original": "impingụavi",
+        "query": "impinguavi",
+        "matched": true,
+        "candidates": [
+          {
+            "id": "59029",
+            "lemma": "impingụo",
+            "readings": [
+              {
+                "surface": "īmpīngụāvī",
+                "tag": 139,
+                "review": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "bilingual": {
+      "runId": 48874125038,
+      "chromium": "success",
+      "webkit": "success"
+    }
+  }
 }
