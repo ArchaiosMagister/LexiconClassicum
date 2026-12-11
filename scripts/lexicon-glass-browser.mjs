@@ -35,6 +35,7 @@ try{
  browser=await type.launch({headless:true,...(engine==='chromium'?{args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']}: {})});
  context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:'light'});
  const page=await context.newPage(),errors=[];page.on('pageerror',err=>errors.push(err.message));
+ await mkdir('lexicon-glass-screenshots',{recursive:true});
  await page.goto(url);await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-lexicon-start')&&document.documentElement.dataset.lexiconStyle==='classic');
  assert.equal(await page.locator('[data-schola-optics-canvas]').count(),0);
  assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').some(e=>e.name.endsWith('/engine.js'))),false);
@@ -64,10 +65,39 @@ try{
  await page.locator('#language-grc').tap();
  assert.equal(await page.locator('#grc-query').inputValue(),'λόγος');
  await page.locator('#language-la').tap();
- assert.equal(await page.locator('#reading [data-schola-optics-canvas],#greek-ui [data-schola-optics-canvas],#search-form [data-schola-optics-canvas],#pdf-viewer [data-schola-optics-canvas]').count(),0);
+ await page.waitForFunction(()=>document.querySelector('.lex-language-switch > [data-lexicon-rim-clip]'));
+ const safety=await page.evaluate(()=>{
+  const hosts=[...document.querySelectorAll('[data-schola-optics-host]')],clips=[...document.querySelectorAll('[data-lexicon-rim-clip]')];
+  return {count:hosts.length,safe:hosts.every(n=>n.matches('.lex-language-switch,#library-open,#theme,#settings-toggle,#search,#search-gaffiot,#search-back,#grc-search,#grc-analyze,#setup')),clipped:clips.every(n=>n.inert&&n.getAttribute('aria-hidden')==='true'&&getComputedStyle(n).pointerEvents==='none'&&getComputedStyle(n).contain.includes('paint'))};
+ });
+ assert.ok(safety.count<=6&&safety.safe&&safety.clipped,JSON.stringify(safety));
+ assert.equal(await page.locator('#reading [data-schola-optics-canvas],#grc-entry [data-schola-optics-canvas],.lex-query [data-schola-optics-canvas],#pdf-viewer [data-schola-optics-canvas]').count(),0);
+ await page.setViewportSize({width:834,height:1194});
+ if(!await page.locator('#settings').isVisible())await page.locator('#settings-toggle').tap();
+ await latin.evaluate(el=>el.closest('details').open=true);
+ const quantity=page.locator('#quantity-toggle'),checked=await quantity.isChecked();
+ await quantity.tap();assert.equal(await quantity.isChecked(),!checked);
+ assert.equal(await quantity.getAttribute('role'),'switch');
+ await quantity.tap();assert.equal(await quantity.isChecked(),checked);
+ await page.locator('#query').focus();
+ assert.equal(await page.locator('#query').evaluate(n=>document.activeElement===n),true);
+ assert.match(await page.locator('#reading-font').evaluate(n=>getComputedStyle(n).boxShadow),/inset/);
+ await page.screenshot({path:'lexicon-glass-screenshots/'+engine+'-latin-ipad.png',animations:'disabled'});
+ await page.locator('#library-open').tap();
+ await page.waitForFunction(()=>document.querySelector('#library-dialog').open&&document.documentElement.dataset.lexiconOptics==='suspended'&&!document.querySelector('[data-schola-optics-canvas]'));
+ assert.equal(await page.locator('#library-dialog').evaluate(n=>n.contains(document.activeElement)),true);
+ assert.match(await page.locator('#library-dialog').evaluate(n=>getComputedStyle(n).boxShadow),/inset/);
+ await page.screenshot({path:'lexicon-glass-screenshots/'+engine+'-consultas.png',animations:'disabled'});
+ await page.locator('#library-close').tap();
+ await page.waitForFunction(()=>!document.querySelector('#library-dialog').open&&['webgl','fallback'].includes(document.documentElement.dataset.lexiconOptics));
+ await page.locator('#language-grc').tap();
+ await page.waitForFunction(()=>document.body.dataset.language==='grc');
+ await page.screenshot({path:'lexicon-glass-screenshots/'+engine+'-griego-ipad.png',animations:'disabled'});
+ await page.locator('#language-la').tap();
  await page.setViewportSize({width:320,height:760});
  await page.locator('#theme').tap();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+ await page.screenshot({path:'lexicon-glass-screenshots/'+engine+'-oscuro-movil.png',animations:'disabled'});
  const count=served;
  await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.lexiconStyleChoice==='glass'&&!document.documentElement.hasAttribute('data-lexicon-start'));
  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
@@ -82,7 +112,7 @@ try{
  await page.waitForFunction(()=>document.documentElement.dataset.lexiconStyleChoice==='auto'&&document.documentElement.dataset.lexiconStyle==='classic');
  assert.equal(await greek.inputValue(),'auto');
  await latin.selectOption('classic');
- assert.equal(await page.locator('[data-schola-glass-active]').count(),0);
+ await page.waitForFunction(()=>!document.querySelector('[data-schola-glass-active],[data-lexicon-rim-clip],[data-lexicon-motion],[data-lexicon-gleam]'));
  assert.deepEqual(errors,[]);
  console.log(engine+': release shell, native bilingual inputs, optical pixels/fallback, theme, preferences and offline lazy import checked.');
 }finally{

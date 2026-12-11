@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {buildLexiconGlass} from '../scripts/build-lexicon-glass.mjs';
-import {readStyle,wantsGlass,STYLE_KEY} from '../glass-src/adapter.js';
+import {readStyle,wantsGlass,STYLE_KEY,privateSnapshot,contrastRatio,opticalAlpha,springCurve,arriveFrames,MAX_OPTICS,MAX_MOTIONS,MAX_RIMS} from '../glass-src/adapter.js';
 const root=fileURLToPath(new URL('../',import.meta.url));
 test('optics defaults to classic and independent preferences',()=>{
  assert.equal(readStyle(),'classic');
@@ -45,4 +45,39 @@ test('release-only optics: deterministic verified local modules, shell and origi
   assert.match(worker,/magistergaffiot-pdfjs-6\.0\.227/);
   await assert.rejects(buildLexiconGlass(work,root),/already present/);
  }finally{await rm(work,{recursive:true,force:true});}
+});
+
+test('optical textures contain no real DOM, query, article or user data',()=>{
+ const forbidden=new Proxy({}, {get(){throw Error('Private DOM read');}});
+ const ops=[],ctx={createLinearGradient(...args){ops.push(args);return {addColorStop(...stop){ops.push(stop)}}},save(){},restore(){},fillRect(...args){ops.push(args)}};
+ const texture=privateSnapshot(()=> 'light',()=> 'grc');
+ texture.drawDom(ctx,forbidden,{origin:{width:120,height:40}});
+ texture.drawAround(ctx,forbidden,{width:120,height:40},12);
+ assert.ok(ops.some(x=>x.join(',')==='0,0,120,40'));
+ assert.ok(ops.some(x=>x.join(',')==='-12,-12,144,64'));
+ assert.equal(ops.length,12);
+ assert.deepEqual([MAX_OPTICS,MAX_MOTIONS,MAX_RIMS],[6,6,2]);
+});
+test('native ink remains legible over extreme optical highlights and shadows',()=>{
+ for(const [ink,bg] of [[[23,88,63,1],[244,246,242,1]],[[161,219,185,1],[18,23,18,1]],[[255,255,255,1],[23,88,63,1]],[[32,40,44,1],[235,242,251,1]]]){
+  const a=opticalAlpha(ink,bg);assert.ok(a>0&&a<=.65);
+  for(const extreme of [0,255])assert.ok(contrastRatio(ink,bg.slice(0,3).map(v=>v*(1-a)+extreme*a))>=4.5);
+ }
+ assert.equal(opticalAlpha([128,128,128,1],[140,140,140,1]),0);
+});
+test('spring samples settle without moving native editor fields',()=>{
+ const step=(state,target)=>{state.x+=(target-state.x)*.3;};
+ assert.match(springCurve(step,{}),/^linear\(0\.00000,/);
+ const frames=arriveFrames(step,{},{});assert.deepEqual(frames.at(-1),{opacity:1});
+ assert.ok(frames.every(frame=>!('transform'in frame)&&frame.opacity>=.84&&frame.opacity<=1));
+ assert.equal(arriveFrames(step,{}, {translate:true}).at(-1).transform,'none');
+});
+test('compiled optics preserve native backgrounds and clipped decorative hit areas',async()=>{
+ const css=await readFile(join(root,'glass-src/lexicon.css'),'utf8'),adapter=await readFile(join(root,'glass-src/adapter.js'),'utf8');
+ assert.match(adapter,/mountGlassSurface\(host,kind,gpu,api,snapshot,/);
+ assert.match(adapter,/clip\.inert=true/);
+ assert.doesNotMatch(adapter,/import .*dom-snapshot|fetch\(|\.innerHTML\s*=|startViewTransition\(|preventDefault\(/);
+ assert.doesNotMatch(css,/background:transparent!important/);
+ assert.match(css,/contain:paint;pointer-events:none/);
+ assert.match(css,/opacity:var\(--lex-optical-alpha,0\)/);
 });
