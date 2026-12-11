@@ -11,9 +11,13 @@ const clean=(rows,id,tag)=>{
 };
 export function proposePluralAdjective(d){
  if(d?.status!=='incomplete'||d.selected!==null||d.requiresConfirmation!==true||d.category!=='genders'||d.diagnostic!=='restricted-or-missing-gender-evidence'||d.pos!=='a'||d.model!=='deni'||d.identity!==candidateKey({source:'Collatinus',sourceId:d.sourceId}))return null;
- // Do not infer plurale tantum from a model name. Require the exact
- // explicit editorial endings and plural marker in this original entry.
- if(!/^ae,\s*a,?\s+pl\.$/u.test(plain(d.rawGrammar).trim()))return null;
+ // Do not infer plurale tantum from a model name. The exact explicit
+ // editorial endings must agree with the two original PLURAL slots.
+ // With no 'pl.' label, number is witnessed by those slots, not by
+ // the source grammar. The omission of singular forms is not certified.
+ const declaration=plain(d.rawGrammar).trim();
+ if(!/^ae,\s*a(?:,?\s+pl\.)?$/u.test(declaration))return null;
+ const numberEvidence=declaration.endsWith('pl.')?'source-marker-and-native-tags':'native-plural-tags';
  const m=clean(d.slots?.adjectiveNomMasc,19,'masculine nominative plural');
  const f=clean(d.slots?.adjectiveNomFem,31,'feminine nominative plural');
  if(!m||!f||d.slots?.adjectiveNomNeut?.length!==0||m.surface!==plain(d.head)||!m.surface.endsWith('i')||m.surface.length<3||d.entry!==m.surface+', '+f.surface)return null;
@@ -21,6 +25,6 @@ export function proposePluralAdjective(d){
  if(f.surface!==stem+'ae')return null;
  const proposed=stem+'a';
  return {schema:'lexicon-citation-supplement/1',identity:d.identity,sourceId:d.sourceId,originalEntry:d.entry,rawGrammar:d.rawGrammar,kind:'explicit-source-plural-adjective-notation',entry:d.entry+', '+proposed,
-  status:'review-candidate',selected:null,certified:false,requiresConfirmation:true,evidence:{masculine:m,feminine:f,neuter:{surface:proposed,notation:'a',source:'original-grammar-ending',nativeReading:false},number:'plural',declaration:d.rawGrammar},
-  note:'La fuente expresa las terminaciones plurales ae, a. La forma neutra es una expansión de su notación corroborada por masculino y femenino, no una lectura nativa ni un nuevo paradigma.'};
+  status:'review-candidate',selected:null,certified:false,requiresConfirmation:true,evidence:{masculine:m,feminine:f,neuter:{surface:proposed,notation:'a',source:'original-grammar-ending',nativeReading:false},number:'plural',numberEvidence,declaration:d.rawGrammar},
+  note:'La fuente expresa las terminaciones ae, a; las lecturas nativas de masculino y femenino acreditan el número plural. La forma neutra es una expansión de esa notación, no una lectura nativa. No se afirma que falten formas singulares.'};
 }
