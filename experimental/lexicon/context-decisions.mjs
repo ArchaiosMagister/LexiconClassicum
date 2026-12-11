@@ -41,6 +41,7 @@ export function createContextDecisionSession({language,documentId,revision,text,
    if(!Array.isArray(traits.gap)||traits.gap.length<1||traits.gap.length>2||traits.gap.some((t,i)=>!valid(t)||t.start<(i?traits.gap[i-1].end:l.end)||t.end>r.start||!Array.isArray(t.readings)||!t.readings.length||t.readings.some(v=>!nonempty(v.identity)||!Number.isInteger(v.sourceTagId))))throw Error('Invalid contextual gap evidence');
   }
   if(traits.gapKind==='embedded-genitive-np'&&(!traits.embedded||traits.embedded.case!=='genitive'||!['masculine','feminine','neuter'].includes(traits.embedded.gender)||!['singular','plural','dual'].includes(traits.embedded.number)||traits.gap?.length!==2||traits.gap.some(g=>g.readings.length!==1)))throw Error('Invalid embedded genitive proof');
+  if(traits.contextWitness!==undefined){const t=traits.contextWitness;if(h.rule!=='gapped-greek-article-agreement'||!valid(t)||t.start<r.end||!Array.isArray(t.readings)||!t.readings.length||t.readings.some(v=>!nonempty(v.identity)||!Number.isInteger(v.sourceTagId)))throw Error('Invalid contextual clause witness');}
   const scope=JSON.stringify([h.rule,l.start,l.end,r.start,r.end]);
   // The full original reading refs and traits are part of the key, so a
   // changed tag, order, native identity or provenance cannot silently rebind.
