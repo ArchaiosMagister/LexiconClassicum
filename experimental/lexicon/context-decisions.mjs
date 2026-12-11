@@ -15,6 +15,15 @@ function endpoints(p){
  // are explicit parts of this review proposal.
  if(t.gapKind==='embedded-genitive-np'&&t.embedded)for(const g of t.gap)result.push({anchor:g,reading:g.readings[0],cases:['genitive'],gender:t.embedded.gender,number:t.embedded.number});
  if(t.gapKind==='personal-pronoun')result.push({anchor:t.gap[0],reading:t.gap[0].readings[0],cases:[t.gapCase]});
+ if(t.gapKind==='embedded-preposition-np'){
+  result.push({anchor:t.gap[0],reading:t.gap[0].readings[0]});
+  for(const g of t.gap.slice(1))result.push({anchor:g,reading:g.readings[0],cases:[t.embedded.case],gender:t.embedded.gender,number:t.embedded.number});
+ }
+ if(t.gapKind==='particle-nominal-chain'){
+  result.push({anchor:t.gap[0],reading:t.gap[0].readings[0]});
+  result.push({anchor:t.gap[1],reading:t.gap[1].readings[0],cases:t.cases,gender:t.gender,number:t.number});
+ }
+ if(t.gapKind==='indefinite-determiner')result.push({anchor:t.gap[0],reading:t.gap[0].readings[0],cases:t.cases,gender:t.gender,number:t.number});
  return result;
 }
 function conflict(a,b){
@@ -39,10 +48,15 @@ export function createContextDecisionSession({language,documentId,revision,text,
   if(!valid(l)||!valid(r)||l.end>r.start||!nonempty(a?.identity)||!nonempty(b?.identity)||
    !Number.isInteger(a.sourceTagId)||!Number.isInteger(b.sourceTagId))throw Error('Invalid contextual reading anchor');
   if(traits.gap!==undefined){
-   if(!Array.isArray(traits.gap)||traits.gap.length<1||traits.gap.length>2||traits.gap.some((t,i)=>!valid(t)||t.start<(i?traits.gap[i-1].end:l.end)||t.end>r.start||!Array.isArray(t.readings)||!t.readings.length||t.readings.some(v=>!nonempty(v.identity)||!Number.isInteger(v.sourceTagId))))throw Error('Invalid contextual gap evidence');
+   if(!Array.isArray(traits.gap)||traits.gap.length<1||traits.gap.length>(traits.gapKind==='embedded-preposition-np'?3:2)||traits.gap.some((t,i)=>!valid(t)||t.start<(i?traits.gap[i-1].end:l.end)||t.end>r.start||!Array.isArray(t.readings)||!t.readings.length||t.readings.some(v=>!nonempty(v.identity)||!Number.isInteger(v.sourceTagId))))throw Error('Invalid contextual gap evidence');
   }
   if(traits.gapKind==='embedded-genitive-np'&&(!traits.embedded||traits.embedded.case!=='genitive'||!['masculine','feminine','neuter'].includes(traits.embedded.gender)||!['singular','plural','dual'].includes(traits.embedded.number)||traits.gap?.length!==2||traits.gap.some(g=>g.readings.length!==1)))throw Error('Invalid embedded genitive proof');
-  if(traits.gapKind==='personal-pronoun'&&(h.rule!=='gapped-latin-nominal-agreement'||!['accusative','dative'].includes(traits.gapCase)||!traits.contextWitness||traits.gap?.length!==1||traits.gap[0].readings.length!==1||!Array.isArray(traits.cases)||traits.cases.includes(traits.gapCase)||traits.leftRole!=='adjective'||traits.rightRole!=='noun'))throw Error('Invalid personal pronoun proof');
+  if(traits.gapKind==='personal-pronoun'&&(h.rule!=='gapped-latin-nominal-agreement'||!['accusative','dative'].includes(traits.gapCase)||!traits.contextWitness||traits.gap?.length!==1||traits.gap[0].readings.length!==1||!Array.isArray(traits.cases)||traits.cases.includes(traits.gapCase)||!['adjective','demonstrative'].includes(traits.leftRole)||traits.rightRole!=='noun'))throw Error('Invalid personal pronoun proof');
+  const exactGap=n=>traits.gap?.length===n&&traits.gap.every(g=>g.readings.length===1);
+  const nominalTraits=t=>t&&['masculine','feminine','neuter'].includes(t.gender)&&['singular','plural','dual'].includes(t.number);
+  if(traits.gapKind==='embedded-preposition-np'&&(language!=='grc'||h.rule!=='gapped-greek-article-agreement'||!(exactGap(2)||exactGap(3))||!nominalTraits(traits.embedded)||!['genitive','dative','accusative'].includes(traits.embedded.case)))throw Error('Invalid embedded preposition proof');
+  if(traits.gapKind==='particle-nominal-chain'&&(language!=='grc'||h.rule!=='gapped-greek-article-agreement'||!exactGap(2)||!nominalTraits(traits)||!Array.isArray(traits.cases)||traits.cases.length!==1))throw Error('Invalid particle chain proof');
+  if(traits.gapKind==='indefinite-determiner'&&(language!=='la'||h.rule!=='gapped-latin-nominal-agreement'||!exactGap(1)||!nominalTraits(traits)||!Array.isArray(traits.cases)||!traits.cases.length||traits.leftRole!=='adjective'||traits.rightRole!=='noun'))throw Error('Invalid indefinite determiner proof');
   if(traits.contextWitness!==undefined){const t=traits.contextWitness;if(!(h.rule==='gapped-greek-article-agreement'||h.rule==='gapped-latin-nominal-agreement'&&traits.gapKind==='personal-pronoun')||!valid(t)||t.start<r.end||!Array.isArray(t.readings)||!t.readings.length||t.readings.some(v=>!nonempty(v.identity)||!Number.isInteger(v.sourceTagId)))throw Error('Invalid contextual clause witness');}
   const scope=JSON.stringify([h.rule,l.start,l.end,r.start,r.end]);
   // The full original reading refs and traits are part of the key, so a

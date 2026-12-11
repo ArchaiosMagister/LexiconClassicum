@@ -120,7 +120,7 @@ function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRow
       }else if(greekBridge.kind==='particle-nominal-chain'){
        for(const c of traits.cases){
         const supporting=greekBridge.modifiers.filter(m=>includes(m.r,'grammaticalCases',c)&&includes(m.r,'genders',traits.gender)&&includes(m.r,'numbers',traits.number));
-        if(supporting.length)add('gapped-greek-article-agreement',l,r,{...traits,cases:[c],gap:[greekBridge.particle,{...greekBridge.anchor,readings:supporting.map(m=>m.reference)}],gapKind:greekBridge.kind},'Cadena nominal compatible tras partícula pospositiva; las etiquetas no garantizan la distinción sustantivo/adjetivo ni el núcleo.');
+        for(const m of supporting)for(const pr of greekBridge.particle.readings)add('gapped-greek-article-agreement',l,r,{...traits,cases:[c],gap:[{...greekBridge.particle,readings:[pr]},{...greekBridge.anchor,readings:[m.reference]}],gapKind:greekBridge.kind},'Cadena nominal compatible tras partícula pospositiva; las etiquetas no garantizan la distinción sustantivo/adjetivo ni el núcleo.');
        }
       }
      }else if(genitiveGap){
@@ -471,8 +471,8 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
        if(allowed.includes(c))witnesses.push({a,b,traits:{case:c,gender:t.gender,number:t.number}});
       }
       const blocked=witnesses.map(w=>w.traits);
-      for(const w of witnesses){
-       const gap=[prepAnchor,{...anchorOf(d),readings:[w.a.reference]},{...anchorOf(obj),readings:[w.b.reference]}];
+      for(const w of witnesses)for(const pr of prepAnchor.readings){
+       const gap=[{...prepAnchor,readings:[pr]},{...anchorOf(d),readings:[w.a.reference]},{...anchorOf(obj),readings:[w.b.reference]}];
        hints.push(...pairRelations(g,end,ga,ea,key,language,latinGrammar,{greekBridge:{kind:'embedded-preposition-np',gap,embedded:w.traits,blocked}}));
       }
      }else{
@@ -480,11 +480,13 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
       const end=tokens[i+3],ea=evidenceFor(end);
       if(!ea)continue;
       const objectRows=inner.filter(m=>isInnerNominal(m,d));
-      const blocked=objectRows.flatMap(m=>m.r.grammaticalCases.map(c=>({case:c})));
+      const blocked=objectRows.flatMap(m=>m.r.grammaticalCases.flatMap(c=>allowed.includes(c)?[{case:c}]:m.r.genders.flatMap(gender=>m.r.numbers.map(number=>({case:c,gender,number})))));
       for(const m of objectRows)for(const c of allowed){
        if(!includes(m.r,'grammaticalCases',c))continue;
-       const gap=[prepAnchor,{...anchorOf(d),readings:[m.reference]}];
+       for(const pr of prepAnchor.readings){
+       const gap=[{...prepAnchor,readings:[pr]},{...anchorOf(d),readings:[m.reference]}];
        for(const gender of m.r.genders)for(const number of m.r.numbers)hints.push(...pairRelations(g,end,ga,ea,key,language,latinGrammar,{greekBridge:{kind:'embedded-preposition-np',gap,embedded:{case:c,gender,number},blocked}}));
+       }
       }
      }
     }

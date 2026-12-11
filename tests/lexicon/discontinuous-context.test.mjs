@@ -111,3 +111,43 @@ test('abs has explicit extended native prepositional evidence and does not rewri
  const h=reviewGrammaticalContext(f).hints.find(h=>h.rule==='adjacent-preposition-case');assert.ok(h);assert.equal(h.expectedCase,'ablative');assert.equal(h.governor.exact,'abs');assert.equal(h.governor.readings[0].lemma,'a');
  assert.equal(reviewGrammaticalContext({...f,extended:false}).hints.length,0);
 });
+
+test('embedded Greek PP witnesses survive explicit confirmation and conflict checks',()=>{
+ const rows=[['ἡ',[gr('ὁ',60,'ἡ','fem nom sg',60)]],['ἐκ',[gr('ἐκ',61,'ἐκ','indeclform (prep)',61)]],['τῆς',[gr('ὁ',60,'τῆς','fem gen sg',62)]],['νήσου',[gr('νῆσος',63,'νήσου','fem gen sg',63)]],['γυνή',[gr('γυνή',64,'γυνή','fem nom sg',64)]]];
+ const f=fixture('grc','ἡ ἐκ τῆς νήσου γυνή',rows),before=structuredClone(f),review=reviewGrammaticalContext(f);
+ assert.deepEqual(f,before);
+ const session=createContextDecisionSession({language:f.language,text:f.text,documentId:'D',revision:'1',review});
+ const outer=session.list().find(p=>p.traits.gapKind==='embedded-preposition-np');
+ assert.ok(outer);assert.equal(outer.confirmed,false);assert.equal(outer.traits.gap.length,3);
+ assert.deepEqual(outer.traits.gap.map(x=>[x.exact,x.readings[0].sourceTagId]),[['ἐκ',61],['τῆς',62],['νήσου',63]]);
+ assert.deepEqual(outer.traits.embedded,{case:'genitive',gender:'feminine',number:'singular'});
+ assert.ok(outer.risks.includes('embedded-preposition-attachment-unresolved'));
+ session.confirm({proposalId:outer.proposalId,confirmed:true});
+ const saved=session.snapshot(),other=createContextDecisionSession({language:f.language,text:f.text,documentId:'D',revision:'1',review});other.restore(saved);assert.deepEqual(other.snapshot(),saved);
+ const bad=structuredClone(review);bad.hints.find(h=>h.pairs?.some(p=>p.traits.gapKind==='embedded-preposition-np')).pairs[0].traits.gap[1].readings.push({identity:'extra',sourceTagId:99});
+ assert.throws(()=>createContextDecisionSession({language:f.language,text:f.text,documentId:'D',revision:'1',review:bad}),/Invalid embedded preposition proof/);
+ const boundary=fixture('grc','ἡ ἐκ τῆς νήσου, γυνή',rows);assert.ok(!reviewGrammaticalContext(boundary).hints.some(h=>h.pairs?.some(p=>p.traits.gapKind==='embedded-preposition-np')));
+});
+test('bare embedded Greek PP does not block unrelated dual readings or admit same-case competition',()=>{
+ const rows=[['ὁ',[gr('ὁ',70,'ὁ','masc nom sg',70)]],['ἐν',[gr('ἐν',71,'ἐν','indeclform (prep)',71)]],['πόλει',[gr('πόλις',72,'πόλει','fem dat sg',72),gr('πόλις',72,'πόλει','fem nom/voc/acc dual',73)]],['φίλος',[gr('φίλος',74,'φίλος','masc nom sg',74)]]];
+ const f=fixture('grc','ὁ ἐν πόλει φίλος',rows);
+ assert.ok(reviewGrammaticalContext(f).hints.some(h=>h.pairs?.some(p=>p.traits.gapKind==='embedded-preposition-np'&&p.traits.cases.includes('nominative'))));
+ const g=fixture('grc','τὸν κατὰ νόμον ἄνδρα',[['τὸν',[gr('ὁ',70,'τὸν','masc acc sg',75)]],['κατὰ',[gr('κατά',76,'κατὰ','indeclform (prep)',76)]],['νόμον',[gr('νόμος',77,'νόμον','masc acc sg',77)]],['ἄνδρα',[gr('ἀνήρ',78,'ἄνδρα','masc acc sg',78)]]]);
+ assert.ok(!reviewGrammaticalContext(g).hints.some(h=>h.pairs?.some(p=>p.traits.gapKind==='embedded-preposition-np')));
+});
+test('particle chain retains exact modifier witness without claiming nominal role',()=>{
+ const f=fixture('grc','ὁ δὲ σοφὸς ἀνήρ',[['ὁ',[gr('ὁ',80,'ὁ','masc nom sg',80)]],['δὲ',[gr('δέ',81,'δὲ','indeclform (particle)',81)]],['σοφὸς',[gr('σοφός',82,'σοφὸς','masc nom sg',82)]],['ἀνήρ',[gr('ἀνήρ',83,'ἀνήρ','masc nom sg',83)]]]);
+ const review=reviewGrammaticalContext(f),session=createContextDecisionSession({language:f.language,text:f.text,documentId:'D',revision:'1',review}),p=session.list().find(x=>x.traits.gapKind==='particle-nominal-chain');
+ assert.ok(p);assert.ok(p.risks.includes('postpositive-nominal-head-unresolved'));assert.equal(p.traits.gap[1].readings[0].sourceTagId,82);
+ assert.throws(()=>session.confirm({proposalId:p.proposalId}),/Explicit/);session.confirm({proposalId:p.proposalId,confirmed:true});
+ const bad=structuredClone(f);bad.evidence[2].analysis.candidates[0].readings[0].exact=false;assert.ok(!reviewGrammaticalContext(bad).hints.some(h=>h.pairs?.some(p=>p.traits.gapKind==='particle-nominal-chain')));
+});
+test('Latin demonstrative with personal witness and indefinite determiner are confirmable only explicitly',()=>{
+ const f=fixture('la','hanc mihi curam imposuit',[['hanc',[la('hic',90,'ap','hanc','acusativo femenino singular',90)]],['mihi',[la('ego',91,'p','mihi','dativo masculino singular',91)]],['curam',[la('cura',92,'n','curam','acusativo femenino singular',92)]],['imposuit',[la('impono',93,'v','imposuit','perfecto de indicativo activo, 3ª pers. singular',93)]]]);
+ const review=reviewGrammaticalContext(f),session=createContextDecisionSession({language:f.language,text:f.text,documentId:'D',revision:'1',review}),p=session.list().find(x=>x.traits.leftRole==='demonstrative');
+ assert.ok(p);assert.equal(p.traits.gapCase,'dative');assert.ok(p.risks.includes('demonstrative-pronominal-use-unresolved'));session.confirm({proposalId:p.proposalId,confirmed:true});
+ const g=fixture('la','parva quadam spe',[['parva',[la('parvus',94,'a','parva','ablativo femenino singular',94)]],['quadam',[la('quidam',95,'p','quadam','ablativo femenino singular',95)]],['spe',[la('spes',96,'n','spe','ablativo femenino singular',96)]]]);
+ const gr=reviewGrammaticalContext(g),s2=createContextDecisionSession({language:g.language,text:g.text,documentId:'D',revision:'1',review:gr}),q=s2.list().find(x=>x.traits.gapKind==='indefinite-determiner');
+ assert.ok(q);assert.equal(q.traits.gap[0].readings[0].sourceTagId,95);s2.confirm({proposalId:q.proposalId,confirmed:true});
+ const bad=structuredClone(g);bad.evidence[1].analysis.candidates[0].readings[0].grammaticalCases=['nominative'];assert.ok(!reviewGrammaticalContext(bad).hints.some(h=>h.pairs?.some(p=>p.traits.gapKind==='indefinite-determiner')));
+});
