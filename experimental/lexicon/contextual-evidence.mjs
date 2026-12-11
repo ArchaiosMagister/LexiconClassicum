@@ -221,6 +221,7 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
     // Latin r is the pinned motor's preposition POS; Greek uses the exact
     // decoded source tag. The numeral or conjunction is never a governor.
     if(!identity||![lemma,...surfaces.split(' ')].map(key).includes(key(c.lemma)))return;
+    if(language==='la'&&lemma==='cum'&&c.posRaw==='rd'&&!mixedCumAllowed(g,d,ga,da))return;
     c.readings.forEach((r,ri)=>{
      if(!alignedReading(r,queryToken,key,language))return;
      if(language==='la'?(c.posRaw==='r'||extended&&(((lemma==='post'||lemma==='cum')&&c.posRaw==='rd')||(lemma==='praeter'&&c.posRaw==='cr'))):Array.isArray(r.partsOfSpeech)&&r.partsOfSpeech.includes('preposition'))
@@ -254,6 +255,27 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
   const span={start:tokens[i].start,end:tokens[j].end};
   if(ranges.some(r=>intersects(span,r)))return false;
   for(let k=i;k<j;k++)if(!isWordGap(text.slice(tokens[k].end,tokens[k+1].start)))return false;
+  return true;
+ }
+ function mixedCumAllowed(g,d,ga,da){
+  // The added rd reading for cum is category-ambiguous. A nearby finite
+  // subjunctive is a reason to abstain, NOT proof of a subordinate clause.
+  // An independently compatible adjective before cum can support the
+  // prepositional analysis, including with a following subjunctive.
+  const i=tokens.findIndex(t=>t.start===g.start);
+  if(i<0||tokens[i+1]?.start!==d.start)return false;
+  if(i>0&&safeSpan(i-1,i+1)){
+   const prev=tokens[i-1],pa=evidenceFor(prev),prep=readingRows(ga,g,key,language).filter(m=>key(m.c.lemma)===key('cum')&&['r','rd'].includes(m.c.posRaw));
+   if(pa&&prep.length){
+    const gap=[{...anchorOf(g),readings:prep.map(m=>m.reference)}];
+    const compatible=pairRelations(prev,d,pa,da,key,language,latinGrammar,{gap,nominalGap:{kind:'preposition',gap,cases:['ablative']}});
+    if(compatible.some(h=>h.rule==='gapped-latin-nominal-agreement'))return true;
+   }
+  }
+  for(let j=i+2;j<tokens.length&&j<=i+6&&safeSpan(i,j);j++){
+   const t=tokens[j];evidenceFor(t);
+   if((rows.get(t.start)??[]).some(m=>m.c.posRaw==='v'&&includes(m.r,'moods','subjunctive')&&m.r.persons?.length))return false;
+  }
   return true;
  }
  for(let i=0;i<tokens.length-1;i++){
