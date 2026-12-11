@@ -163,7 +163,8 @@ export function projectEffectiveParadigm(original,{completeGreek=null}={}){
    const native=sourceRows.find(v=>v.surface===r.editorialCorrection.originalSurface&&v.sourceTagId===r.editorialCorrection.originalSourceTagId&&v.sourceTag===r.editorialCorrection.originalSourceTag);
    if(native)result.push(corrected(native,r));
   }
-  const principal=projectPrincipalRows(original,result);result=pendingPrincipalRows(pendingPrincipalOriginal(original),principal.rows,{requireSlot:true});excluded=principal.excluded;
+  const principal=projectPrincipalRows(original,result),pending=pendingPrincipalOriginal(original);result=pendingPrincipalRows(pending,principal.rows,{requireSlot:true});excluded=principal.excluded;
+  if(pending?.missingSupine&&!sourceRows.some(r=>r.sourceTagId===265)){base.principalReview=pendingPrincipalProof(pending);base.requiresConfirmation=true;}
  }else{
   // Greek native rows already expose decoded traits. Only the exact
   // direct identity with the documented erratum needs full-inventory proof.
@@ -194,7 +195,7 @@ export function projectEffectiveParadigm(original,{completeGreek=null}={}){
 // Presentation only; the raw and normalized evidence remain accessible.
 export function displayMorphology(reading){
  const r=reading??{};
- return [r.effectiveMorphology||r.raw||r.sourceTag||'',...(r.editorialCorrection?['enmienda '+r.editorialCorrection.id]:[]),...(r.principalReview?['perfecto pendiente de cotejo']:[])].filter(Boolean).join(' · ');
+ return [r.effectiveMorphology||r.raw||r.sourceTag||'',...(r.editorialCorrection?['enmienda '+r.editorialCorrection.id]:[]),...(r.principalReview?[r.principalReview.slot==='supine'?'supino o forma derivada pendiente de cotejo':'perfecto pendiente de cotejo']:[])].filter(Boolean).join(' · ');
 }
 // Compatibility projection for the Latin dictionary's candidate-based
 // lookup. Preserve exact identity/gloss and every normalized reading.
@@ -209,6 +210,14 @@ export function latinSearchDisplayCandidates(analysis){
 // 2016, not a rule that regularizes arbitrary verbs or suppresses rare forms.
 // See docs/audits/principal-origins-20261211.json for original witnesses.
 const principalErrata=Object.freeze({
+ "17643":{"id":"LC-LA-0058","lemma":"praeterago","sourceKey":"praeterago","model":"lego","grammar":"is, ere, -, actum","oldEntry":"praeterago, praeteragavi, praeteractum (3ª)","oldPerfect":"praeteragavi","oldStem":"praeteragav","ordinal":null,"kind":"documented-perfect-absence","newEntry":"praeterago, –, praeteractum (3ª)","requiresConfirmation":true,"incomplete":true,"authority":"Lewis & Short, praeterago; Hor. Ep. 1.15.10; exact native dash and supine","reference":"https://thrax.mpiwg-berlin.mpg.de/mpiwg-mpdl-cms-web/lt/GetDictionaryEntries?language=lat&outputFormat=html&query=a%2A&resultPageNumber=792","note":"L&S declara no perf. y conserva actum; se retira praeteragavi generado, sin afirmar ausencia absoluta."},
+ "19177":{"id":"LC-LA-0059","lemma":"retero","sourceKey":"retero","model":"lego","grammar":"is, ere, -, trītum","oldEntry":"retero, reteravi, retritum (3ª)","oldPerfect":"reteravi","oldStem":"reterav","ordinal":null,"kind":"documented-perfect-absence","newEntry":"retero, –, retritum (3ª)","requiresConfirmation":true,"incomplete":true,"authority":"Gaffiot 1934, retero, tritum; Lewis & Short refers to retritus","reference":"https://fr.wikisource.org/wiki/Page%3AGaffiot_-_Dictionnaire_illustr%C3%A9_Latin-Fran%C3%A7ais.djvu/1364","note":"El original y Gaffiot no enuncian perfecto. Se retira el radical reterav- generado; retritum permanece. No reconstruir retrivi automáticamente."},
+ "6254":{"id":"LC-LA-0060","lemma":"delino","sourceKey":"delino","model":"lego","grammar":"is, ere, -, itum","oldEntry":"delino, delinavi, delitum (3ª)","oldPerfect":"delinavi","oldStem":"delinav","ordinal":null,"kind":"documented-perfect-absence","newEntry":"delino, –, delitum (3ª)","requiresConfirmation":true,"incomplete":true,"authority":"Lewis & Short, delino, no perf.; Cels. 3.19; secondary Latin-is-simple gives delivi","reference":"https://thrax.mpiwg-berlin.mpg.de/mpiwg-mpdl-cms-web/lt/GetDictionaryEntries?language=lat&outputFormat=html&query=a%2A&resultPageNumber=270","note":"El perfecto automático delinavi contradice la declaración original. L&S no lo enuncia; delivi y delevi necesitan cotejo directo. Se conserva delitum y no se importa ninguna de las dos alternativas."},
+ "51560":{"id":"LC-LA-0061","lemma":"depolio","sourceKey":"depolio","model":"audio","grammar":"no perf., ītum, 4","oldEntry":"depolio, depoliavi, depolitum (4ª)","oldPerfect":"depoliavi","oldStem":"depoliav","ordinal":null,"kind":"documented-perfect-absence","newEntry":"depolio, –, depolitum (4ª)","requiresConfirmation":true,"incomplete":true,"authority":"Lewis & Short, depolio, no perf.; Festus, p. 71 Müller; native explicit supine","reference":"https://www.alatius.com/ls/index.php?l=depolio","note":"Se excluye depoliavi. Un repertorio secundario da depolivi, sin comprobación textual directa. No se afirma inexistencia absoluta."},
+ "70260":{"id":"LC-LA-0062","lemma":"praecognosco","sourceKey":"praecognosco","model":"lego","grammar":"no perf., gnĭtum, 3","oldEntry":"praecognosco, praecognoscavi, praecognitum (3ª)","oldPerfect":"praecognoscavi","oldStem":"praecognoscav","ordinal":null,"kind":"source-conflict-parts","newEntry":"praecognosco, praecognovi, praecognitum (3ª)","additionalPerfect":"praecognovi","requiresConfirmation":true,"authority":"Georges, praecognosco (cognovi); Lewis & Short, no perf.","reference":"https://translate.academic.ru/praecognitus/la/xx/","note":"Georges da el perfecto entre paréntesis; L&S lo omite expresamente. Solo parte principal candidata, sin familia reconstruida."},
+ "70273":{"id":"LC-LA-0063","lemma":"praeconsumo","sourceKey":"praeconsumo","model":"lego","grammar":"no perf., sumptum, 3","oldEntry":"praeconsumo, praeconsumavi, praeconsumptum (3ª)","oldPerfect":"praeconsumavi","oldStem":"praeconsumav","ordinal":null,"kind":"documented-perfect-absence","newEntry":"praeconsumo, –, praeconsumptum (3ª)","requiresConfirmation":true,"incomplete":true,"authority":"Lewis & Short, praeconsumo, no perf.; Ov. Met. 7.489, Tr. 4.6.30; Olivetti","reference":"https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Alat.ls.perseus-eng2-n37460/","note":"Se conserva praeconsumptum; no se certifica ausencia universal ni se transfiere el perfecto de consumo."},
+ "77381":{"id":"LC-LA-0064","lemma":"suburo","sourceKey":"suburo","model":"lego","grammar":"no perf., ustum","oldEntry":"suburo, suburavi, subustum (3ª)","oldPerfect":"suburavi","oldStem":"suburav","ordinal":null,"kind":"source-conflict-parts","newEntry":"suburo, subussi, subustum (3ª)","additionalPerfect":"subussi","requiresConfirmation":true,"authority":"Georges sub-uro (ussi); Kirsch Cornucopiae, suburo ussi; Lewis & Short no perf.","reference":"https://mateo.uni-mannheim.de/camenaref/kirsch/kirsch1/p1/Kirsch_cornucopiae_p1_705_svbtvrpicvlvs.html","note":"Georges entre paréntesis y Kirsch enuncian ussi; L&S no perf. Se añade solo el perfecto lexicográfico como propuesta."},
+ "77776":{"id":"LC-LA-0065","lemma":"superimpono","sourceKey":"superimpono","model":"lego","grammar":"no perf., pŏsitum, 3","oldEntry":"superimpono, superimponavi, superimpositum (3ª)","oldPerfect":"superimponavi","oldStem":"superimponav","ordinal":null,"kind":"source-conflict-parts","newEntry":"superimpono, superimposui, superimpositum (3ª)","additionalPerfect":"superimposui","requiresConfirmation":true,"authority":"Georges, super-impono (posui); Lewis & Short no perf. under both spellings","reference":"https://lat2deu.de-academic.com/49310/superimpono","note":"Se aplica solo a la identidad superimpono. La variante superinpono conserva su aviso y se cotejará separadamente."},
  "6452":{"id":"LC-LA-0046","lemma":"desero","sourceKey":"desero2","model":"lego","grammar":"is, ere, -, sĭtum","oldEntry":"desero, deseravi, desitum (3ª)","oldPerfect":"deseravi","oldStem":"deserav","ordinal":null,"kind":"documented-perfect-absence","newEntry":"desero, –, desitum (3ª)","authority":"Lewis & Short, second desero (sow, plant); Varro R.R. 1.23.6; CLD","reference":"https://cld.bbaw.de/lemma/lat/desero","note":"Solo desero2 «sembrar, plantar»; no perf. en Lewis & Short. No se toca la identidad desero «abandonar», deserui y desertum. El supino desitum se conserva."},
  "8202":{"id":"LC-LA-0047","lemma":"exspargo","sourceKey":"exspargo","model":"lego","grammar":"is, ere, -, spersum","oldEntry":"exspargo, exspargavi, exspersum (3ª)","oldPerfect":"exspargavi","oldStem":"exspargav","ordinal":null,"kind":"source-conflict-parts","newEntry":"exspargo, exspersi, exspersum (3ª)","additionalPerfect":"exspersi","requiresConfirmation":true,"authority":"Gaffiot 2016, exspergo; LaNe; Lewis & Short exspergo/exspargo, no perf.","reference":"https://logeion.org/exspergo","note":"Gaffiot y LaNe imprimen el perfecto exspersi bajo la variante exspergo; L&S declara no perf. Se ofrece solo como propuesta para la grafía exspargo, sin fusionar entradas ni fabricar familia."},
  "17368":{"id":"LC-LA-0048","lemma":"praeacuo","sourceKey":"praeacuo","model":"lego","grammar":"is, ere, -, ūtum","oldEntry":"praeacuo, praeacuavi, praeacutum (3ª)","oldPerfect":"praeacuavi","oldStem":"praeacuav","ordinal":null,"kind":"source-conflict-parts","newEntry":"praeacuo, praeacui, praeacutum (3ª)","additionalPerfect":"praeacui","requiresConfirmation":true,"authority":"Georges, prae-acuo (ui); Gaffiot 2016 and Lewis & Short record utum","reference":"https://logeion.org/praeacuo","note":"Georges imprime ui entre paréntesis; Gaffiot y Lewis & Short no enumeran el perfecto. Propuesta lexicográfica aislada, no paradigma completo."},
@@ -319,7 +328,6 @@ const pendingPrincipalAbsence=new Map([
  ["51227","delavo","delauo","amo","no perf., lōtum, āre","delavavi","delavo, delavavi, delotum / delavatum (1ª)"],
  ["51323","delumbo","delumbo","amo","no perf., ātum, 1","delumbavi","delumbo, delumbavi, delumbatum (1ª)"],
  ["51392","demorsito","demorsito","amo","no perf., ātum, 1","demorsitavi","demorsito, demorsitavi, demorsitatum (1ª)"],
- ["51560","depolio","depolio","audio","no perf., ītum, 4","depoliavi","depolio, depoliavi, depolitum (4ª)"],
  ["51665","deruncino","deruncino","amo","no perf., ātum, 1","deruncinavi","deruncino, deruncinavi, deruncinatum (1ª)"],
  ["51669","desalto","desalto","amo","no perf., ātum, 1","desaltavi","desalto, desaltavi, desaltatum (1ª)"],
  ["51706","desicco","desicco","amo","no perf., ātum, 1","desiccavi","desicco, desiccavi, desiccatum (1ª)"],
@@ -371,8 +379,6 @@ const pendingPrincipalAbsence=new Map([
  ["68953","persulco","persulco","amo","no perf., ātum, 1","persulcavi","persulco, persulcavi, persulcatum (1ª)"],
  ["69408","pilo","pilo","amo","no perf., ātum, 1","pilavi","pilo, pilavi, pilatum (1ª)"],
  ["69919","pompo","pompo","amo","no perf., ātum, 1","pompavi","pompo, pompavi, pompatum (1ª)"],
- ["70260","praecognosco","praecognosco","lego","no perf., gnĭtum, 3","praecognoscavi","praecognosco, praecognoscavi, praecognitum (3ª)"],
- ["70273","praeconsumo","praeconsumo","lego","no perf., sumptum, 3","praeconsumavi","praeconsumo, praeconsumavi, praeconsumptum (3ª)"],
  ["70401","praeformido","praeformido","amo","no perf., ātum, 1","praeformidavi","praeformido, praeformidavi, praeformidatum (1ª)"],
  ["70488","praelino","praelino","lego","no perf., lĭtum, 3","praelinavi","praelino, praelinavi, praelitum (3ª)"],
  ["70549","praemollio","praemollio","audio","no perf., ītum, 4","praemolliavi","praemollio, praemolliavi, praemollitum (4ª)"],
@@ -416,9 +422,7 @@ const pendingPrincipalAbsence=new Map([
  ["76953","subfervefacio","subferuefacio","facio","no perf., factum, 3","subfervefaciavi","subfervefacio, subfervefaciavi, subfervefactum (mx.)"],
  ["77218","subsero","subsero2","lego","no perf., sertum, 3","subseravi","subsero, subseravi, subsertum (3ª)"],
  ["77349","subvello","subuello","lego","no perf., 3","subvellavi","subvello, subvellavi, subvulsum (3ª)"],
- ["77381","suburo","suburo","lego","no perf., ustum","suburavi","suburo, suburavi, subustum (3ª)"],
  ["77769","superillino","superillino","lego","no perf., lĭtum, 3","superillinavi","superillino, superillinavi, superillitum (3ª)"],
- ["77776","superimpono","superimpono","lego","no perf., pŏsitum, 3","superimponavi","superimpono, superimponavi, superimpositum (3ª)"],
  ["77801","superingero","superingero","lego","no perf., gestum, 3","superingeravi","superingero, superingeravi, superingestum (3ª)"],
  ["77807","superinpono","superinpono","lego","no perf., pŏsitum, 3","superinponavi","superinpono, superinponavi, superinpositum (3ª)"],
  ["77814","superinstruo","superinstruo","lego","no perf., ctum, 3","superinstruavi","superinstruo, superinstruavi, superinstructum (3ª)"],
@@ -428,8 +432,17 @@ const pendingPrincipalAbsence=new Map([
  ["80455","verbigero","uerbigero","amo","no perf., ātum, 1, intr.","verbigeravi","verbigero, verbigeravi, verbigeratum (1ª)"],
  ["80738","vieo","uieo","moneo","no perf., ētum, 2","vieavi","vieo, vieavi, vietum (2ª)"],
 ].map(([sourceId,lemma,sourceKey,model,grammar,oldPerfect,oldEntry])=>[sourceId,{sourceId,lemma,sourceKey,model,grammar,oldPerfect,oldEntry}]));
+// Individual unresolved source conflicts, kept outside the correction registry.
+const pendingPrincipalOther=new Map([
+ ["4135",{"sourceId":"4135","lemma":"circumsto","sourceKey":"circumsto","model":"amo","grammar":"as, are, steti, -","oldEntry":"circumsto, circumsteti, circumstatum (1ª)","oldSupine":"circumstatum","kind":"generated-supine-conflicts-with-source-dash","supine":true,"authority":"Native Collatinus dash; Lewis & Short circumsto; OLD-attributed secondary index lists circumstatus","reference":"https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Alat.ls.perseus-eng2-n8321/","note":"L&S no imprime supino; un índice secundario atribuye circumstatus al OLD. Conservar circumstatum generado y advertir la discrepancia. No confundir circumsto con circumsisto."}],
+ ["4139",{"sourceId":"4139","lemma":"circumtono","sourceKey":"circumtono","model":"amo","grammar":"as, are, tonui, tonutum","oldEntry":"circumtono, circumtonui, circumtonatum (1ª)","oldSupine":"circumtonatum","kind":"generated-supine-conflicts-with-printed-part","supine":true,"authority":"Native tonutum; generated circumtonatum; Georges-Calonghi and Olivetti give tonui but no supine","reference":"https://it.wikisource.org/wiki/Dizionario_Latino-Italiano_%28Georges%2C_Calonghi%29/CI","note":"La tradición escolar contiene también tonitum; ninguna variante de supino se certifica aquí. Conservar circumtonatum pendiente."}],
+ ["11270",{"sourceId":"11270","lemma":"insono","sourceKey":"insono","model":"amo","grammar":"as, are, sonui, -","oldEntry":"insono, insonui, insonatum (1ª)","oldSupine":"insonatum","kind":"generated-supine-conflicts-with-source-dash","supine":true,"authority":"Native Collatinus dash; differing secondary lexical descriptions","reference":"https://www.free-bible.com/latin/latin_i.php","note":"Insonatum es generado. No se confirma ni se sustituye por insonitum automáticamente; la evidencia secundaria no basta."}],
+ ["4933",{"sourceId":"4933","lemma":"confluo","sourceKey":"confluo","model":"lego","grammar":"is, ere, fluxi, fluctum","oldEntry":"confluo, confluxi (3ª)","kind":"printed-supine-missing-from-engine","missingSupine":true,"authority":"Native fluctum; Gaffiot 1934 confluo omits supine; OLD-attributed secondary index gives confluxus","reference":"https://fr.wikisource.org/wiki/Page%3AGaffiot_-_Dictionnaire_illustr%C3%A9_Latin-Fran%C3%A7ais.djvu/396","note":"La fuente del motor declara fluctum pero no genera el supino. No se traslada la parte del verbo simple fluo, ni se afirma confluxum sin verificar su fuente primaria."}],
+ ["16355",{"sourceId":"16355","lemma":"permadefacio","sourceKey":"permadefacio","model":"facio","grammar":"is, ere, feci, factum","oldEntry":"permadefacio, permadefeci (mx.)","kind":"printed-supine-missing-from-engine","missingSupine":true,"authority":"Native factum; separate madefacio entry, not proof of compound","reference":"https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Alat.ls.perseus-eng2-n27527/","note":"El compuesto permadefacio declara factum pero no existe la ranura de supino. No se transfiere el paradigma del simple. Se conserva enunciado incompleto y se exige cotejo de la entrada compuesta."}],
+ ["75812",{"sourceId":"75812","lemma":"sincerasco","sourceKey":"sincerasco","model":"amo","grammar":"rāvi, 1, intr.","oldEntry":"sincerasco, sincerascavi, sincerascatum (1ª)","oldPerfect":"sincerascavi","oldSupine":"sincerascatum","kind":"disputed-lexical-identity-and-generated-parts","perfect":true,"supine":true,"authority":"Lewis & Short sincerasco (ravi, 1) cites sinceravit; study Sincerus e sinceritas questions lemma evidence","reference":"https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Alat.ls.perseus-eng2-n44357/","note":"La cita de Fulgencio recogida por L&S contiene sinceravit, no sincerascavit. No se reasigna a la 3ª ni se fusiona con sincero. Se mantiene la identidad como hipótesis de revisión, con los dos radicales generados señalados."}],
+]);
 function pendingPrincipalKey(id,lemma,key,model){
- const w=pendingPrincipalAbsence.get(String(id));
+ const w=pendingPrincipalOther.get(String(id))??pendingPrincipalAbsence.get(String(id));
  return w&&foldPrincipal(lemma)===foldPrincipal(w.lemma)&&key===w.sourceKey&&model===w.model?w:null;
 }
 function pendingPrincipalOriginal(p){
@@ -442,13 +455,25 @@ function pendingPrincipalCandidate(c){
  const w=pendingPrincipalKey(c.sourceId,c.lemma,c.gloss.sourceKey,c.gloss.model);
  return w&&dictionaryLemma(c.gloss.head,'la')===w.lemma?w:null;
 }
-function pendingPrincipalProof(w,r=null){
- return {kind:'generated-perfect-conflicts-with-source-absence',sourceId:w.sourceId,sourceKey:w.sourceKey,model:w.model,rawGrammar:w.grammar,originalPrincipalPart:w.oldPerfect,origin:'model-generated-radical',requiresConfirmation:true,selected:null,certified:false,
-  ...(r?{originalSurface:r.surface,originalSourceTagId:r.sourceTagId,originalSourceTag:r.sourceTag}:{})};
+function pendingPrincipalProof(w,r=null,slot=null){
+ const kind=w.kind??'generated-perfect-conflicts-with-source-absence';
+ const part=slot==='supine'?w.oldSupine:slot==='perfect'?w.oldPerfect:w.oldPerfect??w.oldSupine;
+ return {kind,sourceId:w.sourceId,sourceKey:w.sourceKey,model:w.model,rawGrammar:w.grammar,...(part?{originalPrincipalPart:part}:{}),
+  origin:w.missingSupine?'printed-slot-missing':'model-generated-radical',...(slot?{slot}:{}),...(w.authority?{authority:w.authority,reference:w.reference,note:w.note}:{}),
+  requiresConfirmation:true,selected:null,certified:false,...(r?{originalSurface:r.surface,originalSourceTagId:r.sourceTagId,originalSourceTag:r.sourceTag}:{})};
 }
 function pendingPrincipalRows(w,rows,{requireSlot=false}={}){
- if(!w||requireSlot&&!rows.some(r=>r.sourceTagId===139&&r.sourceTag==='perfect indicative active 1st singular'&&latinForm(r.surface)===w.oldPerfect))return rows;
- return rows.map(r=>!r.editorialCorrection&&!r.principalReview&&activePerfectReading(r)&&Number.isInteger(r.sourceTagId)&&latinForm(r.surface).startsWith(w.oldPerfect.slice(0,-1))?{...r,principalReview:pendingPrincipalProof(w,r),requiresConfirmation:true,certified:false}:r);
+ if(!w||w.missingSupine)return rows;
+ if(requireSlot&&(w.oldPerfect&&!rows.some(r=>r.sourceTagId===139&&r.sourceTag==='perfect indicative active 1st singular'&&latinForm(r.surface)===w.oldPerfect)||w.oldSupine&&!rows.some(r=>r.sourceTagId===265&&r.sourceTag==='supine in -um'&&latinForm(r.surface)===w.oldSupine)))return rows;
+ return rows.map(r=>{
+  if(r.editorialCorrection||r.principalReview||!Number.isInteger(r.sourceTagId))return r;
+  const surface=latinForm(r.surface);
+  const slot=w.oldPerfect&&activePerfectReading(r)&&surface.startsWith(w.oldPerfect.slice(0,-1))?'perfect':
+   w.oldSupine&&/^(?:supine in -[u]|participle (?:perfect passive|future active))(?:\s|$)/u.test(r.sourceTag??'')&&surface.startsWith(w.oldSupine.slice(0,-2))?'supine':null;
+  // The source's exact -um slot has a longer tag than the -u slot.
+  const effectiveSlot=slot??(w.oldSupine&&r.sourceTagId===265&&r.sourceTag==='supine in -um'&&surface===w.oldSupine?'supine':null);
+  return effectiveSlot?{...r,principalReview:pendingPrincipalProof(w,r,effectiveSlot),requiresConfirmation:true,certified:false}:r;
+ });
 }
 const principalKey=(id,lemma,model)=>Object.hasOwn(principalErrata,String(id))&&foldPrincipal(lemma)===foldPrincipal(principalErrata[String(id)].lemma)&&model===principalErrata[String(id)].model?principalErrata[String(id)]:null;
 function principalOriginal(p){
@@ -520,7 +545,7 @@ export function correctEditorialSchoolCitation(original){
   if(!w||original.citation?.entry!==w.oldEntry)return original;
   return {...original,status:'incomplete',citation:{...original.citation,complete:false},originalCitation:structuredClone(original.citation),
    principalReview:pendingPrincipalProof(w),requiresConfirmation:true,selected:null,certified:false,
-   note:'La fuente declara no perf., pero el modelo genera un perfecto. Se conserva el enunciado original como propuesta pendiente de cotejo; no es una ausencia ni una forma certificada.'};
+   note:w.note??'La fuente declara no perf., pero el modelo genera un perfecto. Se conserva el enunciado original como propuesta pendiente de cotejo; no es una ausencia ni una forma certificada.'};
  }
  if(original.citation?.entry!==spec.oldEntry)return original;
  const complete=spec.kind!=='unsupported-classical-perfect'&&!spec.incomplete;

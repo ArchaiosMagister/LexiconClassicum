@@ -1,0 +1,1439 @@
+{
+  "schema": "lexicon-principal-priority-closure/1",
+  "date": "2026-12-11",
+  "baseCommit": "6a1a21e8cbc30a6b56c34cbd3e357f438f65bc69",
+  "nativeAudit": "docs/audits/principal-priority-native-review-20261211.json",
+  "rows": [
+    {
+      "sourceId": "17643",
+      "id": "LC-LA-0058",
+      "lemma": "praeterago",
+      "sourceKey": "praeterago",
+      "model": "lego",
+      "grammar": "is, ere, -, actum",
+      "oldEntry": "praeterago, praeteragavi, praeteractum (3ª)",
+      "oldPerfect": "praeteragavi",
+      "oldStem": "praeteragav",
+      "ordinal": null,
+      "kind": "documented-perfect-absence",
+      "newEntry": "praeterago, –, praeteractum (3ª)",
+      "requiresConfirmation": true,
+      "incomplete": true,
+      "authority": "Lewis & Short, praeterago; Hor. Ep. 1.15.10; exact native dash and supine",
+      "reference": "https://thrax.mpiwg-berlin.mpg.de/mpiwg-mpdl-cms-web/lt/GetDictionaryEntries?language=lat&outputFormat=html&query=a%2A&resultPageNumber=792",
+      "note": "L&S declara no perf. y conserva actum; se retira praeteragavi generado, sin afirmar ausencia absoluta.",
+      "originalWitness": {
+        "sourceId": "17643",
+        "head": "prāetĕrăgo",
+        "sourceKey": "praeterago",
+        "model": "lego",
+        "rawGrammar": "is, ere, -, actum",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "hacer pasar de largo",
+          "via": null
+        },
+        "rawGloss": "hacer pasar de largo",
+        "citation": "praeterago, praeteragavi, praeteractum (3ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "prāetĕrăgō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "prāetĕrăg",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "prāetĕrăgāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "prāetĕrăgāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "prāetĕrāctŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "prāetĕrāct",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+        "dictionary": [
+          {
+            "ordinal": 52770,
+            "sourceHead": "praeterago",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "19177",
+      "id": "LC-LA-0059",
+      "lemma": "retero",
+      "sourceKey": "retero",
+      "model": "lego",
+      "grammar": "is, ere, -, trītum",
+      "oldEntry": "retero, reteravi, retritum (3ª)",
+      "oldPerfect": "reteravi",
+      "oldStem": "reterav",
+      "ordinal": null,
+      "kind": "documented-perfect-absence",
+      "newEntry": "retero, –, retritum (3ª)",
+      "requiresConfirmation": true,
+      "incomplete": true,
+      "authority": "Gaffiot 1934, retero, tritum; Lewis & Short refers to retritus",
+      "reference": "https://fr.wikisource.org/wiki/Page%3AGaffiot_-_Dictionnaire_illustr%C3%A9_Latin-Fran%C3%A7ais.djvu/1364",
+      "note": "El original y Gaffiot no enuncian perfecto. Se retira el radical reterav- generado; retritum permanece. No reconstruir retrivi automáticamente.",
+      "originalWitness": {
+        "sourceId": "19177",
+        "head": "rĕtĕro",
+        "sourceKey": "retero",
+        "model": "lego",
+        "rawGrammar": "is, ere, -, trītum",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "desgastar o quitar frotando",
+          "via": null
+        },
+        "rawGloss": "desgastar o quitar frotando",
+        "citation": "retero, reteravi, retritum (3ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "rĕtĕrō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "rĕtĕr",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "rĕtĕrāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "rĕtĕrāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "rĕtrītŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "rĕtrīt",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+        "dictionary": [
+          {
+            "ordinal": 57076,
+            "sourceHead": "retero",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "6254",
+      "id": "LC-LA-0060",
+      "lemma": "delino",
+      "sourceKey": "delino",
+      "model": "lego",
+      "grammar": "is, ere, -, itum",
+      "oldEntry": "delino, delinavi, delitum (3ª)",
+      "oldPerfect": "delinavi",
+      "oldStem": "delinav",
+      "ordinal": null,
+      "kind": "documented-perfect-absence",
+      "newEntry": "delino, –, delitum (3ª)",
+      "requiresConfirmation": true,
+      "incomplete": true,
+      "authority": "Lewis & Short, delino, no perf.; Cels. 3.19; secondary Latin-is-simple gives delivi",
+      "reference": "https://thrax.mpiwg-berlin.mpg.de/mpiwg-mpdl-cms-web/lt/GetDictionaryEntries?language=lat&outputFormat=html&query=a%2A&resultPageNumber=270",
+      "note": "El perfecto automático delinavi contradice la declaración original. L&S no lo enuncia; delivi y delevi necesitan cotejo directo. Se conserva delitum y no se importa ninguna de las dos alternativas.",
+      "originalWitness": {
+        "sourceId": "6254",
+        "head": "dēlĭno",
+        "sourceKey": "delino",
+        "model": "lego",
+        "rawGrammar": "is, ere, -, itum",
+        "sourceGloss": {
+          "lang": "es",
+          "text": "frotar, untar",
+          "via": null
+        },
+        "rawGloss": "frotar, untar",
+        "citation": "delino, delinavi, delitum (3ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "dēlĭnō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "dēlĭn",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "dēlĭnāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "dēlĭnāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "dēlĭtŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "dēlĭt",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+        "dictionary": [
+          {
+            "ordinal": 19414,
+            "sourceHead": "delino",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "51560",
+      "id": "LC-LA-0061",
+      "lemma": "depolio",
+      "sourceKey": "depolio",
+      "model": "audio",
+      "grammar": "no perf., ītum, 4",
+      "oldEntry": "depolio, depoliavi, depolitum (4ª)",
+      "oldPerfect": "depoliavi",
+      "oldStem": "depoliav",
+      "ordinal": null,
+      "kind": "documented-perfect-absence",
+      "newEntry": "depolio, –, depolitum (4ª)",
+      "requiresConfirmation": true,
+      "incomplete": true,
+      "authority": "Lewis & Short, depolio, no perf.; Festus, p. 71 Müller; native explicit supine",
+      "reference": "https://www.alatius.com/ls/index.php?l=depolio",
+      "note": "Se excluye depoliavi. Un repertorio secundario da depolivi, sin comprobación textual directa. No se afirma inexistencia absoluta.",
+      "originalWitness": {
+        "sourceId": "51560",
+        "head": "dēpŏlĭo",
+        "sourceKey": "depolio",
+        "model": "audio",
+        "rawGrammar": "no perf., ītum, 4",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "alisar, pulir",
+          "via": null
+        },
+        "rawGloss": "alisar, pulir",
+        "citation": "depolio, depoliavi, depolitum (4ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "dēpŏlĭō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "dēpŏl",
+                    "radicalNumber": 3,
+                    "ending": "ĭō̆",
+                    "rank": 10,
+                    "generator": "2,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "dēpŏlĭāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "dēpŏlĭāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "dēpŏlītŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "dēpŏlīt",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+        "dictionary": [
+          {
+            "ordinal": 19820,
+            "sourceHead": "depolio",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "70260",
+      "id": "LC-LA-0062",
+      "lemma": "praecognosco",
+      "sourceKey": "praecognosco",
+      "model": "lego",
+      "grammar": "no perf., gnĭtum, 3",
+      "oldEntry": "praecognosco, praecognoscavi, praecognitum (3ª)",
+      "oldPerfect": "praecognoscavi",
+      "oldStem": "praecognoscav",
+      "ordinal": null,
+      "kind": "source-conflict-parts",
+      "newEntry": "praecognosco, praecognovi, praecognitum (3ª)",
+      "additionalPerfect": "praecognovi",
+      "requiresConfirmation": true,
+      "authority": "Georges, praecognosco (cognovi); Lewis & Short, no perf.",
+      "reference": "https://translate.academic.ru/praecognitus/la/xx/",
+      "note": "Georges da el perfecto entre paréntesis; L&S lo omite expresamente. Solo parte principal candidata, sin familia reconstruida.",
+      "originalWitness": {
+        "sourceId": "70260",
+        "head": "prāecōgnōsco",
+        "sourceKey": "praecognosco",
+        "model": "lego",
+        "rawGrammar": "no perf., gnĭtum, 3",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "conocer de antemano, prever",
+          "via": null
+        },
+        "rawGloss": "conocer de antemano, prever",
+        "citation": "praecognosco, praecognoscavi, praecognitum (3ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "prāecōgnōscō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "prāecōgnōsc",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "prāecōgnōscāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "prāecōgnōscāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "prāecōgnĭtŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "prāecōgnĭt",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+        "dictionary": [
+          {
+            "ordinal": 52022,
+            "sourceHead": "praecognosco",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "70273",
+      "id": "LC-LA-0063",
+      "lemma": "praeconsumo",
+      "sourceKey": "praeconsumo",
+      "model": "lego",
+      "grammar": "no perf., sumptum, 3",
+      "oldEntry": "praeconsumo, praeconsumavi, praeconsumptum (3ª)",
+      "oldPerfect": "praeconsumavi",
+      "oldStem": "praeconsumav",
+      "ordinal": null,
+      "kind": "documented-perfect-absence",
+      "newEntry": "praeconsumo, –, praeconsumptum (3ª)",
+      "requiresConfirmation": true,
+      "incomplete": true,
+      "authority": "Lewis & Short, praeconsumo, no perf.; Ov. Met. 7.489, Tr. 4.6.30; Olivetti",
+      "reference": "https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Alat.ls.perseus-eng2-n37460/",
+      "note": "Se conserva praeconsumptum; no se certifica ausencia universal ni se transfiere el perfecto de consumo.",
+      "originalWitness": {
+        "sourceId": "70273",
+        "head": "prāecōnsūmo",
+        "sourceKey": "praeconsumo",
+        "model": "lego",
+        "rawGrammar": "no perf., sumptum, 3",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "agotar de antemano, gastar antes",
+          "via": null
+        },
+        "rawGloss": "agotar de antemano, gastar antes",
+        "citation": "praeconsumo, praeconsumavi, praeconsumptum (3ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "prāecōnsūmō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "prāecōnsūm",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "prāecōnsūmāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "prāecōnsūmāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "prāecōnsūmptŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "prāecōnsūmpt",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+        "dictionary": [
+          {
+            "ordinal": 52040,
+            "sourceHead": "praeconsumo",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "77381",
+      "id": "LC-LA-0064",
+      "lemma": "suburo",
+      "sourceKey": "suburo",
+      "model": "lego",
+      "grammar": "no perf., ustum",
+      "oldEntry": "suburo, suburavi, subustum (3ª)",
+      "oldPerfect": "suburavi",
+      "oldStem": "suburav",
+      "ordinal": null,
+      "kind": "source-conflict-parts",
+      "newEntry": "suburo, subussi, subustum (3ª)",
+      "additionalPerfect": "subussi",
+      "requiresConfirmation": true,
+      "authority": "Georges sub-uro (ussi); Kirsch Cornucopiae, suburo ussi; Lewis & Short no perf.",
+      "reference": "https://mateo.uni-mannheim.de/camenaref/kirsch/kirsch1/p1/Kirsch_cornucopiae_p1_705_svbtvrpicvlvs.html",
+      "note": "Georges entre paréntesis y Kirsch enuncian ussi; L&S no perf. Se añade solo el perfecto lexicográfico como propuesta.",
+      "originalWitness": {
+        "sourceId": "77381",
+        "head": "sŭbūro",
+        "sourceKey": "suburo",
+        "model": "lego",
+        "rawGrammar": "no perf., ustum",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "quemar ligeramente, chamuscar; (fig.) roer, minar",
+          "via": null
+        },
+        "rawGloss": "quemar ligeramente, chamuscar; (fig.) roer, minar",
+        "citation": "suburo, suburavi, subustum (3ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "sŭbūrō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "sŭbūr",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "sŭbūrāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "sŭbūrāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "sŭbūstŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "sŭbūst",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+        "dictionary": [
+          {
+            "ordinal": 63921,
+            "sourceHead": "suburo",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "77776",
+      "id": "LC-LA-0065",
+      "lemma": "superimpono",
+      "sourceKey": "superimpono",
+      "model": "lego",
+      "grammar": "no perf., pŏsitum, 3",
+      "oldEntry": "superimpono, superimponavi, superimpositum (3ª)",
+      "oldPerfect": "superimponavi",
+      "oldStem": "superimponav",
+      "ordinal": null,
+      "kind": "source-conflict-parts",
+      "newEntry": "superimpono, superimposui, superimpositum (3ª)",
+      "additionalPerfect": "superimposui",
+      "requiresConfirmation": true,
+      "authority": "Georges, super-impono (posui); Lewis & Short no perf. under both spellings",
+      "reference": "https://lat2deu.de-academic.com/49310/superimpono",
+      "note": "Se aplica solo a la identidad superimpono. La variante superinpono conserva su aviso y se cotejará separadamente.",
+      "originalWitness": {
+        "sourceId": "77776",
+        "head": "sŭpĕrīmpōno",
+        "sourceKey": "superimpono",
+        "model": "lego",
+        "rawGrammar": "no perf., pŏsitum, 3",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "poner encima, superponer",
+          "via": null
+        },
+        "rawGloss": "poner encima, superponer",
+        "citation": "superimpono, superimponavi, superimpositum (3ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "sŭpĕrīmpōnō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "sŭpĕrīmpōn",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "sŭpĕrīmpōnāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "sŭpĕrīmpōnāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "sŭpĕrīmpŏsĭtŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "sŭpĕrīmpŏsĭt",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+        "dictionary": [
+          {
+            "ordinal": 64544,
+            "sourceHead": "superimpono",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    }
+  ],
+  "advisories": [
+    {
+      "sourceId": "4135",
+      "lemma": "circumsto",
+      "sourceKey": "circumsto",
+      "model": "amo",
+      "grammar": "as, are, steti, -",
+      "oldEntry": "circumsto, circumsteti, circumstatum (1ª)",
+      "oldSupine": "circumstatum",
+      "kind": "generated-supine-conflicts-with-source-dash",
+      "supine": true,
+      "authority": "Native Collatinus dash; Lewis & Short circumsto; OLD-attributed secondary index lists circumstatus",
+      "reference": "https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Alat.ls.perseus-eng2-n8321/",
+      "note": "L&S no imprime supino; un índice secundario atribuye circumstatus al OLD. Conservar circumstatum generado y advertir la discrepancia. No confundir circumsto con circumsisto.",
+      "originalWitness": {
+        "sourceId": "4135",
+        "head": "cīrcūmsto",
+        "sourceKey": "circumsto",
+        "model": "amo",
+        "rawGrammar": "as, are, steti, -",
+        "sourceGloss": {
+          "lang": "es",
+          "text": "mantenerse alrededor, estar alrededor, rodear, amenazar",
+          "via": null
+        },
+        "rawGloss": "mantenerse alrededor, estar alrededor, rodear, amenazar",
+        "citation": "circumsto, circumsteti, circumstatum (1ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "cīrcūmstō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "cīrcūmst",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "cīrcūmstĕtī",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "cīrcūmstĕt",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "cīrcūmstātŭm",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "cīrcūmstāt",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10,
+                    "generator": "1,āt"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "printed-matched|generated-despite-dash|explicit|generated-only",
+        "dictionary": [
+          {
+            "ordinal": 12836,
+            "sourceHead": "circumsto",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "4139",
+      "lemma": "circumtono",
+      "sourceKey": "circumtono",
+      "model": "amo",
+      "grammar": "as, are, tonui, tonutum",
+      "oldEntry": "circumtono, circumtonui, circumtonatum (1ª)",
+      "oldSupine": "circumtonatum",
+      "kind": "generated-supine-conflicts-with-printed-part",
+      "supine": true,
+      "authority": "Native tonutum; generated circumtonatum; Georges-Calonghi and Olivetti give tonui but no supine",
+      "reference": "https://it.wikisource.org/wiki/Dizionario_Latino-Italiano_%28Georges%2C_Calonghi%29/CI",
+      "note": "La tradición escolar contiene también tonitum; ninguna variante de supino se certifica aquí. Conservar circumtonatum pendiente.",
+      "originalWitness": {
+        "sourceId": "4139",
+        "head": "cīrcūmtŏno",
+        "sourceKey": "circumtono",
+        "model": "amo",
+        "rawGrammar": "as, are, tonui, tonutum",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "tronar alrededor",
+          "via": null
+        },
+        "rawGloss": "tronar alrededor",
+        "citation": "circumtono, circumtonui, circumtonatum (1ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "cīrcūmtŏnō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "cīrcūmtŏn",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "cīrcūmtŏnŭī",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "cīrcūmtŏnŭ",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "cīrcūmtŏnātŭm",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "cīrcūmtŏnāt",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10,
+                    "generator": "1,āt"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "printed-matched|printed-not-matched|explicit|generated-only",
+        "dictionary": [
+          {
+            "ordinal": 12860,
+            "sourceHead": "circumtono",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "11270",
+      "lemma": "insono",
+      "sourceKey": "insono",
+      "model": "amo",
+      "grammar": "as, are, sonui, -",
+      "oldEntry": "insono, insonui, insonatum (1ª)",
+      "oldSupine": "insonatum",
+      "kind": "generated-supine-conflicts-with-source-dash",
+      "supine": true,
+      "authority": "Native Collatinus dash; differing secondary lexical descriptions",
+      "reference": "https://www.free-bible.com/latin/latin_i.php",
+      "note": "Insonatum es generado. No se confirma ni se sustituye por insonitum automáticamente; la evidencia secundaria no basta.",
+      "originalWitness": {
+        "sourceId": "11270",
+        "head": "īnsŏno",
+        "sourceKey": "insono",
+        "model": "amo",
+        "rawGrammar": "as, are, sonui, -",
+        "sourceGloss": {
+          "lang": "es",
+          "text": "sonar, resonar, hacer sonar",
+          "via": null
+        },
+        "rawGloss": "sonar, resonar, hacer sonar",
+        "citation": "insono, insonui, insonatum (1ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "īnsŏnō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "īnsŏn",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "īnsŏnŭī",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "īnsŏnŭ",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "īnsŏnātŭm",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "īnsŏnāt",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10,
+                    "generator": "1,āt"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "printed-matched|generated-despite-dash|explicit|generated-only",
+        "dictionary": [
+          {
+            "ordinal": 34490,
+            "sourceHead": "insono",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "4933",
+      "lemma": "confluo",
+      "sourceKey": "confluo",
+      "model": "lego",
+      "grammar": "is, ere, fluxi, fluctum",
+      "oldEntry": "confluo, confluxi (3ª)",
+      "kind": "printed-supine-missing-from-engine",
+      "missingSupine": true,
+      "authority": "Native fluctum; Gaffiot 1934 confluo omits supine; OLD-attributed secondary index gives confluxus",
+      "reference": "https://fr.wikisource.org/wiki/Page%3AGaffiot_-_Dictionnaire_illustr%C3%A9_Latin-Fran%C3%A7ais.djvu/396",
+      "note": "La fuente del motor declara fluctum pero no genera el supino. No se traslada la parte del verbo simple fluo, ni se afirma confluxum sin verificar su fuente primaria.",
+      "originalWitness": {
+        "sourceId": "4933",
+        "head": "cōnflŭo",
+        "sourceKey": "confluo",
+        "model": "lego",
+        "rawGrammar": "is, ere, fluxi, fluctum",
+        "sourceGloss": {
+          "lang": "es",
+          "text": "fluir juntamente, confluir",
+          "via": null
+        },
+        "rawGloss": "fluir juntamente, confluir",
+        "citation": "confluo, confluxi (3ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "cōnflŭō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "cōnflŭ",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "cōnflūxī",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "cōnflūx",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "printed-matched|printed-but-empty|explicit|empty",
+        "dictionary": [
+          {
+            "ordinal": 15396,
+            "sourceHead": "confluo",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "16355",
+      "lemma": "permadefacio",
+      "sourceKey": "permadefacio",
+      "model": "facio",
+      "grammar": "is, ere, feci, factum",
+      "oldEntry": "permadefacio, permadefeci (mx.)",
+      "kind": "printed-supine-missing-from-engine",
+      "missingSupine": true,
+      "authority": "Native factum; separate madefacio entry, not proof of compound",
+      "reference": "https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Alat.ls.perseus-eng2-n27527/",
+      "note": "El compuesto permadefacio declara factum pero no existe la ranura de supino. No se transfiere el paradigma del simple. Se conserva enunciado incompleto y se exige cotejo de la entrada compuesta.",
+      "originalWitness": {
+        "sourceId": "16355",
+        "head": "pērmădĕfăcĭo",
+        "sourceKey": "permadefacio",
+        "model": "facio",
+        "rawGrammar": "is, ere, feci, factum",
+        "sourceGloss": {
+          "lang": "es",
+          "text": "inundar",
+          "via": null
+        },
+        "rawGloss": "inundar",
+        "citation": "permadefacio, permadefeci (mx.)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "pērmădĕfăcĭō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "pērmădĕfăc",
+                    "radicalNumber": 3,
+                    "ending": "ĭō̆",
+                    "rank": 10,
+                    "generator": "2,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "pērmădĕfēcī",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "pērmădĕfēc",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "printed-matched|printed-but-empty|explicit|empty",
+        "dictionary": [
+          {
+            "ordinal": 49033,
+            "sourceHead": "permadefacio",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "75812",
+      "lemma": "sincerasco",
+      "sourceKey": "sincerasco",
+      "model": "amo",
+      "grammar": "rāvi, 1, intr.",
+      "oldEntry": "sincerasco, sincerascavi, sincerascatum (1ª)",
+      "oldPerfect": "sincerascavi",
+      "oldSupine": "sincerascatum",
+      "kind": "disputed-lexical-identity-and-generated-parts",
+      "perfect": true,
+      "supine": true,
+      "authority": "Lewis & Short sincerasco (ravi, 1) cites sinceravit; study Sincerus e sinceritas questions lemma evidence",
+      "reference": "https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Alat.ls.perseus-eng2-n44357/",
+      "note": "La cita de Fulgencio recogida por L&S contiene sinceravit, no sincerascavit. No se reasigna a la 3ª ni se fusiona con sincero. Se mantiene la identidad como hipótesis de revisión, con los dos radicales generados señalados.",
+      "originalWitness": {
+        "sourceId": "75812",
+        "head": "sīncērāsco",
+        "sourceKey": "sincerasco",
+        "model": "amo",
+        "rawGrammar": "rāvi, 1, intr.",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "empezar a aclararse",
+          "via": null
+        },
+        "rawGloss": "empezar a aclararse",
+        "citation": "sincerasco, sincerascavi, sincerascatum (1ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "sīncērāscō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "sīncērāsc",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "sīncērāscāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "sīncērāscāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "sīncērāscātŭm",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "sīncērāscāt",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10,
+                    "generator": "1,āt"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "printed-not-matched|unclassified-notation|generated-only|generated-only",
+        "dictionary": [],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    }
+  ],
+  "upgradedFromWarning": [
+    "51560",
+    "70260",
+    "70273",
+    "77381",
+    "77776"
+  ],
+  "status": "implemented-awaiting-qualification"
+}

@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {openNativeLatinCatalogue} from '../../scripts/native-latin-catalogue.mjs';
 import {normalizeEngineCandidates,makeAnalysis,projectEffectiveParadigm,correctEditorialSchoolCitation,principalSupplementRequests,supplementPrincipalReadings,displayMorphology,latinSourceSpelling} from '../../lexicon-contract.mjs';
 const ledger=JSON.parse(await readFile(new URL('../../docs/audits/principal-priority-followup-20261211.json',import.meta.url),'utf8'));
+const later=JSON.parse(await readFile(new URL('../../docs/audits/principal-priority-closure-20261211.json',import.meta.url),'utf8'));
 const plain=s=>latinSourceSpelling(s).normalize('NFD').replace(/[\u0304\u0306]/gu,'').normalize('NFC').toLowerCase();
 const canon=xs=>[...new Set(xs.map(plain))].sort();
 function rawCandidates(tokens){
@@ -37,7 +38,7 @@ test('twelve exact principal revisions remove unsupported generated families and
  console.log('PRIORITY_INDIVIDUAL_QUALIFICATION '+JSON.stringify({identities:rows.length,excluded,supplements,queries,selected:0,certified:0}));
 });
 test('all frozen explicit-absence source conflicts are advisory only, exact original readings and tags remain available',async()=>{
- const api=await openNativeLatinCatalogue({principalEvidence:true,queryEvidence:true}),rows=ledger.pendingSourceContradictions;
+ const api=await openNativeLatinCatalogue({principalEvidence:true,queryEvidence:true}),rows=ledger.pendingSourceContradictions.filter(w=>!later.upgradedFromWarning.includes(w.sourceId));
  let marked=0,queryMatched=0;const unavailable=[];
  for(let i=0;i<rows.length;i+=32){
   const group=rows.slice(i,i+32),cs=await api.schoolCitations(group.map(r=>r.sourceId));
@@ -70,6 +71,6 @@ test('all frozen explicit-absence source conflicts are advisory only, exact orig
    assert.equal(a.selected,null);
   }
  }
- assert.equal(rows.length,160);assert.ok(queryMatched>=150);
+ assert.equal(rows.length,155);assert.equal(queryMatched,155);
  console.log('PRIORITY_PENDING_QUALIFICATION '+JSON.stringify({identities:rows.length,marked,queryMatched,unavailable,excluded:0,selected:0,certified:0}));
 });
