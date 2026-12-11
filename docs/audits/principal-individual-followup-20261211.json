@@ -1168,7 +1168,7 @@
     }
   ],
   "implementation": {
-    "status": "implemented-awaiting-native-and-query-qualification",
+    "status": "qualified-native-and-query",
     "identities": [
       "7887",
       "45126",
@@ -1177,6 +1177,12 @@
     ],
     "requiresConfirmation": true,
     "sourceDataWrites": 0,
-    "automaticConfirmations": 0
+    "automaticConfirmations": 0,
+    "qualifiedCommit": "1161f3030879fa1a8dc98fa6e22d470d03d7b79e",
+    "checkRun": 48878671251,
+    "queryRun": 48878407467,
+    "excludedGeneratedReadings": 128,
+    "ordinaryWarningsRetained": 151,
+    "warningReadingsRetained": 4832
   }
 }
