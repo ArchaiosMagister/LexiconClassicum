@@ -1,0 +1,54 @@
+name: Experimental bilingual application qualification
+on:
+  push:
+    branches:
+      - experiment/fraseologia-comun-20261211
+    paths:
+      - 'bilingual*'
+      - 'bailly-reader-view.mjs'
+      - 'paradigm-view.mjs'
+      - 'index.html'
+      - 'app.mjs'
+      - 'sw.js'
+      - 'scripts/bilingual-browser-smoke.mjs'
+      - 'lexicon-contract.mjs'
+      - 'lexicon-core.mjs'
+      - 'lexicon-paradigms.mjs'
+      - 'lexicon-classicum.mjs'
+      - '.github/workflows/experimental-bilingual-qualification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.ref == 'refs/heads/experiment/fraseologia-comun-20261211'
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.51.1-noble
+      options: --ipc=host
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/browser-setup
+      - run: node --test tests/bilingual-shell.test.mjs
+      - run: node --check bilingual-ui.mjs && node --check paradigm-view.mjs && node --check bailly-reader-view.mjs
+      - name: Read pinned morphology fixture, no host writes
+        uses: actions/checkout@v4
+        with:
+          repository: ArchaiosMagister/GeneradorExamenes
+          ref: c8ee78ed5314a50c0baca1116acd4c464507bdf1
+          path: host-fixture
+          persist-credentials: false
+          sparse-checkout: |
+            /vendor/morphology/
+          sparse-checkout-cone-mode: false
+      - run: mkdir -p .lexicon-local && node scripts/recover-eulexis-from-generador.mjs host-fixture .lexicon-local/eulexis-local.json
+      - name: Acquire pinned public Gaffiot for transient browser test
+        run: node --input-type=module -e "import {SOURCE} from './core.mjs';import {writeFile} from 'node:fs/promises';const r=await fetch(SOURCE.url);if(!r.ok)throw Error(r.status);await writeFile('.lexicon-local/gaffiot.json',Buffer.from(await r.arrayBuffer()));"
+      - run: node scripts/bilingual-browser-smoke.mjs ${{ matrix.browser }}

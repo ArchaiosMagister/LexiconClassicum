@@ -21,9 +21,9 @@ try{
   const book=(name,type,rows)=>({schema:'lexicon-classicum/stardict-1',metadata:{bookname:name,sametypesequence:type,wordcount:String(rows.length),date:'fixture'},audit:{entries:rows.length},synonyms:[],entries:rows.map(([head,text],ordinal)=>({head,ordinal,offset:ordinal,size:1,sha256:'a'.repeat(64),fields:[{type,text}]}))});
   const data={...book('Bailly','h',[
    ['λύω','<font color="darkgreen"><i>f.</i> λύσω</font> <i>fixture λύω</i><img src="https://invalid.example/tracker" onerror="window.__injected=true"><script>window.__injected=true</script><b onclick="window.__injected=true">fixture</b>'],
-   ['λόγος','<b style="color:red">ου (ὁ)</b> fixture A'],['λόγος ²','<b>fixture B</b>'],['λαμβάνω','<i>fixture C</i>']
+   ['λόγος','<b style="color:red">ου (ὁ)</b> fixture A'],['λόγος ²','<b>fixture B</b>'],['λαμβάνω','<i>fixture C</i>'],['τριήρης','<b>fixture ship</b>']
   ]),language:'grc',archive_sha256:'fixture',bibliography:book('biblio.2020','x',[['Plat.','fixture']]),license_files:[{text:'fixture'}]};
-  await createBaillyStore().replace(partitionBailly(data,{archiveSha256:'fixture',date:'fixture',entries:4,bibliography:1,sha256:'fixture'}));
+  await createBaillyStore().replace(partitionBailly(data,{archiveSha256:'fixture',date:'fixture',entries:5,bibliography:1,sha256:'fixture'}));
  });
  await page.locator('#language-grc').click();assert.equal(await page.locator('#search-form').isVisible(),false);assert.equal(await page.locator('#grc-search-form').isVisible(),true);
  await page.locator('#grc-settings').evaluate(n=>n.open=true);
@@ -49,6 +49,11 @@ try{
  await search('λόγος');assert.equal(await page.locator('#grc-results button').count(),2);assert.equal(await page.locator('#grc-entry').isVisible(),false);
  await page.locator('#grc-results button').nth(1).click();await page.waitForFunction(()=>document.getElementById('grc-entry-head').textContent==='λόγος ²');
  await search('ἔλαβον','λαμβάνω');assert.match(await page.locator('#grc-analysis').textContent(),/Análisis de Eulexis/);
+ await search('τριήρεις','τριήρης');assert.match(await page.locator('#grc-analysis').textContent(),/acusativo femenino plural.*LC-GRC-0001/);
+ const ship=page.locator('#grc-analysis .lex-paradigm').filter({hasText:'ID 91725'}).first();await ship.locator(':scope > summary').click();
+ await ship.locator('.lex-all-forms > summary').waitFor({state:'visible',timeout:60000});assert.match(await ship.locator('.lex-all-forms > summary').textContent(),/26 originales/);
+ await ship.locator('.lex-all-forms > summary').click();assert.equal(await ship.locator('.lex-all-forms tr').count(),27);assert.match(await ship.locator('.lex-all-forms').textContent(),/LC-GRC-0001/);
+ assert.equal(await ship.locator('.lex-all-forms details').filter({hasText:'5130'}).count(),1);
  await page.locator('#grc-library').evaluate(n=>n.open=true);await page.locator('#grc-library-mode').selectOption('recent');assert.match(await page.locator('#grc-library-list').textContent(),/ἔλαβον/);
  await page.locator('#grc-library-mode').selectOption('favorites');assert.match(await page.locator('#grc-library-list').textContent(),/λύω/);
  // Keep the original Latin dictionary and UI functional, using its verified JSON import.
@@ -59,11 +64,17 @@ try{
  await page.waitForFunction(()=>!document.getElementById('reading').hidden&&document.getElementById('lemma').textContent.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').includes('amo'),{},{timeout:60000});
  await page.locator('#latin-paradigms > summary').click();const amo=page.locator('#latin-paradigm-list .lex-paradigm').filter({hasText:'ID 1273'}).first();await amo.waitFor({state:'visible',timeout:180000});await amo.locator(':scope > summary').click();
  await amo.locator('.lex-all-forms > summary').waitFor({state:'visible',timeout:60000});assert.match(await amo.locator('.lex-all-forms > summary').textContent(),/264/);
+ await page.locator('#query').fill('quandam');await page.locator('#search').click();
+ await page.waitForFunction(()=>document.getElementById('collatinus-glosses').textContent.includes('LC-LA-0001'),{},{timeout:60000});
+ assert.match(await page.locator('#collatinus-glosses').textContent(),/acusativo femenino singular/);
+ await page.locator('#query').fill('quorundam');await page.locator('#search').click();
+ await page.waitForFunction(()=>document.getElementById('collatinus-glosses').textContent.includes('LC-LA-0003'),{},{timeout:60000});
+ assert.match(await page.locator('#collatinus-glosses').textContent(),/genitivo masculino plural/);assert.match(await page.locator('#collatinus-glosses').textContent(),/genitivo neutro plural/);
  // Actual restart, not merely a new JS worker; installed source and derived indexes stay local.
  unavailable=true;await page.reload({waitUntil:'load'});await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  await page.locator('#language-grc').click();await search('ἔλαβον','λαμβάνω');assert.match(await page.locator('#grc-analysis').textContent(),/Análisis de Eulexis/);
  await page.locator('#grc-library').evaluate(n=>n.open=true);assert.match(await page.locator('#grc-library-list').textContent(),/λύω/);
  await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'mobile overflow');
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.deepEqual(denied.filter(x=>x!==prefix+'sw.js'),[],JSON.stringify(denied));
- console.log(JSON.stringify({browser:name,realGaffiot:true,realEulexis:true,syntheticBailly:true,safeMarkup:true,homographs:true,greekFallback:true,greekParadigms:true,latinParadigms:true,historyFavorites:true,mobileNoOverflow:true,offlineReload:true,externalRequests:0,applicationRequestsOffline:0,rejectedWorkerMaintenance:denied.length}));
+ console.log(JSON.stringify({browser:name,realGaffiot:true,realEulexis:true,syntheticBailly:true,safeMarkup:true,homographs:true,greekFallback:true,greekParadigms:true,latinParadigms:true,editorialMorphologySearch:true,editorialParadigmDisplay:true,historyFavorites:true,mobileNoOverflow:true,offlineReload:true,externalRequests:0,applicationRequestsOffline:0,rejectedWorkerMaintenance:denied.length}));
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
