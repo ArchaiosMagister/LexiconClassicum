@@ -95,3 +95,5 @@ assert.equal(projectedQuidam.editorialCorrections,5);
 assert.equal(projectedQuidam.readings.length,nativeQuidam.total+4);
 assert.ok(projectedQuidam.readings.filter(r=>r.surface.normalize('NFD').replace(/[\u0304\u0306]/gu,'')==='quandam').every(r=>r.grammaticalCases.includes('accusative')&&!r.grammaticalCases.includes('nominative')));
 console.log('EFFECTIVE_NATIVE_PARADIGM '+JSON.stringify({sourceId:projectedQuidam.sourceId,nativeTotal:projectedQuidam.nativeTotal,effectiveRows:projectedQuidam.readings.length,corrections:projectedQuidam.readings.filter(r=>r.editorialCorrection).map(r=>({surface:r.surface,originalTag:r.sourceTagId,correction:r.editorialCorrection.id,effectiveMorphology:r.effectiveMorphology}))}));
+
+console.log('DATIVE_BRIDGE_CATALOGUE '+JSON.stringify(native.filter(r=>['12687','10210','23151','20510','9524','15320'].includes(r.sourceId))));

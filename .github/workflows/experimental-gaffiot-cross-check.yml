@@ -5,6 +5,7 @@ on:
       - experiment/fraseologia-comun-20261211
     paths:
       - 'experimental/lexicon/gaffiot-citation-cross-check.mjs'
+      - 'experimental/lexicon/citation-supplements.mjs'
       - 'scripts/qualify-gaffiot-cross-check.mjs'
       - 'tests/lexicon/gaffiot-citation-cross-check.test.mjs'
       - '.github/workflows/experimental-gaffiot-cross-check.yml'

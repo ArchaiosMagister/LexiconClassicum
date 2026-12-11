@@ -80,6 +80,10 @@ function latinNominalRole(row){
 }
 const latinDemonstratives=new Set(['hic','ille','iste'].map(fold));
 const latinIndefiniteDeterminers=new Set(['quidam'].map(fold));
+// A&G §§383–385: a restricted set of native adjective identities whose
+// dative complement is attested grammar, not a decision about attachment.
+const latinDativeAdjectives=new Map([['10210','idoneus'],['23151','utilis'],['20510','similis'],['9524','gratus'],['15320','opportunus']]);
+function dativeAdjective(row){return latinNominalRole(row)==='adjective'&&latinDativeAdjectives.has(row.c.sourceId)&&fold(row.c.lemma)===fold(latinDativeAdjectives.get(row.c.sourceId));}
 function latinDeterminer(row,allow){
  return ['p','ap','a'].includes(row.c.posRaw)&&allow.has(fold(row.c.lemma))&&nominal(row.r)&&!row.r.moods?.length&&row.r.genders?.length&&row.r.numbers?.length&&row.r.grammaticalCases?.length;
 }
@@ -148,6 +152,7 @@ function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRow
      if(nominalGap?.kind==='preposition'&&a==='noun')continue;
      if(nominalGap?.kind==='personal-pronoun'&&(!['adjective','demonstrative'].includes(a)||b!=='noun'))continue;
      if(nominalGap?.kind==='genitive-nominal-competition'&&(a!=='adjective'||b!=='noun'))continue;
+     if(nominalGap?.kind==='adjective-dative-complement'&&!((a==='noun'&&dativeAdjective(r))||(b==='noun'&&dativeAdjective(l))))continue;
      if(nominalGap?.kind==='indefinite-determiner'&&(a!=='adjective'||b!=='noun'||!includes(nominalGap.modifier.r,'genders',traits.gender)||!includes(nominalGap.modifier.r,'numbers',traits.number)))continue;
      const cases=nominalGap?.cases?traits.cases.filter(c=>nominalGap.cases.includes(c)):traits.cases;
      if(cases.length)add(nominalGap?'gapped-latin-nominal-agreement':'adjacent-latin-nominal-agreement',l,r,{...traits,cases,leftRole:a,rightRole:b,...(nominalGap?{gap:nominalGap.gap,gapKind:nominalGap.kind,...(nominalGap.embedded?{embedded:nominalGap.embedded}:{}),...(nominalGap.gapCase?{gapCase:nominalGap.gapCase,contextWitness:nominalGap.contextWitness}:{})}:{})},nominalGap?'Concordancia discontinua compatible con lecturas verificadas; no demuestra la dependencia ni excluye otras construcciones.':'Concordancia morfológica posible; no prueba dependencia, aposición ni función sintáctica.');
@@ -198,6 +203,7 @@ function appendContextRisks(hints,rows,language){
   if(h.pairs?.some(p=>p.traits.leftRole==='demonstrative'))risks.push('demonstrative-pronominal-use-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='indefinite-determiner'))risks.push('indefinite-determiner-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='genitive-nominal-competition'))risks.push('genitive-nominal-role-unresolved');
+  if(h.pairs?.some(p=>p.traits.gapKind==='adjective-dative-complement'))risks.push('adjective-dative-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='embedded-preposition-np'))risks.push('embedded-preposition-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='particle-nominal-chain'))risks.push('postpositive-nominal-head-unresolved');
   if(h.rule.endsWith('-latin-nominal-agreement')){
@@ -368,6 +374,15 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
     if(parts.length||sameHead)for(const m of [...nouns,...parts]){
      const gap=[refs([m])],embedded={case:'genitive',number:'plural',sourceRole:latinNominalRole(m)};
      hints.push(...pairRelations(g,d,ga,da,key,language,latinGrammar,{gap,nominalGap:{kind:'genitive-nominal-competition',gap,embedded,cases:['nominative','accusative','ablative','dative']}}));
+    }
+   }
+   // A single interposed dative nominal may be an adjective complement.
+   // Preserve noun/adjective homographs and ablative readings; a finite
+   // verb or other non-nominal bridge cannot be skipped by this rule.
+   if(!nominalGap&&middle.length&&middle.every(m=>['noun','adjective'].includes(latinNominalRole(m)))){
+    for(const m of middle.filter(m=>latinNominalRole(m)==='noun'&&singleton(m.r,'grammaticalCases')==='dative'&&singleton(m.r,'numbers')!==null)){
+     const gap=[refs([m])],embedded={case:'dative',number:singleton(m.r,'numbers'),sourceRole:'noun'};
+     hints.push(...pairRelations(g,d,ga,da,key,language,latinGrammar,{gap,nominalGap:{kind:'adjective-dative-complement',gap,embedded,cases:['nominative','accusative','ablative']}}));
     }
    }
    // One first/second-person pronoun with a non-shared accusative or

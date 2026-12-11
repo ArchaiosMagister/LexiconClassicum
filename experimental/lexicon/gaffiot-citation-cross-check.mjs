@@ -111,10 +111,10 @@ export function compareGaffiotCitation(d,index){
   if(!strictHead)continue;
   const input={rawHead:row.latin_raw,head:normalizedHead(row),...leadingGrammar(row)};
   // A diagnostic only: classify the leading notation without exposing the article.
-  const fields=input.des.flatMap(s=>s.split(/\\s*,\\s*/u));
+  const fields=input.des.flatMap(s=>s.split(/\s*,\s*/u));
   matches.at(-1).notationProfile={descriptorCount:input.des.length,fieldCount:fields.length,genderCount:input.genders.length,
    explicitDash:fields.some(s=>/^(?:-|–|—)$/u.test(s.trim())),
-   explicitSupineAbsence:/(?:^|[^\\p{L}])(?:sans supin|pas de supin|s\\. sup\\.|supin inusité)(?:$|[^\\p{L}])/iu.test(row.french),
+   explicitSupineAbsence:/(?:^|[^\p{L}])(?:sans supin|pas de supin|s\. sup\.|supin inusité)(?:$|[^\p{L}])/iu.test(row.french),
    fieldShape:fields.map(s=>{const v=s.trim();return word.test(v)?(/um$/u.test(clean(v))?'word-um':/re$/u.test(clean(v))?'word-re':'word'):/^(?:-|–|—)$/u.test(v)?'dash':v?'other':'empty';}).join('+')};
   for(const p of [...verbEvidence(d,row,input),...nounEvidence(d,row,input)])
    proposals.push({...p,dictionaryIdentity,ordinal:h.ordinal,sourceHead:row.latin_raw,originalIdentity:d.identity,identityRelation:'spelling-and-native-form-corroboration-only',selected:null,certified:false,requiresConfirmation:true});

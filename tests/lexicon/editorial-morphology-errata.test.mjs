@@ -129,3 +129,21 @@ test('Greek effective paradigm supplement is page-bound and requires full invent
  assert.equal(projectEffectiveParadigm({...p,total:4,readings:[...rows,row('τριήρεις',11,'fem acc pl',4)]}).editorialCorrections,0);
  assert.throws(()=>projectEffectiveParadigm({...page,readings:[rows[0]]},{completeGreek:p}),/Mismatched/);
 });
+
+
+test('adjective dative bridge preserves exact native noun reading, alternatives and distinct outer cases',()=>{
+ const noun=la('terra','22015','n','terram','acusativo femenino singular','accusative singular',3);
+ const dat=la('miles','13690','n','militibus','dativo plural','dative plural',11);
+ const abl=structuredClone(dat);abl.readings[0].morpho='ablativo plural';abl.readings[0].tag='ablative plural';abl.readings[0].tagId=12;
+ const adj=la('idoneus','10210','a','idoneam','acusativo femenino singular','feminine accusative singular',27);
+ const f=fixture('la','terram militibus idoneam',[['terram',[noun]],['militibus',[dat,abl]],['idoneam',[adj]]]);
+ const find=x=>reviewGrammaticalContext(x).hints.find(h=>h.pairs?.some(p=>p.traits.gapKind==='adjective-dative-complement'));
+ const h=find(f);assert.ok(h);assert.equal(h.selected,null);assert.ok(h.risks.includes('adjective-dative-attachment-unresolved'));
+ const p=h.pairs[0];assert.deepEqual(p.traits.cases,['accusative']);assert.equal(p.traits.gap[0].readings[0].sourceTagId,11);assert.equal(p.traits.embedded.case,'dative');
+ const s=createContextDecisionSession({language:'la',text:f.text,documentId:'D',revision:'1',review:reviewGrammaticalContext(f)});
+ const q=s.list().find(p=>p.traits.gapKind==='adjective-dative-complement');assert.ok(q);assert.equal(s.confirmed().length,0);
+ s.confirm({proposalId:q.proposalId,confirmed:true});assert.equal(s.confirmed().length,1);
+ const wrong=structuredClone(adj);wrong.sourceId='999';assert.equal(find(fixture('la',f.text,[['terram',[noun]],['militibus',[dat]],['idoneam',[wrong]]])),undefined);
+ assert.equal(find(fixture('la',f.text,[['terram',[noun]],['militibus',[abl]],['idoneam',[adj]]])),undefined);
+ assert.equal(find(fixture('la','terram, militibus idoneam',[['terram',[noun]],['militibus',[dat]],['idoneam',[adj]]])),undefined);
+});

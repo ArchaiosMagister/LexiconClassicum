@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {buildIndex} from '../../core.mjs';
 import {candidateKey} from '../../portable-identity.mjs';
 import {compareGaffiotCitation,prepareGaffiotCrossCheck} from '../../experimental/lexicon/gaffiot-citation-cross-check.mjs';
-import {proposeNativeExceptionalCitation} from '../../experimental/lexicon/citation-supplements.mjs';
+import {proposeNativeExceptionalCitation,proposePrintedNativeVerbCitation} from '../../experimental/lexicon/citation-supplements.mjs';
 const identity=candidateKey({source:'Collatinus',sourceId:'12'});
 const form=(surface,sourceTagId)=>({surface,sourceTagId,sourceTag:'original tag '+sourceTagId});
 const common={sourceId:'12',identity,status:'incomplete',selected:null,requiresConfirmation:true};
@@ -65,4 +65,18 @@ test('exceptional documented noun formats retain distinct original identity and 
  const v={...d,sourceId:'23837',identity:candidateKey({source:'Collatinus',sourceId:'23837'}),model:'uis',diagnostic:'nom-gen-present-format-review',head:'vīs',rawGrammar:'-, f.',entry:'vis (f.)',slots:{nomSingular:[form('vis',1)],nomPlural:[form('vires',7)],genSingular:[],genPlural:[form('virium',10)]}};
  assert.equal(proposeNativeExceptionalCitation(v).entry,'vis (f.); pl. vires, virium');
  assert.equal(proposeNativeExceptionalCitation({...v,slots:{...v.slots,genSingular:[form('vis',4)]}}),null);
+});
+
+
+test('explicit printed native supine supports a proposal only with native present/perfect corroboration',()=>{
+ const d={...verb,head:'prendo',category:'verb',entry:'prendo, prendi (3ª)',rawGrammar:'is, ere, i, prensum',slots:{...verb.slots,presentFirstActive:[form('prendo',121)],perfectFirstActive:[form('prendi',139)]}};
+ const p=proposePrintedNativeVerbCitation(d);assert.ok(p);assert.equal(p.entry,'prendo, prendi, prensum (3ª)');assert.equal(p.selected,null);
+ for(const rawGrammar of ['is, ere, i, sum','is, ere, i, pugnatum','is, ere, si, prensum','is, ire, i, prensum','is, ere, -, prensum','is, ere, i, intr.'])assert.equal(proposePrintedNativeVerbCitation({...d,rawGrammar}),null);
+ assert.equal(proposePrintedNativeVerbCitation({...d,slots:{...d.slots,supineInUm:[form('prensum',265)]}}),null);
+});
+test('explicit native absence with corroborated variants preserves both perfects and never claims universal defectivity',()=>{
+ const d={...verb,head:'deferuesco',category:'verb',entry:'deferuesco, deferui / deferbui (3ª)',rawGrammar:'is, ere, ferui o ferbui, -',slots:{...verb.slots,presentFirstActive:[form('deferuesco',121)],perfectFirstActive:[form('deferui',139),form('deferbui',139)]}};
+ const p=proposePrintedNativeVerbCitation(d);assert.ok(p);assert.equal(p.entry,'deferuesco, deferui / deferbui – (3ª)');assert.equal(p.certified,false);
+ assert.equal(proposePrintedNativeVerbCitation({...d,rawGrammar:'is, ere, ferui, -'}),null);
+ assert.equal(proposePrintedNativeVerbCitation({...d,rawGrammar:'is, ere, ferui o ferbui, intr.'}),null);
 });

@@ -65,3 +65,42 @@ export function proposeNativeExceptionalCitation(d){
  }
  return null;
 }
+
+
+// Native grammar contains more than the generated paradigm: an explicitly
+// printed full supine or terminal dash may support a review candidate.
+// Keep the original display and all native witnesses; do not infer missing
+// forms merely from intransitivity or absent slots.
+export function proposePrintedNativeVerbCitation(d){
+ if(d?.status!=='incomplete'||d.pos!=='v'||d.category!=='verb'||d.diagnostic!=='present-perfect-without-supine-evidence'||d.selected!==null||d.requiresConfirmation!==true||
+  d.identity!==candidateKey({source:'Collatinus',sourceId:d.sourceId})||typeof d.rawGrammar!=='string'||typeof d.entry!=='string'||d.slots?.supineInUm?.length!==0||d.slots?.perfectParticipleNomMasc?.length!==0)return null;
+ const fields=d.rawGrammar.split(',').map(s=>plain(s.trim()));
+ if(fields.length!==4||!['as','es','is'].includes(fields[0])||!['are','ere','ire'].includes(fields[1]))return null;
+ const match=d.entry.match(/^([^,]+), ([^,]+) \((1ª|2ª|3ª|4ª|mx\.|irr\.)\)$/u);
+ const p=singleSurface(d,'presentFirstActive',[121]);
+ if(!match||!p||match[1]!==p.surface)return null;
+ const [ending,inf,printedPerfect,printedSupine]=fields;
+ const expected={'1ª':['as','are'],'2ª':['es','ere'],'3ª':['is','ere'],'mx.':['is','ere'],'4ª':['is','ire']}[match[3]];
+ if(!expected||expected[0]!==ending||expected[1]!==inf)return null;
+ const normalizedHead=plain(String(d.head??''));
+ if(normalizedHead!==p.surface)return null;
+ const forms=match[2].split(' / ');
+ const rows=d.slots?.perfectFirstActive;
+ if(!forms.length||!forms.every(s=>word.test(s))||!Array.isArray(rows)||!rows.length||rows.some(r=>r.sourceTagId!==139||typeof r.sourceTag!=='string'||!word.test(r.surface))||forms.some(f=>!rows.some(r=>plain(r.surface)===f)))return null;
+ const printed=printedPerfect.split(/\s+(?:o|ou|et|y)\s+|\//u).map(s=>s.trim());
+ if(!printed.length||printed.some(s=>!word.test(s)))return null;
+ const corroborates=(f,s)=>f===s||(f.endsWith(s)&&f.length-s.length>=2&&p.surface.startsWith(f.slice(0,-s.length)));
+ if(forms.some(f=>!printed.some(s=>corroborates(f,s)))||printed.some(s=>!forms.some(f=>corroborates(f,s))))return null;
+ const base={schema:'lexicon-citation-supplement/1',identity:d.identity,sourceId:d.sourceId,originalEntry:d.entry,rawGrammar:d.rawGrammar,selected:null,certified:false,requiresConfirmation:true,status:'review-candidate',
+  evidence:{declaration:{fields:d.rawGrammar.split(',').map(s=>s.trim())},present:p,perfect:{surfaces:forms,readings:structuredClone(rows)}}};
+ if(['-','–','—'].includes(printedSupine)){
+  if(proposeNativeCitationSupplement(d))return null;
+  return {...base,kind:'explicit-source-supine-omission-variant',entry:p.surface+', '+forms.join(' / ')+' – ('+match[3]+')',note:'Raya explícita tras las variantes de perfecto corroboradas; no afirma ausencia universal de supino.'};
+ }
+ // Require a substantially complete printed supine sharing a stem prefix
+ // with the exact native head. No expansion of arbitrary suffixes.
+ if(!word.test(printedSupine)||!printedSupine.endsWith('um')||printedSupine.length<5)return null;
+ let shared=0;while(shared<p.surface.length&&shared<printedSupine.length&&p.surface[shared]===printedSupine[shared])shared++;
+ if(shared<3)return null;
+ return {...base,kind:'explicit-native-printed-supine',entry:p.surface+', '+forms.join(' / ')+', '+printedSupine+' ('+match[3]+')',note:'Supino impreso en la gramática de la misma identidad, no devuelto por el generador; propuesta pendiente de confirmación.'};
+}

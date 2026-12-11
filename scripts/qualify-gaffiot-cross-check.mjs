@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {openNativeLatinCatalogue} from './native-latin-catalogue.mjs';
 import {diagnoseIncompleteLatin} from '../experimental/lexicon/citation-slot-diagnostics.mjs';
-import {proposeNativeCitationSupplement,proposeNativeExceptionalCitation} from '../experimental/lexicon/citation-supplements.mjs';
+import {proposeNativeCitationSupplement,proposeNativeExceptionalCitation,proposePrintedNativeVerbCitation} from '../experimental/lexicon/citation-supplements.mjs';
 import {proposePluralAdjective} from '../experimental/lexicon/plural-adjective-review.mjs';
 import {prepareGaffiotCrossCheck} from '../experimental/lexicon/gaffiot-citation-cross-check.mjs';
 if(!process.argv[2])throw Error('Explicit path to original pinned Gaffiot JSON required');
@@ -12,7 +12,7 @@ const source=await prepareGaffiotCrossCheck(await readFile(process.argv[2])),api
 const count=(o,k)=>{o[k]=(o[k]??0)+1;};
 const report={schema:'lexicon-gaffiot-cross-check-qualification/1',sourceRevision:source.revision,dictionaryEntries:source.entries,nativeIdentities:0,incomplete:0,byStatus:{},proposals:0,identitiesWithProposals:0,uniqueDictionaryIdentityWithProposal:0,ambiguousDictionaryIdentityWithProposal:0,additionalIdentitiesWithProposals:0,overlapNativeSupplement:0,byKind:{},byMethod:{},selected:0,certified:0,correctionWrites:0,sourceDataWrites:0};
 const notationDiagnostics={nativeShapes:{},nativeMarkers:{},dictionaryShapes:{},dictionaryMarkers:{},nativeExamples:[]};
-const privateRows=[],combined={proposedIdentities:0,remainingWithoutProposal:0,bySourceSet:{},remainingByDiagnostic:{},remainingByModel:{},remainingByPOS:{},exceptionalByKind:{},exceptionalExamples:[]};
+const privateRows=[],combined={proposedIdentities:0,remainingWithoutProposal:0,bySourceSet:{},remainingByDiagnostic:{},remainingByModel:{},remainingByPOS:{},exceptionalByKind:{},exceptionalExamples:[],printedByKind:{},printedExamples:[]};
 for(let offset=0;offset!==null;){
  const page=await api.latinCatalogue({offset,limit:1000});assert.equal(page.total,81981);
  for(let start=0;start<page.rows.length;start+=100){
@@ -23,17 +23,19 @@ for(let offset=0;offset!==null;){
    if(c.status!=='incomplete')continue;
    report.incomplete++;
    const d=diagnoseIncompleteLatin(r,c,await api.latin(r.sourceId)),native=proposeNativeCitationSupplement(d),plural=proposePluralAdjective(d),exceptional=proposeNativeExceptionalCitation(d),review=source.compare(d);
-   const sourceSet=[native?'native':null,plural?'plural':null,exceptional?'exceptional':null,review.proposals.length?'Gaffiot':null].filter(Boolean);
+   const printed=proposePrintedNativeVerbCitation(d);
+   const sourceSet=[native?'native':null,plural?'plural':null,exceptional?'exceptional':null,printed?'printed-native':null,review.proposals.length?'Gaffiot':null].filter(Boolean);
    count(combined.bySourceSet,sourceSet.join('+')||'none');
-   for(const p of [native,plural,exceptional].filter(Boolean)){assert.equal(p.identity,d.identity);assert.equal(p.selected,null);assert.equal(p.certified,false);}
+   for(const p of [native,plural,exceptional,printed].filter(Boolean)){assert.equal(p.identity,d.identity);assert.equal(p.selected,null);assert.equal(p.certified,false);}
    if(exceptional){count(combined.exceptionalByKind,exceptional.kind);combined.exceptionalExamples.push({sourceId:d.sourceId,original:d.entry,proposal:exceptional.entry,rawGrammar:d.rawGrammar});}
+   if(printed){count(combined.printedByKind,printed.kind);combined.printedExamples.push({sourceId:d.sourceId,original:d.entry,proposal:printed.entry,rawGrammar:d.rawGrammar});}
    if(sourceSet.length)combined.proposedIdentities++;
    else{combined.remainingWithoutProposal++;count(combined.remainingByDiagnostic,d.diagnostic);count(combined.remainingByModel,d.model||'unknown');count(combined.remainingByPOS,d.pos||'unknown');
     if(d.diagnostic==='present-perfect-without-supine-evidence'){
      const fields=d.rawGrammar.split(',').map(s=>s.trim());
-     const shape=fields.map(v=>/^[–—-]$/u.test(v)?'dash':/^[\\p{Script=Latin}\\p{M}]+$/u.test(v)?'word':!v?'empty':'other').join('+');
+     const shape=fields.map(v=>/^[–—-]$/u.test(v)?'dash':/^[\p{Script=Latin}\p{M}]+$/u.test(v)?'word':!v?'empty':'other').join('+');
      count(notationDiagnostics.nativeShapes,shape||'empty');
-     const marker=/(?:sans supin|pas de supin|s\\. sup\\.|supin inusité)/iu.test(d.rawGrammar)?'explicit-text':fields.some(v=>/^[–—-]$/u.test(v))?'dash':'none';
+     const marker=/(?:sans supin|pas de supin|s\. sup\.|supin inusité)/iu.test(d.rawGrammar)?'explicit-text':fields.some(v=>/^[–—-]$/u.test(v))?'dash':'none';
      count(notationDiagnostics.nativeMarkers,marker);
      if(notationDiagnostics.nativeExamples.filter(e=>e.shape===shape).length<3&&notationDiagnostics.nativeExamples.length<60)notationDiagnostics.nativeExamples.push({sourceId:d.sourceId,head:d.head,rawGrammar:d.rawGrammar,shape});
      for(const m of review.matches){const p=m.notationProfile;if(!p)continue;count(notationDiagnostics.dictionaryShapes,p.descriptorCount+'|'+p.fieldShape);count(notationDiagnostics.dictionaryMarkers,p.explicitSupineAbsence?'explicit-text':p.explicitDash?'dash':'none');}
@@ -45,7 +47,7 @@ for(let offset=0;offset!==null;){
     if(native)report.overlapNativeSupplement++;else report.additionalIdentitiesWithProposals++;
     for(const p of review.proposals){assert.equal(p.selected,null);assert.equal(p.certified,false);report.proposals++;count(report.byKind,p.kind);count(report.byMethod,p.method);}
    }
-   if(process.argv[3])privateRows.push({identity:d.identity,nativeSupplement:native,pluralSupplement:plural,exceptionalSupplement:exceptional,review});
+   if(process.argv[3])privateRows.push({identity:d.identity,nativeSupplement:native,pluralSupplement:plural,exceptionalSupplement:exceptional,printedSupplement:printed,review});
   }
  }
  offset=page.nextOffset;
