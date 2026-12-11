@@ -65,3 +65,10 @@ test('private input pins fail closed; foreign original identities cannot be comp
  assert.notEqual(greekEvidenceKey('ὅρος'),greekEvidenceKey('ὄρος'));
  assert.equal(greekEvidenceKey('λογὸς'),greekEvidenceKey('λογός'));
 });
+
+test('native tagged non-single-word forms are not confused with absence or renderable school principal parts',()=>{
+ const n=native({perfectMiddlePassive:[{surface:'λελυμένος εἰμί',sourceTagId:500,sourceTag:'synthetic native multiword'}]});
+ const r=compareGreekSources(n);assert.equal(slot(r,'perfectMiddlePassive').status,'native-non-single-word');assert.equal(slot(r,'perfectMiddlePassive').nativeRenderableCount,0);assert.equal(slot(r,'perfectMiddlePassive').native.length,1);
+ assert.equal(slot(r,'present').status,'no-native-principal-part');
+ const g=generated([group('λύω','lu/w',true,{perfectMiddlePassive:[generatedRow('λέλυμαι')]})]);const c=compareGreekSources(n,{generated:g});assert.equal(slot(c,'perfectMiddlePassive').status,'generated-review-available');assert.equal(slot(c,'perfectMiddlePassive').native.length,1);
+});
