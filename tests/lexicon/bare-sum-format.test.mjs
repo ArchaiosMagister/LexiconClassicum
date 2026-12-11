@@ -125,7 +125,7 @@ test('native five editorial corrections retain source identities and exact slots
   assert.equal(proof.slots[139].readings.length,1);assert.equal(plain(proof.slots[139].readings[0].surface),w.old);
   assert.ok(proof.slots[139].readings[0].proofs.every(x=>x.kind==='model-generated-radical'));
   const e=projectEffectiveParadigm(original),c=correctEditorialSchoolCitation(citations[i]);
-  assert.deepEqual(structuredClone(original),old);assert.equal(e.sourceId,w.id);assert.equal(e.sourceKey,w.sourceKey);
+  assert.deepEqual(structuredClone(original),old);assert.equal(e.sourceId,w.id);assert.equal(c.sourceKey,w.sourceKey);assert.equal(e.source,'Collatinus');
   assert.equal(c.citation.entry,w.entry);assert.equal(c.citation.complete,!w.incomplete);assert.equal(c.certified,false);assert.equal(c.selected,null);assert.equal(c.editorialCorrection.id,w.erratum);
   assert.equal(c.originalCitation.entry,citations[i].citation.entry);
   assert.equal(correctEditorialSchoolCitation({...citations[i],sourceKey:'different'}).citation.entry,citations[i].citation.entry);
