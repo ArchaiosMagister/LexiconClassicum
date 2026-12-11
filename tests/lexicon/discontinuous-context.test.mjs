@@ -89,3 +89,25 @@ test('combined Latin adjective-pronoun tags are allowed for documented possessiv
  assert.ok(reviewGrammaticalContext(f).hints.some(h=>h.rule==='adjacent-latin-nominal-agreement'));
  f.evidence[1].analysis.candidates[0].lemma='alius';assert.equal(reviewGrammaticalContext(f).hints.some(h=>h.rule==='adjacent-latin-nominal-agreement'),false);
 });
+
+test('personal-pronoun bridge preserves a distinct case and exact nearby finite verb; no generic hyperbaton',()=>{
+ const rows=[['magno',[la('magnus',50,'a','magno','ablativo masculino singular',50)]],['me',[la('ego',51,'p','me','acusativo masculino singular',51),la('ego',51,'p','me','ablativo masculino singular',52)]],['metu',[la('metus',53,'n','metu','ablativo masculino singular',53)]],['liberavi',[la('libero',54,'v','liberavi','perfecto de indicativo activo, 1ª pers. singular',54)]]];
+ const f=fixture('la','magno me metu liberavi',rows),before=structuredClone(f),review=reviewGrammaticalContext(f);
+ const h=review.hints.find(h=>h.rule==='gapped-latin-nominal-agreement'&&h.pairs?.some(p=>p.traits.gapKind==='personal-pronoun'));assert.ok(h);
+ const p=h.pairs[0];assert.equal(p.traits.gapCase,'accusative');assert.deepEqual(p.traits.cases,['ablative']);assert.equal(p.traits.gap[0].readings[0].sourceTagId,51);
+ assert.equal(p.traits.contextWitness.exact,'liberavi');assert.equal(p.traits.contextWitness.readings[0].sourceTagId,54);assert.ok(h.risks.includes('personal-pronoun-attachment-unresolved'));assert.deepEqual(f,before);
+ const sessionArgs={language:'la',text:f.text,documentId:'D',revision:'1',review};
+ const s=createContextDecisionSession(sessionArgs),v=s.list().find(p=>p.traits.gapKind==='personal-pronoun');
+ assert.ok(v);s.confirm({proposalId:v.proposalId,confirmed:true});
+ const saved=s.snapshot(),next=createContextDecisionSession(sessionArgs);next.restore(saved);assert.equal(next.confirmed().length,1);
+ const bad=structuredClone(review);bad.hints.find(h=>h.rule==='gapped-latin-nominal-agreement').pairs[0].traits.gapCase='ablative';
+ assert.throws(()=>createContextDecisionSession({...sessionArgs,review:bad}),/Invalid personal pronoun proof/);
+ const cut=fixture('la','magno me metu, liberavi',rows);assert.equal(reviewGrammaticalContext(cut).hints.some(h=>h.pairs?.some(p=>p.traits.gapKind==='personal-pronoun')),false);
+ const noVerb=fixture('la','magno me metu',rows.slice(0,3));assert.equal(reviewGrammaticalContext(noVerb).hints.some(h=>h.pairs?.some(p=>p.traits.gapKind==='personal-pronoun')),false);
+ f.evidence[1].analysis.candidates.forEach(c=>{c.lemma='is';});assert.equal(reviewGrammaticalContext(f).hints.some(h=>h.pairs?.some(p=>p.traits.gapKind==='personal-pronoun')),false);
+});
+test('abs has explicit extended native prepositional evidence and does not rewrite the surface',()=>{
+ const f=fixture('la','abs te',[['abs',[la('a',1,'r','abs','invariable',416)]],['te',[la('tu',22905,'p','te','ablativo masculino singular',18)]]]);
+ const h=reviewGrammaticalContext(f).hints.find(h=>h.rule==='adjacent-preposition-case');assert.ok(h);assert.equal(h.expectedCase,'ablative');assert.equal(h.governor.exact,'abs');assert.equal(h.governor.readings[0].lemma,'a');
+ assert.equal(reviewGrammaticalContext({...f,extended:false}).hints.length,0);
+});
