@@ -3,6 +3,7 @@
 import {candidateKey} from '../../portable-identity.mjs';
 import {fold,tokenize,isWordGap} from '../phraseology/recognizer.mjs';
 import {foldGreek,tokenizeGreek} from '../phraseology/greek-phraseology.mjs';
+import {checkGreekElision} from './greek-elision-context.mjs';
 
 export const CONTEXT_REVIEW_SCHEMA='lexicon-context-review/1';
 const profiles={
@@ -93,7 +94,7 @@ function perfectPair(part,aux,key){
  // inferred from a morphological passive tag. Predicative uses remain possible.
  return {number,person,mood,possibleTense:possible[tense],participleVoice:voice,...(voice==='active'&&model?{nativeDeponentModel:model}:{})};
 }
-function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRows=null}={}){
+function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRows=null,nominalGap=null}={}){
  const left=readingRows(ga,g,key,language),right=readingRows(da,d,key,language),relations=new Map();
  function add(rule,l,r,traits,note){
   let h=relations.get(rule);
@@ -117,14 +118,18 @@ function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRow
    }
   }else{
    const a=latinNominalRole(l),b=latinNominalRole(r);
-   if(!gap&&((a==='noun'&&['adjective','participle'].includes(b))||(b==='noun'&&['adjective','participle'].includes(a)))){
+   if((!gap||nominalGap)&&((a==='noun'&&['adjective','participle'].includes(b))||(b==='noun'&&['adjective','participle'].includes(a)))){
     const leftGender=a==='noun'&&!l.r.genders?.length?latinGrammar?.genderFor(l.c):null,
      rightGender=b==='noun'&&!r.r.genders?.length?latinGrammar?.genderFor(r.c):null;
-    for(const traits of agreement(l.r,r.r,{leftGender,rightGender}))add('adjacent-latin-nominal-agreement',l,r,{...traits,leftRole:a,rightRole:b},'Concordancia morfológica posible; no prueba dependencia, aposición ni función sintáctica.');
+    for(const traits of agreement(l.r,r.r,{leftGender,rightGender})){
+     if(nominalGap?.kind==='preposition'&&a==='noun')continue;
+     const cases=nominalGap?.cases?traits.cases.filter(c=>nominalGap.cases.includes(c)):traits.cases;
+     if(cases.length)add(nominalGap?'gapped-latin-nominal-agreement':'adjacent-latin-nominal-agreement',l,r,{...traits,cases,leftRole:a,rightRole:b,...(nominalGap?{gap:nominalGap.gap,gapKind:nominalGap.kind}:{})},nominalGap?'Concordancia discontinua compatible con lecturas verificadas; no demuestra la dependencia ni excluye otras construcciones.':'Concordancia morfológica posible; no prueba dependencia, aposición ni función sintáctica.');
+    }
    }
    for(const [p,s,order] of [[l,r,'participle-auxiliary'],[r,l,'auxiliary-participle']]){
     const traits=perfectPair(p,s,key);
-    if(traits)add(gap?'gapped-latin-perfect-construction':'adjacent-latin-perfect-construction',l,r,{...traits,order,...(gap?{gap}:{})},gap?'Posible perfecto perifrástico con adverbio intercalado; no inferir alcance de la negación, voz semántica ni dependencia.':'Posible perfecto perifrástico; conservar también la lectura predicativa y no inferir voz semántica.');
+    if(traits&&!nominalGap)add(gap?'gapped-latin-perfect-construction':'adjacent-latin-perfect-construction',l,r,{...traits,order,...(gap?{gap}:{})},gap?'Posible perfecto perifrástico con adverbio intercalado; no inferir alcance de la negación, voz semántica ni dependencia.':'Posible perfecto perifrástico; conservar también la lectura predicativa y no inferir voz semántica.');
    }
   }
  }
@@ -138,6 +143,7 @@ function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRow
 const greekPrepParticles=new Set(['δέ','μέν','γάρ','οὖν','γε','δή','τε','γοῦν'].map(foldGreek));
 const greekArticleParticles=new Set(['τε','γοῦν'].map(foldGreek));
 const latinPerfectAdverbs=new Set(['non','iam','tum','etiam','quoque'].map(fold));
+const latinNominalAdverbs=new Set(['non','iam','tum','etiam','quoque','statim','interdum','magis'].map(fold));
 function anchorOf(t){return {start:t.start,end:t.end,exact:t.word};}
 function transparent(t,a,key,language,allow){
  if(!a||!allow.has(key(t.word)))return null;
@@ -156,6 +162,7 @@ function appendContextRisks(hints,rows,language){
    if(language==='la'&&all.some(({c})=>['d','c','rd','cr'].includes(c.posRaw)))risks.push('governor-category-ambiguous');
    if(h.allowedCases?.length>1)risks.push('multiple-regimes');
   }
+  if(h.rule==='gapped-latin-nominal-agreement')risks.push('gapped-nominal-attachment-unresolved');
   if(h.rule.endsWith('-latin-nominal-agreement')){
    const modifier=h.pairs.flatMap(p=>p.traits.leftRole==='adjective'||p.traits.leftRole==='participle'?[h.left.start]:p.traits.rightRole==='adjective'||p.traits.rightRole==='participle'?[h.right.start]:[]);
    if(hints.some(o=>o!==h&&o.rule.endsWith('-latin-nominal-agreement')&&[o.left.start,o.right.start].some(n=>modifier.includes(n))))risks.push('competing-nominal-neighbour');
@@ -189,8 +196,8 @@ function checkedRanges(text,ranges){
 // The caller may pass evidence() from either experimental phraseology document.
 // Verify exact offsets, input and language independently. Stale or duplicated
 // evidence is unusable, and gaps/punctuation/protected spans block a pair.
-export function reviewGrammaticalContext({text,language,evidence=[],protectedRanges=[],extended=false,discontinuous=false,latinGrammar=null}={}){
- if(typeof text!=='string'||!['la','grc'].includes(language)||!Array.isArray(evidence)||typeof extended!=='boolean'||typeof discontinuous!=='boolean'||latinGrammar!==null&&typeof latinGrammar?.genderFor!=='function')throw TypeError('Exact document, language and evidence required');
+export function reviewGrammaticalContext({text,language,evidence=[],protectedRanges=[],extended=false,discontinuous=false,latinGrammar=null,elisionEvidence=[]}={}){
+ if(typeof text!=='string'||!['la','grc'].includes(language)||!Array.isArray(evidence)||!Array.isArray(elisionEvidence)||typeof extended!=='boolean'||typeof discontinuous!=='boolean'||latinGrammar!==null&&typeof latinGrammar?.genderFor!=='function')throw TypeError('Exact document, language and evidence required');
  const ranges=checkedRanges(text,protectedRanges);
  const key=language==='la'?fold:foldGreek,tokens=(language==='la'?tokenize:tokenizeGreek)(text),byStart=new Map();
  for(const ev of evidence){
@@ -203,9 +210,10 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
   return ev?.end===t.end&&ev.exact===t.word&&ev.status==='ok'&&a?.status==='ok'&&a.language===language&&a.input===t.word.normalize('NFC')&&Array.isArray(a.candidates)?a:null;
  }
  const hints=[],activeProfiles=extended?[...profiles[language],...extraProfiles[language]]:profiles[language];
- function prepositionHints(g,d,ga,da,gap=null){
+ function prepositionHints(g,d,ga,da,gap=null,orthography=null){
+  const queryToken=orthography?{...g,word:orthography.query}:g;
   for(const [lemma,surfaces,regime] of activeProfiles){
-   if(!surfaces.split(' ').map(key).includes(key(g.word)))continue;
+   if(!surfaces.split(' ').map(key).includes(key(queryToken.word)))continue;
    const governors=[],allowedCases=Array.isArray(regime)?regime:[regime];
    ga.candidates.forEach((c,ci)=>{
     const identity=directKey(c,language);
@@ -213,9 +221,9 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
     // decoded source tag. The numeral or conjunction is never a governor.
     if(!identity||![lemma,...surfaces.split(' ')].map(key).includes(key(c.lemma)))return;
     c.readings.forEach((r,ri)=>{
-     if(!alignedReading(r,g,key,language))return;
+     if(!alignedReading(r,queryToken,key,language))return;
      if(language==='la'?(c.posRaw==='r'||extended&&((lemma==='post'&&c.posRaw==='rd')||(lemma==='praeter'&&c.posRaw==='cr'))):Array.isArray(r.partsOfSpeech)&&r.partsOfSpeech.includes('preposition'))
-      governors.push(ref(c,ci,r,ri,identity));
+      governors.push({...ref(c,ci,r,ri,identity),...(orthography?{query:orthography.query,sourceSurface:r.surface}:{})});
     });
    });
    if(!governors.length)continue;
@@ -229,15 +237,16 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
     });
    });
    if(!dependents.length)continue;
-   hints.push({rule:gap?'gapped-preposition-case':'adjacent-preposition-case',expectedCase,...(gap?{gap}:{}),...(allowedCases.length>1?{allowedCases:[...allowedCases]}:{}),
+   hints.push({rule:orthography?'elided-preposition-case':gap?'gapped-preposition-case':'adjacent-preposition-case',expectedCase,...(orthography?{orthography}:{}),...(gap?{gap}:{}),...(allowedCases.length>1?{allowedCases:[...allowedCases]}:{}),
     governor:{start:g.start,end:g.end,exact:g.word,readings:governors},
     dependent:{start:d.start,end:d.end,exact:d.word,readings:dependents},
-    note:gap?'Régimen compatible a través de partículas documentadas; no se determina la dependencia ni se descartan otras lecturas.':extended&&language==='la'&&lemma==='praeter'?'Posible uso preposicional de praeter; conservar la alternativa conjuntiva.':extended&&language==='la'&&lemma==='post'?'Posible uso preposicional de post; conservar la lectura adverbial.':allowedCases.length>1?'Régimen múltiple: caso compatible, no selección de caso, sentido ni valor espacial.':'La lectura es compatible con el régimen de esta preposición si ambas formas están vinculadas sintácticamente. La proximidad no demuestra esa relación.',
+    note:orthography?'Consulta separada de la preposición plena compatible con esta elisión; no es una lectura directa de la forma escrita.':gap?'Régimen compatible a través de partículas documentadas; no se determina la dependencia ni se descartan otras lecturas.':extended&&language==='la'&&lemma==='praeter'?'Posible uso preposicional de praeter; conservar la alternativa conjuntiva.':extended&&language==='la'&&lemma==='post'?'Posible uso preposicional de post; conservar la lectura adverbial.':allowedCases.length>1?'Régimen múltiple: caso compatible, no selección de caso, sentido ni valor espacial.':'La lectura es compatible con el régimen de esta preposición si ambas formas están vinculadas sintácticamente. La proximidad no demuestra esa relación.',
     selected:null,requiresConfirmation:true});
    }
   }
  }
  const rows=new Map();
+ const elisions=new Map();for(const e of elisionEvidence){if(!e||!Number.isInteger(e.start))continue;elisions.set(e.start,elisions.has(e.start)?null:e);}
  function evidenceFor(t){const a=aligned(t);if(a&& !rows.has(t.start))rows.set(t.start,readingRows(a,t,key,language));return a;}
  function safeSpan(i,j){
   const span={start:tokens[i].start,end:tokens[j].end};
@@ -247,7 +256,12 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
  }
  for(let i=0;i<tokens.length-1;i++){
   const g=tokens[i],d=tokens[i+1],ga=evidenceFor(g),da=evidenceFor(d);
-  if(!ga||!da||!safeSpan(i,i+1))continue;
+  if(!da||!safeSpan(i,i+1))continue;
+  if(extended&&language==='grc'){
+   const orthography=checkGreekElision(g,d,text),ev=elisions.get(g.start),a=ev?.analysis;
+   if(orthography&&ev?.end===g.end&&ev.exact===g.word&&ev.query===orthography.query&&ev.status==='ok'&&a?.status==='ok'&&a.language==='grc'&&a.input===orthography.query&&a.selected===null&&Array.isArray(a.candidates))prepositionHints(g,d,a,da,null,orthography);
+  }
+  if(!ga)continue;
   prepositionHints(g,d,ga,da);
   if(extended)hints.push(...pairRelations(g,d,ga,da,key,language,latinGrammar));
  }
@@ -258,6 +272,31 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
   if(language==='la'){
    const proof=transparent(mid,ma,key,language,latinPerfectAdverbs);
    if(proof)hints.push(...pairRelations(g,d,ga,da,key,language,latinGrammar,{gap:[proof]}));
+   // One explicitly verified bridge, never arbitrary hyperbaton.
+   const middle=rows.get(mid.start)??[];
+   const refs=rs=>({...anchorOf(mid),readings:rs.map(m=>m.reference)});
+   const adv=transparent(mid,ma,key,language,latinNominalAdverbs);
+   let nominalGap=adv?{kind:'adverb',gap:[adv]}:null;
+   if(!nominalGap&&middle.length&&middle.every(m=>m.c.posRaw==='n'&&nominal(m.r))){
+    const genitive=middle.filter(m=>includes(m.r,'grammaticalCases','genitive'));
+    const competition=hints.some(h=>h.rule==='adjacent-latin-nominal-agreement'&&((h.left.start===g.start&&h.right.start===mid.start)||(h.left.start===mid.start&&h.right.start===d.start)));
+    if(genitive.length&&!competition)nominalGap={kind:'genitive',gap:[refs(genitive)]};
+   }
+   if(!nominalGap&&middle.length&&middle.every(m=>m.c.posRaw==='v'&&['indicative','subjunctive','imperative'].includes(singleton(m.r,'moods'))&&singleton(m.r,'persons')!==null))nominalGap={kind:'finite-verb',gap:[refs(middle)]};
+   if(!nominalGap&&key(mid.word)===key('namque')){
+    const particle=middle.filter(m=>m.c.posRaw==='c'&&key(m.c.lemma)===key('namque')&&!m.r.grammaticalCases?.length&&!m.r.moods?.length);
+    if(particle.length===middle.length&&particle.length)nominalGap={kind:'documented-particle',gap:[refs(particle)]};
+   }
+   if(!nominalGap)for(const [lemma,surfaces,regime] of activeProfiles){
+    if(!surfaces.split(' ').map(key).includes(key(mid.word)))continue;
+    const prep=middle.filter(m=>[lemma,...surfaces.split(' ')].map(key).includes(key(m.c.lemma))&&(m.c.posRaw==='r'||lemma==='cum'&&m.c.posRaw==='rd'||lemma==='post'&&m.c.posRaw==='rd'));
+    if(prep.length){nominalGap={kind:'preposition',gap:[refs(prep)],cases:Array.isArray(regime)?regime:[regime]};break;}
+   }
+   if(nominalGap)hints.push(...pairRelations(g,d,ga,da,key,language,latinGrammar,{gap:nominalGap.gap,nominalGap}));
+   if(key(mid.word)===key('etiam')&&key(d.word)===key('tum')&&tokens[i+3]&&safeSpan(i,i+3)){
+    const first=transparent(mid,ma,key,language,latinNominalAdverbs),second=transparent(d,da,key,language,latinNominalAdverbs),end=tokens[i+3],ea=evidenceFor(end);
+    if(first&&second&&ea){const gap=[first,second];hints.push(...pairRelations(g,end,ga,ea,key,language,latinGrammar,{gap,nominalGap:{kind:'documented-adverbs',gap}}));}
+   }
   }else{
    const proof=transparent(mid,ma,key,language,greekPrepParticles);
    if(proof){
