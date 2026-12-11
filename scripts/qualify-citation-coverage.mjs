@@ -1,0 +1,51 @@
+// Read-only audit of the actual pinned morphology engines. No user or host
+// vocabulary, no correction writes, no generated release or published asset.
+import assert from 'node:assert/strict';
+import {openNativeLatinCatalogue} from './native-latin-catalogue.mjs';
+import {recoverPackage} from './recover-eulexis-from-generador.mjs';
+import {prepareEulexisData} from '../eulexis-data.mjs';
+import {compileGreekIndex} from '../greek-paradigms.mjs';
+import {auditLatinCitation,prepareGreekCitationCoverage} from '../experimental/lexicon/citation-coverage-audit.mjs';
+const count=(o,k)=>{o[k]=(o[k]??0)+1;};
+const sample=(o,k,value)=>{o[k]??=[];if(o[k].length<4)o[k].push(value);};
+const latin={identities:0,status:{},reasons:{},byPOS:{},incompleteByModel:{},examples:{}};
+const api=await openNativeLatinCatalogue();
+for(let offset=0;offset!==null;){
+ const page=await api.latinCatalogue({offset,limit:1000});assert.equal(page.total,81981);
+ for(let start=0;start<page.rows.length;start+=100){
+  const rows=page.rows.slice(start,start+100),results=await api.schoolCitations(rows.map(r=>r.sourceId));
+  assert.equal(results.length,rows.length);
+  for(let i=0;i<rows.length;i++){
+   const a=auditLatinCitation(rows[i],results[i]);latin.identities++;
+   count(latin.status,a.status);count(latin.reasons,a.reason);
+   const p=a.pos||'unknown';latin.byPOS[p]??={};count(latin.byPOS[p],a.status);
+   if(a.status!=='candidate'){
+    if(a.status==='incomplete')count(latin.incompleteByModel,a.model||'unknown');
+    sample(latin.examples,a.reason,{sourceId:a.sourceId,head:a.head,model:a.model,pos:a.pos,entry:a.entry,short:a.short});
+   }
+  }
+ }
+ offset=page.nextOffset;
+}
+assert.equal(latin.identities,81981);console.log('CITATION_LATIN '+JSON.stringify(latin));
+if(!process.argv[2])throw Error('Provide pinned read-only morphology fixture');
+const recovered=await recoverPackage(process.argv[2]),prepared=await prepareEulexisData(recovered.bytes),idx=compileGreekIndex(prepared.files);
+const inspect=prepareGreekCitationCoverage(idx.tags);
+const group=()=>({identities:0,noReadings:0,verbalIdentities:0,verbalSlotCounts:{},missingSlots:{},nominalIdentities:0,nominalWithSameNumberGap:0,nominalNoGenitive:0,examples:{}});
+const greek={packageSha256:prepared.revision,direct:group(),compound:group()};
+for(let i=0;i<32;i++)for(const [id,entry] of idx.bucket(i)){
+ const a=inspect(id,entry),g=a.compound?greek.compound:greek.direct;g.identities++;
+ if(!a.readingCount)g.noReadings++;
+ if(a.verbal){
+  g.verbalIdentities++;count(g.verbalSlotCounts,String(a.slots.length));
+  for(const s of a.missingSlots)count(g.missingSlots,s);
+  if(a.missingSlots.length)sample(g.examples,'verbal-'+a.slots.length,{sourceId:id,rawLemma:a.rawLemma,slots:a.slots,missingSlots:a.missingSlots});
+ }
+ if(a.nominativeNumbers.length){
+  g.nominalIdentities++;if(!a.genitiveNumbers.length)g.nominalNoGenitive++;
+  if(a.nominativeWithoutMatchingGenitive.length){g.nominalWithSameNumberGap++;sample(g.examples,'nominal-number-gap',{sourceId:id,rawLemma:a.rawLemma,nominative:a.nominativeNumbers,genitive:a.genitiveNumbers});}
+ }
+}
+assert.equal(greek.direct.identities,98518);assert.equal(greek.direct.identities+greek.compound.identities,idx.stats.identities);
+console.log('CITATION_GREEK '+JSON.stringify(greek));
+console.log('CITATION_AUDIT '+JSON.stringify({selected:0,certified:0,correctionWrites:0,sourceDataWrites:0}));
