@@ -1,0 +1,1472 @@
+{
+  "schema": "lexicon-context-attributive-followup/1",
+  "date": "2026-12-11",
+  "frozenCorpusCommit": "fc57c4b9b3b9ea7570d705e0cb1c98c2b22ca657",
+  "baseline": {
+    "commit": "5a09feef36f214d66ba410c2f0c1dbb1494825a7",
+    "run": 48838751084,
+    "job": 150172595164,
+    "totals": {
+      "fixtures": 318,
+      "positive": 422,
+      "controls": 78,
+      "extendedMatched": 378,
+      "uncovered": 42,
+      "unavailable": 2,
+      "controlAbstained": 68,
+      "controlHint": 9,
+      "controlUnavailable": 1,
+      "automaticConfirmations": 0
+    },
+    "corpora": [
+      {
+        "corpus": "context-corpus",
+        "fixtures": 88,
+        "positive": 91,
+        "controls": 4,
+        "baselineMatched": 28,
+        "extendedMatched": 91,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 4,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 118,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-challenge-corpus",
+        "fixtures": 30,
+        "positive": 107,
+        "controls": 8,
+        "baselineMatched": 16,
+        "extendedMatched": 97,
+        "uncovered": 8,
+        "unavailable": 2,
+        "controlAbstained": 5,
+        "controlHint": 3,
+        "controlUnavailable": 0,
+        "distinctForms": 545,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-third-corpus",
+        "fixtures": 18,
+        "positive": 26,
+        "controls": 5,
+        "baselineMatched": 3,
+        "extendedMatched": 21,
+        "uncovered": 5,
+        "unavailable": 0,
+        "controlAbstained": 4,
+        "controlHint": 0,
+        "controlUnavailable": 1,
+        "distinctForms": 659,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-contrast-corpus",
+        "fixtures": 30,
+        "positive": 21,
+        "controls": 11,
+        "baselineMatched": 0,
+        "extendedMatched": 21,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 11,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 681,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-ambiguity-corpus",
+        "fixtures": 18,
+        "positive": 14,
+        "controls": 10,
+        "baselineMatched": 3,
+        "extendedMatched": 14,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 5,
+        "controlHint": 5,
+        "controlUnavailable": 0,
+        "distinctForms": 696,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-cum-corpus",
+        "fixtures": 8,
+        "positive": 10,
+        "controls": 2,
+        "baselineMatched": 0,
+        "extendedMatched": 10,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 2,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 706,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-classical-fourth-corpus",
+        "fixtures": 30,
+        "positive": 71,
+        "controls": 5,
+        "baselineMatched": 7,
+        "extendedMatched": 70,
+        "uncovered": 1,
+        "unavailable": 0,
+        "controlAbstained": 4,
+        "controlHint": 1,
+        "controlUnavailable": 0,
+        "distinctForms": 855,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-embedded-corpus",
+        "fixtures": 19,
+        "positive": 11,
+        "controls": 8,
+        "baselineMatched": 0,
+        "extendedMatched": 10,
+        "uncovered": 1,
+        "unavailable": 0,
+        "controlAbstained": 8,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 876,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-classical-fifth-corpus",
+        "fixtures": 24,
+        "positive": 42,
+        "controls": 1,
+        "baselineMatched": 2,
+        "extendedMatched": 36,
+        "uncovered": 6,
+        "unavailable": 0,
+        "controlAbstained": 1,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 982,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-personal-pronoun-corpus",
+        "fixtures": 13,
+        "positive": 6,
+        "controls": 7,
+        "baselineMatched": 0,
+        "extendedMatched": 6,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 7,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 993,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-attributive-corpus",
+        "fixtures": 40,
+        "positive": 23,
+        "controls": 17,
+        "baselineMatched": 0,
+        "extendedMatched": 2,
+        "uncovered": 21,
+        "unavailable": 0,
+        "controlAbstained": 17,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 1040,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      }
+    ]
+  },
+  "qualified": {
+    "commit": "d0bd7974b06a09739e22e5954d6e6c4d33a9b99a",
+    "run": 48839490372,
+    "job": 150175248045,
+    "totals": {
+      "fixtures": 318,
+      "positive": 422,
+      "controls": 78,
+      "extendedMatched": 402,
+      "uncovered": 18,
+      "unavailable": 2,
+      "controlAbstained": 67,
+      "controlHint": 10,
+      "controlUnavailable": 1,
+      "automaticConfirmations": 0
+    },
+    "corpora": [
+      {
+        "corpus": "context-corpus",
+        "fixtures": 88,
+        "positive": 91,
+        "controls": 4,
+        "baselineMatched": 28,
+        "extendedMatched": 91,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 4,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 118,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-challenge-corpus",
+        "fixtures": 30,
+        "positive": 107,
+        "controls": 8,
+        "baselineMatched": 16,
+        "extendedMatched": 97,
+        "uncovered": 8,
+        "unavailable": 2,
+        "controlAbstained": 5,
+        "controlHint": 3,
+        "controlUnavailable": 0,
+        "distinctForms": 545,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-third-corpus",
+        "fixtures": 18,
+        "positive": 26,
+        "controls": 5,
+        "baselineMatched": 3,
+        "extendedMatched": 21,
+        "uncovered": 5,
+        "unavailable": 0,
+        "controlAbstained": 4,
+        "controlHint": 0,
+        "controlUnavailable": 1,
+        "distinctForms": 659,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-contrast-corpus",
+        "fixtures": 30,
+        "positive": 21,
+        "controls": 11,
+        "baselineMatched": 0,
+        "extendedMatched": 21,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 11,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 681,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-ambiguity-corpus",
+        "fixtures": 18,
+        "positive": 14,
+        "controls": 10,
+        "baselineMatched": 3,
+        "extendedMatched": 14,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 5,
+        "controlHint": 5,
+        "controlUnavailable": 0,
+        "distinctForms": 696,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-cum-corpus",
+        "fixtures": 8,
+        "positive": 10,
+        "controls": 2,
+        "baselineMatched": 0,
+        "extendedMatched": 10,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 2,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 706,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-classical-fourth-corpus",
+        "fixtures": 30,
+        "positive": 71,
+        "controls": 5,
+        "baselineMatched": 7,
+        "extendedMatched": 70,
+        "uncovered": 1,
+        "unavailable": 0,
+        "controlAbstained": 4,
+        "controlHint": 1,
+        "controlUnavailable": 0,
+        "distinctForms": 855,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-embedded-corpus",
+        "fixtures": 19,
+        "positive": 11,
+        "controls": 8,
+        "baselineMatched": 0,
+        "extendedMatched": 10,
+        "uncovered": 1,
+        "unavailable": 0,
+        "controlAbstained": 8,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 876,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-classical-fifth-corpus",
+        "fixtures": 24,
+        "positive": 42,
+        "controls": 1,
+        "baselineMatched": 2,
+        "extendedMatched": 40,
+        "uncovered": 2,
+        "unavailable": 0,
+        "controlAbstained": 1,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 982,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-personal-pronoun-corpus",
+        "fixtures": 13,
+        "positive": 6,
+        "controls": 7,
+        "baselineMatched": 0,
+        "extendedMatched": 6,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 7,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 993,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-attributive-corpus",
+        "fixtures": 40,
+        "positive": 23,
+        "controls": 17,
+        "baselineMatched": 0,
+        "extendedMatched": 22,
+        "uncovered": 1,
+        "unavailable": 0,
+        "controlAbstained": 16,
+        "controlHint": 1,
+        "controlUnavailable": 0,
+        "distinctForms": 1040,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      }
+    ],
+    "coreRun": 48839490458,
+    "coreTests": 562,
+    "browserRun": 48839490446
+  },
+  "changes": [
+    {
+      "corpus": "context-classical-fifth-corpus",
+      "id": "fifth:cic:1.15:5",
+      "text": "parva quadam declinatione et, ut aiunt, corpore effugi!",
+      "target": {
+        "rule": "gapped-latin-nominal-agreement",
+        "leftExact": "parva",
+        "rightExact": "declinatione",
+        "case": "ablative",
+        "gender": "feminine",
+        "number": "singular",
+        "leftIndex": 0,
+        "rightIndex": 2
+      },
+      "outcome": "matched",
+      "risks": [
+        "gapped-nominal-attachment-unresolved",
+        "indefinite-determiner-attachment-unresolved"
+      ],
+      "before": "uncovered"
+    },
+    {
+      "corpus": "context-classical-fifth-corpus",
+      "id": "fifth:cic:1.18:9",
+      "text": "quam ob rem discede atque hunc mihi timorem eripe",
+      "target": {
+        "rule": "gapped-latin-nominal-agreement",
+        "leftExact": "hunc",
+        "rightExact": "timorem",
+        "case": "accusative",
+        "gender": "masculine",
+        "number": "singular",
+        "leftIndex": 5,
+        "rightIndex": 7
+      },
+      "outcome": "matched",
+      "risks": [
+        "gapped-nominal-attachment-unresolved",
+        "personal-pronoun-attachment-unresolved",
+        "demonstrative-pronominal-use-unresolved"
+      ],
+      "before": "uncovered"
+    },
+    {
+      "corpus": "context-classical-fifth-corpus",
+      "id": "fifth:xen:1.1.35:18",
+      "text": "ὁ κατὰ θάλατταν σῖτος φοιτᾷ",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftExact": "ὁ",
+        "rightExact": "σῖτος",
+        "case": "nominative",
+        "gender": "masculine",
+        "number": "singular",
+        "leftIndex": 0,
+        "rightIndex": 3
+      },
+      "outcome": "matched",
+      "risks": [
+        "embedded-preposition-attachment-unresolved"
+      ],
+      "before": "uncovered"
+    },
+    {
+      "corpus": "context-classical-fifth-corpus",
+      "id": "fifth:xen:1.2.1:19",
+      "text": "τῷ δὲ ἄλλῳ ἔτει ᾧ ἦν Ὀλυμπιὰς τρίτη καὶ ἐνενηκοστή",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftExact": "τῷ",
+        "rightExact": "ἔτει",
+        "case": "dative",
+        "gender": "neuter",
+        "number": "singular",
+        "leftIndex": 0,
+        "rightIndex": 3
+      },
+      "outcome": "matched",
+      "risks": [
+        "postpositive-nominal-head-unresolved"
+      ],
+      "before": "uncovered"
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "greek-pp:1",
+      "text": "ὁ ἐν πόλει φίλος",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftIndex": 0,
+        "rightIndex": 3,
+        "leftExact": "ὁ",
+        "rightExact": "φίλος",
+        "case": "nominative",
+        "gender": "masculine",
+        "number": "singular"
+      },
+      "outcome": "matched",
+      "risks": [
+        "embedded-preposition-attachment-unresolved"
+      ],
+      "before": "uncovered"
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "greek-pp:2",
+      "text": "ἡ ἐκ τῆς νήσου γυνή",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftIndex": 0,
+        "rightIndex": 4,
+        "leftExact": "ἡ",
+        "rightExact": "γυνή",
+        "case": "nominative",
+        "gender": "feminine",
+        "number": "singular"
+      },
+      "outcome": "matched",
+      "risks": [
+        "embedded-preposition-attachment-unresolved"
+      ],
+      "before": "uncovered"
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "greek-pp:3",
+      "text": "τὸν ἀπὸ τῆς θαλάττης δρόμον",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftIndex": 0,
+        "rightIndex": 4,
+        "leftExact": "τὸν",
+        "rightExact": "δρόμον",
+        "case": "accusative",
+        "gender": "masculine",
+        "number": "singular"
+      },
+      "outcome": "matched",
+      "risks": [
+        "embedded-preposition-attachment-unresolved"
+      ],
+      "before": "uncovered"
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "greek-pp:4",
+      "text": "τὰ πρὸς τὸν ποταμὸν χωρία",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftIndex": 0,
+        "rightIndex": 4,
+        "leftExact": "τὰ",
+        "rightExact": "χωρία",
+        "case": "accusative",
+        "gender": "neuter",
+        "number": "plural"
+      },
+      "outcome": "matched",
+      "risks": [
+        "embedded-preposition-attachment-unresolved"
+      ],
+      "before": "uncovered"
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "greek-pp:5",
+      "text": "τοῖς κατὰ νόμον δικασταῖς",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftIndex": 0,
+        "rightIndex": 3,
+        "leftExact": "τοῖς",
+        "rightExact": "δικασταῖς",
+        "case": "dative",
+        "gender": "masculine",
+        "number": "plural"
+      },
+      "outcome": "matched",
+      "risks": [
+        "embedded-preposition-attachment-unresolved"
+      ],
+      "before": "uncovered"
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "greek-pp:6",
+      "text": "τῇ ἐν τῷ οἴκῳ γυναικί",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftIndex": 0,
+        "rightIndex": 4,
+        "leftExact": "τῇ",
+        "rightExact": "γυναικί",
+        "case": "dative",
+        "gender": "feminine",
+        "number": "singular"
+      },
+      "outcome": "matched",
+      "risks": [
+        "embedded-preposition-attachment-unresolved"
+      ],
+      "before": "uncovered"
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "greek-pp:7",
+      "text": "ὁ μετὰ τῶν φίλων στρατηγός",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftIndex": 0,
+        "rightIndex": 4,
+        "leftExact": "ὁ",
+        "rightExact": "στρατηγός",
+        "case": "nominative",
+        "gender": "masculine",
+        "number": "singular"
+      },
+      "outcome": "matched",
+      "risks": [
+        "embedded-preposition-attachment-unresolved"
+      ],
+      "before": "uncovered"
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "greek-pp:8",
+      "text": "τὰ περὶ τῆς εἰρήνης γράμματα",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftIndex": 0,
+        "rightIndex": 4,
+        "leftExact": "τὰ",
+        "rightExact": "γράμματα",
+        "case": "nominative",
+        "gender": "neuter",
+        "number": "plural"
+      },
+      "outcome": "matched",
+      "risks": [
+        "embedded-preposition-attachment-unresolved"
+      ],
+      "before": "uncovered"
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "greek-particle:1",
+      "text": "ὁ δὲ σοφὸς ἀνήρ",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftIndex": 0,
+        "rightIndex": 3,
+        "leftExact": "ὁ",
+        "rightExact": "ἀνήρ",
+        "case": "nominative",
+        "gender": "masculine",
+        "number": "singular"
+      },
+      "outcome": "matched",
+      "risks": [
+        "postpositive-nominal-head-unresolved"
+      ],
+      "before": "uncovered"
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "greek-particle:2",
+      "text": "τὴν μὲν μικρὰν πόλιν",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftIndex": 0,
+        "rightIndex": 3,
+        "leftExact": "τὴν",
+        "rightExact": "πόλιν",
+        "case": "accusative",
+        "gender": "feminine",
+        "number": "singular"
+      },
+      "outcome": "matched",
+      "risks": [
+        "postpositive-nominal-head-unresolved"
+      ],
+      "before": "uncovered"
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "greek-particle:3",
+      "text": "τῷ δὲ δικαίῳ νόμῳ",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftIndex": 0,
+        "rightIndex": 3,
+        "leftExact": "τῷ",
+        "rightExact": "νόμῳ",
+        "case": "dative",
+        "gender": "masculine",
+        "number": "singular"
+      },
+      "outcome": "matched",
+      "risks": [
+        "postpositive-nominal-head-unresolved"
+      ],
+      "before": "uncovered"
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "greek-particle:4",
+      "text": "οἱ γὰρ ἀγαθοὶ φίλοι",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftIndex": 0,
+        "rightIndex": 3,
+        "leftExact": "οἱ",
+        "rightExact": "φίλοι",
+        "case": "nominative",
+        "gender": "masculine",
+        "number": "plural"
+      },
+      "outcome": "matched",
+      "risks": [
+        "postpositive-nominal-head-unresolved"
+      ],
+      "before": "uncovered"
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "greek-particle:5",
+      "text": "τὰ δὲ καλὰ ἔργα",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftIndex": 0,
+        "rightIndex": 3,
+        "leftExact": "τὰ",
+        "rightExact": "ἔργα",
+        "case": "accusative",
+        "gender": "neuter",
+        "number": "plural"
+      },
+      "outcome": "matched",
+      "risks": [
+        "postpositive-nominal-head-unresolved"
+      ],
+      "before": "uncovered"
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "greek-particle:6",
+      "text": "τῶν δὲ ἄλλων ἀνδρῶν",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftIndex": 0,
+        "rightIndex": 3,
+        "leftExact": "τῶν",
+        "rightExact": "ἀνδρῶν",
+        "case": "genitive",
+        "gender": "masculine",
+        "number": "plural"
+      },
+      "outcome": "matched",
+      "risks": [
+        "postpositive-nominal-head-unresolved"
+      ],
+      "before": "uncovered"
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "greek-particle:10",
+      "text": "ὁ δὲ φίλος ἀνήρ",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftIndex": 0,
+        "rightIndex": 3,
+        "leftExact": "ὁ",
+        "rightExact": "ἀνήρ",
+        "case": "nominative",
+        "gender": "masculine",
+        "number": "singular",
+        "absent": true,
+        "reason": "possible competing nominal head; restricted bridge should abstain if noun reading exists"
+      },
+      "outcome": "control-hint",
+      "risks": [
+        "postpositive-nominal-head-unresolved"
+      ],
+      "before": "control-abstained"
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "latin-demonstrative:1",
+      "text": "hanc mihi curam imposuit",
+      "target": {
+        "rule": "gapped-latin-nominal-agreement",
+        "leftIndex": 0,
+        "rightIndex": 2,
+        "leftExact": "hanc",
+        "rightExact": "curam",
+        "case": "accusative",
+        "gender": "feminine",
+        "number": "singular"
+      },
+      "outcome": "matched",
+      "risks": [
+        "gapped-nominal-attachment-unresolved",
+        "personal-pronoun-attachment-unresolved",
+        "demonstrative-pronominal-use-unresolved"
+      ],
+      "before": "uncovered"
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "latin-demonstrative:2",
+      "text": "illud tibi donum dedi",
+      "target": {
+        "rule": "gapped-latin-nominal-agreement",
+        "leftIndex": 0,
+        "rightIndex": 2,
+        "leftExact": "illud",
+        "rightExact": "donum",
+        "case": "accusative",
+        "gender": "neuter",
+        "number": "singular"
+      },
+      "outcome": "matched",
+      "risks": [
+        "gapped-nominal-attachment-unresolved",
+        "personal-pronoun-attachment-unresolved",
+        "demonstrative-pronominal-use-unresolved"
+      ],
+      "before": "uncovered"
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "latin-demonstrative:3",
+      "text": "istam nobis causam exposuit",
+      "target": {
+        "rule": "gapped-latin-nominal-agreement",
+        "leftIndex": 0,
+        "rightIndex": 2,
+        "leftExact": "istam",
+        "rightExact": "causam",
+        "case": "accusative",
+        "gender": "feminine",
+        "number": "singular"
+      },
+      "outcome": "matched",
+      "risks": [
+        "gapped-nominal-attachment-unresolved",
+        "personal-pronoun-attachment-unresolved",
+        "demonstrative-pronominal-use-unresolved"
+      ],
+      "before": "uncovered"
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "latin-demonstrative:4",
+      "text": "haec me cura tenet",
+      "target": {
+        "rule": "gapped-latin-nominal-agreement",
+        "leftIndex": 0,
+        "rightIndex": 2,
+        "leftExact": "haec",
+        "rightExact": "cura",
+        "case": "nominative",
+        "gender": "feminine",
+        "number": "singular"
+      },
+      "outcome": "matched",
+      "risks": [
+        "gapped-nominal-attachment-unresolved",
+        "personal-pronoun-attachment-unresolved",
+        "demonstrative-pronominal-use-unresolved"
+      ],
+      "before": "uncovered"
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "latin-demonstrative:5",
+      "text": "hoc te metu liberavi",
+      "target": {
+        "rule": "gapped-latin-nominal-agreement",
+        "leftIndex": 0,
+        "rightIndex": 2,
+        "leftExact": "hoc",
+        "rightExact": "metu",
+        "case": "ablative",
+        "gender": "masculine",
+        "number": "singular"
+      },
+      "outcome": "matched",
+      "risks": [
+        "gapped-nominal-attachment-unresolved",
+        "personal-pronoun-attachment-unresolved",
+        "demonstrative-pronominal-use-unresolved"
+      ],
+      "before": "uncovered"
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "latin-demonstrative:6",
+      "text": "parva quadam spe vivebat",
+      "target": {
+        "rule": "gapped-latin-nominal-agreement",
+        "leftIndex": 0,
+        "rightIndex": 2,
+        "leftExact": "parva",
+        "rightExact": "spe",
+        "case": "ablative",
+        "gender": "feminine",
+        "number": "singular"
+      },
+      "outcome": "matched",
+      "risks": [
+        "gapped-nominal-attachment-unresolved",
+        "indefinite-determiner-attachment-unresolved"
+      ],
+      "before": "uncovered"
+    }
+  ],
+  "remaining": [
+    {
+      "corpus": "context-challenge-corpus",
+      "id": "nep:2.1:0",
+      "text": "Ibi brevi tempore barbarorum copiis disiectis, tota regione, quam petierat, potitus, loca castellis idonea communiit, multitudinem, quam secum duxerat, in agris collocavit crebrisque excursionibus locupletavit.",
+      "target": {
+        "rule": "gapped-latin-nominal-agreement",
+        "case": "accusative",
+        "gender": "neuter",
+        "number": "plural",
+        "leftIndex": 11,
+        "rightIndex": 13,
+        "leftExact": "loca",
+        "rightExact": "idonea"
+      },
+      "outcome": "uncovered",
+      "risks": []
+    },
+    {
+      "corpus": "context-challenge-corpus",
+      "id": "nep:3.3:6",
+      "text": "hic, cum crebri afferrent nuntii male rem gerere Darium premique a Scythis, hortatus est pontis custodes, ne a fortuna datam occasionem liberandae Graeciae dimitterent.",
+      "target": {
+        "rule": "adjacent-preposition-case",
+        "case": "ablative",
+        "leftIndex": 10,
+        "rightIndex": 11,
+        "leftExact": "a",
+        "rightExact": "Scythis"
+      },
+      "outcome": "uncovered",
+      "risks": []
+    },
+    {
+      "corpus": "context-challenge-corpus",
+      "id": "liv:1.pr.3:12",
+      "text": "iuvabit tamen rerum gestarum memoriae principis terrarum populi pro virili parte et ipsum consuluisse; et si in tanta scriptorum turba mea fama in obscuro sit, nobilitate ac magnitudine eorum me, qui nomini officient meo, consoler.",
+      "target": {
+        "rule": "adjacent-latin-nominal-agreement",
+        "case": "ablative",
+        "gender": "feminine",
+        "number": "singular",
+        "absent": true,
+        "reason": "mea modifies fama, not turba",
+        "leftIndex": 19,
+        "rightIndex": 20,
+        "leftExact": "turba",
+        "rightExact": "mea"
+      },
+      "outcome": "control-hint",
+      "risks": [
+        "competing-nominal-neighbour"
+      ]
+    },
+    {
+      "corpus": "context-challenge-corpus",
+      "id": "liv:1.pr.4:13",
+      "text": "res est praeterea et inmensi operis, ut quae supra septingentesimum annum repetatur et quae ab exiguis profecta initiis eo creverit, ut iam magnitudine laboret sua;",
+      "target": {
+        "rule": "gapped-latin-nominal-agreement",
+        "case": "ablative",
+        "gender": "neuter",
+        "number": "plural",
+        "leftIndex": 15,
+        "rightIndex": 17,
+        "leftExact": "exiguis",
+        "rightExact": "initiis"
+      },
+      "outcome": "uncovered",
+      "risks": []
+    },
+    {
+      "corpus": "context-challenge-corpus",
+      "id": "liv:1.pr.5:14",
+      "text": "ego contra hoc quoque laboris praemium petam, ut me a conspectu malorum, quae nostra tot per annos vidit aetas, tantisper certe, dum prisca illa tota mente repeto, avertam,",
+      "target": {
+        "rule": "adjacent-preposition-case",
+        "case": "accusative",
+        "absent": true,
+        "reason": "contra is adverbial, hoc modifies praemium",
+        "leftIndex": 1,
+        "rightIndex": 2,
+        "leftExact": "contra",
+        "rightExact": "hoc"
+      },
+      "outcome": "control-hint",
+      "risks": [
+        "governor-category-ambiguous"
+      ]
+    },
+    {
+      "corpus": "context-challenge-corpus",
+      "id": "liv:1.pr.6:15",
+      "text": "quae ante conditam condendamve urbem poeticis magis decora fabulis quam incorruptis rerum gestarum monumentis traduntur, ea nec adfirmare nec refellere in animo est.",
+      "target": {
+        "rule": "gapped-latin-nominal-agreement",
+        "case": "accusative",
+        "gender": "feminine",
+        "number": "singular",
+        "leftIndex": 2,
+        "rightIndex": 4,
+        "leftExact": "conditam",
+        "rightExact": "urbem"
+      },
+      "outcome": "uncovered",
+      "risks": []
+    },
+    {
+      "corpus": "context-challenge-corpus",
+      "id": "liv:1.pr.6:15",
+      "text": "quae ante conditam condendamve urbem poeticis magis decora fabulis quam incorruptis rerum gestarum monumentis traduntur, ea nec adfirmare nec refellere in animo est.",
+      "target": {
+        "rule": "gapped-latin-nominal-agreement",
+        "case": "ablative",
+        "gender": "feminine",
+        "number": "plural",
+        "leftIndex": 5,
+        "rightIndex": 8,
+        "leftExact": "poeticis",
+        "rightExact": "fabulis"
+      },
+      "outcome": "uncovered",
+      "risks": []
+    },
+    {
+      "corpus": "context-challenge-corpus",
+      "id": "lys:2:16",
+      "text": "καὶ ταῦτα οὐκ ἂν εἴη μόνον παρʼ ὑμῖν οὕτως ἐγνωσμένα, ἀλλʼ ἐν ἁπάσῃ τῇ Ἑλλάδι·",
+      "target": {
+        "rule": "adjacent-preposition-case",
+        "case": "dative",
+        "leftIndex": 6,
+        "rightIndex": 7,
+        "leftExact": "παρʼ",
+        "rightExact": "ὑμῖν"
+      },
+      "outcome": "unavailable",
+      "risks": []
+    },
+    {
+      "corpus": "context-challenge-corpus",
+      "id": "her:1.6.3:22",
+      "text": "πρὸ δὲ τῆς Κροίσου ἀρχῆς πάντες Ἕλληνες ἦσαν ἐλεύθεροι·",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "case": "genitive",
+        "gender": "feminine",
+        "number": "singular",
+        "leftIndex": 2,
+        "rightIndex": 4,
+        "leftExact": "τῆς",
+        "rightExact": "ἀρχῆς"
+      },
+      "outcome": "uncovered",
+      "risks": []
+    },
+    {
+      "corpus": "context-challenge-corpus",
+      "id": "her:1.7.3:23",
+      "text": "οἱ δὲ πρότερον Ἄγρωνος βασιλεύσαντες ταύτης τῆς χώρης ἦσαν ἀπόγονοὶ Λυδοῦ τοῦ Ἄτυος, ἀπʼ ὅτευ ὁ δῆμος Λύδιος ἐκλήθη ὁ πᾶς οὗτος, πρότερον Μηίων καλεόμενος.",
+      "target": {
+        "rule": "adjacent-preposition-case",
+        "case": "genitive",
+        "leftIndex": 13,
+        "rightIndex": 14,
+        "leftExact": "ἀπʼ",
+        "rightExact": "ὅτευ"
+      },
+      "outcome": "unavailable",
+      "risks": []
+    },
+    {
+      "corpus": "context-challenge-corpus",
+      "id": "thuc:1.1.3:26",
+      "text": "τὰ γὰρ πρὸ αὐτῶν καὶ τὰ ἔτι παλαίτερα σαφῶς μὲν εὑρεῖν διὰ χρόνου πλῆθος ἀδύνατα ἦν, ἐκ δὲ τεκμηρίων ὧν ἐπὶ μακρότατον σκοποῦντί μοι πιστεῦσαι ξυμβαίνει οὐ μεγάλα νομίζω γενέσθαι οὔτε κατὰ τοὺς πολέμους οὔτε ἐς τὰ ἄλλα.",
+      "target": {
+        "rule": "adjacent-preposition-case",
+        "case": "genitive",
+        "absent": true,
+        "reason": "χρόνου depends on πλῆθος, not διά",
+        "leftIndex": 11,
+        "rightIndex": 12,
+        "leftExact": "διὰ",
+        "rightExact": "χρόνου"
+      },
+      "outcome": "control-hint",
+      "risks": [
+        "multiple-regimes",
+        "competing-governed-head"
+      ]
+    },
+    {
+      "corpus": "context-challenge-corpus",
+      "id": "thuc:1.2.4:27",
+      "text": "διὰ γὰρ ἀρετὴν γῆς αἵ τε δυνάμεις τισὶ μείζους ἐγγιγνόμεναι στάσεις ἐνεποίουν ἐξ ὧν ἐφθείροντο, καὶ ἅμα ὑπὸ ἀλλοφύλων μᾶλλον ἐπεβουλεύοντο.",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "case": "nominative",
+        "gender": "feminine",
+        "number": "plural",
+        "leftIndex": 4,
+        "rightIndex": 6,
+        "leftExact": "αἵ",
+        "rightExact": "δυνάμεις"
+      },
+      "outcome": "uncovered",
+      "risks": []
+    },
+    {
+      "corpus": "context-challenge-corpus",
+      "id": "thuc:1.2.6:29",
+      "text": "ἐκ γὰρ τῆς ἄλλης Ἑλλάδος οἱ πολέμῳ ἢ στάσει ἐκπίπτοντες παρ᾽ Ἀθηναίους οἱ δυνατώτατοι ὡς βέβαιον ὂν ἀνεχώρουν,",
+      "target": {
+        "rule": "adjacent-preposition-case",
+        "case": "accusative",
+        "leftIndex": 10,
+        "rightIndex": 11,
+        "leftExact": "παρ᾽",
+        "rightExact": "Ἀθηναίους"
+      },
+      "outcome": "uncovered",
+      "risks": []
+    },
+    {
+      "corpus": "context-third-corpus",
+      "id": "tac:1.3:3",
+      "text": "ob amissum cum Quintilio Varo exercitum",
+      "target": {
+        "rule": "gapped-latin-nominal-agreement",
+        "leftExact": "amissum",
+        "rightExact": "exercitum",
+        "case": "accusative",
+        "gender": "masculine",
+        "number": "singular",
+        "leftIndex": 1,
+        "rightIndex": 5
+      },
+      "outcome": "uncovered",
+      "risks": []
+    },
+    {
+      "corpus": "context-third-corpus",
+      "id": "tac:1.2:9",
+      "text": "suspecto senatus populique imperio ob certamina potentium et avaritiam magistratuum",
+      "target": {
+        "rule": "gapped-latin-nominal-agreement",
+        "leftExact": "suspecto",
+        "rightExact": "imperio",
+        "case": "ablative",
+        "gender": "neuter",
+        "number": "singular",
+        "leftIndex": 0,
+        "rightIndex": 3
+      },
+      "outcome": "uncovered",
+      "risks": []
+    },
+    {
+      "corpus": "context-third-corpus",
+      "id": "dem:10:12",
+      "text": "τῆς παρʼ ἐκείνων εὐνοίας εὐεργέτημʼ ἂν ἔγωγε θείην.",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftExact": "τῆς",
+        "rightExact": "εὐνοίας",
+        "case": "genitive",
+        "gender": "feminine",
+        "number": "singular",
+        "leftIndex": 0,
+        "rightIndex": 3
+      },
+      "outcome": "uncovered",
+      "risks": []
+    },
+    {
+      "corpus": "context-third-corpus",
+      "id": "dem:13:14",
+      "text": "τὰς δʼ ἐπʼ Ἰλλυριοὺς καὶ Παίονας αὐτοῦ καὶ πρὸς Ἀρύββαν καὶ ὅποι τις ἂν εἴποι παραλείπω στρατείας.",
+      "target": {
+        "rule": "elided-preposition-case",
+        "leftExact": "δʼ",
+        "rightExact": "ἐπʼ",
+        "case": "genitive",
+        "absent": true,
+        "reason": "elided δέ is not a preposition",
+        "leftIndex": 1,
+        "rightIndex": 2
+      },
+      "outcome": "control-unavailable",
+      "risks": []
+    },
+    {
+      "corpus": "context-third-corpus",
+      "id": "dem:13:14",
+      "text": "τὰς δʼ ἐπʼ Ἰλλυριοὺς καὶ Παίονας αὐτοῦ καὶ πρὸς Ἀρύββαν καὶ ὅποι τις ἂν εἴποι παραλείπω στρατείας.",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftExact": "τὰς",
+        "rightExact": "στρατείας",
+        "case": "accusative",
+        "gender": "feminine",
+        "number": "plural",
+        "leftIndex": 0,
+        "rightIndex": 16
+      },
+      "outcome": "uncovered",
+      "risks": []
+    },
+    {
+      "corpus": "context-third-corpus",
+      "id": "dem:1:15",
+      "text": "ὥστʼ ἐξ ἁπάντων ῥᾳδίαν τὴν τοῦ συμφέροντος ὑμῖν αἵρεσιν γενέσθαι.",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftExact": "τὴν",
+        "rightExact": "αἵρεσιν",
+        "case": "accusative",
+        "gender": "feminine",
+        "number": "singular",
+        "leftIndex": 4,
+        "rightIndex": 8
+      },
+      "outcome": "uncovered",
+      "risks": []
+    },
+    {
+      "corpus": "context-ambiguity-corpus",
+      "id": "ambiguity:1",
+      "text": "διὰ φόβου μέγεθος ἔφυγον.",
+      "target": {
+        "rule": "adjacent-preposition-case",
+        "leftExact": "διὰ",
+        "rightExact": "φόβου",
+        "case": "genitive",
+        "absent": true,
+        "reason": "intended reading: because of magnitude of fear; not a unique parse",
+        "leftIndex": 0,
+        "rightIndex": 1
+      },
+      "outcome": "control-hint",
+      "risks": [
+        "multiple-regimes",
+        "competing-governed-head"
+      ]
+    },
+    {
+      "corpus": "context-ambiguity-corpus",
+      "id": "ambiguity:2",
+      "text": "μετὰ πολέμου τέλος ἀπῆλθεν.",
+      "target": {
+        "rule": "adjacent-preposition-case",
+        "leftExact": "μετὰ",
+        "rightExact": "πολέμου",
+        "case": "genitive",
+        "absent": true,
+        "reason": "intended reading: after end of war",
+        "leftIndex": 0,
+        "rightIndex": 1
+      },
+      "outcome": "control-hint",
+      "risks": [
+        "multiple-regimes",
+        "competing-governed-head"
+      ]
+    },
+    {
+      "corpus": "context-ambiguity-corpus",
+      "id": "ambiguity:4",
+      "text": "διὰ φόβου πόλεμον ἔφυγεν.",
+      "target": {
+        "rule": "gapped-preposition-case",
+        "leftExact": "διὰ",
+        "rightExact": "πόλεμον",
+        "case": "accusative",
+        "absent": true,
+        "reason": "intended reading: avoided war through fear; competing attachment",
+        "leftIndex": 0,
+        "rightIndex": 2
+      },
+      "outcome": "control-hint",
+      "risks": [
+        "multiple-regimes",
+        "competing-governed-head"
+      ]
+    },
+    {
+      "corpus": "context-ambiguity-corpus",
+      "id": "ambiguity:12",
+      "text": "puella mea cura laborat.",
+      "target": {
+        "rule": "adjacent-latin-nominal-agreement",
+        "leftExact": "mea",
+        "rightExact": "cura",
+        "case": "ablative",
+        "gender": "feminine",
+        "number": "singular",
+        "absent": true,
+        "reason": "intended reading: my girl works with care; alternative valid morphology",
+        "leftIndex": 1,
+        "rightIndex": 2
+      },
+      "outcome": "control-hint",
+      "risks": [
+        "competing-nominal-neighbour"
+      ]
+    },
+    {
+      "corpus": "context-ambiguity-corpus",
+      "id": "ambiguity:16",
+      "text": "contra hoc consilium laudo.",
+      "target": {
+        "rule": "adjacent-preposition-case",
+        "leftExact": "contra",
+        "rightExact": "hoc",
+        "case": "accusative",
+        "absent": true,
+        "reason": "intended reading: on the contrary I praise this plan",
+        "leftIndex": 0,
+        "rightIndex": 1
+      },
+      "outcome": "control-hint",
+      "risks": [
+        "governor-category-ambiguous"
+      ]
+    },
+    {
+      "corpus": "context-classical-fourth-corpus",
+      "id": "independent:xen:1.1.13:14",
+      "text": "τῇ ἄλλῃ ἡμέρᾳ περὶ ἀρίστου ὥραν ἧκον εἰς Προκόννησον.",
+      "target": {
+        "rule": "adjacent-preposition-case",
+        "leftExact": "περὶ",
+        "rightExact": "ἀρίστου",
+        "case": "genitive",
+        "absent": true,
+        "reason": "The intended head is ὥραν; the genitive is adnominal",
+        "leftIndex": 3,
+        "rightIndex": 4
+      },
+      "outcome": "control-hint",
+      "risks": [
+        "multiple-regimes",
+        "competing-governed-head"
+      ]
+    },
+    {
+      "corpus": "context-classical-fourth-corpus",
+      "id": "independent:xen:1.1.17:19",
+      "text": "οἱ δὲ Πελοποννήσιοι ἰδόντες τὰς τῶν Ἀθηναίων τριήρεις οὔσας",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftExact": "τὰς",
+        "rightExact": "τριήρεις",
+        "case": "accusative",
+        "gender": "feminine",
+        "number": "plural",
+        "leftIndex": 4,
+        "rightIndex": 7
+      },
+      "outcome": "uncovered",
+      "risks": []
+    },
+    {
+      "corpus": "context-embedded-corpus",
+      "id": "embedded:13",
+      "text": "in regis domo manet",
+      "target": {
+        "rule": "gapped-preposition-case",
+        "leftExact": "in",
+        "rightExact": "domo",
+        "case": "ablative",
+        "leftIndex": 0,
+        "rightIndex": 2
+      },
+      "outcome": "uncovered",
+      "risks": []
+    },
+    {
+      "corpus": "context-classical-fifth-corpus",
+      "id": "fifth:cic:1.11:0",
+      "text": "non publico me praesidio, sed privata diligentia defendi.",
+      "target": {
+        "rule": "gapped-latin-nominal-agreement",
+        "leftExact": "publico",
+        "rightExact": "praesidio",
+        "case": "ablative",
+        "gender": "neuter",
+        "number": "singular",
+        "leftIndex": 1,
+        "rightIndex": 3
+      },
+      "outcome": "uncovered",
+      "risks": []
+    },
+    {
+      "corpus": "context-classical-fifth-corpus",
+      "id": "fifth:cic:1.12:2",
+      "text": "residebit in re publica reliqua coniuratorum manus",
+      "target": {
+        "rule": "gapped-latin-nominal-agreement",
+        "leftExact": "reliqua",
+        "rightExact": "manus",
+        "case": "nominative",
+        "gender": "feminine",
+        "number": "singular",
+        "leftIndex": 4,
+        "rightIndex": 6
+      },
+      "outcome": "uncovered",
+      "risks": []
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "greek-particle:10",
+      "text": "ὁ δὲ φίλος ἀνήρ",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftIndex": 0,
+        "rightIndex": 3,
+        "leftExact": "ὁ",
+        "rightExact": "ἀνήρ",
+        "case": "nominative",
+        "gender": "masculine",
+        "number": "singular",
+        "absent": true,
+        "reason": "possible competing nominal head; restricted bridge should abstain if noun reading exists"
+      },
+      "outcome": "control-hint",
+      "risks": [
+        "postpositive-nominal-head-unresolved"
+      ]
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "latin-demonstrative:7",
+      "text": "magnam quandam curam habet",
+      "target": {
+        "rule": "gapped-latin-nominal-agreement",
+        "leftIndex": 0,
+        "rightIndex": 2,
+        "leftExact": "magnam",
+        "rightExact": "curam",
+        "case": "accusative",
+        "gender": "feminine",
+        "number": "singular"
+      },
+      "outcome": "uncovered",
+      "risks": []
+    }
+  ],
+  "limitations": [
+    "New corpus is a constructed independent diagnostic suite frozen before changing the recognizer, not a held-out human-annotated classical corpus.",
+    "All proposals remain subject to teacher confirmation. No original morphological identities are changed.",
+    "Eulexis does not consistently distinguish nominal heads from adjectives, so the control ὁ δὲ φίλος ἀνήρ still generates an explicitly unresolved hint.",
+    "Native quandam lacks the required accusative reading; no artificial tag is supplied."
+  ]
+}

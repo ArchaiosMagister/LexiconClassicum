@@ -1,0 +1,122 @@
+{
+  "schema": "lexicon-gaffiot-cross-check-qualification/1",
+  "sourceRevision": "git:3d83c5cb082d1d3ee64c32a939857f784461d336",
+  "dictionaryEntries": 72163,
+  "nativeIdentities": 81981,
+  "incomplete": 2469,
+  "byStatus": {
+    "no-unique-native-query": 152,
+    "no-supported-supplement": 1948,
+    "multiple-dictionary-identities": 18,
+    "review-candidate": 29,
+    "no-dictionary-match": 322
+  },
+  "proposals": 50,
+  "identitiesWithProposals": 47,
+  "uniqueDictionaryIdentityWithProposal": 29,
+  "ambiguousDictionaryIdentityWithProposal": 18,
+  "additionalIdentitiesWithProposals": 42,
+  "overlapNativeSupplement": 5,
+  "byKind": {
+    "dictionary-supine-review": 7,
+    "dictionary-gender-review": 43
+  },
+  "byMethod": {
+    "bounded-source-suffix": 7,
+    "native-genitive-matches-shared-prefix-suffix": 10,
+    "native-genitive-matches-source-suffix": 32,
+    "full-printed-genitive": 1
+  },
+  "selected": 0,
+  "certified": 0,
+  "correctionWrites": 0,
+  "sourceDataWrites": 0,
+  "combined": {
+    "proposedIdentities": 209,
+    "remainingWithoutProposal": 2260,
+    "bySourceSet": {
+      "none": 2260,
+      "native": 78,
+      "Gaffiot": 42,
+      "plural": 82,
+      "exceptional": 2,
+      "native+Gaffiot": 5
+    },
+    "remainingByDiagnostic": {
+      "no-matching-nom-gen-number": 3,
+      "present-perfect-without-supine-evidence": 2127,
+      "restricted-or-missing-gender-evidence": 63,
+      "nom-gen-present-gender-not-parsed": 65,
+      "no-present-in-queried-slots": 1,
+      "no-perfect-in-queried-slots": 1
+    },
+    "remainingByModel": {
+      "inv": 19,
+      "lego": 1293,
+      "audio": 300,
+      "moneo": 397,
+      "eo": 15,
+      "capio": 107,
+      "miles": 45,
+      "deterior": 24,
+      "uita": 2,
+      "ciuis": 22,
+      "corpus": 1,
+      "mare": 3,
+      "malo": 1,
+      "nemo": 1,
+      "nihil": 1,
+      "nolo": 1,
+      "deni": 6,
+      "facio": 10,
+      "fero": 2,
+      "prcum": 4,
+      "quisquis": 1,
+      "doctus": 1,
+      "aer": 3,
+      "dico": 1
+    },
+    "remainingByPOS": {
+      "n": 67,
+      "v": 2127,
+      "p": 13,
+      "a": 45,
+      "am": 4,
+      "unknown": 2,
+      "cp": 1,
+      "an": 1
+    },
+    "exceptionalByKind": {
+      "explicit-source-indeclinable-proper-name": 1,
+      "native-irregular-plural-citation-review": 1
+    },
+    "exceptionalExamples": [
+      {
+        "sourceId": "8994",
+        "original": "Frugi",
+        "proposal": "Frugi (nombre propio indecl.)",
+        "rawGrammar": "n. pr. indecl."
+      },
+      {
+        "sourceId": "23837",
+        "original": "vis (f.)",
+        "proposal": "vis (f.); pl. vires, virium",
+        "rawGrammar": "-, f."
+      }
+    ]
+  },
+  "date": "2026-12-11",
+  "qualificationCommit": "19f5caa858e606f84420b9b815de58269825d64c",
+  "run": 48839927871,
+  "job": 150176797669,
+  "coreRun": 48839927994,
+  "coreTests": 565,
+  "priorProposedIdentities": 198,
+  "newProposedIdentities": 11,
+  "privateGreekCrossCheck": "not executed: verified private Bailly and Morpheus packages not accessible in this session",
+  "limitations": [
+    "Unconfirmed review proposals, including exceptional display forms, are not certified complete paradigms.",
+    "No new supine candidate from the shared-prefix extension in this qualification.",
+    "No private lexical records exported into the repository."
+  ]
+}
