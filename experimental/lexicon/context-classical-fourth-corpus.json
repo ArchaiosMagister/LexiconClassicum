@@ -126,45 +126,6 @@
       ]
     },
     {
-      "id": "independent:cic:1.3:6",
-      "language": "la",
-      "source": "cic",
-      "ref": "1.3",
-      "text": "acrioribus suppliciis civem perniciosum quam acerbissimum hostem coercerent.",
-      "expect": [
-        {
-          "rule": "adjacent-latin-nominal-agreement",
-          "leftExact": "acrioribus",
-          "rightExact": "suppliciis",
-          "case": "ablative",
-          "gender": "neuter",
-          "number": "plural",
-          "leftIndex": 0,
-          "rightIndex": 1
-        },
-        {
-          "rule": "adjacent-latin-nominal-agreement",
-          "leftExact": "civem",
-          "rightExact": "perniciosum",
-          "case": "accusative",
-          "gender": "masculine",
-          "number": "singular",
-          "leftIndex": 2,
-          "rightIndex": 3
-        },
-        {
-          "rule": "adjacent-latin-nominal-agreement",
-          "leftExact": "acerbissimum",
-          "rightExact": "hostem",
-          "case": "accusative",
-          "gender": "masculine",
-          "number": "singular",
-          "leftIndex": 5,
-          "rightIndex": 6
-        }
-      ]
-    },
-    {
       "id": "independent:cic:1.4:7",
       "language": "la",
       "source": "cic",
@@ -1067,5 +1028,8 @@
         }
       ]
     }
+  ],
+  "excludedOverlap": [
+    "cic:1.3:10 from the second corpus; new shorter excerpt excluded before baseline or rule changes"
   ]
 }
