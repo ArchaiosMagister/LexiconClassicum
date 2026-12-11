@@ -1,0 +1,670 @@
+{
+  "schema": "lexicon-context-corpus/1",
+  "annotationStatus": "independent-authentic-excerpts-frozen-before-rules",
+  "frozenAgainst": "285c5d862f13a9ad718e8ed0f8d83bcbe4bb3c8e",
+  "scope": "Verified NFC/whitespace-normalized passages, notes excluded, intended relations only; not exhaustive syntax and no teacher certification.",
+  "sources": [
+    {
+      "id": "cic",
+      "language": "la",
+      "author": "Cicero",
+      "work": "In Catilinam",
+      "editor": "Albert Curtis Clark",
+      "repository": "PerseusDL/canonical-latinLit",
+      "revision": "ec4cd4eacc2fb15239e769bb45e8cc4770ee2412",
+      "path": "data/phi0474/phi013/phi0474.phi013.perseus-lat2.xml",
+      "sha": "2ba22f006bbae4664c0d1603c296644394e80bd5",
+      "attribution": "Perseus Digital Library, Tufts University (https://www.perseus.tufts.edu/)",
+      "license": "CC BY-SA 4.0",
+      "url": "https://github.com/PerseusDL/canonical-latinLit/blob/ec4cd4eacc2fb15239e769bb45e8cc4770ee2412/data/phi0474/phi013/phi0474.phi013.perseus-lat2.xml"
+    },
+    {
+      "id": "xen",
+      "language": "grc",
+      "author": "Xenophon",
+      "work": "Hellenica",
+      "editor": "Edgar Cardew Marchant",
+      "repository": "PerseusDL/canonical-greekLit",
+      "revision": "8eaad8b8140c96ff6dbbb3aa750af81b88e46807",
+      "path": "data/tlg0032/tlg001/tlg0032.tlg001.perseus-grc2.xml",
+      "sha": "0d1132570738b11e55796baba67a32da82030450",
+      "attribution": "Perseus Digital Library, Tufts University (https://www.perseus.tufts.edu/)",
+      "license": "CC BY-SA 4.0",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/8eaad8b8140c96ff6dbbb3aa750af81b88e46807/data/tlg0032/tlg001/tlg0032.tlg001.perseus-grc2.xml"
+    },
+    {
+      "id": "apol",
+      "language": "grc",
+      "author": "Pseudo-Apollodorus",
+      "work": "Bibliotheca",
+      "editor": "Sir James George Frazer",
+      "repository": "PerseusDL/canonical-greekLit",
+      "revision": "8eaad8b8140c96ff6dbbb3aa750af81b88e46807",
+      "path": "data/tlg0548/tlg001/tlg0548.tlg001.perseus-grc2.xml",
+      "sha": "7edefadf103b07e12853aa6560dc16f730886488",
+      "attribution": "Perseus Digital Library, Tufts University (https://www.perseus.tufts.edu/)",
+      "license": "CC BY-SA 4.0",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/8eaad8b8140c96ff6dbbb3aa750af81b88e46807/data/tlg0548/tlg001/tlg0548.tlg001.perseus-grc2.xml"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "fifth:cic:1.11:0",
+      "language": "la",
+      "source": "cic",
+      "ref": "1.11",
+      "text": "non publico me praesidio, sed privata diligentia defendi.",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "publico",
+          "rightExact": "praesidio",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "singular",
+          "leftIndex": 1,
+          "rightIndex": 3
+        },
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "privata",
+          "rightExact": "diligentia",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 5,
+          "rightIndex": 6
+        }
+      ]
+    },
+    {
+      "id": "fifth:cic:1.11:1",
+      "language": "la",
+      "source": "cic",
+      "ref": "1.11",
+      "text": "compressi conatus tuos nefarios amicorum praesidio et copiis nullo tumultu publice concitato",
+      "expect": [
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "conatus",
+          "rightExact": "tuos",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "plural",
+          "leftIndex": 1,
+          "rightIndex": 2
+        },
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "nullo",
+          "rightExact": "tumultu",
+          "case": "ablative",
+          "gender": "masculine",
+          "number": "singular",
+          "leftIndex": 8,
+          "rightIndex": 9
+        }
+      ]
+    },
+    {
+      "id": "fifth:cic:1.12:2",
+      "language": "la",
+      "source": "cic",
+      "ref": "1.12",
+      "text": "residebit in re publica reliqua coniuratorum manus",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "in",
+          "rightExact": "re",
+          "case": "ablative",
+          "leftIndex": 1,
+          "rightIndex": 2
+        },
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "re",
+          "rightExact": "publica",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 2,
+          "rightIndex": 3
+        },
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "reliqua",
+          "rightExact": "manus",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 4,
+          "rightIndex": 6
+        }
+      ]
+    },
+    {
+      "id": "fifth:cic:1.13:3",
+      "language": "la",
+      "source": "cic",
+      "ref": "1.13",
+      "text": "quae nota domesticae turpitudinis non inusta vitae tuae est?",
+      "expect": [
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "domesticae",
+          "rightExact": "turpitudinis",
+          "case": "genitive",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 2,
+          "rightIndex": 3
+        },
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "vitae",
+          "rightExact": "tuae",
+          "case": "dative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 6,
+          "rightIndex": 7
+        }
+      ]
+    },
+    {
+      "id": "fifth:cic:1.14:4",
+      "language": "la",
+      "source": "cic",
+      "ref": "1.14",
+      "text": "non ad privatam ignominiam vitiorum tuorum",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "ad",
+          "rightExact": "privatam",
+          "case": "accusative",
+          "leftIndex": 1,
+          "rightIndex": 2
+        },
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "privatam",
+          "rightExact": "ignominiam",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 2,
+          "rightIndex": 3
+        },
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "vitiorum",
+          "rightExact": "tuorum",
+          "case": "genitive",
+          "gender": "neuter",
+          "number": "plural",
+          "leftIndex": 4,
+          "rightIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "fifth:cic:1.15:5",
+      "language": "la",
+      "source": "cic",
+      "ref": "1.15",
+      "text": "parva quadam declinatione et, ut aiunt, corpore effugi!",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "parva",
+          "rightExact": "declinatione",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 2
+        },
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "parva",
+          "rightExact": "corpore",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "singular",
+          "absent": true,
+          "reason": "Boundary, gender and span",
+          "leftIndex": 0,
+          "rightIndex": 6
+        }
+      ]
+    },
+    {
+      "id": "fifth:cic:1.16:6",
+      "language": "la",
+      "source": "cic",
+      "ref": "1.16",
+      "text": "quae quidem quibus abs te initiata sacris ac devota sit nescio",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "abs",
+          "rightExact": "te",
+          "case": "ablative",
+          "leftIndex": 3,
+          "rightIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "fifth:cic:1.17:7",
+      "language": "la",
+      "source": "cic",
+      "ref": "1.17",
+      "text": "si te parentes timerent atque odissent tui neque eos ratione ulla placare posses",
+      "expect": [
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "ratione",
+          "rightExact": "ulla",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 9,
+          "rightIndex": 10
+        }
+      ]
+    },
+    {
+      "id": "fifth:cic:1.18:8",
+      "language": "la",
+      "source": "cic",
+      "ref": "1.18",
+      "text": "nullum iam aliquot annis facinus exstitit nisi per te",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "per",
+          "rightExact": "te",
+          "case": "accusative",
+          "leftIndex": 7,
+          "rightIndex": 8
+        }
+      ]
+    },
+    {
+      "id": "fifth:cic:1.18:9",
+      "language": "la",
+      "source": "cic",
+      "ref": "1.18",
+      "text": "quam ob rem discede atque hunc mihi timorem eripe",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "hunc",
+          "rightExact": "timorem",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular",
+          "leftIndex": 5,
+          "rightIndex": 7
+        }
+      ]
+    },
+    {
+      "id": "fifth:cic:1.19:10",
+      "language": "la",
+      "source": "cic",
+      "ref": "1.19",
+      "text": "quia magno in periculo essem quod isdem moenibus contineremur",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magno",
+          "rightExact": "periculo",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "singular",
+          "leftIndex": 1,
+          "rightIndex": 3
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "in",
+          "rightExact": "periculo",
+          "case": "ablative",
+          "leftIndex": 2,
+          "rightIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "fifth:xen:1.1.27:11",
+      "language": "grc",
+      "source": "xen",
+      "ref": "1.1.27",
+      "text": "τοῖς τῶν Συρακοσίων στρατηγοῖς οἴκοθεν ὅτι φεύγοιεν ὑπὸ τοῦ δήμου",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τοῖς",
+          "rightExact": "στρατηγοῖς",
+          "case": "dative",
+          "gender": "masculine",
+          "number": "plural",
+          "leftIndex": 0,
+          "rightIndex": 3
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "τῶν",
+          "rightExact": "Συρακοσίων",
+          "case": "genitive",
+          "gender": "masculine",
+          "number": "plural",
+          "leftIndex": 1,
+          "rightIndex": 2
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "ὑπὸ",
+          "rightExact": "τοῦ",
+          "case": "genitive",
+          "leftIndex": 7,
+          "rightIndex": 8
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "τοῦ",
+          "rightExact": "δήμου",
+          "case": "genitive",
+          "gender": "masculine",
+          "number": "singular",
+          "leftIndex": 8,
+          "rightIndex": 9
+        }
+      ]
+    },
+    {
+      "id": "fifth:xen:1.1.27:12",
+      "language": "grc",
+      "source": "xen",
+      "ref": "1.1.27",
+      "text": "μέχρι ἂν ἀφίκωνται οἱ ᾑρημένοι ἀντʼ ἐκείνων.",
+      "expect": [
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "οἱ",
+          "rightExact": "ᾑρημένοι",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "plural",
+          "leftIndex": 3,
+          "rightIndex": 4
+        },
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "ἀντʼ",
+          "rightExact": "ἐκείνων",
+          "case": "genitive",
+          "leftIndex": 5,
+          "rightIndex": 6
+        }
+      ]
+    },
+    {
+      "id": "fifth:xen:1.1.28:13",
+      "language": "grc",
+      "source": "xen",
+      "ref": "1.1.28",
+      "text": "πρὸς τὴν ἑαυτῶν πόλιν",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "πρὸς",
+          "rightExact": "τὴν",
+          "case": "accusative",
+          "leftIndex": 0,
+          "rightIndex": 1
+        },
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τὴν",
+          "rightExact": "πόλιν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 1,
+          "rightIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "fifth:xen:1.1.28:14",
+      "language": "grc",
+      "source": "xen",
+      "ref": "1.1.28",
+      "text": "καθʼ αὑτοὺς νενικήκατε καὶ ναῦς εἰλήφατε",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "καθʼ",
+          "rightExact": "αὑτοὺς",
+          "case": "accusative",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "fifth:xen:1.1.30:15",
+      "language": "grc",
+      "source": "xen",
+      "ref": "1.1.30",
+      "text": "πρὸς τὴν σκηνὴν τὴν ἑαυτοῦ ἀνεκοινοῦτο",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "πρὸς",
+          "rightExact": "τὴν",
+          "case": "accusative",
+          "leftIndex": 0,
+          "rightIndex": 1
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "τὴν",
+          "rightExact": "σκηνὴν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 1,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "fifth:xen:1.1.32:16",
+      "language": "grc",
+      "source": "xen",
+      "ref": "1.1.32",
+      "text": "ἐπὶ δὲ τὸ ναυτικόν",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftExact": "ἐπὶ",
+          "rightExact": "τὸ",
+          "case": "accusative",
+          "leftIndex": 0,
+          "rightIndex": 2
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "τὸ",
+          "rightExact": "ναυτικόν",
+          "case": "accusative",
+          "gender": "neuter",
+          "number": "singular",
+          "leftIndex": 2,
+          "rightIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "fifth:xen:1.1.34:17",
+      "language": "grc",
+      "source": "xen",
+      "ref": "1.1.34",
+      "text": "ἐφʼ ἃ ἧκε, καὶ ἐψηφίσαντο",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "ἐφʼ",
+          "rightExact": "ἃ",
+          "case": "accusative",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "fifth:xen:1.1.35:18",
+      "language": "grc",
+      "source": "xen",
+      "ref": "1.1.35",
+      "text": "ὁ κατὰ θάλατταν σῖτος φοιτᾷ",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "κατὰ",
+          "rightExact": "θάλατταν",
+          "case": "accusative",
+          "leftIndex": 1,
+          "rightIndex": 2
+        },
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "ὁ",
+          "rightExact": "σῖτος",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "fifth:xen:1.2.1:19",
+      "language": "grc",
+      "source": "xen",
+      "ref": "1.2.1",
+      "text": "τῷ δὲ ἄλλῳ ἔτει ᾧ ἦν Ὀλυμπιὰς τρίτη καὶ ἐνενηκοστή",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τῷ",
+          "rightExact": "ἔτει",
+          "case": "dative",
+          "gender": "neuter",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "fifth:apol:1.3.2:20",
+      "language": "grc",
+      "source": "apol",
+      "ref": "1.3.2",
+      "text": "κατʼ ἐπίκλησιν δὲ Ἀπόλλωνος",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "κατʼ",
+          "rightExact": "ἐπίκλησιν",
+          "case": "accusative",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "fifth:apol:1.3.2:21",
+      "language": "grc",
+      "source": "apol",
+      "ref": "1.3.2",
+      "text": "ἀποθανούσης δὲ Εὐρυδίκης τῆς γυναικὸς αὐτοῦ, δηχθείσης ὑπὸ ὄφεως",
+      "expect": [
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "τῆς",
+          "rightExact": "γυναικὸς",
+          "case": "genitive",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 3,
+          "rightIndex": 4
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "ὑπὸ",
+          "rightExact": "ὄφεως",
+          "case": "genitive",
+          "leftIndex": 7,
+          "rightIndex": 8
+        }
+      ]
+    },
+    {
+      "id": "fifth:apol:1.3.2:22",
+      "language": "grc",
+      "source": "apol",
+      "ref": "1.3.2",
+      "text": "ὁ δὲ ἀπιστῶν ἐπιστραφεὶς ἐθεάσατο τὴν γυναῖκα",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "ὁ",
+          "rightExact": "ἀπιστῶν",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 2
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "τὴν",
+          "rightExact": "γυναῖκα",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 5,
+          "rightIndex": 6
+        }
+      ]
+    },
+    {
+      "id": "fifth:apol:1.3.2:23",
+      "language": "grc",
+      "source": "apol",
+      "ref": "1.3.2",
+      "text": "εὗρε δὲ Ὀρφεὺς καὶ τὰ Διονύσου μυστήρια",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τὰ",
+          "rightExact": "μυστήρια",
+          "case": "accusative",
+          "gender": "neuter",
+          "number": "plural",
+          "leftIndex": 4,
+          "rightIndex": 6
+        }
+      ]
+    }
+  ]
+}
