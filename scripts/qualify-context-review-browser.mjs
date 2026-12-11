@@ -102,6 +102,26 @@ try{
  await page.reload();await page.waitForFunction(()=>!!window.fixture);await page.evaluate(()=>fixture.open('la','magno me metu liberavi'));
  await act('tab-review').click();await page.waitForFunction(()=>!document.querySelector('[data-action="restore-context-local"]').disabled);await act('restore-context-local').click();await page.waitForFunction(()=>fixture.choices().length===1);
  const pron=(await page.evaluate(()=>fixture.choices()))[0];assert.equal(pron.traits.gapCase,'accusative');assert.equal(pron.traits.contextWitness.readings[0].sourceTagId,54);await assertWidth('Personal pronoun review');
+ // Erratum is displayed in lemma view and in contextual proof, not silently
+ // presented as a native accusative; persistence binds the correction ID.
+ await page.evaluate(()=>fixture.open('la','magnam quandam curam'));
+ await act('tab-lemmas').click();
+ await p.locator('[data-action="token"]').filter({hasText:'quandam'}).click();
+ const lemmaDetails=p.locator('details').filter({hasText:'quidam'});
+ await lemmaDetails.locator('summary').click();
+ assert.match(await lemmaDetails.textContent(),/acusativo femenino singular.*LC-LA-0001.*nominativo femenino singular/s);
+ await p.locator('[data-action="token"]').filter({hasText:'magnam'}).click();
+ await act('tab-context').click();
+ const fixed=p.locator('.lc-context-relation').filter({hasText:'Concordancia nominal discontinua'});
+ await fixed.locator('select').selectOption('0');assert.match(await fixed.locator('[data-context-reading]').textContent(),/LC-LA-0001: acusativo femenino singular/);
+ await fixed.locator('[data-action="confirm-context"]').click();
+ const fixedChoice=(await page.evaluate(()=>fixture.choices()))[0];assert.equal(fixedChoice.traits.gap[0].readings[0].editorialCorrection.id,'LC-LA-0001');
+ await act('tab-review').click();await page.waitForFunction(()=>!document.querySelector('[data-action="save-context-local"]').disabled);await act('save-context-local').click();
+ await page.waitForFunction(()=>document.querySelector('.lc-context-status').textContent.includes('Revisión guardada localmente'));
+ await page.reload();await page.waitForFunction(()=>!!window.fixture);await page.evaluate(()=>fixture.open('la','magnam quandam curam'));
+ await act('tab-review').click();await page.waitForFunction(()=>!document.querySelector('[data-action="restore-context-local"]').disabled);await act('restore-context-local').click();await page.waitForFunction(()=>fixture.choices().length===1);
+ assert.equal((await page.evaluate(()=>fixture.choices()))[0].traits.gap[0].readings[0].editorialCorrection.id,'LC-LA-0001');
+ await assertWidth('Editorial erratum review');
  assert.deepEqual(errors,[]);
  console.log('Context review '+(process.argv[2]??'chromium')+': explicit confirm, replace, revoke, phrase grouping, Greek alternatives, mobile width, elision persistence, incompatible heads, nested genitive and personal pronoun persistence, no errors');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

@@ -144,6 +144,7 @@ function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRow
     for(const traits of agreement(l.r,r.r,{leftGender,rightGender})){
      if(nominalGap?.kind==='preposition'&&a==='noun')continue;
      if(nominalGap?.kind==='personal-pronoun'&&(!['adjective','demonstrative'].includes(a)||b!=='noun'))continue;
+     if(nominalGap?.kind==='genitive-nominal-competition'&&(a!=='adjective'||b!=='noun'))continue;
      if(nominalGap?.kind==='indefinite-determiner'&&(a!=='adjective'||b!=='noun'||!includes(nominalGap.modifier.r,'genders',traits.gender)||!includes(nominalGap.modifier.r,'numbers',traits.number)))continue;
      const cases=nominalGap?.cases?traits.cases.filter(c=>nominalGap.cases.includes(c)):traits.cases;
      if(cases.length)add(nominalGap?'gapped-latin-nominal-agreement':'adjacent-latin-nominal-agreement',l,r,{...traits,cases,leftRole:a,rightRole:b,...(nominalGap?{gap:nominalGap.gap,gapKind:nominalGap.kind,...(nominalGap.embedded?{embedded:nominalGap.embedded}:{}),...(nominalGap.gapCase?{gapCase:nominalGap.gapCase,contextWitness:nominalGap.contextWitness}:{})}:{})},nominalGap?'Concordancia discontinua compatible con lecturas verificadas; no demuestra la dependencia ni excluye otras construcciones.':'Concordancia morfológica posible; no prueba dependencia, aposición ni función sintáctica.');
@@ -193,6 +194,7 @@ function appendContextRisks(hints,rows,language){
   if(h.pairs?.some(p=>p.traits.gapKind==='personal-pronoun'))risks.push('personal-pronoun-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.leftRole==='demonstrative'))risks.push('demonstrative-pronominal-use-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='indefinite-determiner'))risks.push('indefinite-determiner-attachment-unresolved');
+  if(h.pairs?.some(p=>p.traits.gapKind==='genitive-nominal-competition'))risks.push('genitive-nominal-role-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='embedded-preposition-np'))risks.push('embedded-preposition-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='particle-nominal-chain'))risks.push('postpositive-nominal-head-unresolved');
   if(h.rule.endsWith('-latin-nominal-agreement')){
@@ -350,6 +352,21 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
     if(prep.length){nominalGap={kind:'preposition',gap:[refs(prep)],cases:Array.isArray(regime)?regime:[regime]};break;}
    }
    if(nominalGap)hints.push(...pairRelations(g,d,ga,da,key,language,latinGrammar,{gap:nominalGap.gap,nominalGap}));
+   // Wholly genitive-plural bridge: a perfect participle or native
+   // noun/adjective lexical pair of the same head may be substantival.
+   // Outer agreement must use a distinct non-genitive case.
+   if(!nominalGap&&middle.length&&middle.every(m=>{
+    const role=latinNominalRole(m);
+    return singleton(m.r,'grammaticalCases')==='genitive'&&singleton(m.r,'numbers')==='plural'&&
+     (['noun','adjective'].includes(role)||role==='participle'&&singleton(m.r,'tenses')==='perfect'&&singleton(m.r,'voices')==='passive');
+   })){
+    const nouns=middle.filter(m=>latinNominalRole(m)==='noun'),parts=middle.filter(m=>latinNominalRole(m)==='participle'),adjs=middle.filter(m=>latinNominalRole(m)==='adjective');
+    const sameHead=nouns.some(n=>adjs.some(a=>key(n.c.lemma)===key(a.c.lemma)));
+    if(parts.length||sameHead)for(const m of [...nouns,...parts]){
+     const gap=[refs([m])],embedded={case:'genitive',number:'plural',sourceRole:latinNominalRole(m)};
+     hints.push(...pairRelations(g,d,ga,da,key,language,latinGrammar,{gap,nominalGap:{kind:'genitive-nominal-competition',gap,embedded,cases:['nominative','accusative','ablative','dative']}}));
+    }
+   }
    // One first/second-person pronoun with a non-shared accusative or
    // dative reading, adjective before noun, and a nearby finite verb.
    // Keep the exact pronoun reading and case; never select its function.

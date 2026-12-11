@@ -151,3 +151,12 @@ test('Latin demonstrative with personal witness and indefinite determiner are co
  assert.ok(q);assert.equal(q.traits.gap[0].readings[0].sourceTagId,95);s2.confirm({proposalId:q.proposalId,confirmed:true});
  const bad=structuredClone(g);bad.evidence[1].analysis.candidates[0].readings[0].grammaticalCases=['nominative'];assert.ok(!reviewGrammaticalContext(bad).hints.some(h=>h.pairs?.some(p=>p.traits.gapKind==='indefinite-determiner')));
 });
+
+test('genitive/participle competition keeps exact witness and distinct outer case; no unrestricted skipping',()=>{
+ const rows=[['magna',[la('magnus',101,'a','magna','nominativo femenino singular',101)]],['damnatorum',[la('damno',102,'v','damnatorum','participio de perfecto pasivo: genitivo masculino plural',102),la('damnatus',103,'a','damnatorum','genitivo masculino plural',103)]],['turba',[la('turba',104,'n','turba','nominativo femenino singular',104)]]];
+ const f=fixture('la','magna damnatorum turba',rows),before=structuredClone(f),review=reviewGrammaticalContext(f);
+ const s=createContextDecisionSession({language:f.language,text:f.text,documentId:'D',revision:'1',review}),p=s.list().find(x=>x.traits.gapKind==='genitive-nominal-competition');
+ assert.ok(p);assert.deepEqual(p.traits.cases,['nominative']);assert.equal(p.traits.embedded.sourceRole,'participle');assert.equal(p.traits.gap[0].readings[0].sourceTagId,102);assert.ok(p.risks.includes('genitive-nominal-role-unresolved'));assert.equal(s.confirmed().length,0);s.confirm({proposalId:p.proposalId,confirmed:true});assert.deepEqual(f,before);
+ const b=fixture('la','magna damnatorum, turba',rows);assert.ok(!reviewGrammaticalContext(b).hints.some(h=>h.pairs?.some(p=>p.traits.gapKind==='genitive-nominal-competition')));
+ const only=structuredClone(f);only.evidence[1].analysis.candidates.shift();assert.ok(!reviewGrammaticalContext(only).hints.some(h=>h.pairs?.some(p=>p.traits.gapKind==='genitive-nominal-competition')));
+});

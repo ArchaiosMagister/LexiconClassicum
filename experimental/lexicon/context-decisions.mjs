@@ -23,6 +23,7 @@ function endpoints(p){
   result.push({anchor:t.gap[0],reading:t.gap[0].readings[0]});
   result.push({anchor:t.gap[1],reading:t.gap[1].readings[0],cases:t.cases,gender:t.gender,number:t.number});
  }
+ if(t.gapKind==='genitive-nominal-competition')result.push({anchor:t.gap[0],reading:t.gap[0].readings[0],cases:['genitive'],number:'plural'});
  if(t.gapKind==='indefinite-determiner')result.push({anchor:t.gap[0],reading:t.gap[0].readings[0],cases:t.cases,gender:t.gender,number:t.number});
  return result;
 }
@@ -56,6 +57,7 @@ export function createContextDecisionSession({language,documentId,revision,text,
   const nominalTraits=t=>t&&['masculine','feminine','neuter'].includes(t.gender)&&['singular','plural','dual'].includes(t.number);
   if(traits.gapKind==='embedded-preposition-np'&&(language!=='grc'||h.rule!=='gapped-greek-article-agreement'||!(exactGap(2)||exactGap(3))||!nominalTraits(traits.embedded)||!['genitive','dative','accusative'].includes(traits.embedded.case)))throw Error('Invalid embedded preposition proof');
   if(traits.gapKind==='particle-nominal-chain'&&(language!=='grc'||h.rule!=='gapped-greek-article-agreement'||!exactGap(2)||!nominalTraits(traits)||!Array.isArray(traits.cases)||traits.cases.length!==1))throw Error('Invalid particle chain proof');
+  if(traits.gapKind==='genitive-nominal-competition'&&(language!=='la'||h.rule!=='gapped-latin-nominal-agreement'||!exactGap(1)||traits.embedded?.case!=='genitive'||traits.embedded?.number!=='plural'||!['noun','participle'].includes(traits.embedded?.sourceRole)||!Array.isArray(traits.cases)||!traits.cases.length||traits.cases.some(c=>!['nominative','accusative','ablative','dative'].includes(c))||traits.leftRole!=='adjective'||traits.rightRole!=='noun'))throw Error('Invalid genitive competition proof');
   if(traits.gapKind==='indefinite-determiner'&&(language!=='la'||h.rule!=='gapped-latin-nominal-agreement'||!exactGap(1)||!nominalTraits(traits)||!Array.isArray(traits.cases)||!traits.cases.length||traits.leftRole!=='adjective'||traits.rightRole!=='noun'))throw Error('Invalid indefinite determiner proof');
   if(traits.contextWitness!==undefined){const t=traits.contextWitness;if(!(h.rule==='gapped-greek-article-agreement'||h.rule==='gapped-latin-nominal-agreement'&&traits.gapKind==='personal-pronoun')||!valid(t)||t.start<r.end||!Array.isArray(t.readings)||!t.readings.length||t.readings.some(v=>!nonempty(v.identity)||!Number.isInteger(v.sourceTagId)))throw Error('Invalid contextual clause witness');}
   const scope=JSON.stringify([h.rule,l.start,l.end,r.start,r.end]);
