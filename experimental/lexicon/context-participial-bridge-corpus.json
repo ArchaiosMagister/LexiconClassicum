@@ -1,0 +1,220 @@
+{
+  "schema": "lexicon-context-corpus/1",
+  "annotationStatus": "constructed-boundary-contrasts-frozen-before-rules",
+  "frozenAgainst": "6bced54bc4153300464b692be30998f5ab81084b",
+  "scope": "Constructed preposition + adjective + disjoint-feature participle + noun. The first is a short excerpt from Livy preface 4, as already supplied by context-challenge-corpus; other examples are constructed. No syntactic decision.",
+  "sources": [
+    {
+      "id": "constructed-participial-bridge",
+      "author": "Lexicon Classicum contributors",
+      "work": "Participial hyperbaton boundary contrasts",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "id": "livy-preface",
+      "author": "Titus Livius",
+      "work": "Ab urbe condita, praef. 4",
+      "license": "Public domain"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "participial-bridge:1",
+      "language": "la",
+      "text": "ab exiguis profecta initiis",
+      "source": "livy-preface",
+      "ref": "praef. 4",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "exiguis",
+          "rightExact": "initiis",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "participial-bridge:2",
+      "language": "la",
+      "text": "ex magnis orta periculis",
+      "source": "constructed-participial-bridge",
+      "ref": "case-2",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "magnis",
+          "rightExact": "periculis",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "participial-bridge:3",
+      "language": "la",
+      "text": "in magnis versatus periculis",
+      "source": "constructed-participial-bridge",
+      "ref": "case-3",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "magnis",
+          "rightExact": "periculis",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "participial-bridge:4",
+      "language": "la",
+      "text": "a parvis profectus rebus",
+      "source": "constructed-participial-bridge",
+      "ref": "case-4",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "parvis",
+          "rightExact": "rebus",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "participial-bridge:5",
+      "language": "la",
+      "text": "ad magnam progressus urbem",
+      "source": "constructed-participial-bridge",
+      "ref": "case-5",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "magnam",
+          "rightExact": "urbem",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "participial-bridge:6",
+      "language": "la",
+      "text": "per magna profectus pericula",
+      "source": "constructed-participial-bridge",
+      "ref": "case-6",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "magna",
+          "rightExact": "pericula",
+          "case": "accusative",
+          "gender": "neuter",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "participial-bridge:7",
+      "language": "la",
+      "text": "ex magnis, profecta initiis",
+      "source": "constructed-participial-bridge",
+      "ref": "case-7",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "magnis",
+          "rightExact": "initiis",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "plural",
+          "absent": true,
+          "reason": "punctuation"
+        }
+      ]
+    },
+    {
+      "id": "participial-bridge:8",
+      "language": "la",
+      "text": "ab exiguis profecta urbibus",
+      "source": "constructed-participial-bridge",
+      "ref": "case-8",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "exiguis",
+          "rightExact": "urbibus",
+          "case": "ablative",
+          "gender": "masculine",
+          "number": "plural",
+          "absent": true,
+          "reason": "wrong gender"
+        }
+      ]
+    },
+    {
+      "id": "participial-bridge:9",
+      "language": "la",
+      "text": "ab exiguis profectis initiis",
+      "source": "constructed-participial-bridge",
+      "ref": "case-9",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "exiguis",
+          "rightExact": "initiis",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "plural",
+          "absent": true,
+          "reason": "intervening agreeing modifier; not this bridge"
+        }
+      ]
+    },
+    {
+      "id": "participial-bridge:10",
+      "language": "la",
+      "text": "ab exiguis contra initiis",
+      "source": "constructed-participial-bridge",
+      "ref": "case-10",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "exiguis",
+          "rightExact": "initiis",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "plural",
+          "absent": true,
+          "reason": "intervening preposition/adverb; no participle witness"
+        }
+      ]
+    }
+  ]
+}

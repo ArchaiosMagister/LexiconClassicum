@@ -30,18 +30,28 @@ function principalEvidence({sourceId}){
  }
  // For two disputed homographs only, expose the source gloss as a
  // separate audit witness, never as a selected dictionary identity.
- return {...paradigmSummary(l),slots,...(['4256','4257'].includes(String(l.uid))?{sourceGloss:c.traduction(l),rawGloss:l.trad}: {})};
+ return {...paradigmSummary(l),slots,...(['4256','4257','2107','1415','19288','582','2056','4945','6337','6358','6522','6964','65585','4933','16355','4135','4139','11270'].includes(String(l.uid))?{sourceGloss:c.traduction(l),rawGloss:l.trad}: {})};
 }
 const api = {
   principalEvidence, latinCatalogue, latinParadigm, latinParadigms,`);
 }
-export async function openNativeLatinCatalogue({principalEvidence=false}={}){
+export async function openNativeLatinCatalogue({principalEvidence=false,queryEvidence=false}={}){
  const ctx=vm.createContext({console:{log(){},warn(){},error(){}},setTimeout,clearTimeout,TextEncoder,TextDecoder,URL,AbortController,atob,btoa});ctx.window=ctx;ctx.self=ctx;
+ if(queryEvidence)vm.runInContext(await readFile(new URL('../collatinus-gloss.js',import.meta.url),'utf8'),ctx,{filename:'collatinus-gloss.js'});
  for(const [f,size,sha] of pins){
   const b=await readFile(new URL('../vendor/collatinus/'+f,import.meta.url));
   assert.equal(b.length,size);assert.equal(createHash('sha1').update('blob '+size+'\0').update(b).digest('hex'),sha);
-  vm.runInContext(f==='motor.js'?(principalEvidence?instrumentPrincipalEvidence(b.toString('utf8')):adaptLatinMotor(b.toString('utf8'))):b.toString('utf8'),ctx,{filename:f});
+  let code=b.toString('utf8');
+  if(f==='motor.js'){
+   if(queryEvidence){
+    const tagNeedle='morphos, proper:',lemmaNeedle='trad: tr.text, lang: tr.lang, via: tr.via,';
+    assert.equal(code.split(tagNeedle).length,2);assert.equal(code.split(lemmaNeedle).length,2);
+    code=code.replace(tagNeedle,()=> "morphos, gloss: globalThis.lexiconCollatinusGloss(c,a.originalLemma,X.shortGloss), readings: a.formes.map(f=>({morpho:f.morpho,forme:f.forme,enclitic:f.enclitique,tagId:f.m,tag:c.morphosEn[f.m-1]||''})), proper:").replace(lemmaNeedle,()=>lemmaNeedle+" originalLemma:l,");
+   }
+   code=principalEvidence?instrumentPrincipalEvidence(code):adaptLatinMotor(code);
+  }
+  vm.runInContext(code,ctx,{filename:f});
  }
  await ctx.api.call('warm');
- return {latinCatalogue:options=>ctx.api.call('latinCatalogue',options),latin:sourceId=>ctx.api.call('latinParadigm',{sourceId}),schoolCitations:sourceIds=>ctx.api.call('latinParadigms',{sourceIds,schoolOnly:true}),...(principalEvidence?{principalEvidence:sourceId=>ctx.api.call('principalEvidence',{sourceId})}:{})};
+ return {latinCatalogue:options=>ctx.api.call('latinCatalogue',options),latin:sourceId=>ctx.api.call('latinParadigm',{sourceId}),schoolCitations:sourceIds=>ctx.api.call('latinParadigms',{sourceIds,schoolOnly:true}),...(principalEvidence?{principalEvidence:sourceId=>ctx.api.call('principalEvidence',{sourceId})}:{}),...(queryEvidence?{analyze:async text=>JSON.parse(JSON.stringify(await ctx.api.call('analyze',{text,noModel:true})))}:{})};
 }
