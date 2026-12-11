@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-11",
+  "corpus": "experimental/lexicon/context-corpus.json",
+  "scope": "Development corpus, positive-target coverage and explicit abstention controls only; not an independent test set or general syntactic precision.",
+  "runs": [
+    {
+      "commit": "c10993e09b47d7e680ca5cd06d6289664bdd0878",
+      "run": 48821816847,
+      "positive": 91,
+      "baselineMatched": 28,
+      "extendedMatched": 78,
+      "controls": 4,
+      "controlAbstained": 4,
+      "automaticConfirmations": 0
+    },
+    {
+      "commit": "36be5dfc9ccf6720dec949fbd3b1139b3ebfa3bd",
+      "run": 48822264651,
+      "positive": 91,
+      "baselineMatched": 28,
+      "extendedMatched": 91,
+      "controls": 4,
+      "controlAbstained": 4,
+      "automaticConfirmations": 0
+    },
+    {
+      "commit": "b263302d2cbfbd67931bb71ae01ff109028a2ddf",
+      "run": 48822773983,
+      "positive": 91,
+      "baselineMatched": 28,
+      "extendedMatched": 91,
+      "controls": 4,
+      "controlAbstained": 4,
+      "automaticConfirmations": 0
+    }
+  ],
+  "fixtures": 88,
+  "latin": 48,
+  "greek": 40,
+  "distinctForms": 118,
+  "eulexisPackageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+}

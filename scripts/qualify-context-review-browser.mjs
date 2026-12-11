@@ -17,6 +17,8 @@ try{
  browser=await type.launch({headless:true});const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),page=await context.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(String(e)));await page.goto(url);await page.waitForFunction(()=>!!window.fixture);
  const p=page.locator('.lc-context-review'),act=n=>p.locator('[data-action="'+n+'"]');
+ const assertWidth=async(label)=>{const metrics=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('.lc-context-review *')].filter(e=>e.getBoundingClientRect().right>document.documentElement.clientWidth+1).slice(0,6).map(e=>[e.tagName,e.className,e.getBoundingClientRect().right])}));assert.ok(metrics.scroll<=metrics.viewport+1,label+' mobile panel overflows: '+JSON.stringify(metrics));};
+ await assertWidth('Latin context');
  assert.equal(await act('confirm-context').isDisabled(),true);
  assert.equal((await page.evaluate(()=>fixture.choices())).length,0);
  await p.locator('select').selectOption('0');await act('confirm-context').click();
@@ -25,12 +27,12 @@ try{
  assert.ok((await page.evaluate(()=>fixture.evidence())).every(e=>e.analysis.selected===null));
  await p.locator('select').selectOption('1');assert.equal(await act('confirm-context').textContent(),'Sustituir confirmación');await act('confirm-context').click();
  assert.equal((await page.evaluate(()=>fixture.choices()))[0].traits.case,'ablative');
- await act('tab-review').click();await act('revoke-context').click();assert.equal((await page.evaluate(()=>fixture.choices())).length,0);
- await act('tab-lemmas').click();assert.ok(await p.locator('details').count());
- await act('tab-phrases').click();assert.ok(await act('confirm-phrase').count());await act('confirm-phrase').first().click();assert.equal((await page.evaluate(()=>fixture.groups())).length,1);
+ await act('tab-review').click();await assertWidth('Latin review');await act('revoke-context').click();assert.equal((await page.evaluate(()=>fixture.choices())).length,0);
+ await act('tab-lemmas').click();await assertWidth('Latin lemmas');assert.ok(await p.locator('details').count());
+ await act('tab-phrases').click();await assertWidth('Latin phrases');assert.ok(await act('confirm-phrase').count());await act('confirm-phrase').first().click();assert.equal((await page.evaluate(()=>fixture.groups())).length,1);
  await page.evaluate(()=>fixture.open('grc','τῷ μέσῳ'));assert.equal(await act('confirm-context').isDisabled(),true);
  assert.equal((await page.evaluate(()=>fixture.proposals())).length,2);
  await p.locator('select').selectOption('1');await act('confirm-context').click();assert.equal((await page.evaluate(()=>fixture.choices()))[0].traits.gender,'neuter');
- assert.deepEqual(errors,[]);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'Mobile panel overflows');
+ await assertWidth('Greek context');await page.setViewportSize({width:320,height:780});await assertWidth('Greek narrow context');await act('tab-review').click();await assertWidth('Greek narrow review');assert.deepEqual(errors,[]);
  console.log('Context review '+(process.argv[2]??'chromium')+': explicit confirm, replace, revoke, phrase grouping, Greek alternatives, mobile width, no errors');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
