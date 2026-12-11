@@ -39,3 +39,15 @@ test('real legacy fingerprint migration keeps separate locale fields and checks 
  await m.apply({approvedPlanHash:p.planHash,approveGeneralScope:true,rowIds:fields.map(r=>r.rowId)});
  assert.equal((await store.list()).length,3);assert.equal((await store.exportBackup()).includes(synthetic.source),false);
 });
+
+test('reverse index on the actual 10,504 pinned native Spanish glosses preserves homographs',async()=>{
+ const {bytes}=await actual();
+ const {buildReverseRows,createReverseLexicon}=await import('../../experimental/lexicon/reverse-search.mjs');
+ const rows=await buildReverseRows({collatinusCatalogueBytes:bytes});
+ assert.equal(rows.length,10504);
+ const x=createReverseLexicon(rows),result=x.search('tomar',{mode:'phrase',limit:100});
+ assert.ok(result.matches.some(m=>m.provenance.sourceId==='21486'));
+ assert.equal(x.search('tomar',{locale:'ca-valencia'}).total,0);
+ assert.equal(result.selected,null);assert.equal(new Set(rows.map(r=>r.targetId)).size,rows.length);
+ console.log('verified reverse native rows: '+rows.length);
+});
