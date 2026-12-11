@@ -46,3 +46,18 @@ test('51 isolated supine suffixes use original native slots; real compounds rema
  }
  console.log('BARE_SUM_NATIVE '+JSON.stringify({checked:rows.length,controls:controls.length,selected:0,certified:0}));
 });
+
+test('targeted native identity and radical evidence for editorial review',async()=>{
+ const api=await openNativeLatinCatalogue({principalEvidence:true});
+ const ids=['4100','4256','4257','15956','72110','73622','80994'];
+ const results=await api.schoolCitations(ids);
+ for(let i=0;i<ids.length;i++){
+  const id=ids[i],r=await api.principalEvidence(id),c=results[i],p=await api.latin(id);
+  assert.equal(r.sourceId,id);assert.equal(c.sourceId,id);assert.equal(p.sourceId,id);
+  assert.equal(c.selected,null);assert.equal(c.certified,false);
+  for(const slot of [121,139,265])assert.equal(r.slots[slot].matchesOriginal,true);
+  const old=frozen.queue.find(x=>x.id===id);
+  if(old){assert.equal(r.rawGrammar,old.grammar);assert.deepEqual(canon(r.slots[139].readings.map(x=>x.surface)),canon(old.perfect));assert.deepEqual(canon(r.slots[265].readings.map(x=>x.surface)),canon(old.supine));}
+  console.log('TARGET_NATIVE '+JSON.stringify({id,sourceKey:r.sourceKey,rawLemma:r.rawLemma,homograph:r.homograph,model:r.model,rawGrammar:r.rawGrammar,sourceGloss:r.sourceGloss,rawGloss:r.rawGloss,citation:c.citation.entry,slots:r.slots,total:p.total,perfectFamily:p.readings.filter(x=>/^(?:perfect|pluperfect|future perfect) (?:indicative|subjunctive|infinitive) active(?:\s|$)/u.test(x.sourceTag)).length,secondPerson:p.readings.filter(x=>x.sourceTagId===140).map(x=>x.surface)}));
+ }
+});

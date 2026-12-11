@@ -3,7 +3,20 @@
   "date": "2026-12-11",
   "baseCommit": "49656a57203013066ee3d59bd1d1ff1e15d60cc7",
   "sourceAudit": "docs/audits/principal-notation-compact-20261211.json",
-  "qualification": "pending-real-native-and-CI",
+  "qualification": {
+    "status": "verified-native-regression",
+    "commit": "3cdfa69d9f1b209375c5105c4cc4ef8410952480",
+    "runId": 48868181410,
+    "jobId": 150277117851,
+    "tests": 605,
+    "passed": 605,
+    "failed": 0,
+    "checked": 51,
+    "controls": 40,
+    "selected": 0,
+    "certified": 0,
+    "fullNotationAudit": "pending"
+  },
   "bareSum": {
     "count": 51,
     "policy": "Only exact active notation with separately matching original slots 121, 139, 265. No vendor data or identity change.",
