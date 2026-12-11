@@ -76,7 +76,7 @@ test('native Latin y with breve has a normalized spelling while its original tag
  assert.equal(candidate.sourceId,'19977');assert.equal(r.surface,'Scy\u0306thīs');assert.equal(r.sourceTagId,12);
  assert.equal(r.sourceOrthography.originalSurface,'Scўthīs');assert.equal(r.sourceOrthography.nativeReading,true);
  const f=fixture('la','ab Scythis',[['ab',[la('ab','1','r','ab','preposición','preposition',1)]],['Scythis',[raw]]]);
- const h=reviewGrammaticalContext(f).hints.find(h=>h.rule==='adjacent-preposition-case'&&h.allowedCases.includes('ablative'));
+ const h=reviewGrammaticalContext(f).hints.find(h=>h.rule==='adjacent-preposition-case'&&h.expectedCase==='ablative');
  assert.ok(h);
  const unrelated=normalizeEngineCandidates('la',[la('Scа','2','n','Scа','ablativo plural','ablative plural',12)])[0];
  assert.equal(unrelated.readings[0].surface,'Scа');assert.equal(unrelated.readings[0].sourceOrthography,undefined);
