@@ -1,0 +1,368 @@
+{
+  "schema": "lexicon-context-corpus/1",
+  "annotationStatus": "constructed-boundary-contrasts-frozen-before-rules",
+  "frozenAgainst": "b0995b65d4ba02868931ed8f601fb6d581aac030",
+  "scope": "Explicit elision query and interposed phrases. Constructed contrasts are not author quotations; controls constrain the proposed rules, not all grammar.",
+  "sources": [
+    {
+      "id": "constructed",
+      "author": "Lexicon Classicum contributors",
+      "work": "Bounded elision and interposition contrasts",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "id": "lysias",
+      "author": "Lysias",
+      "work": "Epitaphios",
+      "license": "Public domain"
+    },
+    {
+      "id": "thucydides",
+      "author": "Thucydides",
+      "work": "Historiae",
+      "license": "Public domain"
+    },
+    {
+      "id": "tacitus",
+      "author": "Tacitus",
+      "work": "Annales",
+      "license": "Public domain"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "elision-interposed:1",
+      "language": "grc",
+      "text": "παρʼ ὑμῖν",
+      "source": "lysias",
+      "ref": "2.16",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 1,
+          "leftExact": "παρʼ",
+          "rightExact": "ὑμῖν",
+          "case": "dative"
+        }
+      ]
+    },
+    {
+      "id": "elision-interposed:2",
+      "language": "grc",
+      "text": "παρ᾽ Ἀθηναίους",
+      "source": "thucydides",
+      "ref": "1.2.6",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 1,
+          "leftExact": "παρ᾽",
+          "rightExact": "Ἀθηναίους",
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "elision-interposed:3",
+      "language": "grc",
+      "text": "παρ’ ὑμῖν",
+      "source": "constructed",
+      "ref": "case-3",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 1,
+          "leftExact": "παρ’",
+          "rightExact": "ὑμῖν",
+          "case": "dative"
+        }
+      ]
+    },
+    {
+      "id": "elision-interposed:4",
+      "language": "grc",
+      "text": "παρ' ὑμῖν",
+      "source": "constructed",
+      "ref": "case-4",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 1,
+          "leftExact": "παρ'",
+          "rightExact": "ὑμῖν",
+          "case": "dative"
+        }
+      ]
+    },
+    {
+      "id": "elision-interposed:5",
+      "language": "grc",
+      "text": "παρ᾽ ὑμῖν",
+      "source": "constructed",
+      "ref": "case-5",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 1,
+          "leftExact": "παρ᾽",
+          "rightExact": "ὑμῖν",
+          "case": "dative"
+        }
+      ]
+    },
+    {
+      "id": "elision-interposed:6",
+      "language": "grc",
+      "text": "ἀφʼ ὑμῶν",
+      "source": "constructed",
+      "ref": "case-6",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 1,
+          "leftExact": "ἀφʼ",
+          "rightExact": "ὑμῶν",
+          "case": "genitive"
+        }
+      ]
+    },
+    {
+      "id": "elision-interposed:7",
+      "language": "grc",
+      "text": "ἀπʼ ἐμοῦ",
+      "source": "constructed",
+      "ref": "case-7",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 1,
+          "leftExact": "ἀπʼ",
+          "rightExact": "ἐμοῦ",
+          "case": "genitive"
+        }
+      ]
+    },
+    {
+      "id": "elision-interposed:8",
+      "language": "grc",
+      "text": "ἀπʼ ὑμῶν",
+      "source": "constructed",
+      "ref": "case-8",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 1,
+          "leftExact": "ἀπʼ",
+          "rightExact": "ὑμῶν",
+          "case": "genitive",
+          "absent": true,
+          "reason": "Attic aspiration mismatch; Ionic historical spelling outside this bounded rule"
+        }
+      ]
+    },
+    {
+      "id": "elision-interposed:9",
+      "language": "grc",
+      "text": "ἀφʼ ἐμοῦ",
+      "source": "constructed",
+      "ref": "case-9",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 1,
+          "leftExact": "ἀφʼ",
+          "rightExact": "ἐμοῦ",
+          "case": "genitive",
+          "absent": true,
+          "reason": "smooth breathing"
+        }
+      ]
+    },
+    {
+      "id": "elision-interposed:10",
+      "language": "grc",
+      "text": "παρʼ, ὑμῖν",
+      "source": "constructed",
+      "ref": "case-10",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 1,
+          "leftExact": "παρʼ",
+          "rightExact": "ὑμῖν",
+          "case": "dative",
+          "absent": true,
+          "reason": "punctuation"
+        }
+      ]
+    },
+    {
+      "id": "elision-interposed:11",
+      "language": "grc",
+      "text": "δʼ ὑμῖν",
+      "source": "constructed",
+      "ref": "case-11",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 1,
+          "leftExact": "δʼ",
+          "rightExact": "ὑμῖν",
+          "case": "dative",
+          "absent": true,
+          "reason": "non-prepositional particle"
+        }
+      ]
+    },
+    {
+      "id": "elision-interposed:12",
+      "language": "grc",
+      "text": "τὴν τοῦ συμφέροντος ὑμῖν αἵρεσιν",
+      "source": "constructed",
+      "ref": "case-12",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 4,
+          "leftExact": "τὴν",
+          "rightExact": "αἵρεσιν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "elision-interposed:13",
+      "language": "grc",
+      "text": "τὴν τοῦ νόμου ἐπιμέλειαν",
+      "source": "constructed",
+      "ref": "case-13",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τὴν",
+          "rightExact": "ἐπιμέλειαν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "elision-interposed:14",
+      "language": "grc",
+      "text": "τὴν τοῦ νόμου, ἐπιμέλειαν",
+      "source": "constructed",
+      "ref": "case-14",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τὴν",
+          "rightExact": "ἐπιμέλειαν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "punctuation"
+        }
+      ]
+    },
+    {
+      "id": "elision-interposed:15",
+      "language": "la",
+      "text": "ob amissum cum Quintilio Varo exercitum",
+      "source": "tacitus",
+      "ref": "1.3",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 5,
+          "leftExact": "amissum",
+          "rightExact": "exercitum",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "elision-interposed:16",
+      "language": "la",
+      "text": "ob amissum cum duce exercitum",
+      "source": "constructed",
+      "ref": "case-16",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 4,
+          "leftExact": "amissum",
+          "rightExact": "exercitum",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "elision-interposed:17",
+      "language": "la",
+      "text": "ob amissum cum duce, exercitum",
+      "source": "constructed",
+      "ref": "case-17",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 4,
+          "leftExact": "amissum",
+          "rightExact": "exercitum",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular",
+          "absent": true,
+          "reason": "punctuation"
+        }
+      ]
+    },
+    {
+      "id": "elision-interposed:18",
+      "language": "la",
+      "text": "ob amissum cum ducem exercitum",
+      "source": "constructed",
+      "ref": "case-18",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 4,
+          "leftExact": "amissum",
+          "rightExact": "exercitum",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular",
+          "absent": true,
+          "reason": "interposed cum requires ablative"
+        }
+      ]
+    }
+  ]
+}

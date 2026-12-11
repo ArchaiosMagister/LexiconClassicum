@@ -1,0 +1,1094 @@
+{
+  "schema": "lexicon-principal-individual-followup/1",
+  "date": "2026-12-11",
+  "baseCommit": "b0995b65d4ba02868931ed8f601fb6d581aac030",
+  "scope": "Exact individually examined evidence, not overlays yet. No original data changed. Existing warnings and raw audit retained.",
+  "summary": {
+    "examined": 18,
+    "decisions": {
+      "retain-all-citation-variants-corroborated": 6,
+      "retain-orthographic-variant": 1,
+      "propose-exclude-generated-perfect": 4,
+      "retain-corroborated-subset-review-other-variants": 4,
+      "propose-printed-perfect-only": 1,
+      "pending-multiple-corrupt-slots": 1,
+      "retain-warning-source-conflict": 1
+    }
+  },
+  "rows": [
+    {
+      "id": "1210",
+      "head": "ambio",
+      "sourceKey": "ambio",
+      "rawLemma": "āmbĭo",
+      "homograph": null,
+      "model": "audio",
+      "grammar": "is, ire, ii, itum",
+      "citation": "ambio, ambivi / ambii, ambitum (4ª)",
+      "notation": "four-fields-single",
+      "signature": "printed-partial-match|printed-matched|explicit|explicit",
+      "perfect": [
+        "āmbīvī",
+        "āmbĭī"
+      ],
+      "supine": [
+        "āmbītŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 3549,
+          "sourceHead": "ambio",
+          "supported": [
+            "ambio, ambii, ambitum (4ª)",
+            "ambio, ambivi, ambitum (4ª)"
+          ]
+        }
+      ],
+      "decision": "retain-all-citation-variants-corroborated",
+      "authority": "Pinned Gaffiot cross-check in expanded audit",
+      "reference": "docs/audits/principal-notation-expanded-20261211.json",
+      "note": "All current school-citation parts are independently represented in the exact dictionary witnesses. Retain alternatives; no assertion that every generated inflection is valid.",
+      "priority": false,
+      "originalWitness": null,
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "2306",
+      "head": "audio",
+      "sourceKey": "audio",
+      "rawLemma": "āudĭo",
+      "homograph": null,
+      "model": "audio",
+      "grammar": "is, ire, iui, itum",
+      "citation": "audio, audivi / audii, auditum (4ª)",
+      "notation": "four-fields-single",
+      "signature": "printed-partial-match|printed-matched|explicit|explicit",
+      "perfect": [
+        "āudīvī",
+        "āudĭī"
+      ],
+      "supine": [
+        "āudītŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 7007,
+          "sourceHead": "audio",
+          "supported": [
+            "audio, audivi, auditum (4ª)",
+            "audio, audii, auditum (4ª)"
+          ]
+        }
+      ],
+      "decision": "retain-all-citation-variants-corroborated",
+      "authority": "Pinned Gaffiot cross-check in expanded audit",
+      "reference": "docs/audits/principal-notation-expanded-20261211.json",
+      "note": "All current school-citation parts are independently represented in the exact dictionary witnesses. Retain alternatives; no assertion that every generated inflection is valid.",
+      "priority": false,
+      "originalWitness": null,
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "3049",
+      "head": "caedo",
+      "sourceKey": "caedo",
+      "rawLemma": "cāedo",
+      "homograph": null,
+      "model": "lego",
+      "grammar": "is, ere, cecidi, caesum",
+      "citation": "caedo, cecidi, caesum (3ª)",
+      "notation": "four-fields-single",
+      "signature": "printed-partial-match|printed-matched|explicit|explicit",
+      "perfect": [
+        "cĕcīdī",
+        "cāecīdī"
+      ],
+      "supine": [
+        "cāesŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 9407,
+          "sourceHead": "caedo",
+          "supported": [
+            "cædo, cecidi, cæsum (3ª)"
+          ]
+        }
+      ],
+      "decision": "retain-all-citation-variants-corroborated",
+      "authority": "Pinned Gaffiot cross-check in expanded audit",
+      "reference": "docs/audits/principal-notation-expanded-20261211.json",
+      "note": "All current school-citation parts are independently represented in the exact dictionary witnesses. Retain alternatives; no assertion that every generated inflection is valid.",
+      "priority": false,
+      "originalWitness": null,
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "4327",
+      "head": "cludo",
+      "sourceKey": "cludo",
+      "rawLemma": "clūdo",
+      "homograph": null,
+      "model": "lego",
+      "grammar": "(cludo) is, ere, clausi, clausum",
+      "citation": "cludo, clusi, clusum (3ª)",
+      "notation": "four-fields-single",
+      "signature": "printed-not-matched|printed-not-matched|explicit|explicit",
+      "perfect": [
+        "clūsī"
+      ],
+      "supine": [
+        "clūsŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 13334,
+          "sourceHead": "cludo",
+          "supported": []
+        }
+      ],
+      "decision": "retain-orthographic-variant",
+      "authority": "Georges, claudo (already recorded in principal-absence-and-variants-followup.md)",
+      "reference": "https://logeion.org/claudo",
+      "note": "Retain cludo, clusi, clusum as monophthongized form; do not merge claudo or expand clausi under the alternate head automatically.",
+      "priority": false,
+      "originalWitness": null,
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "6157",
+      "head": "definio",
+      "sourceKey": "definio",
+      "rawLemma": "dēfīnĭo",
+      "homograph": null,
+      "model": "audio",
+      "grammar": "is, ire, iui, itum",
+      "citation": "definio, definivi / definii, definitum (4ª)",
+      "notation": "four-fields-single",
+      "signature": "printed-partial-match|printed-matched|explicit|explicit",
+      "perfect": [
+        "dēfīnīvī",
+        "dē̆fī̆nĭī"
+      ],
+      "supine": [
+        "dēfīnītŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 19053,
+          "sourceHead": "definio",
+          "supported": [
+            "definio, definivi, definitum (4ª)",
+            "definio, definii, definitum (4ª)"
+          ]
+        }
+      ],
+      "decision": "retain-all-citation-variants-corroborated",
+      "authority": "Pinned Gaffiot cross-check in expanded audit",
+      "reference": "docs/audits/principal-notation-expanded-20261211.json",
+      "note": "All current school-citation parts are independently represented in the exact dictionary witnesses. Retain alternatives; no assertion that every generated inflection is valid.",
+      "priority": false,
+      "originalWitness": null,
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "7079",
+      "head": "dormio",
+      "sourceKey": "dormio",
+      "rawLemma": "dōrmĭo",
+      "homograph": null,
+      "model": "audio",
+      "grammar": "is, ire, iui, itum",
+      "citation": "dormio, dormivi / dormii, dormitum (4ª)",
+      "notation": "four-fields-single",
+      "signature": "printed-partial-match|printed-matched|explicit|explicit",
+      "perfect": [
+        "dōrmīvī",
+        "dōrmĭī"
+      ],
+      "supine": [
+        "dōrmītŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 22066,
+          "sourceHead": "dormio",
+          "supported": [
+            "dormio, dormivi, dormitum (4ª)",
+            "dormio, dormii, dormitum (4ª)"
+          ]
+        }
+      ],
+      "decision": "retain-all-citation-variants-corroborated",
+      "authority": "Pinned Gaffiot cross-check in expanded audit",
+      "reference": "docs/audits/principal-notation-expanded-20261211.json",
+      "note": "All current school-citation parts are independently represented in the exact dictionary witnesses. Retain alternatives; no assertion that every generated inflection is valid.",
+      "priority": false,
+      "originalWitness": null,
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "7887",
+      "head": "eviscero",
+      "sourceKey": "euiscero",
+      "rawLemma": "ēvīscĕro",
+      "homograph": null,
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "eviscero, evisceravi, evisceratum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "ēvīscĕrāvī"
+      ],
+      "supine": [
+        "ēvīscĕrātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 24778,
+          "sourceHead": "eviscero",
+          "supported": []
+        }
+      ],
+      "decision": "propose-exclude-generated-perfect",
+      "authority": "Lewis & Short eviscero; CLD",
+      "reference": "https://cld.bbaw.de/lemma/lat/eviscero",
+      "note": "L&S explicitly omits the perfect; cited classical present and later passive evidence do not certify evisceravi. Keep native supine; no absolute absence claim.",
+      "priority": true,
+      "originalWitness": {
+        "sourceId": "7887",
+        "head": "ēvīscĕro",
+        "sourceKey": "euiscero",
+        "model": "amo",
+        "rawGrammar": "no perf., ātum, 1",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "destripar, desgarrar; disipar, agotar",
+          "via": null
+        },
+        "rawGloss": "destripar, desgarrar; disipar, agotar",
+        "citation": "eviscero, evisceravi, evisceratum (1ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "ēvīscĕrō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "ēvīscĕr",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "ēvīscĕrāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "ēvīscĕrāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "ēvīscĕrātŭm",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "ēvīscĕrāt",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10,
+                    "generator": "1,āt"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+        "dictionary": [
+          {
+            "ordinal": 24778,
+            "sourceHead": "eviscero",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "7929",
+      "head": "exaudio",
+      "sourceKey": "exaudio",
+      "rawLemma": "ēxāudĭo",
+      "homograph": null,
+      "model": "audio",
+      "grammar": "is, ire, iui, itum",
+      "citation": "exaudio, exaudivi / exaudii, exauditum (4ª)",
+      "notation": "four-fields-single",
+      "signature": "printed-partial-match|printed-matched|explicit|explicit",
+      "perfect": [
+        "ēxāudīvī",
+        "ēxāudĭī"
+      ],
+      "supine": [
+        "ēxāudītŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 24947,
+          "sourceHead": "exaudio",
+          "supported": [
+            "exaudio, exaudivi, exauditum (4ª)"
+          ]
+        }
+      ],
+      "decision": "retain-corroborated-subset-review-other-variants",
+      "authority": "Pinned Gaffiot cross-check in expanded audit",
+      "reference": "docs/audits/principal-notation-expanded-20261211.json",
+      "note": "At least one perfect and supine corroborated. Do not suppress or certify remaining variants; verify individually.",
+      "corroboratedPerfect": [
+        "exaudivi"
+      ],
+      "unconfirmedPerfect": [
+        "exaudii"
+      ],
+      "corroboratedSupine": [
+        "exauditum"
+      ],
+      "unconfirmedSupine": [],
+      "priority": false,
+      "originalWitness": null,
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "8090",
+      "head": "expedio",
+      "sourceKey": "expedio",
+      "rawLemma": "ēxpĕdĭo",
+      "homograph": null,
+      "model": "audio",
+      "grammar": "is, ire, i(u)i , itum",
+      "citation": "expedio, expedii / expedivi / expedi, expeditum (4ª)",
+      "notation": "four-fields-alternatives",
+      "signature": "printed-partial-match|printed-matched|explicit|explicit",
+      "perfect": [
+        "ēxpĕdĭī",
+        "ēxpĕdīvī",
+        "ēxpĕdī"
+      ],
+      "supine": [
+        "ēxpĕdītŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 25495,
+          "sourceHead": "expedio",
+          "supported": [
+            "expedio, expedivi, expeditum (4ª)",
+            "expedio, expedii, expeditum (4ª)"
+          ]
+        }
+      ],
+      "decision": "retain-corroborated-subset-review-other-variants",
+      "authority": "Pinned Gaffiot cross-check in expanded audit",
+      "reference": "docs/audits/principal-notation-expanded-20261211.json",
+      "note": "At least one perfect and supine corroborated. Do not suppress or certify remaining variants; verify individually.",
+      "corroboratedPerfect": [
+        "expedii",
+        "expedivi"
+      ],
+      "unconfirmedPerfect": [
+        "expedi"
+      ],
+      "corroboratedSupine": [
+        "expeditum"
+      ],
+      "unconfirmedSupine": [],
+      "priority": false,
+      "originalWitness": null,
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "8221",
+      "head": "exsugo",
+      "sourceKey": "exsugo",
+      "rawLemma": "ēxsūgo",
+      "homograph": null,
+      "model": "lego",
+      "grammar": "is, ere, suxi, suctum",
+      "citation": "exsugo, exi, exsuctum (3ª)",
+      "notation": "four-fields-single",
+      "signature": "printed-not-matched|printed-matched|explicit|explicit",
+      "perfect": [
+        "ēxī"
+      ],
+      "supine": [
+        "ēxsūctŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 25884,
+          "sourceHead": "exsugo",
+          "supported": []
+        }
+      ],
+      "decision": "propose-printed-perfect-only",
+      "authority": "Lewis & Short and Georges, exsugo",
+      "reference": "https://logeion.org/exsugo",
+      "note": "Printed -suxi supports exsuxi rather than exi. Do not copy exugo spelling or fabricate full perfect family. Requires a direct native radical audit before implementation.",
+      "priority": false,
+      "originalWitness": null,
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "8662",
+      "head": "finio",
+      "sourceKey": "finio",
+      "rawLemma": "fīnĭo",
+      "homograph": null,
+      "model": "audio",
+      "grammar": "is, ire, iui, itum",
+      "citation": "finio, finii / finivi, finitum (4ª)",
+      "notation": "four-fields-single",
+      "signature": "printed-partial-match|printed-matched|explicit|explicit",
+      "perfect": [
+        "fīnĭī",
+        "fīnīvī"
+      ],
+      "supine": [
+        "fīnītŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 27038,
+          "sourceHead": "finio",
+          "supported": [
+            "finio, finivi, finitum (4ª)"
+          ]
+        }
+      ],
+      "decision": "retain-corroborated-subset-review-other-variants",
+      "authority": "Pinned Gaffiot cross-check in expanded audit",
+      "reference": "docs/audits/principal-notation-expanded-20261211.json",
+      "note": "At least one perfect and supine corroborated. Do not suppress or certify remaining variants; verify individually.",
+      "corroboratedPerfect": [
+        "finivi"
+      ],
+      "unconfirmedPerfect": [
+        "finii"
+      ],
+      "corroboratedSupine": [
+        "finitum"
+      ],
+      "unconfirmedSupine": [],
+      "priority": false,
+      "originalWitness": null,
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "10840",
+      "head": "indormio",
+      "sourceKey": "indormio",
+      "rawLemma": "īndōrmĭo",
+      "homograph": null,
+      "model": "audio",
+      "grammar": "is, ire, īvi, ītum, intr.",
+      "citation": "indormio, indormivi / indormii, indormitum (4ª)",
+      "notation": "four-fields-single",
+      "signature": "printed-partial-match|printed-matched|explicit|explicit",
+      "perfect": [
+        "īndōrmīvī",
+        "īndōrmĭī"
+      ],
+      "supine": [
+        "īndōrmītŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 33353,
+          "sourceHead": "indormio",
+          "supported": [
+            "indormio, indormivi, indormitum (4ª)"
+          ]
+        }
+      ],
+      "decision": "retain-corroborated-subset-review-other-variants",
+      "authority": "Pinned Gaffiot cross-check in expanded audit",
+      "reference": "docs/audits/principal-notation-expanded-20261211.json",
+      "note": "At least one perfect and supine corroborated. Do not suppress or certify remaining variants; verify individually.",
+      "corroboratedPerfect": [
+        "indormivi"
+      ],
+      "unconfirmedPerfect": [
+        "indormii"
+      ],
+      "corroboratedSupine": [
+        "indormitum"
+      ],
+      "unconfirmedSupine": [],
+      "priority": false,
+      "originalWitness": null,
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "12196",
+      "head": "lascivio",
+      "sourceKey": "lasciuio",
+      "rawLemma": "lāscīvĭo",
+      "homograph": null,
+      "model": "audio",
+      "grammar": "is, ire, ii, itum",
+      "citation": "lascivio, lascivi / lascii, lascitum (4ª)",
+      "notation": "four-fields-single",
+      "signature": "printed-partial-match|printed-matched|explicit|explicit",
+      "perfect": [
+        "lāscīvī",
+        "lāscĭī"
+      ],
+      "supine": [
+        "lāscītŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 37020,
+          "sourceHead": "lascivio",
+          "supported": [
+            "lascivio, lascivii, lascivitum (4ª)"
+          ]
+        }
+      ],
+      "decision": "pending-multiple-corrupt-slots",
+      "authority": "Lewis & Short lascivio, Gaffiot native cross-check",
+      "reference": "https://thrax.mpiwg-berlin.mpg.de/mpiwg-mpdl-cms-web/lt/GetDictionaryEntries?dictionary=ls&inputType=lemma&language=lat&outputFormat=html&outputType=dictFull&query=lascivio",
+      "note": "Printed ii/itum expand to lascivii/lascivitum; Gaffiot cross-check supports these. Original lascivi/lascii/lascitum needs exact radical provenance before projection.",
+      "priority": false,
+      "originalWitness": null,
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "12360",
+      "head": "lenio",
+      "sourceKey": "lenio",
+      "rawLemma": "lēnĭo",
+      "homograph": null,
+      "model": "audio",
+      "grammar": "is, ire, iui, itum",
+      "citation": "lenio, lenivi / lenii, lenitum (4ª)",
+      "notation": "four-fields-single",
+      "signature": "printed-partial-match|printed-matched|explicit|explicit",
+      "perfect": [
+        "lēnīvī",
+        "lēnĭī"
+      ],
+      "supine": [
+        "lēnītŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 37444,
+          "sourceHead": "lenio",
+          "supported": [
+            "lenio, lenivi, lenitum (4ª)",
+            "lenio, lenii, lenitum (4ª)"
+          ]
+        }
+      ],
+      "decision": "retain-all-citation-variants-corroborated",
+      "authority": "Pinned Gaffiot cross-check in expanded audit",
+      "reference": "docs/audits/principal-notation-expanded-20261211.json",
+      "note": "All current school-citation parts are independently represented in the exact dictionary witnesses. Retain alternatives; no assertion that every generated inflection is valid.",
+      "priority": false,
+      "originalWitness": null,
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "19030",
+      "head": "renodo",
+      "sourceKey": "renodo",
+      "rawLemma": "rĕnōdo",
+      "homograph": null,
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "renodo, renodavi, renodatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "rĕnōdāvī"
+      ],
+      "supine": [
+        "rĕnōdātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 56632,
+          "sourceHead": "renodo",
+          "supported": []
+        }
+      ],
+      "decision": "retain-warning-source-conflict",
+      "authority": "Lewis & Short, Georges, Gaffiot 2016, Lewis Elementary",
+      "reference": "https://logeion.org/renodo",
+      "note": "L&S omits perfect; Georges prints parenthesized -avi; Gaffiot and Lewis Elementary omit it. No definite correction, no primary finite witness established.",
+      "priority": true,
+      "originalWitness": {
+        "sourceId": "19030",
+        "head": "rĕnōdo",
+        "sourceKey": "renodo",
+        "model": "amo",
+        "rawGrammar": "no perf., ātum, 1",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "desanudar; anudar atrás",
+          "via": null
+        },
+        "rawGloss": "desanudar; anudar atrás",
+        "citation": "renodo, renodavi, renodatum (1ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "rĕnōdō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "rĕnōd",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "rĕnōdāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "rĕnōdāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "rĕnōdātŭm",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "rĕnōdāt",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10,
+                    "generator": "1,āt"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+        "dictionary": [
+          {
+            "ordinal": 56632,
+            "sourceHead": "renodo",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "45126",
+      "head": "caecutio",
+      "sourceKey": "caecutio",
+      "rawLemma": "cāecūtĭo",
+      "homograph": null,
+      "model": "audio",
+      "grammar": "no perf., īre, intr.",
+      "citation": "caecutio, caecutiavi (4ª)",
+      "notation": "compact-perfect-only",
+      "signature": "generated-despite-explicit-absence|unclassified-notation|generated-only|empty",
+      "perfect": [
+        "cāecūtĭāvī"
+      ],
+      "supine": [],
+      "dictionary": [
+        {
+          "ordinal": 9400,
+          "sourceHead": "caecutio",
+          "supported": []
+        }
+      ],
+      "decision": "propose-exclude-generated-perfect",
+      "authority": "Lewis & Short caecutio; Varro ap. Non., Apuleius Flor. 2",
+      "reference": "https://thrax.mpiwg-berlin.mpg.de/mpiwg-mpdl-cms-web/lt/GetDictionaryEntries?dictionary=ls&inputType=lemma&language=lat&outputFormat=html&outputType=dictFull&query=caecutio",
+      "note": "No perfect explicitly; generated first-conjugation caecutiavi is not supported. No supine proposed.",
+      "priority": true,
+      "originalWitness": {
+        "sourceId": "45126",
+        "head": "cāecūtĭo",
+        "sourceKey": "caecutio",
+        "model": "audio",
+        "rawGrammar": "no perf., īre, intr.",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "ver borroso, ver mal",
+          "via": null
+        },
+        "rawGloss": "ver borroso, ver mal",
+        "citation": "caecutio, caecutiavi (4ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "cāecūtĭō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "cāecūt",
+                    "radicalNumber": 3,
+                    "ending": "ĭō̆",
+                    "rank": 10,
+                    "generator": "2,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "cāecūtĭāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "cāecūtĭāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-explicit-absence|unclassified-notation|generated-only|empty",
+        "dictionary": [
+          {
+            "ordinal": 9400,
+            "sourceHead": "caecutio",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "47477",
+      "head": "coaedifico",
+      "sourceKey": "coaedifico",
+      "rawLemma": "cŏāedĭfĭco",
+      "homograph": null,
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "coaedifico, coaedificavi, coaedificatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cŏāedĭfĭcāvī"
+      ],
+      "supine": [
+        "cŏāedĭfĭcātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 13454,
+          "sourceHead": "coaedifico",
+          "supported": []
+        }
+      ],
+      "decision": "propose-exclude-generated-perfect",
+      "authority": "Lewis & Short coaedifico; Cic. Att. 13.33.4, Part. 10.36, Verr. 2.4.53",
+      "reference": "https://www.alatius.com/ls/index.php?l=coaedificati",
+      "note": "Explicit no perf.; the Cicero witnesses do not support the generated active perfect. Retain coaedificatum; no absolute absence claim.",
+      "priority": true,
+      "originalWitness": {
+        "sourceId": "47477",
+        "head": "cŏāedĭfĭco",
+        "sourceKey": "coaedifico",
+        "model": "amo",
+        "rawGrammar": "no perf., ātum, 1",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "edificar juntamente, cubrir de edificios",
+          "via": null
+        },
+        "rawGloss": "edificar juntamente, cubrir de edificios",
+        "citation": "coaedifico, coaedificavi, coaedificatum (1ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "cŏāedĭfĭcō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "cŏāedĭfĭc",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "cŏāedĭfĭcāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "cŏāedĭfĭcāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "cŏāedĭfĭcātŭm",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "cŏāedĭfĭcāt",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10,
+                    "generator": "1,āt"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+        "dictionary": [
+          {
+            "ordinal": 13454,
+            "sourceHead": "coaedifico",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "55500",
+      "head": "faeteo",
+      "sourceKey": "faeteo",
+      "rawLemma": "fāetĕo",
+      "homograph": null,
+      "model": "moneo",
+      "grammar": "no perf., ēre, intr.",
+      "citation": "faeteo, faeteavi (2ª)",
+      "notation": "compact-perfect-only",
+      "signature": "generated-despite-explicit-absence|unclassified-notation|generated-only|empty",
+      "perfect": [
+        "fāetĕāvī"
+      ],
+      "supine": [],
+      "dictionary": [],
+      "decision": "propose-exclude-generated-perfect",
+      "authority": "Lewis & Short feteo, orthographic variant faeteo",
+      "reference": "https://cld.bbaw.de/lemma/lat/feteo",
+      "note": "faeteo is a spelling explicitly distinguished from feto; no perfect printed. Preserve identity and do not conflate verbs; no supine proposed.",
+      "priority": true,
+      "originalWitness": {
+        "sourceId": "55500",
+        "head": "fāetĕo",
+        "sourceKey": "faeteo",
+        "model": "moneo",
+        "rawGrammar": "no perf., ēre, intr.",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "oler mal, apestar; repugnar, desagradar",
+          "via": null
+        },
+        "rawGloss": "oler mal, apestar; repugnar, desagradar",
+        "citation": "faeteo, faeteavi (2ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "fāetĕō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "fāet",
+                    "radicalNumber": 0,
+                    "ending": "ĕō̆",
+                    "rank": 10,
+                    "generator": "2,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "fāetĕāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "fāetĕāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-explicit-absence|unclassified-notation|generated-only|empty",
+        "dictionary": [],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    }
+  ]
+}
