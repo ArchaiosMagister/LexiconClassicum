@@ -1,0 +1,358 @@
+{
+  "run": 48837150074,
+  "job": 150166876816,
+  "rows": [
+    {
+      "schema": "lexicon-greek-cross-check-qualification/1",
+      "scope": "required",
+      "nativeRevision": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9",
+      "nativeDirectIdentities": 98518,
+      "requestedIdentities": 195,
+      "curriculum": {
+        "status": "read-only-candidates",
+        "rows": 172,
+        "byMatch": {
+          "strict-single": 132,
+          "strict-multiple": 26,
+          "non-single-head": 4,
+          "reviewed-special-relation": 6,
+          "not-found": 1,
+          "relaxed-single": 2,
+          "relaxed-multiple": 1
+        },
+        "byUnit": {
+          "Básicas": {
+            "rows": 11,
+            "byMatch": {
+              "strict-single": 6,
+              "strict-multiple": 1,
+              "non-single-head": 3,
+              "reviewed-special-relation": 1
+            },
+            "verbalCandidateRows": 0,
+            "verbalRowsWithAnyPresent": 0
+          },
+          "Preposiciones": {
+            "rows": 11,
+            "byMatch": {
+              "strict-single": 10,
+              "reviewed-special-relation": 1
+            },
+            "verbalCandidateRows": 0,
+            "verbalRowsWithAnyPresent": 0
+          },
+          "UDs 1–4": {
+            "rows": 29,
+            "byMatch": {
+              "strict-single": 22,
+              "not-found": 1,
+              "strict-multiple": 5,
+              "reviewed-special-relation": 1
+            },
+            "verbalCandidateRows": 5,
+            "verbalRowsWithAnyPresent": 5
+          },
+          "UD5": {
+            "rows": 39,
+            "byMatch": {
+              "strict-single": 32,
+              "relaxed-single": 2,
+              "strict-multiple": 4,
+              "non-single-head": 1
+            },
+            "verbalCandidateRows": 11,
+            "verbalRowsWithAnyPresent": 11
+          },
+          "UDs 6–7": {
+            "rows": 28,
+            "byMatch": {
+              "strict-single": 18,
+              "strict-multiple": 9,
+              "reviewed-special-relation": 1
+            },
+            "verbalCandidateRows": 6,
+            "verbalRowsWithAnyPresent": 5
+          },
+          "UD8": {
+            "rows": 30,
+            "byMatch": {
+              "strict-single": 24,
+              "strict-multiple": 6
+            },
+            "verbalCandidateRows": 0,
+            "verbalRowsWithAnyPresent": 0
+          },
+          "UD9": {
+            "rows": 14,
+            "byMatch": {
+              "reviewed-special-relation": 2,
+              "strict-single": 11,
+              "relaxed-multiple": 1
+            },
+            "verbalCandidateRows": 11,
+            "verbalRowsWithAnyPresent": 11
+          },
+          "UD10": {
+            "rows": 10,
+            "byMatch": {
+              "strict-single": 9,
+              "strict-multiple": 1
+            },
+            "verbalCandidateRows": 1,
+            "verbalRowsWithAnyPresent": 1
+          }
+        },
+        "verbalCandidateRows": 34,
+        "verbalRowsWithAnyPresent": 33,
+        "verbalRowsAllCandidatesWithPresent": 33,
+        "verbalRowsWithAnySixSlots": 15,
+        "verbalRowsAllCandidatesWithSixSlots": 15,
+        "nominalCandidateRows": 108,
+        "nominalRowsWithAnyMatchingGenitive": 108,
+        "nominalRowsAllCandidatesWithMatchingGenitive": 107,
+        "explicitIdentitiesNotAudited": 0,
+        "exceptions": [
+          {
+            "rowId": "49a6433f30a4c25909c6c33970381ac0594939615d493dd708a18ea59d481415",
+            "unit": "Básicas",
+            "issues": [
+              "non-single-head"
+            ],
+            "sourceIds": [],
+            "nativeHeads": []
+          },
+          {
+            "rowId": "b6b3cea146d5a04b14e2eace229f1aa2f40b2d9ffa3ae4bdc39dbba65792310f",
+            "unit": "Básicas",
+            "issues": [
+              "non-single-head"
+            ],
+            "sourceIds": [],
+            "nativeHeads": []
+          },
+          {
+            "rowId": "8e7a0e994af9fc6af0c33fd411bbc0a2cff50d89ed8abba31ae9a8c380dfafe7",
+            "unit": "Básicas",
+            "issues": [
+              "non-single-head"
+            ],
+            "sourceIds": [],
+            "nativeHeads": []
+          },
+          {
+            "rowId": "87f111c6cb4ca9fcedcd3911a577d82fc8200d48cdb907a1cd83d9ada91ec3cc",
+            "unit": "UDs 1–4",
+            "issues": [
+              "not-found"
+            ],
+            "sourceIds": [],
+            "nativeHeads": []
+          },
+          {
+            "rowId": "b02a34324e4b0650e2aaadd0664fe20486471bbc44774e85f9aeef956ad7c6a1",
+            "unit": "UD5",
+            "issues": [
+              "non-single-head"
+            ],
+            "sourceIds": [],
+            "nativeHeads": []
+          },
+          {
+            "rowId": "d031fff25dbb6ad33b5c2b6410d88494c9e2b0db5d3e7695ee6feac7ac7abe14",
+            "unit": "UDs 6–7",
+            "issues": [
+              "no-native-present"
+            ],
+            "sourceIds": [
+              "97011"
+            ],
+            "nativeHeads": [
+              "χρή"
+            ]
+          },
+          {
+            "rowId": "74146b725f964a00b5c9fbf11a5211e4ee9ee0fa6e02c8962d0e16f8222b18e9",
+            "unit": "UD8",
+            "issues": [
+              "some-nominal-candidate-number-gap"
+            ],
+            "sourceIds": [
+              "779",
+              "11859"
+            ],
+            "nativeHeads": [
+              "Ἄρχων",
+              "ἄρχων"
+            ]
+          }
+        ],
+        "snapshotHash": "e88e63f891e6f5f956467b9b01ba42a2b81fe8462a02e8cd857978b5b426e0d2"
+      },
+      "sources": {
+        "Bailly": {
+          "status": "not-provided"
+        },
+        "Morpheus": {
+          "status": "not-provided"
+        }
+      },
+      "examined": 195,
+      "verbalIdentities": 36,
+      "nonverbalIdentities": 159,
+      "slotStatus": {
+        "present": {
+          "native-recorded": 35,
+          "no-native-principal-part": 1
+        },
+        "future": {
+          "native-recorded": 34,
+          "no-native-principal-part": 2
+        },
+        "aorist": {
+          "native-recorded": 32,
+          "no-native-principal-part": 4
+        },
+        "perfectActive": {
+          "native-recorded": 26,
+          "no-native-principal-part": 10
+        },
+        "perfectMiddlePassive": {
+          "native-recorded": 22,
+          "no-native-principal-part": 13,
+          "native-non-single-word": 1
+        },
+        "aoristPassive": {
+          "native-recorded": 21,
+          "no-native-principal-part": 15
+        }
+      },
+      "nativeRawSlotCounts": {
+        "present": 35,
+        "future": 34,
+        "aorist": 32,
+        "perfectActive": 26,
+        "perfectMiddlePassive": 23,
+        "aoristPassive": 21
+      },
+      "nativeSix": 15,
+      "nativeSixRenderable": 15,
+      "morpheusAdditionalSlotIdentities": 0,
+      "baillyNotationAdditionalSlotIdentities": 0,
+      "withBothSourcesReview": 0,
+      "nominalGenitiveEvidence": {
+        "nativeSingularOrPlural": 131,
+        "nativeSingularOrPluralGap": 3
+      },
+      "dictionaryMatchStatus": {
+        "not-provided": 195
+      },
+      "generationStatus": {
+        "not-provided": 195
+      },
+      "strictGroupCounts": {
+        "0": 195
+      },
+      "selected": 0,
+      "certified": 0,
+      "correctionWrites": 0,
+      "sourceDataWrites": 0
+    },
+    {
+      "schema": "lexicon-greek-cross-check-qualification/1",
+      "scope": "all",
+      "nativeRevision": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9",
+      "nativeDirectIdentities": 98518,
+      "requestedIdentities": 85742,
+      "curriculum": {
+        "status": "not-requested",
+        "rows": 0,
+        "byMatch": {},
+        "byUnit": {},
+        "verbalCandidateRows": 0,
+        "verbalRowsWithAnyPresent": 0,
+        "verbalRowsAllCandidatesWithPresent": 0,
+        "verbalRowsWithAnySixSlots": 0,
+        "verbalRowsAllCandidatesWithSixSlots": 0,
+        "nominalCandidateRows": 0,
+        "nominalRowsWithAnyMatchingGenitive": 0,
+        "nominalRowsAllCandidatesWithMatchingGenitive": 0,
+        "explicitIdentitiesNotAudited": 0,
+        "exceptions": []
+      },
+      "sources": {
+        "Bailly": {
+          "status": "not-provided"
+        },
+        "Morpheus": {
+          "status": "not-provided"
+        }
+      },
+      "examined": 85742,
+      "verbalIdentities": 20988,
+      "nonverbalIdentities": 64754,
+      "slotStatus": {
+        "present": {
+          "no-native-principal-part": 14499,
+          "native-recorded": 6475,
+          "native-non-single-word": 14
+        },
+        "future": {
+          "no-native-principal-part": 17393,
+          "native-recorded": 3592,
+          "native-non-single-word": 3
+        },
+        "aorist": {
+          "no-native-principal-part": 17552,
+          "native-recorded": 3325,
+          "native-non-single-word": 111
+        },
+        "perfectActive": {
+          "no-native-principal-part": 20063,
+          "native-recorded": 895,
+          "native-non-single-word": 30
+        },
+        "perfectMiddlePassive": {
+          "no-native-principal-part": 20042,
+          "native-non-single-word": 29,
+          "native-recorded": 917
+        },
+        "aoristPassive": {
+          "no-native-principal-part": 19991,
+          "native-recorded": 997
+        }
+      },
+      "nativeRawSlotCounts": {
+        "present": 6489,
+        "aorist": 3436,
+        "future": 3595,
+        "perfectMiddlePassive": 946,
+        "perfectActive": 925,
+        "aoristPassive": 997
+      },
+      "nativeSix": 230,
+      "nativeSixRenderable": 227,
+      "morpheusAdditionalSlotIdentities": 0,
+      "baillyNotationAdditionalSlotIdentities": 0,
+      "withBothSourcesReview": 0,
+      "nominalGenitiveEvidence": {
+        "nativeSingularOrPlural": 35366,
+        "nativeSingularOrPluralGap": 37333
+      },
+      "dictionaryMatchStatus": {
+        "not-provided": 85742
+      },
+      "generationStatus": {
+        "not-provided": 85742
+      },
+      "strictGroupCounts": {
+        "0": 85742
+      },
+      "selected": 0,
+      "certified": 0,
+      "correctionWrites": 0,
+      "sourceDataWrites": 0
+    }
+  ],
+  "commit": "b77560c0687050a06b39a1a28eff2e39e60adfa5",
+  "interpretation": "Real pinned native Eulexis data. Bailly and Morpheus not provided; cross-source behavior tested synthetically, not qualified on private full packages."
+}
