@@ -1,0 +1,330 @@
+{
+  "schema": "lexicon-context-corpus/1",
+  "annotationStatus": "constructed-boundary-contrasts-frozen-before-rules",
+  "frozenAgainst": "aec44763bb156a6152fd3d18b6a035869edb885c",
+  "scope": "Constructed genitive article and genitive dependent contrasts, not literary citations. Ten positive disjoint-feature hypotheses plus same-feature compatibility control (existing rule); five incompatible or punctuation controls. All hypotheses require confirmation.",
+  "sources": [
+    {
+      "id": "constructed-genitive-disjoint",
+      "author": "Lexicon Classicum contributors",
+      "work": "Genitive article and intervening nominal contrasts",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "genitive-disjoint:1",
+      "language": "grc",
+      "text": "τῆς Κροίσου ἀρχῆς",
+      "source": "constructed-genitive-disjoint",
+      "ref": "case-1",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "τῆς",
+          "rightExact": "ἀρχῆς",
+          "case": "genitive",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "genitive-disjoint:2",
+      "language": "grc",
+      "text": "τῆς Κύρου στρατιᾶς",
+      "source": "constructed-genitive-disjoint",
+      "ref": "case-2",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "τῆς",
+          "rightExact": "στρατιᾶς",
+          "case": "genitive",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "genitive-disjoint:3",
+      "language": "grc",
+      "text": "τῆς Δαρείου βασιλείας",
+      "source": "constructed-genitive-disjoint",
+      "ref": "case-3",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "τῆς",
+          "rightExact": "βασιλείας",
+          "case": "genitive",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "genitive-disjoint:4",
+      "language": "grc",
+      "text": "τοῦ μητρὸς λόγου",
+      "source": "constructed-genitive-disjoint",
+      "ref": "case-4",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "τοῦ",
+          "rightExact": "λόγου",
+          "case": "genitive",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "genitive-disjoint:5",
+      "language": "grc",
+      "text": "τῶν βασιλέως φίλων",
+      "source": "constructed-genitive-disjoint",
+      "ref": "case-5",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "τῶν",
+          "rightExact": "φίλων",
+          "case": "genitive",
+          "gender": "masculine",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "genitive-disjoint:6",
+      "language": "grc",
+      "text": "τῆς ἀνδρὸς οἰκίας",
+      "source": "constructed-genitive-disjoint",
+      "ref": "case-6",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "τῆς",
+          "rightExact": "οἰκίας",
+          "case": "genitive",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "genitive-disjoint:7",
+      "language": "grc",
+      "text": "τῶν πόλεως νόμων",
+      "source": "constructed-genitive-disjoint",
+      "ref": "case-7",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "τῶν",
+          "rightExact": "νόμων",
+          "case": "genitive",
+          "gender": "masculine",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "genitive-disjoint:8",
+      "language": "grc",
+      "text": "τῆς πατρὸς γνώμης",
+      "source": "constructed-genitive-disjoint",
+      "ref": "case-8",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "τῆς",
+          "rightExact": "γνώμης",
+          "case": "genitive",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "genitive-disjoint:9",
+      "language": "grc",
+      "text": "τοῦ γυναικὸς λόγου",
+      "source": "constructed-genitive-disjoint",
+      "ref": "case-9",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "τοῦ",
+          "rightExact": "λόγου",
+          "case": "genitive",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "genitive-disjoint:10",
+      "language": "grc",
+      "text": "τῆς Κροίσου λόγου",
+      "source": "constructed-genitive-disjoint",
+      "ref": "case-10",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "τῆς",
+          "rightExact": "λόγου",
+          "case": "genitive",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "incompatible external gender"
+        }
+      ]
+    },
+    {
+      "id": "genitive-disjoint:11",
+      "language": "grc",
+      "text": "τῆς Κροῖσον ἀρχῆς",
+      "source": "constructed-genitive-disjoint",
+      "ref": "case-11",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "τῆς",
+          "rightExact": "ἀρχῆς",
+          "case": "genitive",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "intervening form has no genitive"
+        }
+      ]
+    },
+    {
+      "id": "genitive-disjoint:12",
+      "language": "grc",
+      "text": "τῆς, Κροίσου ἀρχῆς",
+      "source": "constructed-genitive-disjoint",
+      "ref": "case-12",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "τῆς",
+          "rightExact": "ἀρχῆς",
+          "case": "genitive",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "punctuation boundary"
+        }
+      ]
+    },
+    {
+      "id": "genitive-disjoint:13",
+      "language": "grc",
+      "text": "τῆς Κροίσου ἀρχάς",
+      "source": "constructed-genitive-disjoint",
+      "ref": "case-13",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "τῆς",
+          "rightExact": "ἀρχάς",
+          "case": "genitive",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "incompatible external case"
+        }
+      ]
+    },
+    {
+      "id": "genitive-disjoint:14",
+      "language": "grc",
+      "text": "τῶν βασιλέως φίλον",
+      "source": "constructed-genitive-disjoint",
+      "ref": "case-14",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "τῶν",
+          "rightExact": "φίλον",
+          "case": "genitive",
+          "gender": "masculine",
+          "number": "plural",
+          "absent": true,
+          "reason": "incompatible external number"
+        }
+      ]
+    },
+    {
+      "id": "genitive-disjoint:15",
+      "language": "grc",
+      "text": "τῆς ἀνδρὸς πόλεως",
+      "source": "constructed-genitive-disjoint",
+      "ref": "case-15",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "τῆς",
+          "rightExact": "πόλεως",
+          "case": "genitive",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "genitive-disjoint:16",
+      "language": "grc",
+      "text": "τοῦ Δαρείου υἱοῦ",
+      "source": "constructed-genitive-disjoint",
+      "ref": "case-16",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "τοῦ",
+          "rightExact": "υἱοῦ",
+          "case": "genitive",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    }
+  ]
+}

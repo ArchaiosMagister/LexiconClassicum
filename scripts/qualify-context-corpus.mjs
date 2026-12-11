@@ -59,7 +59,7 @@ const core={async analyzeMany(words,{language}){const out=[];for(const word of w
 for(const [word,language] of [['amavi','la'],['λόγου','grc']]){
  const a=await analyze(word,language);assert.ok(a.candidates.some(c=>c.readings.some(r=>Number.isInteger(r.sourceTagId)&&r.sourceTag)),word+' tagged source reading');
 }
-for(const name of ['context-corpus','context-challenge-corpus','context-third-corpus','context-contrast-corpus','context-ambiguity-corpus','context-cum-corpus','context-classical-fourth-corpus','context-embedded-corpus','context-classical-fifth-corpus','context-personal-pronoun-corpus','context-attributive-corpus','context-errata-genitive-corpus','context-source-orthography-corpus','context-dative-bridge-corpus']){
+for(const name of ['context-corpus','context-challenge-corpus','context-third-corpus','context-contrast-corpus','context-ambiguity-corpus','context-cum-corpus','context-classical-fourth-corpus','context-embedded-corpus','context-classical-fifth-corpus','context-personal-pronoun-corpus','context-attributive-corpus','context-errata-genitive-corpus','context-source-orthography-corpus','context-dative-bridge-corpus','context-genitive-disjoint-corpus']){
 const corpus=JSON.parse(await readFile(join(root,'experimental/lexicon/'+name+'.json'),'utf8'));
 const report=await evaluateContextCorpus({corpus,core,latinGrammar});
 // Missing forms, if any, are reported as unavailable rather than successes.
@@ -110,3 +110,8 @@ assert.ok(effectiveGreek.readings.some(r=>r.surface==='τριήρεις'&&r.gram
 let projected=0;for(let offset=0;offset!==null;){const page=greekParadigm(index.bucket(bucket),index.tags,greekId,{offset,limit:3}),e=projectEffectiveParadigm(page,{completeGreek:originalGreek});projected+=e.editorialCorrections;offset=page.nextOffset;}
 assert.equal(projected,effectiveGreek.editorialCorrections);
 console.log('EFFECTIVE_GREEK_PARADIGM '+JSON.stringify({sourceId:greekId,nativeTotal:originalGreek.total,effectiveRows:effectiveGreek.readings.length,corrections:effectiveGreek.readings.filter(r=>r.editorialCorrection).map(r=>({surface:r.surface,originalTag:r.sourceTagId,correction:r.editorialCorrection.id,effectiveMorphology:r.effectiveMorphology,sourceLocation:r.originalReading.sourceLocation})),paginatedCorrections:projected}));
+
+for(const word of ['τῆς','Κροίσου','ἀρχῆς','Κύρου','στρατιᾶς','Δαρείου','βασιλείας','τοῦ','μητρὸς','λόγου','τῶν','βασιλέως','φίλων','ἀνδρὸς','οἰκίας','πόλεως','νόμων','πατρὸς','γνώμης','γυναικὸς','Κροῖσον','ἀρχάς','φίλον','υἱοῦ']){
+ const a=await analyze(word,'grc');
+ console.log('GENITIVE_DISJOINT_NATIVE '+JSON.stringify({word,candidates:a.candidates.map(c=>({id:c.sourceId,lemma:c.lemma,readings:c.readings.filter(r=>r.exact).map(r=>({surface:r.surface,tag:r.sourceTagId,cases:r.grammaticalCases,genders:r.genders,numbers:r.numbers,moods:r.moods,parts:r.partsOfSpeech}))}))}));
+}
