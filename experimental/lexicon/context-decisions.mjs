@@ -9,7 +9,12 @@ const anchor=t=>({start:t.start,end:t.end,exact:t.exact});
 function endpoints(p){
  const t=p.traits,prep=p.rule.endsWith('-preposition-case'),perfect=p.rule.endsWith('-latin-perfect-construction');
  const constraint=(side)=>prep?(side==='right'?{cases:[t.case]}:{}):perfect?{number:t.number,...((t.order==='participle-auxiliary'&&side==='left'||t.order==='auxiliary-participle'&&side==='right')?{cases:['nominative']}:{})}:{cases:t.cases,gender:t.gender,number:t.number};
- return ['left','right'].map(side=>({anchor:p[side],reading:p[side+'Reading'],...constraint(side)}));
+ const result=['left','right'].map(side=>({anchor:p[side],reading:p[side+'Reading'],...constraint(side)}));
+ // The two embedded genitive witnesses are bound to one exact compatible
+ // pair. Unlike a generic multiple-reading bridge, their case/gender/number
+ // are explicit parts of this review proposal.
+ if(t.gapKind==='embedded-genitive-np'&&t.embedded)for(const g of t.gap)result.push({anchor:g,reading:g.readings[0],cases:['genitive'],gender:t.embedded.gender,number:t.embedded.number});
+ return result;
 }
 function conflict(a,b){
  if(a.scope===b.scope)return null; // existing explicit scope replacement
@@ -35,6 +40,7 @@ export function createContextDecisionSession({language,documentId,revision,text,
   if(traits.gap!==undefined){
    if(!Array.isArray(traits.gap)||traits.gap.length<1||traits.gap.length>2||traits.gap.some((t,i)=>!valid(t)||t.start<(i?traits.gap[i-1].end:l.end)||t.end>r.start||!Array.isArray(t.readings)||!t.readings.length||t.readings.some(v=>!nonempty(v.identity)||!Number.isInteger(v.sourceTagId))))throw Error('Invalid contextual gap evidence');
   }
+  if(traits.gapKind==='embedded-genitive-np'&&(!traits.embedded||traits.embedded.case!=='genitive'||!['masculine','feminine','neuter'].includes(traits.embedded.gender)||!['singular','plural','dual'].includes(traits.embedded.number)||traits.gap?.length!==2||traits.gap.some(g=>g.readings.length!==1)))throw Error('Invalid embedded genitive proof');
   const scope=JSON.stringify([h.rule,l.start,l.end,r.start,r.end]);
   // The full original reading refs and traits are part of the key, so a
   // changed tag, order, native identity or provenance cannot silently rebind.
