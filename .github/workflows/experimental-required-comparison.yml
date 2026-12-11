@@ -6,6 +6,7 @@ on:
     paths:
       - 'experimental/lexicon/curriculum-bridge.mjs'
       - 'experimental/lexicon/native-latin-registry.mjs'
+      - 'experimental/lexicon/required-special-cases.mjs'
       - 'scripts/native-latin-catalogue.mjs'
       - 'scripts/qualify-required-comparison.mjs'
       - '.github/workflows/experimental-required-comparison.yml'
