@@ -31,15 +31,15 @@ export async function readOriginalParadigmPage(paradigms,record,{offset=0,limit=
  if(['not-found','no-readings'].includes(p.status))return {status:p.status,rows:[],total:0,nextOffset:null,source:target.source};
  assert(p.status==='ok'&&Number.isSafeInteger(p.total)&&p.total>=0&&p.total<=100000&&Array.isArray(p.readings),'Invalid native paradigm');
  const next=offset+limit<p.total?offset+limit:null;
- if(method==='la')assert(p.readings.length===p.total,'Incomplete Latin paradigm');
+ if(method==='latin')assert(p.readings.length===p.total,'Incomplete Latin paradigm');
  else assert(p.offset===offset&&p.readings.length===Math.min(limit,Math.max(0,p.total-offset))&&p.nextOffset===next,'Incomplete Greek paradigm page');
- const raw=method==='la'?p.readings.slice(offset,offset+limit):p.readings;
+ const raw=method==='latin'?p.readings.slice(offset,offset+limit):p.readings;
  const rows=raw.map(r=>{
   assert(typeof r.surface==='string'&&r.surface.length>0&&r.surface.length<=500,'Invalid original form');
   return {surface:r.surface,raw:typeof r.raw==='string'?r.raw:null,sourceTag:typeof r.sourceTag==='string'?r.sourceTag:null,
    sourceTagId:r.sourceTagId??null,sourceLocation:copy(r.sourceLocation??null),dialects:copy(r.dialects??[])};
  });
- return {status:'ok',source:target.source,sourceId:target.sourceId,total:p.total,offset,nextOffset:next,rows,selected:null,certified:false,evidence:method==='la'?'engine-generated':'engine-record'};
+ return {status:'ok',source:target.source,sourceId:target.sourceId,total:p.total,offset,nextOffset:next,rows,selected:null,certified:false,evidence:method==='latin'?'engine-generated':'engine-record'};
 }
 export function mountTeacherParadigmFields(host,{record,initial=null,paradigms=null,document:doc=host?.ownerDocument??globalThis.document}={}){
  assert(host?.replaceChildren&&doc?.createElement&&record?.field==='paradigm','Paradigm editor host required');validateTypedRecord(record);
