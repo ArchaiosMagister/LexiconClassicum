@@ -35,7 +35,9 @@ function verbEvidence(d,row,input){
  const forms=[],supineNotation=clean(parts[1]),perfectNotation=clean(parts[0]);
  const add=(supine,method,rule=null)=>{
   if(!word.test(supine)||!strict(supine).endsWith('um')||(!strict(supine).endsWith(strict(supineNotation))))return;
-  if(!forms.some(f=>f.supine===supine&&f.method===method))forms.push({supine,method,rule});
+  const found=forms.find(f=>f.supine===supine),proof={method,rule};
+  if(found){if(!found.corroborations.some(p=>p.method===method&&p.rule===rule))found.corroborations.push(proof);}
+  else forms.push({supine,method,rule,corroborations:[proof]});
  };
  // Exact complete printed forms. Very short or stem-unrelated notation
  // must be supported by a pre-existing, bounded expansion rule instead.
@@ -47,7 +49,7 @@ function verbEvidence(d,row,input){
   if(f.partial||f.conjugation!==m[3]||strict(f.perfect)!==strict(perf.surface)||typeof f.supine!=='string')continue;
   add(f.supine,'bounded-source-suffix',f.rule);
  }
- return forms.map(f=>({kind:'dictionary-supine-review',entry:p.surface+', '+perf.surface+', '+f.supine+' ('+m[3]+')',method:f.method,rule:f.rule,sourceNotation:{perfect:parts[0],supine:parts[1],infinitive:parts[2]},nativeEvidence:{present:p,perfect:perf}}));
+ return forms.map(f=>({kind:'dictionary-supine-review',entry:p.surface+', '+perf.surface+', '+f.supine+' ('+m[3]+')',method:f.method,rule:f.rule,corroborations:f.corroborations,sourceNotation:{perfect:parts[0],supine:parts[1],infinitive:parts[2]},nativeEvidence:{present:p,perfect:perf}}));
 }
 function nounEvidence(d,row,input){
  if(d.pos!=='n'||d.category!=='third'||d.diagnostic!=='nom-gen-present-gender-not-parsed')return [];
