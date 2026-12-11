@@ -36,3 +36,7 @@ Lewis & Short cites the late second-person witness `circumlinisti` (Vulgate Ezek
 | 17521 | praemordeo, praemorsi, praemorsum (2ª) | praemordeo, praemorsi / praemordi, praemorsum (2ª) |
 
 The exact source keys, citations, references and confirmation requirements are recorded in [the ledger](audits/principal-absence-and-variants-20261211.json). The original expanded audit remains unchanged. New native tests and real query-path checks must pass before these are considered qualified.
+
+## First qualification
+
+Check [48869860622](https://github.com/ArchaiosMagister/LexiconClassicum/actions/runs/48869860622) at 751d9ae521ba8e11b67e4e4493c2cb55ad304ad0: 610/610, including 9 format repairs, 224 excluded generated readings, the two retained perfects, the corrected second-person witness, and eight further variant corrections. The first context run failed at parse time because of an over-escaped property escape in the newly added qualification assertion (not in the engine); corrected before rerunning.

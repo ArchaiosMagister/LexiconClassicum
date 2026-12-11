@@ -145,6 +145,6 @@ for(const w of [{"word":"commandavi","id":"48050","expected":"excluded"},{"word"
  console.log('PRINCIPAL_ABSENCE_VARIANT_QUERY '+JSON.stringify({...w,active:rows.map(r=>({surface:r.surface,tag:r.sourceTagId,effectiveSlot:r.effectiveSlot??null,persons:r.persons,correction:r.editorialCorrection?.id??null})),excluded:excluded.length}));
  if(w.expected==='excluded')assert.equal(rows.length,0,w.word+' '+w.id);
  else if(w.expected==='second-person')assert.ok(rows.some(r=>r.effectiveSlot==='attested-perfect-second-person'&&r.persons.includes(2)),w.word);
- else if(w.expected==='corrected')assert.ok(rows.some(r=>r.editorialCorrection&&r.surface.toLowerCase().normalize('NFD').replace(/\\p{M}/gu,'')===w.word.toLowerCase()),w.word+' '+w.id);
+ else if(w.expected==='corrected')assert.ok(rows.some(r=>r.editorialCorrection&&r.surface.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'')===w.word.toLowerCase()),w.word+' '+w.id);
  else assert.ok(rows.some(r=>r.sourceTagId===139),w.word);
 }
