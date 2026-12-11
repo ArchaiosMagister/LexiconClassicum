@@ -210,6 +210,10 @@ export function latinSearchDisplayCandidates(analysis){
 // 2016, not a rule that regularizes arbitrary verbs or suppresses rare forms.
 // See docs/audits/principal-origins-20261211.json for original witnesses.
 const principalErrata=Object.freeze({
+ "7887":{"id":"LC-LA-0066","lemma":"eviscero","sourceKey":"euiscero","model":"amo","grammar":"no perf., ātum, 1","oldEntry":"eviscero, evisceravi, evisceratum (1ª)","oldPerfect":"evisceravi","oldStem":"eviscerav","ordinal":null,"kind":"documented-perfect-absence","newEntry":"eviscero, –, evisceratum (1ª)","requiresConfirmation":true,"incomplete":true,"authority":"Lewis & Short eviscero; CLD","reference":"https://cld.bbaw.de/lemma/lat/eviscero","note":"L&S explicitly omits the perfect; cited classical present and later passive evidence do not certify evisceravi. Keep native supine; no absolute absence claim."},
+ "45126":{"id":"LC-LA-0067","lemma":"caecutio","sourceKey":"caecutio","model":"audio","grammar":"no perf., īre, intr.","oldEntry":"caecutio, caecutiavi (4ª)","oldPerfect":"caecutiavi","oldStem":"caecutiav","ordinal":null,"kind":"documented-perfect-absence","newEntry":"caecutio, – (4ª)","requiresConfirmation":true,"incomplete":true,"authority":"Lewis & Short caecutio; Varro ap. Non., Apuleius Flor. 2","reference":"https://thrax.mpiwg-berlin.mpg.de/mpiwg-mpdl-cms-web/lt/GetDictionaryEntries?dictionary=ls&inputType=lemma&language=lat&outputFormat=html&outputType=dictFull&query=caecutio","note":"No perfect explicitly; generated first-conjugation caecutiavi is not supported. No supine proposed."},
+ "47477":{"id":"LC-LA-0068","lemma":"coaedifico","sourceKey":"coaedifico","model":"amo","grammar":"no perf., ātum, 1","oldEntry":"coaedifico, coaedificavi, coaedificatum (1ª)","oldPerfect":"coaedificavi","oldStem":"coaedificav","ordinal":null,"kind":"documented-perfect-absence","newEntry":"coaedifico, –, coaedificatum (1ª)","requiresConfirmation":true,"incomplete":true,"authority":"Lewis & Short coaedifico; Cic. Att. 13.33.4, Part. 10.36, Verr. 2.4.53","reference":"https://www.alatius.com/ls/index.php?l=coaedificati","note":"Explicit no perf.; the Cicero witnesses do not support the generated active perfect. Retain coaedificatum; no absolute absence claim."},
+ "55500":{"id":"LC-LA-0069","lemma":"faeteo","sourceKey":"faeteo","model":"moneo","grammar":"no perf., ēre, intr.","oldEntry":"faeteo, faeteavi (2ª)","oldPerfect":"faeteavi","oldStem":"faeteav","ordinal":null,"kind":"documented-perfect-absence","newEntry":"faeteo, – (2ª)","requiresConfirmation":true,"incomplete":true,"authority":"Lewis & Short feteo, orthographic variant faeteo","reference":"https://cld.bbaw.de/lemma/lat/feteo","note":"faeteo is a spelling explicitly distinguished from feto; no perfect printed. Preserve identity and do not conflate verbs; no supine proposed."},
  "17643":{"id":"LC-LA-0058","lemma":"praeterago","sourceKey":"praeterago","model":"lego","grammar":"is, ere, -, actum","oldEntry":"praeterago, praeteragavi, praeteractum (3ª)","oldPerfect":"praeteragavi","oldStem":"praeteragav","ordinal":null,"kind":"documented-perfect-absence","newEntry":"praeterago, –, praeteractum (3ª)","requiresConfirmation":true,"incomplete":true,"authority":"Lewis & Short, praeterago; Hor. Ep. 1.15.10; exact native dash and supine","reference":"https://thrax.mpiwg-berlin.mpg.de/mpiwg-mpdl-cms-web/lt/GetDictionaryEntries?language=lat&outputFormat=html&query=a%2A&resultPageNumber=792","note":"L&S declara no perf. y conserva actum; se retira praeteragavi generado, sin afirmar ausencia absoluta."},
  "19177":{"id":"LC-LA-0059","lemma":"retero","sourceKey":"retero","model":"lego","grammar":"is, ere, -, trītum","oldEntry":"retero, reteravi, retritum (3ª)","oldPerfect":"reteravi","oldStem":"reterav","ordinal":null,"kind":"documented-perfect-absence","newEntry":"retero, –, retritum (3ª)","requiresConfirmation":true,"incomplete":true,"authority":"Gaffiot 1934, retero, tritum; Lewis & Short refers to retritus","reference":"https://fr.wikisource.org/wiki/Page%3AGaffiot_-_Dictionnaire_illustr%C3%A9_Latin-Fran%C3%A7ais.djvu/1364","note":"El original y Gaffiot no enuncian perfecto. Se retira el radical reterav- generado; retritum permanece. No reconstruir retrivi automáticamente."},
  "6254":{"id":"LC-LA-0060","lemma":"delino","sourceKey":"delino","model":"lego","grammar":"is, ere, -, itum","oldEntry":"delino, delinavi, delitum (3ª)","oldPerfect":"delinavi","oldStem":"delinav","ordinal":null,"kind":"documented-perfect-absence","newEntry":"delino, –, delitum (3ª)","requiresConfirmation":true,"incomplete":true,"authority":"Lewis & Short, delino, no perf.; Cels. 3.19; secondary Latin-is-simple gives delivi","reference":"https://thrax.mpiwg-berlin.mpg.de/mpiwg-mpdl-cms-web/lt/GetDictionaryEntries?language=lat&outputFormat=html&query=a%2A&resultPageNumber=270","note":"El perfecto automático delinavi contradice la declaración original. L&S no lo enuncia; delivi y delevi necesitan cotejo directo. Se conserva delitum y no se importa ninguna de las dos alternativas."},
@@ -276,13 +280,11 @@ const foldPrincipal=s=>latinForm(s).replaceAll('j','i').replaceAll('v','u').repl
 // absence. Derived from verified native slots, not from an invented paradigm.
 // Separate from principalErrata: retain every reading and original citation.
 const pendingPrincipalAbsence=new Map([
- ["7887","eviscero","euiscero","amo","no perf., ātum, 1","evisceravi","eviscero, evisceravi, evisceratum (1ª)"],
  ["19030","renodo","renodo","amo","no perf., ātum, 1","renodavi","renodo, renodavi, renodatum (1ª)"],
  ["21007","stello","stello","amo","no perf., ātum, 1","stellavi","stello, stellavi, stellatum (1ª)"],
  ["40926","adjugo","adiugo","amo","no perf., ātum, 1","adjugavi","adjugo, adjugavi, adjugatum (1ª)"],
  ["43790","attingụo","attinguo","lego","no perf., tinctum, ĕre","attingụavi","attinguo, attinguavi, attinctum (3ª)"],
  ["43807","attribulo","attribulo","amo","no perf., ātum, āre","attribulavi","attribulo, attribulavi, attribulatum (1ª)"],
- ["45126","caecutio","caecutio","audio","no perf., īre, intr.","caecutiavi","caecutio, caecutiavi (4ª)"],
  ["45413","camino","camino","amo","no perf., ātum, 1","caminavi","camino, caminavi, caminatum (1ª)"],
  ["46528","chalo","chalo","amo","no perf., ātum, 1","chalavi","chalo, chalavi, chalatum (1ª)"],
  ["46935","circumaggero","circumaggero","amo","no perf., ātum, 1","circumaggeravi","circumaggero, circumaggeravi, circumaggeratum (1ª)"],
@@ -291,7 +293,6 @@ const pendingPrincipalAbsence=new Map([
  ["47296","clatro","clatro","amo","no perf., ātum, 1","clatravi","clatro, clatravi, clatratum (1ª)"],
  ["47316","clavo","clauo","amo","no perf., ātum, 1","clavavi","clavo, clavavi, clavatum (1ª)"],
  ["47428","clypeo","clypeo","amo","no perf., ātum, 1","clypeavi","clуpeo, clуpeavi, clуpeatum (1ª)"],
- ["47477","coaedifico","coaedifico","amo","no perf., ātum, 1","coaedificavi","coaedifico, coaedificavi, coaedificatum (1ª)"],
  ["47493","coaggero","coaggero","amo","no perf., ātum, 1","coaggeravi","coaggero, coaggeravi, coaggeratum (1ª)"],
  ["47496","coagito","coagito","amo","no perf., ātum, 1","coagitavi","coagito, coagitavi, coagitatum (1ª)"],
  ["47520","coapto","coapto","amo","no perf., ātum, 1","coaptavi","coapto, coaptavi, coaptatum (1ª)"],
@@ -354,7 +355,6 @@ const pendingPrincipalAbsence=new Map([
  ["55301","exterebro","exterebro","amo","no perf., ātum, 1","exterebravi","exterebro, exterebravi, exterebratum (1ª)"],
  ["55368","extussio","extussio","audio","no perf., ītum, 4","extussiavi","extussio, extussiavi, extussitum (4ª)"],
  ["55389","exungo","exungo","lego","no perf., unctum, 3","exungavi","exungo, exungavi, exunctum (3ª)"],
- ["55500","faeteo","faeteo","moneo","no perf., ēre, intr.","faeteavi","faeteo, faeteavi (2ª)"],
  ["55643","fascio","fascio","amo","no perf., ātum, 1","fasciavi","fascio, fasciavi, fasciatum (1ª)"],
  ["55717","februo","februo","amo","no perf., ātum, 1","februavi","februo, februavi, februatum (1ª)"],
  ["56013","fissiculo","fissiculo","amo","no perf., ātum, 1","fissiculavi","fissiculo, fissiculavi, fissiculatum (1ª)"],

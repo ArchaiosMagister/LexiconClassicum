@@ -356,7 +356,26 @@
       },
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "overlay": {
+        "sourceId": "7887",
+        "id": "LC-LA-0066",
+        "lemma": "eviscero",
+        "sourceKey": "euiscero",
+        "model": "amo",
+        "grammar": "no perf., ātum, 1",
+        "oldEntry": "eviscero, evisceravi, evisceratum (1ª)",
+        "oldPerfect": "evisceravi",
+        "oldStem": "eviscerav",
+        "ordinal": null,
+        "kind": "documented-perfect-absence",
+        "newEntry": "eviscero, –, evisceratum (1ª)",
+        "requiresConfirmation": true,
+        "incomplete": true,
+        "authority": "Lewis & Short eviscero; CLD",
+        "reference": "https://cld.bbaw.de/lemma/lat/eviscero",
+        "note": "L&S explicitly omits the perfect; cited classical present and later passive evidence do not certify evisceravi. Keep native supine; no absolute absence claim."
+      }
     },
     {
       "id": "7929",
@@ -878,7 +897,26 @@
       },
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "overlay": {
+        "sourceId": "45126",
+        "id": "LC-LA-0067",
+        "lemma": "caecutio",
+        "sourceKey": "caecutio",
+        "model": "audio",
+        "grammar": "no perf., īre, intr.",
+        "oldEntry": "caecutio, caecutiavi (4ª)",
+        "oldPerfect": "caecutiavi",
+        "oldStem": "caecutiav",
+        "ordinal": null,
+        "kind": "documented-perfect-absence",
+        "newEntry": "caecutio, – (4ª)",
+        "requiresConfirmation": true,
+        "incomplete": true,
+        "authority": "Lewis & Short caecutio; Varro ap. Non., Apuleius Flor. 2",
+        "reference": "https://thrax.mpiwg-berlin.mpg.de/mpiwg-mpdl-cms-web/lt/GetDictionaryEntries?dictionary=ls&inputType=lemma&language=lat&outputFormat=html&outputType=dictFull&query=caecutio",
+        "note": "No perfect explicitly; generated first-conjugation caecutiavi is not supported. No supine proposed."
+      }
     },
     {
       "id": "47477",
@@ -997,7 +1035,26 @@
       },
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "overlay": {
+        "sourceId": "47477",
+        "id": "LC-LA-0068",
+        "lemma": "coaedifico",
+        "sourceKey": "coaedifico",
+        "model": "amo",
+        "grammar": "no perf., ātum, 1",
+        "oldEntry": "coaedifico, coaedificavi, coaedificatum (1ª)",
+        "oldPerfect": "coaedificavi",
+        "oldStem": "coaedificav",
+        "ordinal": null,
+        "kind": "documented-perfect-absence",
+        "newEntry": "coaedifico, –, coaedificatum (1ª)",
+        "requiresConfirmation": true,
+        "incomplete": true,
+        "authority": "Lewis & Short coaedifico; Cic. Att. 13.33.4, Part. 10.36, Verr. 2.4.53",
+        "reference": "https://www.alatius.com/ls/index.php?l=coaedificati",
+        "note": "Explicit no perf.; the Cicero witnesses do not support the generated active perfect. Retain coaedificatum; no absolute absence claim."
+      }
     },
     {
       "id": "55500",
@@ -1088,7 +1145,38 @@
       },
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "overlay": {
+        "sourceId": "55500",
+        "id": "LC-LA-0069",
+        "lemma": "faeteo",
+        "sourceKey": "faeteo",
+        "model": "moneo",
+        "grammar": "no perf., ēre, intr.",
+        "oldEntry": "faeteo, faeteavi (2ª)",
+        "oldPerfect": "faeteavi",
+        "oldStem": "faeteav",
+        "ordinal": null,
+        "kind": "documented-perfect-absence",
+        "newEntry": "faeteo, – (2ª)",
+        "requiresConfirmation": true,
+        "incomplete": true,
+        "authority": "Lewis & Short feteo, orthographic variant faeteo",
+        "reference": "https://cld.bbaw.de/lemma/lat/feteo",
+        "note": "faeteo is a spelling explicitly distinguished from feto; no perfect printed. Preserve identity and do not conflate verbs; no supine proposed."
+      }
     }
-  ]
+  ],
+  "implementation": {
+    "status": "implemented-awaiting-native-and-query-qualification",
+    "identities": [
+      "7887",
+      "45126",
+      "47477",
+      "55500"
+    ],
+    "requiresConfirmation": true,
+    "sourceDataWrites": 0,
+    "automaticConfirmations": 0
+  }
 }

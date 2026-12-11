@@ -5,6 +5,7 @@ import {openNativeLatinCatalogue} from '../../scripts/native-latin-catalogue.mjs
 import {normalizeEngineCandidates,makeAnalysis,projectEffectiveParadigm,correctEditorialSchoolCitation,principalSupplementRequests,supplementPrincipalReadings,displayMorphology,latinSourceSpelling} from '../../lexicon-contract.mjs';
 const ledger=JSON.parse(await readFile(new URL('../../docs/audits/principal-priority-followup-20261211.json',import.meta.url),'utf8'));
 const later=JSON.parse(await readFile(new URL('../../docs/audits/principal-priority-closure-20261211.json',import.meta.url),'utf8'));
+const individual=JSON.parse(await readFile(new URL('../../docs/audits/principal-individual-followup-20261211.json',import.meta.url),'utf8'));
 const plain=s=>latinSourceSpelling(s).normalize('NFD').replace(/[\u0304\u0306]/gu,'').normalize('NFC').toLowerCase();
 const canon=xs=>[...new Set(xs.map(plain))].sort();
 function rawCandidates(tokens){
@@ -38,7 +39,7 @@ test('twelve exact principal revisions remove unsupported generated families and
  console.log('PRIORITY_INDIVIDUAL_QUALIFICATION '+JSON.stringify({identities:rows.length,excluded,supplements,queries,selected:0,certified:0}));
 });
 test('all frozen explicit-absence source conflicts are advisory only, exact original readings and tags remain available',async()=>{
- const api=await openNativeLatinCatalogue({principalEvidence:true,queryEvidence:true}),rows=ledger.pendingSourceContradictions.filter(w=>!later.upgradedFromWarning.includes(w.sourceId));
+ const api=await openNativeLatinCatalogue({principalEvidence:true,queryEvidence:true}),rows=ledger.pendingSourceContradictions.filter(w=>!later.upgradedFromWarning.includes(w.sourceId)&&!individual.implementation.identities.includes(w.sourceId));
  let marked=0,queryMatched=0;const unavailable=[];
  for(let i=0;i<rows.length;i+=32){
   const group=rows.slice(i,i+32),cs=await api.schoolCitations(group.map(r=>r.sourceId));
@@ -71,6 +72,24 @@ test('all frozen explicit-absence source conflicts are advisory only, exact orig
    assert.equal(a.selected,null);
   }
  }
- assert.equal(rows.length,155);assert.equal(queryMatched,155);
+ assert.equal(rows.length,151);assert.equal(queryMatched,151);
  console.log('PRIORITY_PENDING_QUALIFICATION '+JSON.stringify({identities:rows.length,marked,queryMatched,unavailable,excluded:0,selected:0,certified:0}));
+});
+
+test('four individually corroborated source omissions exclude only generated active perfect families',async()=>{
+ const api=await openNativeLatinCatalogue({principalEvidence:true,queryEvidence:true});
+ const rows=individual.rows.filter(r=>r.overlay).map(r=>r.overlay),cs=await api.schoolCitations(rows.map(w=>w.sourceId));
+ assert.equal(rows.length,4);let excluded=0;
+ for(let i=0;i<rows.length;i++){
+  const w=rows[i],p=await api.latin(w.sourceId),before=structuredClone(p),proof=await api.principalEvidence(w.sourceId),e=projectEffectiveParadigm(p),citation=correctEditorialSchoolCitation(cs[i]);
+  assert.equal(p.sourceKey,w.sourceKey);assert.equal(p.rawGrammar,w.grammar);assert.equal(cs[i].citation.entry,w.oldEntry);assert.equal(citation.citation.entry,w.newEntry);assert.equal(citation.editorialCorrection.id,w.id);
+  assert.equal(citation.selected,null);assert.equal(citation.certified,false);assert.equal(citation.requiresConfirmation,true);assert.equal(citation.citation.complete,false);
+  assert.ok(proof.slots[139].readings.length&&proof.slots[139].readings.every(r=>r.proofs.every(p=>p.kind==='model-generated-radical')));
+  assert.equal(e.excludedReadings.length,32,w.lemma);excluded+=e.excludedReadings.length;
+  assert.deepEqual(canon(e.readings.filter(r=>r.sourceTagId===265).map(r=>r.surface)),canon(p.readings.filter(r=>r.sourceTagId===265).map(r=>r.surface)));
+  assert.deepEqual(p,before);assert.equal(correctEditorialSchoolCitation({...cs[i],sourceKey:'different'}).editorialCorrection,undefined);
+  const old=normalizeEngineCandidates('la',rawCandidates(await api.analyze(w.oldPerfect))),a=makeAnalysis({language:'la',word:w.oldPerfect,candidates:old});
+  assert.ok(old.some(c=>c.sourceId===w.sourceId));assert.ok(!a.candidates.some(c=>c.sourceId===w.sourceId));assert.ok(a.excludedCandidates.some(c=>c.sourceId===w.sourceId));assert.equal(a.selected,null);
+ }
+ console.log('INDIVIDUAL_FOLLOWUP_QUALIFICATION '+JSON.stringify({identities:rows.length,excluded,selected:0,certified:0}));
 });

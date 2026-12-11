@@ -659,7 +659,14 @@
       "certified": false,
       "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
       "requiresConfirmation": true,
-      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json",
+      "pendingEditorialOverlay": {
+        "reviewId": "LC-LA-0066",
+        "reviewKind": "documented-perfect-absence",
+        "requiresConfirmation": true,
+        "selected": null,
+        "certified": false
+      }
     },
     {
       "id": "7929",
@@ -1657,7 +1664,14 @@
       "certified": false,
       "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
       "requiresConfirmation": true,
-      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json",
+      "pendingEditorialOverlay": {
+        "reviewId": "LC-LA-0067",
+        "reviewKind": "documented-perfect-absence",
+        "requiresConfirmation": true,
+        "selected": null,
+        "certified": false
+      }
     },
     {
       "id": "45413",
@@ -1836,7 +1850,14 @@
       "certified": false,
       "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
       "requiresConfirmation": true,
-      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json",
+      "pendingEditorialOverlay": {
+        "reviewId": "LC-LA-0068",
+        "reviewKind": "documented-perfect-absence",
+        "requiresConfirmation": true,
+        "selected": null,
+        "certified": false
+      }
     },
     {
       "id": "47493",
@@ -2861,7 +2882,14 @@
       "certified": false,
       "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
       "requiresConfirmation": true,
-      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
+      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json",
+      "pendingEditorialOverlay": {
+        "reviewId": "LC-LA-0069",
+        "reviewKind": "documented-perfect-absence",
+        "requiresConfirmation": true,
+        "selected": null,
+        "certified": false
+      }
     },
     {
       "id": "55643",
@@ -4280,5 +4308,26 @@
       "selected": null,
       "certified": false
     }
-  ]
+  ],
+  "pendingEditorial": {
+    "status": "implemented-awaiting-qualification",
+    "audit": "docs/audits/principal-individual-followup-20261211.json",
+    "identities": [
+      "7887",
+      "45126",
+      "47477",
+      "55500"
+    ],
+    "projectedSummary": {
+      "rawDiscrepancies": 332,
+      "rawPriority": 211,
+      "withOverlay": 64,
+      "priorityWithOverlay": 54,
+      "withoutOverlay": 268,
+      "priorityWithoutOverlay": 157,
+      "priorityPendingWarning": 151,
+      "priorityOtherSpecificWarning": 6,
+      "priorityWithoutOverlayOrWarning": 0
+    }
+  }
 }

@@ -35,6 +35,9 @@ export async function evaluateContextCorpus({corpus,core,latinGrammar=null}={}){
    if(e.leftExact!==undefined&&e.leftExact!==a.word||e.rightExact!==undefined&&e.rightExact!==b.word)throw Error('Gold anchor mismatch '+f.id);
    const aligned=h=>{const [l,r]=span(h);return l?.start===a.start&&l?.end===a.end&&r?.start===b.start&&r?.end===b.end&&h.rule===e.rule;};
    const actual=extended.hints.filter(aligned),old=base.hints.filter(aligned);
+   // Report alternative elision evidence for historical adjacency targets separately.
+   // The frozen historical target and its outcome are never rewritten.
+   const legacyElision=e.rule==='adjacent-preposition-case'&&f.language==='grc'&&!e.absent?extended.hints.some(h=>{const [l,r]=span(h);return h.rule==='elided-preposition-case'&&l?.start===a.start&&l?.end===a.end&&r?.start===b.start&&r?.end===b.end&&h.expectedCase===e.case;}):false;
    const eligible=[a,b].every((t,i)=>((e.rule==='elided-preposition-case'&&i===0)?elisionEvidence:evidence).some(v=>v.start===t.start&&v.end===t.end&&v.status==='ok'));
    let outcome;
    if(e.absent){
@@ -47,7 +50,7 @@ export async function evaluateContextCorpus({corpus,core,latinGrammar=null}={}){
     counts[outcome==='matched'?'extendedMatched':outcome]++;
    }
    details.push({id:f.id,language:f.language,source:f.source,ref:f.ref,text:f.text,target:e,outcome,
-    baselineMatched:old.some(h=>compatible(h,e)),risks:[...new Set(actual.flatMap(h=>h.risks??[]))],alternatives:actual.map(h=>h.expectedCase??h.pairs?.map(p=>p.traits)),
+    baselineMatched:old.some(h=>compatible(h,e)),...(legacyElision?{legacyElisionHypothesis:true}:{}),risks:[...new Set(actual.flatMap(h=>h.risks??[]))],alternatives:actual.map(h=>h.expectedCase??h.pairs?.map(p=>p.traits)),
     editorialCorrections:[...new Set(actual.flatMap(h=>[...(h.governor?.readings??[]),...(h.dependent?.readings??[]),...(h.gap??[]).flatMap(g=>g.readings??[]),...(h.pairs??[]).flatMap(p=>[p.left,p.right,...(p.traits.gap??[]).flatMap(g=>g.readings??[])])]).map(r=>r.editorialCorrection?.id).filter(Boolean))],
     ...(e.rule==='elided-preposition-case'?{elisionStatus:elisionEvidence.find(v=>v.start===a.start)?.status??'unsupported'}:{}),
     ...(outcome==='uncovered'||outcome==='unavailable'||outcome==='control-hint'?{evidence:evidence.filter(v=>v.start>=a.start&&v.end<=b.end).map(v=>({exact:v.exact,status:v.status,candidates:v.analysis?.candidates.map(c=>({sourceId:c.sourceId,lemma:c.lemma,posRaw:c.posRaw,model:c.gloss?.model??null,genderEvidence:latinGrammar?.genderFor(c)??null,readings:c.readings.map(r=>({surface:r.surface,sourceTag:r.sourceTag,sourceTagId:r.sourceTagId,exact:r.exact,...(r.editorialCorrection?{editorialCorrection:r.editorialCorrection,effectiveMorphology:r.effectiveMorphology}:{})}))}))}))}:{})});
