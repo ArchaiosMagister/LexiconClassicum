@@ -74,6 +74,34 @@ try{
  await act('tab-review').click();await act('revoke-context').click();await act('tab-context').click();
  await gapped.locator('select').selectOption('0');await gapped.locator('[data-action="confirm-context"]').click();
  assert.equal((await page.evaluate(()=>fixture.choices()))[0].traits.gapKind,'genitive-dependent');await assertWidth('Competing heads');
+
+ // Confirm a nested genitive and its external concordance independently.
+ // Save both original reading pairs, reload and verify neither was flattened.
+ await page.evaluate(()=>fixture.open('grc','τῷ τοῦ φίλου παιδί'));
+ const outer=p.locator('.lc-context-relation').filter({hasText:'Concordancia discontinua del artículo'});
+ await outer.locator('select').selectOption('0');
+ assert.match(await outer.locator('[data-context-reading]').textContent(),/φίλου \[21:22\]/);
+ await outer.locator('[data-action="confirm-context"]').click();
+ await p.locator('[data-action="token"]').filter({hasText:'τοῦ'}).click();
+ const inner=p.locator('.lc-context-relation').filter({hasText:'Concordancia del artículo'});
+ await inner.locator('select').selectOption('0');await inner.locator('[data-action="confirm-context"]').click();
+ assert.equal((await page.evaluate(()=>fixture.choices())).length,2);
+ await act('tab-review').click();await page.waitForFunction(()=>!document.querySelector('[data-action="save-context-local"]').disabled);await act('save-context-local').click();
+ await page.waitForFunction(()=>document.querySelector('.lc-context-status').textContent.includes('Revisión guardada localmente'));
+ await page.reload();await page.waitForFunction(()=>!!window.fixture);await page.evaluate(()=>fixture.open('grc','τῷ τοῦ φίλου παιδί'));
+ await act('tab-review').click();await page.waitForFunction(()=>!document.querySelector('[data-action="restore-context-local"]').disabled);await act('restore-context-local').click();await page.waitForFunction(()=>fixture.choices().length===2);
+ const nested=(await page.evaluate(()=>fixture.choices())).find(c=>c.traits.gapKind==='embedded-genitive-np');assert.ok(nested);assert.equal(nested.traits.embedded.case,'genitive');assert.deepEqual(nested.traits.gap.map(x=>x.readings[0].sourceTagId),[256,22]);
+ await assertWidth('Nested Greek review');
+ // Same persistence guarantee for a Latin personal pronoun bridge.
+ await page.evaluate(()=>fixture.open('la','magno me metu liberavi'));
+ const pronoun=p.locator('.lc-context-relation').filter({hasText:'Concordancia nominal discontinua'});
+ await pronoun.locator('select').selectOption('0');assert.match(await pronoun.locator('[data-context-reading]').textContent(),/Contexto verbal: liberavi/);
+ await pronoun.locator('[data-action="confirm-context"]').click();assert.equal((await page.evaluate(()=>fixture.choices()))[0].traits.gapCase,'accusative');
+ await act('tab-review').click();await page.waitForFunction(()=>!document.querySelector('[data-action="save-context-local"]').disabled);await act('save-context-local').click();
+ await page.waitForFunction(()=>document.querySelector('.lc-context-status').textContent.includes('Revisión guardada localmente'));
+ await page.reload();await page.waitForFunction(()=>!!window.fixture);await page.evaluate(()=>fixture.open('la','magno me metu liberavi'));
+ await act('tab-review').click();await page.waitForFunction(()=>!document.querySelector('[data-action="restore-context-local"]').disabled);await act('restore-context-local').click();await page.waitForFunction(()=>fixture.choices().length===1);
+ const pron=(await page.evaluate(()=>fixture.choices()))[0];assert.equal(pron.traits.gapCase,'accusative');assert.equal(pron.traits.contextWitness.readings[0].sourceTagId,54);await assertWidth('Personal pronoun review');
  assert.deepEqual(errors,[]);
- console.log('Context review '+(process.argv[2]??'chromium')+': explicit confirm, replace, revoke, phrase grouping, Greek alternatives, mobile width, elision persistence, incompatible heads, no errors');
+ console.log('Context review '+(process.argv[2]??'chromium')+': explicit confirm, replace, revoke, phrase grouping, Greek alternatives, mobile width, elision persistence, incompatible heads, nested genitive and personal pronoun persistence, no errors');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
