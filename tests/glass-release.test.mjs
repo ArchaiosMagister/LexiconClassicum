@@ -99,3 +99,18 @@ test('notice arrival uses the original GlassToast spring',()=>{
  const surface=readFile(join(root,'glass-src/surface.js'),'utf8');
  return surface.then(code=>{assert.match(code,/export function createOpticalPull/);assert.match(code,/pointerType/);assert.doesNotMatch(code,/\.style\.translate\s*=|\.style\.scale\s*=/);});
 });
+
+
+test('idle pointer events do not wake the compiled optical surface',async()=>{
+ const code=await readFile(join(root,'glass-src/surface.js'),'utf8');
+ const helper=code.slice(code.indexOf('export function createOpticalPull'),code.indexOf('export function mountGlassSurface')).replace('export function','function');
+ const create=new Function(helper+'\nreturn createOpticalPull;')();
+ const gel=create({PULL:{on:true}});
+ assert.equal(gel.release(1),false);
+ gel.begin(1,20,20,{left:0,top:0,width:44,height:44});
+ assert.equal(gel.move(1,20,20),false);
+ assert.equal(gel.move(2,100,20),false);
+ assert.equal(gel.move(1,100,20),true);
+ assert.equal(gel.move(1,100,20),false);
+ assert.equal(gel.release(2),false);assert.equal(gel.release(1),true);assert.equal(gel.release(1),false);
+});

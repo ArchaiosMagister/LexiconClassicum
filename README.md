@@ -92,3 +92,8 @@ La capa visual admite colores CSSOM `color(srgb ...)` y porcentajes sin alterar 
 ### Cristal: tercera fase de la edición compilada
 
 Elasticidad PULL del motor original en los botones fijos de biblioteca, tema y ajustes, reutilizando la superficie probada de Syntaxis 0336d738. Se comprobó previamente la igualdad byte a byte de la superficie de partida. Solo se estira la geometría del shader, dentro de su margen de lienzo; el botón, texto, foco y región de clic no cambian. Ratón/lápiz; el toque conserva su gesto nativo. Los avisos usan el resorte ARRIVE de GlassToast (omega 16, zeta .6). La lente queda asociada al tema y la lengua de su registro, ocultándose por CSS inmediatamente al cambiar de paleta, también cuando el tema sigue al sistema. Se reevalúa el contraste al finalizar transiciones nativas de color. Pruebas reales de la edición compilada offline, geometría elástica, cancelación, cambio de lengua/tema y preservación de consultas; sin tocar el motor léxico, sus diccionarios, HTML o worker fuente ni la versión 1.0.0. Pendiente nueva CI; no publicar todavía.
+
+
+### Reposo óptico de la candidata compilada
+
+Se sustituye la superficie por la revisión de Syntaxis bcc5067 (ambos navegadores en verde); se verificó igualdad byte a byte del punto de partida. Los movimientos inactivos y posiciones repetidas no despiertan WebGL, y la liberación de un puntero distinto no altera el tirón activo. Se conserva el foco, el toque nativo, el motor original y los límites GPU. Regresión del contador wake y cancelación, además de validación de consultas offline. No se toca el motor léxico, diccionarios, HTML o worker fuente ni la edición 1.0.0. Candidata sin fusionar/publicar hasta nueva CI y coordinación de publicación. No se ha medido el consumo físico.
