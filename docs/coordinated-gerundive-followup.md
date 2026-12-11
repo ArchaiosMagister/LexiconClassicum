@@ -1,0 +1,5 @@
+# Coordinated Latin gerundive disjunction
+
+Independent corpus frozen at 2f45216e785f4d517a972204a47a2c1ccfb41f27: Livy praef. 6 and constructed five positives / six controls. The new bounded rule is not a general enclitic tokenizer. It requires the complete native middle surface split by the original middle dot, matching the original -ve enclitic, original gerundive tag, the exact same source verb identity as a passive perfect participle, a compatible outer accusative noun and a verified immediately preceding preposition. Punctuation, protected ranges, a different verb identity or a different enclitic block the new bridge. Other grammatical coordinations are not declared invalid. Preserve original homographic readings and original surface; each proposal requires explicit confirmation. Validation rechecks all anchors, tag features, identity, reconstructed surface and regime. No change to native source, no publication.
+
+Qualification pending real 20-corpus evaluation and both browser engines.

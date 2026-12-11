@@ -168,6 +168,11 @@ function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRow
      if(nominalGap?.kind==='adjective-dative-complement'&&!((a==='noun'&&dativeAdjective(r))||(b==='noun'&&dativeAdjective(l))))continue;
      if(nominalGap?.kind==='indefinite-determiner'&&(a!=='adjective'||b!=='noun'||!includes(nominalGap.modifier.r,'genders',traits.gender)||!includes(nominalGap.modifier.r,'numbers',traits.number)))continue;
      let cases=nominalGap?.cases?traits.cases.filter(c=>nominalGap.cases.includes(c)):traits.cases;
+     if(nominalGap?.kind==='coordinated-gerundive'){
+      const m=nominalGap.modifier;
+      if(a!=='participle'||b!=='noun'||l.reference.identity!==m.reference.identity||l.reference.identity!==nominalGap.leftReading.identity||l.reference.readingIndex!==nominalGap.leftReading.readingIndex||singleton(l.r,'tenses')!=='perfect'||singleton(l.r,'voices')!=='passive'||!includes(m.r,'genders',traits.gender)||!includes(m.r,'numbers',traits.number))continue;
+      cases=cases.filter(c=>includes(m.r,'grammaticalCases',c));
+     }
      if(['disjoint-participle','disjoint-participle-homograph'].includes(nominalGap?.kind)){
       if(a!=='adjective'||b!=='noun'||l.reference.identity!==nominalGap.leftReading.identity||l.reference.readingIndex!==nominalGap.leftReading.readingIndex)continue;
       cases=cases.filter(c=>!nominalGap.competitors.some(m=>includes(m.r,'grammaticalCases',c)&&includes(m.r,'numbers',traits.number)&&(!m.r.genders?.length||includes(m.r,'genders',traits.gender))));
@@ -224,6 +229,7 @@ function appendContextRisks(hints,rows,language){
   if(['latin-genitive-homograph-dependent','latin-genitive-quantity-homograph-dependent'].includes(h.gapKind)||h.pairs?.some(p=>p.traits.gapKind==='disjoint-participle-homograph'||p.traits.gapKind==='disjoint-genitive'&&p.traits.competingCategory))risks.push('interposed-category-ambiguous');
   if(h.gapKind==='latin-genitive-quantity-homograph-dependent')risks.push('quantity-homograph-unresolved');
   if(h.pairs?.some(p=>['disjoint-participle','disjoint-participle-homograph'].includes(p.traits.gapKind)))risks.push('interposed-participle-attachment-unresolved');
+  if(h.pairs?.some(p=>p.traits.gapKind==='coordinated-gerundive'))risks.push('coordinated-gerundive-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='embedded-preposition-np'))risks.push('embedded-preposition-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.embeddedElision))risks.push('embedded-elision-expansion');
   if(h.pairs?.some(p=>p.traits.gapKind==='particle-nominal-chain'))risks.push('postpositive-nominal-head-unresolved');
@@ -513,6 +519,29 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
       const precedingGovernor={...anchorOf(prev),readings:[pr],expectedCase:h.expectedCase};
       hints.push(...pairRelations(g,d,ga,da,key,language,latinGrammar,{gap,nominalGap:{kind:'disjoint-participle-homograph',gap,embedded,cases:[h.expectedCase],precedingGovernor,leftReading:lr,competitors:proven}}));
      }
+    }
+   }
+   // A separately verified enclitic reading, never a global split.
+   // Same verb identity, exact passive perfect participle and gerundive
+   // in the exterior accusative phrase, anchored by the preceding prep.
+   if(i>0&&safeSpan(i-1,i+2)&&!middle.length){
+    const prev=tokens[i-1];
+    const governed=hints.filter(h=>h.rule==='adjacent-preposition-case'&&h.expectedCase==='accusative'&&h.governor.start===prev.start&&h.governor.end===prev.end&&h.dependent.start===g.start&&h.dependent.end===g.end);
+    const modifiers=[];
+    for(const [ci,c] of ma.candidates.entries()){
+     const identity=directKey(c,'la');if(!identity||c.posRaw!=='v')continue;
+     for(const [ri,r] of c.readings.entries()){
+      if(typeof r.surface!=='string'||typeof r.enclitic!=='string'||key(r.enclitic)!==key('ve')||r.editorialCorrection||!Number.isInteger(r.sourceTagId)||singleton(r,'moods')!=='gerundive'||singleton(r,'grammaticalCases')!=='accusative'||!singleton(r,'genders')||!singleton(r,'numbers'))continue;
+      if(r.sourceTag!=='gerundive '+singleton(r,'genders')+' accusative '+singleton(r,'numbers'))continue;
+      const parts=r.surface.split('·');
+      if(parts.length!==2||!parts.every(s=>validWord(s,'la'))||key(parts[1])!==key(r.enclitic)||key(parts.join(''))!==key(mid.word))continue;
+      modifiers.push({c,r,reference:{...ref(c,ci,r,ri,identity),encliticEvidence:{surface:r.surface,base:parts[0],enclitic:r.enclitic}}});
+     }
+    }
+    for(const h of governed)for(const lr of h.dependent.readings)for(const pr of h.governor.readings)for(const m of modifiers){
+     if(lr.identity!==m.reference.identity)continue;
+     const gap=[{...anchorOf(mid),readings:[m.reference]}],precedingGovernor={...anchorOf(prev),readings:[pr],expectedCase:'accusative'};
+     hints.push(...pairRelations(g,d,ga,da,key,language,latinGrammar,{gap,nominalGap:{kind:'coordinated-gerundive',gap,cases:['accusative'],modifier:m,precedingGovernor,leftReading:lr}}));
     }
    }
    // Exactly one embedded noun-adjective genitive pair, supported by

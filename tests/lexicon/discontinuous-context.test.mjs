@@ -240,3 +240,16 @@ test('participial homograph profile and confirmation use the same Latin u/v fold
   assert.ok(p,word);assert.equal(p.traits.gap[0].exact,word);assert.equal(p.confirmed,false);s.confirm({proposalId:p.proposalId,confirmed:true});
  }
 });
+
+test('same native verb participle and enclitic gerundive share a verified outer accusative head',()=>{
+ const n=(lemma,sourceId,pos,forme,morpho,tagId,tag,enclitic='')=>({lemma,sourceId,pos,readings:[{forme,morpho,tagId,tag,enclitic}]});
+ const prep=n('ante','10','r','ante','invariable',416,'inv.'),part=n('condo','4875','v','conditam','participio de perfecto pasivo acusativo femenino singular',317,'participle perfect passive feminine accusative singular'),other=n('condio','4865','v','conditam','participio de perfecto pasivo acusativo femenino singular',317,'participle perfect passive feminine accusative singular'),m=n('condo','4875','v','cōndēndăm·vĕ','gerundivo acusativo femenino singular',353,'gerundive feminine accusative singular','vĕ'),head=n('urbs','23094','n','urbem','acusativo singular',3,'accusative singular');
+ const build=(mid=m,text='ante conditam condendamve urbem')=>{const f=fixture('la',text,[['ante',[prep]],['conditam',[part,other]],['condendamve',[mid]],['urbem',[head]]]);f.latinGrammar={genderFor(c){return c.sourceId==='23094'?{genders:['feminine'],provenance:{type:'native-noun-grammar'}}:null;}};return f;};
+ const pick=r=>r.hints.find(h=>h.pairs?.some(p=>p.traits.gapKind==='coordinated-gerundive'));
+ const f=build(),before=structuredClone(f.evidence),review=reviewGrammaticalContext(f),h=pick(review);
+ assert.ok(h);assert.equal(h.selected,null);assert.ok(h.risks.includes('coordinated-gerundive-attachment-unresolved'));assert.deepEqual(f.evidence,before);
+ const pairs=h.pairs.filter(p=>p.traits.gapKind==='coordinated-gerundive');assert.ok(pairs.length);assert.ok(pairs.every(p=>p.left.sourceId==='4875'&&p.traits.gap[0].readings[0].sourceTagId===353));
+ const s=createContextDecisionSession({language:'la',text:f.text,documentId:'D',revision:'1',review}),v=s.list().find(p=>p.traits.gapKind==='coordinated-gerundive');assert.ok(v);assert.equal(s.confirmed().length,0);s.confirm({proposalId:v.proposalId,confirmed:true});
+ const broken=structuredClone(review);pick(broken).pairs.find(p=>p.traits.gapKind==='coordinated-gerundive').traits.gap[0].readings[0].encliticEvidence.enclitic='que';assert.throws(()=>createContextDecisionSession({language:'la',text:f.text,documentId:'D',revision:'1',review:broken}),/Invalid coordinated gerundive proof/);
+ for(const bad of [build({...m,sourceId:'4860'}),build({...m,readings:[{...m.readings[0],enclitic:''}]}),build({...m,readings:[{...m.readings[0],forme:'condendamve'}]}),build(m,'ante conditam condendamve, urbem'),{...f,protectedRanges:[{start:0,end:4}]}])assert.equal(pick(reviewGrammaticalContext(bad)),undefined);
+});
