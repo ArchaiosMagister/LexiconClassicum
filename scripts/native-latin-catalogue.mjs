@@ -13,5 +13,5 @@ export async function openNativeLatinCatalogue(){
   vm.runInContext(f==='motor.js'?adaptLatinMotor(b.toString('utf8')):b.toString('utf8'),ctx,{filename:f});
  }
  await ctx.api.call('warm');
- return {latinCatalogue:options=>ctx.api.call('latinCatalogue',options),latin:sourceId=>ctx.api.call('latinParadigm',{sourceId})};
+ return {latinCatalogue:options=>ctx.api.call('latinCatalogue',options),latin:sourceId=>ctx.api.call('latinParadigm',{sourceId}),schoolCitations:sourceIds=>ctx.api.call('latinParadigms',{sourceIds,schoolOnly:true})};
 }
