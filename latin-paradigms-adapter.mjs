@@ -55,14 +55,36 @@ function lexiconSchoolCitation(core,lemma){
   const impersonal=!defective&&(/impers\.|défectif utilisé seulement à la 3ème/u.test(lemma.indMorph)||
    ['oporteo','paeniteo','piget','licet','libet','decet'].includes(key));
   const deponent=models.some(model=>['imitor','uereor','sequor','patior','morior','potior'].includes(model));
-  const compoundPerfect=deponent||hints.some(value=>/\bsum$/u.test(value));
+  // A standalone "sum" may be the printed suffix of the supine, not
+  // the auxiliary. Disambiguate only a bounded active signature with
+  // independent, exact native slot witnesses; retain all native variants.
+  const activeModel={amo:['as','are','1'],do:['as','are','1'],moneo:['es','ere','2'],lego:['is','ere','3'],dico:['is','ere','3'],capio:['is','ere','3'],facio:['is','ere','3'],audio:['is','ire','4']}[lemma.modeleNom];
+  let suffixEvidence=null;
+  if(activeModel&&!deponent&&!defective&&!impersonal&&hints.includes('sum')){
+   const fields=hints.slice();
+   if(['intr.','tr.'].includes(fields.at(-1)))fields.pop();
+   const [person,infinitive,klass]=activeModel;
+   let pair=null;
+   if(fields.length===4&&fields[0]===person&&fields[1]===infinitive)pair=fields.slice(2);
+   else if(fields.length===3&&[infinitive,klass].includes(fields[2]))pair=fields.slice(0,2);
+   else if(fields.length===2)pair=fields;
+   if(pair&&/^[\p{Script=Latin}]*i$/u.test(pair[0])&&pair[1]==='sum'&&!hints.some(h=>/\s+sum$/u.test(h))){
+    const native=id=>[...new Set([...X.formsOf(lemma,id)].map(plain))];
+    const presentWitness=native(121),perfectWitness=native(139),supineWitness=native(265);
+    const matches=(values,suffix)=>values.length>0&&values.every(v=>/^[\p{Script=Latin}]+$/u.test(v)&&lexiconSchoolKey(v).endsWith(lexiconSchoolKey(suffix)));
+    if(presentWitness.some(v=>lexiconSchoolKey(v)===lexiconSchoolKey(head))&&matches(perfectWitness,pair[0])&&matches(supineWitness,'sum')){
+     suffixEvidence={kind:'standalone-supine-suffix',rawGrammar:lemma.indMorph,slots:{present:121,perfect:139,supine:265},perfect:perfectWitness,supine:supineWitness};
+    }
+   }
+  }
+  const compoundPerfect=deponent||(!suffixEvidence&&hints.some(value=>/\bsum$/u.test(value)));
   const noSupine=impersonal||models.some(model=>['sum','uolo','aio'].includes(model));
   const conjugation=defective||key==='inquam'?'irr.':models.map(model=>classes[model]).find(Boolean);
   const present=defective?'':(impersonal?forms(123,head):forms(121,head))||head;
   const part=compoundPerfect?forms(deponent?375:303,head):'';
   const perfect=part?part.split(' / ').map(form=>form+' sum').join(' / '):
-   compoundPerfect?'':forms(impersonal?141:139,hints[2]);
-  const supine=compoundPerfect||noSupine?'':forms(265,hints[3]);
+   compoundPerfect?'':suffixEvidence?suffixEvidence.perfect.join(' / '):forms(impersonal?141:139,hints[2]);
+  const supine=compoundPerfect||noSupine?'':suffixEvidence?suffixEvidence.supine.join(' / '):forms(265,hints[3]);
   const suffix=conjugation?' ('+conjugation+')':'';
   const lemmaHead=present||(defective?perfect:head)||head;
   const complete=!!(conjugation&&(present||defective)&&
@@ -70,7 +92,8 @@ function lexiconSchoolCitation(core,lemma){
   const parts=[present,perfect,supine].filter(Boolean).join(', ');
   const absent=(noSupine&&!compoundPerfect||defective&&!supine)&&parts?' –':'';
   return {entry:(parts||lemmaHead)+absent+suffix,lemma:lemmaHead,short:lemmaHead+suffix,
-   shortComplete:!!(conjugation&&(present||defective)),category:'verb',complete};
+   shortComplete:!!(conjugation&&(present||defective)),category:'verb',complete,
+   ...(suffixEvidence?{notationEvidence:suffixEvidence}:{})};
  }
  if(pos.includes('n')){
   const singular=forms(1,head);

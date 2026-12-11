@@ -1,0 +1,1013 @@
+{
+  "schema": "lexicon-principal-format-followup/1",
+  "date": "2026-12-11",
+  "baseCommit": "49656a57203013066ee3d59bd1d1ff1e15d60cc7",
+  "sourceAudit": "docs/audits/principal-notation-compact-20261211.json",
+  "qualification": "pending-real-native-and-CI",
+  "bareSum": {
+    "count": 51,
+    "policy": "Only exact active notation with separately matching original slots 121, 139, 265. No vendor data or identity change.",
+    "rows": [
+      {
+        "id": "45",
+        "head": "abludo",
+        "sourceKey": "abludo",
+        "rawLemma": "ā̆blūdo",
+        "model": "lego",
+        "grammar": "si, sum, intr.",
+        "originalCitation": "abludo, ablusus sum (3ª)",
+        "expectedPerfect": [
+          "ā̆blūsī"
+        ],
+        "expectedSupine": [
+          "ā̆blūsŭm"
+        ],
+        "expectedCitation": "abludo, ablusi, ablusum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "65",
+        "head": "abrado",
+        "sourceKey": "abrado",
+        "rawLemma": "ā̆brādo",
+        "model": "lego",
+        "grammar": "si, sum, 3",
+        "originalCitation": "abrado, abrasus sum (3ª)",
+        "expectedPerfect": [
+          "ā̆brāsī"
+        ],
+        "expectedSupine": [
+          "ā̆brāsŭm"
+        ],
+        "expectedCitation": "abrado, abrasi, abrasum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "142",
+        "head": "accendo",
+        "sourceKey": "accendo",
+        "rawLemma": "āccēndo",
+        "model": "lego",
+        "grammar": "is, ere, di, sum",
+        "originalCitation": "accendo, accensus sum (3ª)",
+        "expectedPerfect": [
+          "āccēndī"
+        ],
+        "expectedSupine": [
+          "āccēnsŭm"
+        ],
+        "expectedCitation": "accendo, accendi, accensum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "652",
+        "head": "advorto",
+        "sourceKey": "aduorto",
+        "rawLemma": "ādvōrto",
+        "model": "lego",
+        "grammar": "is, ere, ti, sum",
+        "originalCitation": "advorto, advorsus sum (3ª)",
+        "expectedPerfect": [
+          "ādvōrtī"
+        ],
+        "expectedSupine": [
+          "ādvōrsŭm"
+        ],
+        "expectedCitation": "advorto, advorti, advorsum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "1445",
+        "head": "animadverto",
+        "sourceKey": "animaduerto",
+        "rawLemma": "ănĭmādvērto",
+        "model": "lego",
+        "grammar": "is, ere, ti, sum",
+        "originalCitation": "animadverto, animadversus sum (3ª)",
+        "expectedPerfect": [
+          "ănĭmādvērtī"
+        ],
+        "expectedSupine": [
+          "ănĭmādvērsŭm"
+        ],
+        "expectedCitation": "animadverto, animadverti, animadversum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "2460",
+        "head": "averto",
+        "sourceKey": "auerto",
+        "rawLemma": "āvērto",
+        "model": "lego",
+        "grammar": "is, ere, ti, sum",
+        "originalCitation": "averto, aversus sum (3ª)",
+        "expectedPerfect": [
+          "āvērtī"
+        ],
+        "expectedSupine": [
+          "āvērsŭm"
+        ],
+        "expectedCitation": "averto, averti, aversum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "4076",
+        "head": "circumcludo",
+        "sourceKey": "circumcludo",
+        "rawLemma": "cīrcūmclūdo",
+        "model": "lego",
+        "grammar": "si, sum, 3",
+        "originalCitation": "circumcludo, circumclusus sum (3ª)",
+        "expectedPerfect": [
+          "cīrcūmclūsī"
+        ],
+        "expectedSupine": [
+          "cīrcūmclūsŭm"
+        ],
+        "expectedCitation": "circumcludo, circumclusi, circumclusum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "4503",
+        "head": "colludo",
+        "sourceKey": "colludo",
+        "rawLemma": "cōllūdo",
+        "model": "lego",
+        "grammar": "is, ere, si, sum, intr.",
+        "originalCitation": "colludo, collusus sum (3ª)",
+        "expectedPerfect": [
+          "cōllūsī"
+        ],
+        "expectedSupine": [
+          "cōllūsŭm"
+        ],
+        "expectedCitation": "colludo, collusi, collusum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "5450",
+        "head": "corrodo",
+        "sourceKey": "corrodo",
+        "rawLemma": "cōrrōdo",
+        "model": "lego",
+        "grammar": "is, ere, si, sum",
+        "originalCitation": "corrodo, corrosus sum (3ª)",
+        "expectedPerfect": [
+          "cōrrōsī"
+        ],
+        "expectedSupine": [
+          "cōrrōsŭm"
+        ],
+        "expectedCitation": "corrodo, corrosi, corrosum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "6398",
+        "head": "deprehendo",
+        "sourceKey": "deprehendo",
+        "rawLemma": "dēprĕhēndo",
+        "model": "lego",
+        "grammar": "is, ere, di, sum",
+        "originalCitation": "deprehendo, deprehensus sum (3ª)",
+        "expectedPerfect": [
+          "dēprĕhēndī"
+        ],
+        "expectedSupine": [
+          "dēprĕhēnsŭm"
+        ],
+        "expectedCitation": "deprehendo, deprehendi, deprehensum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "6400",
+        "head": "deprendo",
+        "sourceKey": "deprendo",
+        "rawLemma": "dēprēndo",
+        "model": "lego",
+        "grammar": "is, ere, di, sum",
+        "originalCitation": "deprendo, deprensus sum (3ª)",
+        "expectedPerfect": [
+          "dēprēndī"
+        ],
+        "expectedSupine": [
+          "dēprēnsŭm"
+        ],
+        "expectedCitation": "deprendo, deprendi, deprensum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "6443",
+        "head": "descendo",
+        "sourceKey": "descendo",
+        "rawLemma": "dēscēndo",
+        "model": "lego",
+        "grammar": "is, ere, di, sum",
+        "originalCitation": "descendo, descensus sum (3ª)",
+        "expectedPerfect": [
+          "dēscēndī"
+        ],
+        "expectedSupine": [
+          "dēscēnsŭm"
+        ],
+        "expectedCitation": "descendo, descendi, descensum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "6489",
+        "head": "despondeo",
+        "sourceKey": "despondeo",
+        "rawLemma": "dēspōndĕo",
+        "model": "moneo",
+        "grammar": "es, ere, di, sum",
+        "originalCitation": "despondeo, desponsus sum (2ª)",
+        "expectedPerfect": [
+          "dēspōndī"
+        ],
+        "expectedSupine": [
+          "dēspōnsŭm"
+        ],
+        "expectedCitation": "despondeo, despondi, desponsum (2ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "6523",
+        "head": "detergeo",
+        "sourceKey": "detergeo",
+        "rawLemma": "dētērgĕo",
+        "model": "moneo",
+        "grammar": "es, ere, si, sum",
+        "originalCitation": "detergeo, detersus sum (2ª)",
+        "expectedPerfect": [
+          "dētērsī"
+        ],
+        "expectedSupine": [
+          "dētērsŭm"
+        ],
+        "expectedCitation": "detergeo, detersi, detersum (2ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "6846",
+        "head": "dispargo",
+        "sourceKey": "dispargo",
+        "rawLemma": "dīspārgo",
+        "model": "lego",
+        "grammar": "is, ere, parsi, sum",
+        "originalCitation": "dispargo, disparsus sum (3ª)",
+        "expectedPerfect": [
+          "dīspārsī"
+        ],
+        "expectedSupine": [
+          "dīspārsŭm"
+        ],
+        "expectedCitation": "dispargo, disparsi, disparsum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "6993",
+        "head": "divorto",
+        "sourceKey": "diuorto",
+        "rawLemma": "dīvōrto",
+        "model": "lego",
+        "grammar": "is, ere, ti, sum",
+        "originalCitation": "divorto, divorsus sum (3ª)",
+        "expectedPerfect": [
+          "dīvōrtī"
+        ],
+        "expectedSupine": [
+          "dīvōrsŭm"
+        ],
+        "expectedCitation": "divorto, divorti, divorsum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "7763",
+        "head": "escendo",
+        "sourceKey": "escendo",
+        "rawLemma": "ēscēndo",
+        "model": "lego",
+        "grammar": "is, ere, di, sum",
+        "originalCitation": "escendo, escensus sum (3ª)",
+        "expectedPerfect": [
+          "ēscēndī"
+        ],
+        "expectedSupine": [
+          "ēscēnsŭm"
+        ],
+        "expectedCitation": "escendo, escendi, escensum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "10367",
+        "head": "immergo",
+        "sourceKey": "immergo",
+        "rawLemma": "īmmērgo",
+        "model": "lego",
+        "grammar": "si, sum, 3",
+        "originalCitation": "immergo, immersus sum (3ª)",
+        "expectedPerfect": [
+          "īmmērsī"
+        ],
+        "expectedSupine": [
+          "īmmērsŭm"
+        ],
+        "expectedCitation": "immergo, immersi, immersum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "11509",
+        "head": "interverto,intervorto",
+        "sourceKey": "interuerto",
+        "rawLemma": "īntērvērto,īntērvōrto",
+        "model": "lego",
+        "grammar": "is, ere, ti, sum",
+        "originalCitation": "interverto, interversus sum / intervorsus sum (3ª)",
+        "expectedPerfect": [
+          "īntērvērtī",
+          "īntērvōrtī"
+        ],
+        "expectedSupine": [
+          "īntērvērsŭm",
+          "īntērvōrsŭm"
+        ],
+        "expectedCitation": "interverto, interverti / intervorti, interversum / intervorsum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "11624",
+        "head": "inviso",
+        "sourceKey": "inuiso",
+        "rawLemma": "īnvīso",
+        "model": "lego",
+        "grammar": "is, ere, si, sum",
+        "originalCitation": "inviso, invisus sum (3ª)",
+        "expectedPerfect": [
+          "īnvīsī"
+        ],
+        "expectedSupine": [
+          "īnvīsŭm"
+        ],
+        "expectedCitation": "inviso, invisi, invisum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "12033",
+        "head": "laedo,lido",
+        "sourceKey": "laedo",
+        "rawLemma": "lāedo,līdo",
+        "model": "lego",
+        "grammar": "is, ere, si, sum",
+        "originalCitation": "laedo, laesus sum (3ª)",
+        "expectedPerfect": [
+          "lāesī"
+        ],
+        "expectedSupine": [
+          "lāesŭm"
+        ],
+        "expectedCitation": "laedo, laesi, laesum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "16379",
+        "head": "permulceo",
+        "sourceKey": "permulceo",
+        "rawLemma": "pērmūlcĕo",
+        "model": "moneo",
+        "grammar": "es, ere, si, sum",
+        "originalCitation": "permulceo, permulsus sum (2ª)",
+        "expectedPerfect": [
+          "pērmūlsī"
+        ],
+        "expectedSupine": [
+          "pērmūlsŭm"
+        ],
+        "expectedCitation": "permulceo, permulsi, permulsum (2ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "17008",
+        "head": "plaudo",
+        "sourceKey": "plaudo",
+        "rawLemma": "plāudo",
+        "model": "lego",
+        "grammar": "is, ere, si, sum",
+        "originalCitation": "plaudo, plausus sum (3ª)",
+        "expectedPerfect": [
+          "plāusī"
+        ],
+        "expectedSupine": [
+          "plāusŭm"
+        ],
+        "expectedCitation": "plaudo, plausi, plausum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "17407",
+        "head": "praecludo",
+        "sourceKey": "praecludo",
+        "rawLemma": "prāeclūdo",
+        "model": "lego",
+        "grammar": "si, sum, ere",
+        "originalCitation": "praecludo, praeclusus sum (3ª)",
+        "expectedPerfect": [
+          "prāeclūsī"
+        ],
+        "expectedSupine": [
+          "prāeclūsŭm"
+        ],
+        "expectedCitation": "praecludo, praeclusi, praeclusum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "17691",
+        "head": "praeverto",
+        "sourceKey": "praeuerto",
+        "rawLemma": "prāevērto",
+        "model": "lego",
+        "grammar": "is, ere, ti, sum",
+        "originalCitation": "praeverto, praeversus sum (3ª)",
+        "expectedPerfect": [
+          "prāevērtī"
+        ],
+        "expectedSupine": [
+          "prāevērsŭm"
+        ],
+        "expectedCitation": "praeverto, praeverti, praeversum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "17698",
+        "head": "prandeo",
+        "sourceKey": "prandeo",
+        "rawLemma": "prāndĕo",
+        "model": "moneo",
+        "grammar": "es, ere, di, sum",
+        "originalCitation": "prandeo, pransus sum (2ª)",
+        "expectedPerfect": [
+          "prāndī"
+        ],
+        "expectedSupine": [
+          "prānsŭm"
+        ],
+        "expectedCitation": "prandeo, prandi, pransum (2ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "19076",
+        "head": "reprehendo",
+        "sourceKey": "reprehendo",
+        "rawLemma": "rĕprĕhēndo",
+        "model": "lego",
+        "grammar": "is, ere, di, sum",
+        "originalCitation": "reprehendo, reprehensus sum (3ª)",
+        "expectedPerfect": [
+          "rĕprĕhēndī"
+        ],
+        "expectedSupine": [
+          "rĕprĕhēnsŭm"
+        ],
+        "expectedCitation": "reprehendo, reprehendi, reprehensum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "19139",
+        "head": "respondeo",
+        "sourceKey": "respondeo",
+        "rawLemma": "rēspōndĕo",
+        "model": "moneo",
+        "grammar": "es, ere, di, sum",
+        "originalCitation": "respondeo, responsus sum (2ª)",
+        "expectedPerfect": [
+          "rēspōndī"
+        ],
+        "expectedSupine": [
+          "rēspōnsŭm"
+        ],
+        "expectedCitation": "respondeo, respondi, responsum (2ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "19221",
+        "head": "reverto",
+        "sourceKey": "reuerto",
+        "rawLemma": "rĕvērto",
+        "model": "lego",
+        "grammar": "is, ere, i, sum",
+        "originalCitation": "reverto, reversus sum (3ª)",
+        "expectedPerfect": [
+          "rĕvērtī"
+        ],
+        "expectedSupine": [
+          "rĕvērsŭm"
+        ],
+        "expectedCitation": "reverto, reverti, reversum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "20809",
+        "head": "spargo",
+        "sourceKey": "spargo",
+        "rawLemma": "spārgo",
+        "model": "lego",
+        "grammar": "is, ere, sparsi, sum",
+        "originalCitation": "spargo, sparsus sum (3ª)",
+        "expectedPerfect": [
+          "spārsī"
+        ],
+        "expectedSupine": [
+          "spārsŭm"
+        ],
+        "expectedCitation": "spargo, sparsi, sparsum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "21610",
+        "head": "suscenseo",
+        "sourceKey": "suscenseo",
+        "rawLemma": "sūscēnsĕo",
+        "model": "moneo",
+        "grammar": "es, ere, sŭi, sum",
+        "originalCitation": "suscenseo, suscensus sum (2ª)",
+        "expectedPerfect": [
+          "sūscēnsŭī"
+        ],
+        "expectedSupine": [
+          "sūscēnsŭm"
+        ],
+        "expectedCitation": "suscenseo, suscensui, suscensum (2ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "21622",
+        "head": "suspendo",
+        "sourceKey": "suspendo",
+        "rawLemma": "sūspēndo",
+        "model": "lego",
+        "grammar": "is, ere, di, sum",
+        "originalCitation": "suspendo, suspensus sum (3ª)",
+        "expectedPerfect": [
+          "sūspēndī"
+        ],
+        "expectedSupine": [
+          "sūspēnsŭm"
+        ],
+        "expectedCitation": "suspendo, suspendi, suspensum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "40289",
+        "head": "abrodo",
+        "sourceKey": "abrodo",
+        "rawLemma": "ā̆brōdo",
+        "model": "lego",
+        "grammar": "si, sum, 3",
+        "originalCitation": "abrodo, abrosus sum (3ª)",
+        "expectedPerfect": [
+          "ā̆brōsī"
+        ],
+        "expectedSupine": [
+          "ā̆brōsŭm"
+        ],
+        "expectedCitation": "abrodo, abrosi, abrosum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "40367",
+        "head": "abverto",
+        "sourceKey": "abuerto",
+        "rawLemma": "ābvērto",
+        "model": "lego",
+        "grammar": "ti, sum, 3",
+        "originalCitation": "abverto, abversus sum (3ª)",
+        "expectedPerfect": [
+          "ābvērtī"
+        ],
+        "expectedSupine": [
+          "ābvērsŭm"
+        ],
+        "expectedCitation": "abverto, abverti, abversum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "42939",
+        "head": "applodo",
+        "sourceKey": "applodo",
+        "rawLemma": "āpplōdo",
+        "model": "lego",
+        "grammar": "si, sum, 3",
+        "originalCitation": "applodo, applosus sum (3ª)",
+        "expectedPerfect": [
+          "āpplōsī"
+        ],
+        "expectedSupine": [
+          "āpplōsŭm"
+        ],
+        "expectedCitation": "applodo, applosi, applosum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "47388",
+        "head": "clodo",
+        "sourceKey": "clodo",
+        "rawLemma": "clōdo",
+        "model": "lego",
+        "grammar": "si, sum, 3",
+        "originalCitation": "clodo, closus sum (3ª)",
+        "expectedPerfect": [
+          "clōsī"
+        ],
+        "expectedSupine": [
+          "clōsŭm"
+        ],
+        "expectedCitation": "clodo, closi, closum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "48410",
+        "head": "compraehendo",
+        "sourceKey": "compraehendo",
+        "rawLemma": "cōmprāehēndo",
+        "model": "lego",
+        "grammar": "di, sum, 3",
+        "originalCitation": "compraehendo, compraehensus sum (3ª)",
+        "expectedPerfect": [
+          "cōmprāehēndī"
+        ],
+        "expectedSupine": [
+          "cōmprāehēnsŭm"
+        ],
+        "expectedCitation": "compraehendo, compraehendi, compraehensum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "48411",
+        "head": "compraendo",
+        "sourceKey": "compraendo",
+        "rawLemma": "cōmprāendo",
+        "model": "lego",
+        "grammar": "di, sum, 3",
+        "originalCitation": "compraendo, compraensus sum (3ª)",
+        "expectedPerfect": [
+          "cōmprāendī"
+        ],
+        "expectedSupine": [
+          "cōmprāensŭm"
+        ],
+        "expectedCitation": "compraendo, compraendi, compraensum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "51932",
+        "head": "devorto",
+        "sourceKey": "deuorto",
+        "rawLemma": "dēvōrto",
+        "model": "lego",
+        "grammar": "ti, sum, 3",
+        "originalCitation": "devorto, devorsus sum (3ª)",
+        "expectedPerfect": [
+          "dēvōrtī"
+        ],
+        "expectedSupine": [
+          "dēvōrsŭm"
+        ],
+        "expectedCitation": "devorto, devorti, devorsum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "54483",
+        "head": "evorto",
+        "sourceKey": "euorto",
+        "rawLemma": "ēvōrto",
+        "model": "lego",
+        "grammar": "ti, sum, 3",
+        "originalCitation": "evorto, evorsus sum (3ª)",
+        "expectedPerfect": [
+          "ēvōrtī"
+        ],
+        "expectedSupine": [
+          "ēvōrsŭm"
+        ],
+        "expectedCitation": "evorto, evorti, evorsum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "55147",
+        "head": "exscendo",
+        "sourceKey": "exscendo",
+        "rawLemma": "ēxscēndo",
+        "model": "lego",
+        "grammar": "di, sum, 3",
+        "originalCitation": "exscendo, exscensus sum (3ª)",
+        "expectedPerfect": [
+          "ēxscēndī"
+        ],
+        "expectedSupine": [
+          "ēxscēnsŭm"
+        ],
+        "expectedCitation": "exscendo, exscendi, exscensum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "59657",
+        "head": "incudo",
+        "sourceKey": "incudo",
+        "rawLemma": "īncūdō",
+        "model": "lego",
+        "grammar": "di, sum, ĕre",
+        "originalCitation": "incudo, incusus sum (3ª)",
+        "expectedPerfect": [
+          "īncūdī"
+        ],
+        "expectedSupine": [
+          "īncūsŭm"
+        ],
+        "expectedCitation": "incudo, incudi, incusum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "66118",
+        "head": "obludo",
+        "sourceKey": "obludo",
+        "rawLemma": "ōblūdo",
+        "model": "lego",
+        "grammar": "si, sum, 3, intr.",
+        "originalCitation": "obludo, oblusus sum (3ª)",
+        "expectedPerfect": [
+          "ōblūsī"
+        ],
+        "expectedSupine": [
+          "ōblūsŭm"
+        ],
+        "expectedCitation": "obludo, oblusi, oblusum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "70500",
+        "head": "praeludo",
+        "sourceKey": "praeludo",
+        "rawLemma": "prāelūdo",
+        "model": "lego",
+        "grammar": "si, sum, 3",
+        "originalCitation": "praeludo, praelusus sum (3ª)",
+        "expectedPerfect": [
+          "prāelūsī"
+        ],
+        "expectedSupine": [
+          "prāelūsŭm"
+        ],
+        "expectedCitation": "praeludo, praelusi, praelusum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "70573",
+        "head": "praendo",
+        "sourceKey": "praendo",
+        "rawLemma": "prāendo",
+        "model": "lego",
+        "grammar": "di, sum, 3",
+        "originalCitation": "praendo, praensus sum (3ª)",
+        "expectedPerfect": [
+          "prāendī"
+        ],
+        "expectedSupine": [
+          "prāensŭm"
+        ],
+        "expectedCitation": "praendo, praendi, praensum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "72757",
+        "head": "reclaudo",
+        "sourceKey": "reclaudo",
+        "rawLemma": "rē̆clāudo",
+        "model": "lego",
+        "grammar": "si, sum, 3",
+        "originalCitation": "reclaudo, reclausus sum (3ª)",
+        "expectedPerfect": [
+          "rē̆clāusī"
+        ],
+        "expectedSupine": [
+          "rē̆clāusŭm"
+        ],
+        "expectedCitation": "reclaudo, reclausi, reclausum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "73296",
+        "head": "repraendo",
+        "sourceKey": "repraendo",
+        "rawLemma": "rĕprāendo",
+        "model": "lego",
+        "grammar": "di, sum, 3",
+        "originalCitation": "repraendo, repraensus sum (3ª)",
+        "expectedPerfect": [
+          "rĕprāendī"
+        ],
+        "expectedSupine": [
+          "rĕprāensŭm"
+        ],
+        "expectedCitation": "repraendo, repraendi, repraensum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "77134",
+        "head": "subostendo",
+        "sourceKey": "subostendo",
+        "rawLemma": "sŭbōstēndo",
+        "model": "lego",
+        "grammar": "di, sum, 3",
+        "originalCitation": "subostendo, subostensus sum (3ª)",
+        "expectedPerfect": [
+          "sŭbōstēndī"
+        ],
+        "expectedSupine": [
+          "sŭbōstēnsŭm"
+        ],
+        "expectedCitation": "subostendo, subostendi, subostensum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "78100",
+        "head": "surrado",
+        "sourceKey": "surrado",
+        "rawLemma": "sūrrādo",
+        "model": "lego",
+        "grammar": "si, sum, 3",
+        "originalCitation": "surrado, surrasus sum (3ª)",
+        "expectedPerfect": [
+          "sūrrāsī"
+        ],
+        "expectedSupine": [
+          "sūrrāsŭm"
+        ],
+        "expectedCitation": "surrado, surrasi, surrasum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "79539",
+        "head": "transscendo",
+        "sourceKey": "transscendo",
+        "rawLemma": "trānsscēndo",
+        "model": "lego",
+        "grammar": "di, sum, 3",
+        "originalCitation": "transscendo, transscensus sum (3ª)",
+        "expectedPerfect": [
+          "trānsscēndī"
+        ],
+        "expectedSupine": [
+          "trānsscēnsŭm"
+        ],
+        "expectedCitation": "transscendo, transscendi, transscensum (3ª)",
+        "certified": false,
+        "selected": null
+      },
+      {
+        "id": "79573",
+        "head": "transvorto",
+        "sourceKey": "transuorto",
+        "rawLemma": "trānsvōrto",
+        "model": "lego",
+        "grammar": "i, sum, ĕre",
+        "originalCitation": "transvorto, transvorsus sum (3ª)",
+        "expectedPerfect": [
+          "trānsvōrtī"
+        ],
+        "expectedSupine": [
+          "trānsvōrsŭm"
+        ],
+        "expectedCitation": "transvorto, transvorti, transvorsum (3ª)",
+        "certified": false,
+        "selected": null
+      }
+    ]
+  },
+  "claudo": {
+    "id": "4256",
+    "rawGrammar": "is, ere, clausi, clausum, intr.",
+    "model": "lego",
+    "originalCitation": "claudo, claudavi, clausum (3ª)",
+    "originalPerfect": [
+      "clāudāvī"
+    ],
+    "originalSupine": [
+      "clāusŭm"
+    ],
+    "originalProof": [
+      {
+        "surface": "clāudāvī",
+        "proofs": [
+          {
+            "kind": "model-generated-radical",
+            "radical": "clāudāv",
+            "radicalNumber": 1,
+            "ending": "ī",
+            "rank": 10,
+            "generator": "1,āv"
+          }
+        ]
+      }
+    ],
+    "otherNativeIdentity": {
+      "id": "4257",
+      "head": "claudo",
+      "rawGrammar": "(cludo) is, ere, clausi, clausum",
+      "citation": "claudo, clausi, clausum (3ª)"
+    },
+    "dictionary": [
+      {
+        "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",13128]",
+        "ordinal": 13128,
+        "sourceHead": "1 claudo",
+        "descriptorShape": "3",
+        "supported": [
+          {
+            "entry": "claudo, clausi, clausum (3ª)",
+            "perfect": [
+              "clausi"
+            ],
+            "supine": [
+              "clausum"
+            ],
+            "rule": "claudo"
+          }
+        ]
+      },
+      {
+        "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",13129]",
+        "ordinal": 13129,
+        "sourceHead": "2 claudo",
+        "descriptorShape": "2",
+        "supported": []
+      }
+    ],
+    "interpretations": [
+      {
+        "ordinal": 13128,
+        "sense": "cerrar",
+        "citation": "claudo, clausi, clausum (3ª)",
+        "reference": "https://www.alatius.com/ls/index.php?l=clausum"
+      },
+      {
+        "ordinal": 13129,
+        "sense": "cojear",
+        "perfect": "No perfect documented by Lewis & Short",
+        "reference": "https://www.alatius.com/ls/index.php?l=clausi"
+      }
+    ],
+    "gaffiotCrossCheck": "https://logeion.org/claudo",
+    "reason": "The intransitive marker conflicts with the printed principal parts of the transitive homograph. A distinct native identity already has clausi. Do not copy its perfect onto 4256 or merge the identities.",
+    "status": "requires-native-sense-review",
+    "selected": null,
+    "certified": false,
+    "requiresConfirmation": true
+  }
+}

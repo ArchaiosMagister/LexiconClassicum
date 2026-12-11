@@ -15,28 +15,55 @@ const conjugationFor={amo:'1ª',do:'1ª',moneo:'2ª',lego:'3ª',dico:'3ª',capio
 // A single dash in a three-field citation has no safe slot assignment.
 function printedSlot(s,kind){
  if(/^[-–—]$/u.test(s))return {kind:'dash',notation:s};
- const values=s.split(/\s+(?:o|ou|et|y)\s+|\s*\/\s*/u).map(v=>v.trim());
+ const split=(value,inside=false)=>value.split(inside?/\s+(?:o|ou|et|y)\s+|\s*\/\s*|\s*,\s*/u:/\s+(?:o|ou|et|y)\s+|\s*\/\s*/u).map(v=>v.trim());
+ // Only a terminal parenthesis containing complete same-slot alternatives
+ // is admitted; embedded letter alternations and commentary are not expanded.
+ const parenthetical=s.match(/^(\S+)\s+\(([^()]+)\)$/u);
+ const values=parenthetical?[parenthetical[1],...split(parenthetical[2],true)]:split(s);
  if(!values.length||values.length>4||values.some(v=>!word.test(v)||!plain(v).endsWith(kind==='perfect'?'i':'um')))return null;
  return values.length===1?{kind:'form-or-suffix',notation:s}:{kind:'explicit-alternatives',notation:s,alternatives:values};
 }
+// Separate only top-level commas. Malformed or nested parentheses are
+// intentionally not parsed; no reconstruction of source strings.
+function notationFields(grammar){
+ let depth=0,start=0;const fields=[];
+ for(let i=0;i<grammar.length;i++){
+  const c=grammar[i];
+  if(c==='('){if(depth)return null;depth=1;}
+  else if(c===')'){if(!depth)return null;depth=0;}
+  else if(c===','&&!depth){fields.push(grammar.slice(start,i).trim().normalize('NFC'));start=i+1;}
+ }
+ if(depth)return null;
+ fields.push(grammar.slice(start).trim().normalize('NFC'));return fields;
+}
 export function classifyPrintedFields(row){
- const rawFields=row.rawGrammar.split(',').map(s=>s.trim().normalize('NFC')),fields=rawFields.map(uq),conj=conjugationFor[row.model];
+ const rawFields=notationFields(row.rawGrammar),fields=rawFields?.map(uq),conj=conjugationFor[row.model];
  const expected={'1ª':['as','are'],'2ª':['es','ere'],'3ª':['is','ere'],'mx.':['is','ere'],'4ª':['is','ire']}[conj];
  const result=(kind,perfect=null,supine=null,extra={})=>({kind,conjugation:conj??null,perfect,supine,...extra});
  if(!row.rawGrammar.trim())return result('empty-grammar');
  if(!expected)return result('unsupported-model');
+ if(!rawFields)return result('unbalanced-notation');
  // Exact trailing valency abbreviation, never a defectivity assertion.
  let valency=null;
  if(['intr.','tr.'].includes(fields.at(-1))){valency=fields.pop();rawFields.pop();}
  const profileExtra=valency?{valency}:{};
- const activePrefix=fields[0]===expected[0]&&fields[1]===expected[1];
  const validInf=raw=>{
   if(uq(raw)!==expected[1])return false;
   const marked={'1ª':'āre','2ª':'ēre','3ª':'ĕre','mx.':'ĕre','4ª':'īre'}[conj];
   return raw===expected[1]||raw===marked;
  };
  const slot=(s,kind)=>kind==='perfect'&&s==='no perf.'?{kind:'explicit-absence',notation:s}:printedSlot(s,kind);
+ const klass={'1ª':'1','2ª':'2','3ª':'3','mx.':'3','4ª':'4'}[conj];
+ // A full spelling variant before the ordinary prefix is recorded, never
+ // substituted for the native head. Abbreviated aliases (all-) stay queued.
+ const alias=fields[0]?.match(/^\(([\p{Script=Latin}]+)\)\s+(.+)$/u);
+ if(alias&&alias[2]===expected[0]&&validInf(rawFields[1]??'')){
+  fields[0]=alias[2];rawFields[0]=alias[2];profileExtra.headVariant=alias[1];
+ }
+ const activePrefix=fields[0]===expected[0]&&validInf(rawFields[1]??'');
  if(activePrefix){
+  if(fields.length===5&&fields.at(-1)===klass){profileExtra.marker='numbered-class';fields.pop();rawFields.pop();}
+  else if(fields.length===5&&validInf(rawFields.at(-1))){profileExtra.marker='trailing-infinitive';fields.pop();rawFields.pop();}
   if(fields.length===2)return result('present-infinitive-only',null,null,profileExtra);
   if(fields.length===3){
    if(/^[-–—]$/u.test(fields[2]))return result('unassigned-dash',null,null,profileExtra);
@@ -55,7 +82,6 @@ export function classifyPrintedFields(row){
  // Intransitive/transitive labels do not imply a missing supine.
  if(fields.length===1&&validInf(rawFields[0]))return result('infinitive-only',null,null,profileExtra);
  let compact=fields.slice(),form=rawFields.slice(),marker=null;
- const klass={'1ª':'1','2ª':'2','3ª':'3','mx.':'3','4ª':'4'}[conj];
  if(compact.length>1&&compact.at(-1)===klass){marker='numbered-class';compact.pop();form.pop();}
  else if(compact.length>1&&validInf(form.at(-1))){marker='trailing-infinitive';compact.pop();form.pop();}
  else if(compact.length>1&&validInf(form[0])){marker='leading-infinitive';compact.shift();form.shift();}

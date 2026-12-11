@@ -29,7 +29,7 @@ test('three-field and alternative notation gives explicit evidence only for the 
  const p=make('is, ere, ieci');assert.equal(p.printed.kind,'explicit-perfect-only');assert.equal(p.supine.outcome,'unclassified-notation');
  const s=make('is, ere, iectum');assert.equal(s.printed.kind,'explicit-supine-only');assert.equal(s.supine.outcome,'printed-but-empty');assert.equal(s.perfect.outcome,'unclassified-notation');
  const a=make('is, ere, ieci o iaci, iectum');assert.deepEqual(a.printed.perfect.alternatives,['ieci','iaci']);assert.equal(a.perfect.outcome,'printed-not-matched');
- for(const rawGrammar of ['is, ere, ieci or iaci, iectum','is, ere, ieci (iaci), iectum','is, ire, ieci, iectum'])assert.equal(make(rawGrammar).printed,null);
+ for(const rawGrammar of ['is, ere, ieci or iaci, iectum','is, ere, ieci (late), iectum','is, ire, ieci, iectum'])assert.equal(make(rawGrammar).printed,null);
  assert.equal(make('is, ere, ieci, -, intr.').printed.valency,'intr.');
  assert.equal(classifyPrintedFields({...row,rawGrammar:''}).kind,'empty-grammar');
 });
@@ -56,4 +56,27 @@ test('compact printed notation and explicit infinitive/valency markers do not in
 test('no perf. is explicit absence, while intransitive is not',()=>{
  const r={...row,rawGrammar:'no perf., iectum, 3'},d=auditNativePrincipalParts(r,citation,{...record,rawGrammar:r.rawGrammar});
  assert.equal(d.perfect.outcome,'generated-despite-explicit-absence');assert.ok(isPrincipalDiscrepancy(d));assert.equal(d.selected,null);
+});
+
+test('parenthesized full alternatives and trailing markers are explicit but not certified',()=>{
+ const parse=(rawGrammar,model='lego')=>classifyPrintedFields({...row,model,rawGrammar});
+ const piso=parse('is, ere, pinsi (pinsŭi), pinsum (pinsĭtum, pistum)');
+ assert.equal(piso.kind,'four-fields-alternatives');
+ assert.deepEqual(piso.perfect.alternatives,['pinsi','pinsui']);
+ assert.deepEqual(piso.supine.alternatives,['pinsum','pinsitum','pistum']);
+ const abscondo=parse('is, ere, didi (di), ditum (sum)');
+ assert.deepEqual(abscondo.perfect.alternatives,['didi','di']);
+ assert.deepEqual(abscondo.supine.alternatives,['ditum','sum']);
+ assert.deepEqual(parse('bui (psi), ptum','moneo').perfect.alternatives,['bui','psi']);
+ assert.equal(parse('is, ere, scĭdi, scissum, 3').marker,'numbered-class');
+ assert.equal(parse('is, ere, scĭdi, scissum, ĕre').marker,'trailing-infinitive');
+ assert.equal(parse('is, ere, scĭdi, scissum, 2').kind,'unrecognized-field-count');
+ assert.equal(parse('is, ere, scĭdi, scissum, ēre').kind,'unrecognized-field-count');
+ assert.equal(parse('(cludo) is, ere, clausi, clausum').headVariant,'cludo');
+ for(const bad of ['is, ere, i(u)i, itum','is, ere, (to)tondi, tonsum','is, ere, ieci, iectum (mereri, eor, itus sum)','is, ere, pinsi (pinsui, pinsum','is, ere, pinsi ((pinsui)), pinsum']){
+  const r=parse(bad);assert.equal(r.perfect,null,bad);assert.equal(r.supine,null,bad);
+ }
+ const rawGrammar='is, ere, ieci (iaci), iectum',changed={...row,rawGrammar};
+ const d=auditNativePrincipalParts(changed,citation,{...record,rawGrammar});
+ assert.equal(d.selected,null);assert.equal(d.certified,false);assert.equal(d.requiresConfirmation,true);
 });
