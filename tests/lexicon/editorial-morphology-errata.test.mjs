@@ -223,7 +223,7 @@ test('subjicio principal-part erratum fixes exact native family and adds printed
  assert.deepEqual(supplementPrincipalReadings('subieci',[],{...sub,rawGrammar:'different'},anchor),[]);
  assert.deepEqual(principalSupplementRequests('la','subieci'),[{sourceId:'21239',lemma:'subjicio'}]);
  assert.deepEqual(principalSupplementRequests('la','subiectum'),[{sourceId:'21239',lemma:'subjicio'}]);
- assert.deepEqual(principalSupplementRequests('la','subiectus'),[]); // no native supine-family radical is reconstructed
+ assert.deepEqual(supplementPrincipalReadings('subiectus',[],sub,anchor),[]); // no native supine-family radical is reconstructed
 });
 test('concustodio malformed radical is repaired across native forms, preserving the original tag and surface',()=>{
  const p=nativeVerb('4847','cōncūstōdĭo','concustodio','audio','is, ire, iui, itum',[
@@ -244,4 +244,18 @@ test('ambigo generated perfect is excluded from effective classical school displ
  assert.equal(c.citation.entry,'ambigo (3ª)');assert.equal(c.citation.complete,false);assert.equal(c.status,'incomplete');
  const a=makeAnalysis({language:'la',word:'ambigavi',candidates:nativeAnchor(p,p.readings[0])});assert.equal(a.candidates.length,0);assert.equal(a.excludedCandidates[0].sourceId,'1204');
  const another=nativeAnchor({...p,sourceId:'999'},p.readings[0]);assert.equal(makeAnalysis({language:'la',word:'ambigavi',candidates:another}).candidates.length,1);
+});
+
+
+test('prendo preserves the documented late perfect and supplements only independently printed principal parts',()=>{
+ const p=nativeVerb('81890','prendo','prendo','lego','is, ere, i, prensum',[
+  nativePart('prē̆ndīdī',139,perfTag,perfRaw),nativePart('prendo',121,'present indicative active 1st singular','presente de indicativo activo, 1ª pers. singular')]);
+ const e=projectEffectiveParadigm(p);assert.equal(e.readings[0].surface,'prē̆ndīdī');assert.equal(e.excludedReadings,undefined);
+ assert.ok(e.readings.some(r=>r.surface==='prendi'&&r.sourceTagId===null&&r.effectiveSlot==='perfect'));
+ assert.ok(e.readings.some(r=>r.surface==='prensum'&&r.sourceTagId===null&&r.effectiveSlot==='supine'));
+ const c=correctEditorialSchoolCitation({...p,status:'incomplete',citation:{entry:'prendo, prendidi (3ª)',complete:false}});
+ assert.equal(c.citation.entry,'prendo, prendi / prendidi, prensum (3ª)');assert.match(c.note,/Vulgata/);
+ const anchor=nativeAnchor(p,p.readings[1]);assert.equal(supplementPrincipalReadings('prendi',[],p,anchor)[0].readings[0].surface,'prendi');
+ assert.deepEqual(supplementPrincipalReadings('prendit',[],p,anchor),[]);
+ assert.deepEqual(supplementPrincipalReadings('prendi',[],{...p,rawGrammar:'different'},anchor),[]);
 });

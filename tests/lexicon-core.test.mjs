@@ -114,3 +114,28 @@ test('core single and batch missing Latin forms query exact native variants and 
  assert.equal(seen.filter(x=>x[0]==='analyze'&&x[1].query==='quemdam').length,1);assert.equal(seen.filter(x=>x[0]==='analyze'&&x[1].query==='quorumdam').length,0);assert.deepEqual(await core.analyzeRaw('quendam'),[]);
  core.close();
 });
+
+
+test('principal-part supplementation in batch verifies once per identity, preserves raw results and does not erase unrelated readings',async()=>{
+ const sourceId='21239',rawLemma='sūbjĭcĭo',sourceKey='subiicio',model='capio',rawGrammar='is, ere, ieci, iectum';
+ const native=(surface,sourceTagId,sourceTag,raw)=>({surface,sourceTagId,sourceTag,raw,certified:false});
+ const present=native(rawLemma,121,'present indicative active 1st singular','presente de indicativo activo, 1ª pers. singular'),perfect=native('sūbjĭcĭāvī',139,'perfect indicative active 1st singular','perfecto de indicativo activo, 1ª pers. singular'),second=native('sūbjĭcĭāvīstī',140,'perfect indicative active 2nd singular','perfecto de indicativo activo, 2ª pers. singular');
+ const original={source:'Collatinus',sourceId,rawLemma,sourceKey,model,rawGrammar,partOfSpeech:'v',selected:null,certified:false,status:'ok',total:3,readings:[present,perfect,second]};
+ const candidate=r=>({sourceId,lemma:rawLemma,pos:'v',gloss:{sourceId,head:rawLemma,sourceKey,model},readings:[{forme:r.surface,tagId:r.sourceTagId,tag:r.sourceTag,morpho:r.raw,enclitic:''}]});
+ const other={sourceId:'999',lemma:'testo',pos:'v',readings:[{forme:'subjiciavi',tagId:139,tag:perfect.sourceTag,morpho:perfect.raw}]};
+ const rows=q=>q==='subjicio'?[candidate(present)]:q==='subjiciavi'?[candidate(perfect),other]:[];
+ const seen=[],core=createLexiconCore({latinGeneration:true,workerFactory:mockFactory((file,method,args)=>{
+  seen.push([method,args]);
+  if(method==='analyze')return rows(args.query);
+  if(method==='analyzeMany')return args.queries.map(q=>({result:rows(q)}));
+  if(method==='latinParadigm')return original;
+  throw Error('Unexpected');
+ },[])});
+ try{
+  const a=await core.analyzeMany(['subjeci','subjecisti','subjectum','subjiciavi','subjeci']);
+  assert.deepEqual(a.map(x=>x.status),['ok','ok','ok','ok','ok']);assert.equal(a[0].candidates[0].sourceId,sourceId);assert.equal(a[1].candidates[0].readings[0].surface,'subjecisti');
+  assert.equal(a[2].candidates[0].readings[0].sourceTagId,null);assert.equal(a[3].candidates[0].sourceId,'999');assert.equal(a[3].excludedCandidates[0].sourceId,sourceId);
+  assert.equal(seen.filter(x=>x[0]==='latinParadigm').length,1);assert.equal(seen.filter(x=>x[0]==='analyze'&&x[1].query==='subjicio').length,1);
+  assert.equal((await core.analyzeRaw('subjiciavi')).length,2);
+ }finally{core.close();}
+});

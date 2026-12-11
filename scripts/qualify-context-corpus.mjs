@@ -122,13 +122,16 @@ for(const word of ['τῆς','Κροίσου','ἀρχῆς','Κύρου','στ�
 }
 
 
-for(const [id,head,expected] of [['21239','subjicio','subjicio, subjeci, subjectum (mx.)'],['4847','concustodio','concustodio, concustodivi, concustoditum (4ª)'],['1204','ambigo','ambigo (3ª)']]){
+for(const [id,head,expected] of [['21239','subjicio','subjicio, subjeci, subjectum (mx.)'],['4847','concustodio','concustodio, concustodivi, concustoditum (4ª)'],['1204','ambigo','ambigo (3ª)'],['81890','prendo','prendo, prendi / prendidi, prensum (3ª)']]){
  const original=await ctx.api.call('latinParadigm',{sourceId:id}),nativeCitation=await ctx.api.call('latinParadigm',{sourceId:id,schoolOnly:true}),effective=projectEffectiveParadigm(original),citation=correctEditorialSchoolCitation(nativeCitation);
  assert.equal(citation.citation.entry,expected);assert.equal(citation.certified,false);
  const edited=effective.readings.filter(r=>r.editorialCorrection);
+ const unquant=s=>s.normalize('NFD').replace(/[\u0304\u0306]/gu,'').toLowerCase();
+ if(id==='21239'||id==='1204')assert.ok(effective.readings.every(r=>!unquant(r.surface).startsWith(id==='21239'?'subjiciav':'ambigav')),'unrepaired erroneous perfect family');
+ if(id==='4847')assert.ok(effective.readings.every(r=>!r.surface.includes('(')),'unrepaired corrupt radical');
  console.log('PRINCIPAL_ERRATA_NATIVE '+JSON.stringify({id,head,originalCitation:nativeCitation.citation.entry,correctedCitation:citation.citation.entry,nativeRows:original.total,effectiveRows:effective.readings.length,corrections:edited.length,excluded:effective.excludedReadings?.length??0,principal:edited.filter(r=>r.sourceTagId===139||r.sourceTagId===265||r.effectiveSlot==='supine').map(r=>({surface:r.surface,originalSurface:r.originalReading?.surface??null,sourceTagId:r.sourceTagId,correction:r.editorialCorrection.id}))}));
 }
-for(const [word,id,present] of [['subjiciavi','21239',false],['subjeci','21239',true],['subjecisti','21239',true],['subjectum','21239',true],['concustoditum','4847',true],['concustoditus','4847',true],['ambigavi','1204',false],['prendidi','81890',true]]){
+for(const [word,id,present] of [['subjiciavi','21239',false],['subjeci','21239',true],['subjecisti','21239',true],['subjectum','21239',true],['concustoditum','4847',true],['concustoditus','4847',true],['ambigavi','1204',false],['prendidi','81890',true],['prendi','81890',true],['prensum','81890',true]]){
  const a=await analyze(word,'la'),rows=a.candidates.filter(c=>c.sourceId===id).flatMap(c=>c.readings);
  assert.equal(rows.length>0,present,word+' editorial analysis');
  console.log('PRINCIPAL_ERRATA_QUERY '+JSON.stringify({word,id,active:rows.map(r=>({surface:r.surface,sourceTagId:r.sourceTagId,erratum:r.editorialCorrection?.id??null})),excluded:a.excludedCandidates?.filter(c=>c.sourceId===id).flatMap(c=>c.readings).length??0}));

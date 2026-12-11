@@ -88,7 +88,7 @@ export function createLexiconCore({workerFactory=(url,options)=>new Worker(url,o
         }catch{return null;}
       })());
       const proof=await cache.get(request.sourceId);
-      if(proof)candidates=supplementPrincipalReadings(word,candidates,proof.original,proof.anchors);
+      if(proof){try{candidates=supplementPrincipalReadings(word,candidates,proof.original,proof.anchors);}catch{/* Invalid editorial proof cannot erase a native result. */}}
     }
     return candidates;
   }
