@@ -1,0 +1,31 @@
+.lc-corrections{color:inherit;background:Canvas;border:1px solid color-mix(in srgb,CanvasText 23%,Canvas);border-radius:1rem;padding:0;width:min(42rem,calc(100% - 1.5rem));max-width:calc(100% - 1.5rem);max-height:calc(100dvh - 2rem);font:inherit;box-sizing:border-box;overflow:auto}
+.lc-corrections::backdrop{background:rgb(0 0 0/.45)}
+.lc-corrections header,.lc-corrections footer{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.7rem 1rem}
+.lc-corrections h2,.lc-corrections h3{margin:0;font-size:1.04em}
+.lc-corrections .lc-status{margin:0;padding:0 1rem;font-size:.84em;overflow-wrap:anywhere}
+.lc-corrections .lc-status:empty{display:none}
+.lc-corrections .lc-body{display:grid;gap:.65rem;padding:.75rem 1rem;min-width:0}
+.lc-corrections label{display:grid;gap:.22rem;font-size:.85em;min-width:0}
+.lc-corrections input:not([type=checkbox]),.lc-corrections textarea,.lc-corrections select,.lc-corrections button{box-sizing:border-box;max-width:100%;min-width:0;font:inherit;color:inherit;background:Canvas;border:1px solid color-mix(in srgb,CanvasText 24%,Canvas);border-radius:.5rem;padding:.45rem .6rem}
+.lc-corrections button{cursor:pointer;min-height:2.55rem}
+.lc-corrections button:disabled{opacity:.5;cursor:default}
+.lc-corrections textarea{width:100%;resize:vertical;min-height:3rem}
+.lc-corrections .lc-toolbar,.lc-corrections .lc-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;align-items:end}
+.lc-corrections .lc-toolbar label:first-child{grid-column:1/-1}
+.lc-corrections .lc-count,.lc-corrections .lc-meta,.lc-corrections .lc-summary{margin:0;font-size:.88em}
+.lc-corrections .lc-records,.lc-corrections .lc-panel{display:grid;gap:.5rem;min-width:0}
+.lc-corrections .lc-record{display:grid;gap:.2rem;text-align:start;padding:.55rem .65rem;overflow-wrap:anywhere}
+.lc-corrections .lc-record[data-conflict=true]{border-inline-start:3px solid #b7791f}
+.lc-corrections .lc-latin{font-style:italic}
+.lc-corrections .lc-roman,.lc-corrections [lang=el]{font-style:normal}
+.lc-corrections .lc-lemma{font-weight:600;overflow-wrap:anywhere}
+.lc-corrections small{font-size:.77em;opacity:.8}
+.lc-corrections .lc-alternative,.lc-corrections .lc-history-row{display:flex;gap:.5rem;align-items:center;justify-content:space-between;border-top:1px solid color-mix(in srgb,CanvasText 15%,Canvas);padding-top:.45rem;min-width:0;overflow-wrap:anywhere}
+.lc-corrections .lc-history-row{flex-wrap:wrap}
+.lc-corrections .lc-history-row small{flex-basis:100%}
+.lc-corrections .lc-history-row span,.lc-corrections .lc-alternative span{flex:1;min-width:0}
+.lc-corrections .lc-scope{display:flex;align-items:center;gap:.45rem;font-size:.9em}
+.lc-corrections code{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.76em}
+.lc-corrections .lc-page{display:flex;gap:.5rem;justify-content:space-between}
+.lc-corrections [hidden]{display:none!important}
+@media(max-width:480px){.lc-corrections .lc-toolbar,.lc-corrections .lc-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.lc-corrections header,.lc-corrections footer,.lc-corrections .lc-body{padding-inline:.65rem}.lc-corrections{max-height:calc(100dvh - 1rem)}}

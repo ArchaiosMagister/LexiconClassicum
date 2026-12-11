@@ -1,0 +1,35 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Correction manager test fixture</title><link rel="stylesheet" href="/experimental/corrections/manager-dialog.css"><button id="open">Abrir correcciones</button><script type="module">
+import {candidateKey} from '/portable-identity.mjs';
+import {openIndexedDbCorrectionBackend} from '/experimental/corrections/local-backend.mjs';
+import {createLocalCorrectionStore} from '/experimental/corrections/local-store.mjs';
+import {createTeacherLexicalEditor} from '/experimental/corrections/teacher-lexicon.mjs';
+import {createCorrectionManagerDialog} from '/experimental/corrections/manager-dialog.mjs';
+import {emptyJournal,appendCorrection,mergeJournals,readCorrection} from '/experimental/corrections/journal.mjs';
+import {makeEnvelope} from '/experimental/corrections/envelope.mjs';
+const uid=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
+const target={language:'la',kind:'lemma',targetId:candidateKey({source:'Collatinus',sourceId:21486}),headword:'sumo'};
+const targets=[target],record={language:'la',kind:'lemma',targetId:target.targetId,field:'translation',locale:'es'};
+let backend,store,editor,manager;
+async function openStore(){
+ backend=await openIndexedDbCorrectionBackend({namespace:'manager-fixture'});
+ store=createLocalCorrectionStore({backend});await store.initialize({datasetId:uid(999)});
+ editor=createTeacherLexicalEditor({store,app:'lexicon',deviceId:uid(900),baseRows:targets});
+ manager=createCorrectionManagerDialog(editor,{targets});
+}
+await openStore();
+document.getElementById('open').onclick=()=>manager.show();
+window.fixture={
+ target,record,
+ async seed(){
+  const x=await store.read();if(x.state.envelope.journal.events.length)return;
+  const first=(n,value)=>appendCorrection(emptyJournal(),{record,id:uid(n),operation:'set',value,origin:{app:n===1?'lexicon':'scrinium',deviceId:uid(900+n)},at:'2026-12-11T12:00:00.000Z',expectedHeads:[]});
+  const j=mergeJournals(first(1,'tomar'),first(2,'asir'));
+  await store.transition(x.version,{...x.state,envelope:await makeEnvelope(x.state.envelope.datasetId,j)});
+ },
+ async state(){return editor.inspect();},
+ async projection(){const x=await store.read();return readCorrection(x.state.envelope.journal,record);},
+ async edit(value){const x=await store.read(),p=readCorrection(x.state.envelope.journal,record);return editor.edit({record,value,expectedHeads:p.heads,resolveConflict:p.state==='conflict',approveGeneralScope:true});},
+ async reopen(){manager.dispose();backend.close();await openStore();return editor.inspect();},
+ async showTarget(){return manager.showTarget(target);}
+};
+</script></html>
