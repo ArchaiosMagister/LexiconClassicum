@@ -8,7 +8,8 @@ test('only explicit plural source endings and exact native plural witnesses supp
  const snapshot=structuredClone(d),r=proposePluralAdjective(d);assert.ok(r);assert.equal(r.entry,'bini, binae, bina');assert.equal(r.evidence.neuter.nativeReading,false);
  assert.equal(r.selected,null);assert.equal(r.certified,false);assert.deepEqual(d,snapshot);
  assert.equal(proposePluralAdjective({...d,rawGrammar:'ae, a pl.'}).entry,r.entry);
+ const implicit=proposePluralAdjective({...d,rawGrammar:'ae, a'});assert.equal(implicit.entry,r.entry);assert.equal(implicit.evidence.numberEvidence,'native-plural-tags');
 });
 test('a different native head, model, number, missing declaration or competing form blocks the candidate',()=>{
- for(const patch of [{rawGrammar:'ae, a'},{rawGrammar:'ae, a, pl. et sg.'},{rawGrammar:'ae, um, pl.'},{model:'doctus'},{pos:'p'},{identity:'foreign'},{head:'terti'},{entry:'bini, binae, binum'},{slots:{...d.slots,adjectiveNomFem:[{surface:'bina',sourceTag:'feminine nominative singular',sourceTagId:25}]}},{slots:{...d.slots,adjectiveNomNeut:[{surface:'bina',sourceTagId:43}]}}])assert.equal(proposePluralAdjective({...d,...patch}),null);
+ for(const patch of [{rawGrammar:'ae'},{rawGrammar:'ae, a, pl. et sg.'},{rawGrammar:'ae, um, pl.'},{model:'doctus'},{pos:'p'},{identity:'foreign'},{head:'terti'},{entry:'bini, binae, binum'},{slots:{...d.slots,adjectiveNomFem:[{surface:'bina',sourceTag:'feminine nominative singular',sourceTagId:25}]}},{slots:{...d.slots,adjectiveNomNeut:[{surface:'bina',sourceTagId:43}]}}])assert.equal(proposePluralAdjective({...d,...patch}),null);
 });
