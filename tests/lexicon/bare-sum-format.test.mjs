@@ -25,7 +25,7 @@ test('51 isolated supine suffixes use original native slots; real compounds rema
   const proof=c.citation.notationEvidence;
   assert.equal(proof?.kind,'standalone-supine-suffix',label);
   assert.equal(proof.rawGrammar,f.grammar,label);
-  assert.deepEqual(proof.slots,{present:121,perfect:139,supine:265},label);
+  assert.deepEqual({...proof.slots},{present:121,perfect:139,supine:265},label);
   for(const [name,id] of [['perfect',139],['supine',265]]){
    assert.equal(r.slots[id].matchesOriginal,true,label);
    assert.deepEqual(canon(r.slots[id].readings.map(x=>x.surface)),canon(f[name]),label);

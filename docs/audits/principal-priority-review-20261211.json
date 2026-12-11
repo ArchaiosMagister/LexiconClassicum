@@ -1,0 +1,5186 @@
+{
+  "schema": "lexicon-principal-priority-review/1",
+  "date": "2026-12-11",
+  "baseAudit": "docs/audits/principal-notation-compact-20261211.json",
+  "baseCommit": "86898da10b65caa2865e308a511456dd460881c7",
+  "counts": {
+    "dash-needs-authority": 21,
+    "previous-editorial-layer": 6,
+    "unresolved-discrepancy": 6,
+    "homograph-conflict-review": 1,
+    "explicit-absence-needs-authority": 172,
+    "philological-proposal-awaiting-native-qualification": 4
+  },
+  "rows": [
+    {
+      "id": "582",
+      "head": "adsugo",
+      "model": "lego",
+      "grammar": "is, ere, -, ctum",
+      "citation": "adsugo, adsugavi, adsuctum (3ª)",
+      "notation": "four-fields-single",
+      "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+      "perfect": [
+        "ādsūgāvī"
+      ],
+      "supine": [
+        "ādsūctŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 1867,
+          "supported": []
+        }
+      ],
+      "reviewState": "dash-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "1204",
+      "head": "ambigo",
+      "model": "lego",
+      "grammar": "is, ere, igi, actum",
+      "citation": "ambigo, ambigavi (3ª)",
+      "notation": "four-fields-single",
+      "signature": "printed-not-matched|printed-but-empty|generated-only|empty",
+      "perfect": [
+        "āmbĭgāvī"
+      ],
+      "supine": [],
+      "dictionary": [
+        {
+          "ordinal": 3538,
+          "supported": []
+        }
+      ],
+      "reviewState": "previous-editorial-layer",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": false
+    },
+    {
+      "id": "1415",
+      "head": "ango",
+      "model": "lego",
+      "grammar": "is, ere, -, -",
+      "citation": "ango, angavi (3ª)",
+      "notation": "four-fields-single",
+      "signature": "generated-despite-dash|dash-and-empty|generated-only|empty",
+      "perfect": [
+        "āngāvī"
+      ],
+      "supine": [],
+      "dictionary": [
+        {
+          "ordinal": 4236,
+          "supported": []
+        }
+      ],
+      "reviewState": "dash-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "2056",
+      "head": "ascalpo",
+      "model": "lego",
+      "grammar": "is, ere, -, -",
+      "citation": "ascalpo, ascalpavi (3ª)",
+      "notation": "four-fields-single",
+      "signature": "generated-despite-dash|dash-and-empty|generated-only|empty",
+      "perfect": [
+        "āscālpāvī"
+      ],
+      "supine": [],
+      "dictionary": [
+        {
+          "ordinal": 6292,
+          "supported": []
+        }
+      ],
+      "reviewState": "dash-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "2107",
+      "head": "aspargo",
+      "model": "lego",
+      "grammar": "is, ere, persi, persum",
+      "citation": "aspargo, aspargavi (3ª)",
+      "notation": "four-fields-single",
+      "signature": "printed-not-matched|printed-but-empty|generated-only|empty",
+      "perfect": [
+        "āspārgāvī"
+      ],
+      "supine": [],
+      "dictionary": [
+        {
+          "ordinal": 6418,
+          "supported": []
+        },
+        {
+          "ordinal": 6419,
+          "supported": []
+        }
+      ],
+      "reviewState": "unresolved-discrepancy",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "4135",
+      "head": "circumsto",
+      "model": "amo",
+      "grammar": "as, are, steti, -",
+      "citation": "circumsto, circumsteti, circumstatum (1ª)",
+      "notation": "four-fields-single",
+      "signature": "printed-matched|generated-despite-dash|explicit|generated-only",
+      "perfect": [
+        "cīrcūmstĕtī"
+      ],
+      "supine": [
+        "cīrcūmstātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 12836,
+          "supported": []
+        }
+      ],
+      "reviewState": "dash-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "4139",
+      "head": "circumtono",
+      "model": "amo",
+      "grammar": "as, are, tonui, tonutum",
+      "citation": "circumtono, circumtonui, circumtonatum (1ª)",
+      "notation": "four-fields-single",
+      "signature": "printed-matched|printed-not-matched|explicit|generated-only",
+      "perfect": [
+        "cīrcūmtŏnŭī"
+      ],
+      "supine": [
+        "cīrcūmtŏnātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 12860,
+          "supported": []
+        }
+      ],
+      "reviewState": "unresolved-discrepancy",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "4256",
+      "head": "claudo",
+      "model": "lego",
+      "grammar": "is, ere, clausi, clausum, intr.",
+      "citation": "claudo, claudavi, clausum (3ª)",
+      "notation": "four-fields-single",
+      "signature": "printed-not-matched|printed-matched|generated-only|explicit",
+      "perfect": [
+        "clāudāvī"
+      ],
+      "supine": [
+        "clāusŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 13128,
+          "supported": [
+            "claudo, clausi, clausum (3ª)"
+          ]
+        },
+        {
+          "ordinal": 13129,
+          "supported": []
+        }
+      ],
+      "reviewState": "homograph-conflict-review",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "4847",
+      "head": "concustodio",
+      "model": "audio",
+      "grammar": "is, ire, iui, itum",
+      "citation": "concustodio, concustodivi, concustodi(um (4ª)",
+      "notation": "four-fields-single",
+      "signature": "printed-matched|printed-not-matched|explicit|explicit",
+      "perfect": [
+        "cōncūstōdīvī"
+      ],
+      "supine": [
+        "cōncūstōdī(ŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 15127,
+          "supported": [
+            "concustodio, concustodivi, concustoditum (4ª)"
+          ]
+        }
+      ],
+      "reviewState": "previous-editorial-layer",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": false
+    },
+    {
+      "id": "4933",
+      "head": "confluo",
+      "model": "lego",
+      "grammar": "is, ere, fluxi, fluctum",
+      "citation": "confluo, confluxi (3ª)",
+      "notation": "four-fields-single",
+      "signature": "printed-matched|printed-but-empty|explicit|empty",
+      "perfect": [
+        "cōnflūxī"
+      ],
+      "supine": [],
+      "dictionary": [
+        {
+          "ordinal": 15396,
+          "supported": []
+        }
+      ],
+      "reviewState": "unresolved-discrepancy",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "4945",
+      "head": "confulcio",
+      "model": "audio",
+      "grammar": "is, ire, -, fultum",
+      "citation": "confulcio, confulciavi, confultum (4ª)",
+      "notation": "four-fields-single",
+      "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+      "perfect": [
+        "cōnfūlcĭāvī"
+      ],
+      "supine": [
+        "cōnfūltŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 15465,
+          "supported": []
+        }
+      ],
+      "reviewState": "dash-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "6254",
+      "head": "delino",
+      "model": "lego",
+      "grammar": "is, ere, -, itum",
+      "citation": "delino, delinavi, delitum (3ª)",
+      "notation": "four-fields-single",
+      "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+      "perfect": [
+        "dēlĭnāvī"
+      ],
+      "supine": [
+        "dēlĭtŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 19414,
+          "supported": []
+        }
+      ],
+      "reviewState": "dash-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "6337",
+      "head": "denseo",
+      "model": "moneo",
+      "grammar": "es, ere, - ,etum",
+      "citation": "denseo, denseavi, densetum (2ª)",
+      "notation": "four-fields-single",
+      "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+      "perfect": [
+        "dēnsĕāvī"
+      ],
+      "supine": [
+        "dēnsētŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 19668,
+          "supported": []
+        }
+      ],
+      "reviewState": "dash-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "6358",
+      "head": "depango",
+      "model": "lego",
+      "grammar": "is, ere, -, pactum",
+      "citation": "depango, depangavi, depactum (3ª)",
+      "notation": "four-fields-single",
+      "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+      "perfect": [
+        "dēpāngāvī"
+      ],
+      "supine": [
+        "dēpāctŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 19749,
+          "supported": []
+        }
+      ],
+      "reviewState": "dash-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "6452",
+      "head": "desero",
+      "model": "lego",
+      "grammar": "is, ere, -, sĭtum",
+      "citation": "desero, deseravi, desitum (3ª)",
+      "notation": "four-fields-single",
+      "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+      "perfect": [
+        "dēsĕrāvī"
+      ],
+      "supine": [
+        "dēsĭtŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 20031,
+          "supported": []
+        },
+        {
+          "ordinal": 20032,
+          "supported": []
+        }
+      ],
+      "reviewState": "dash-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "6522",
+      "head": "detendo",
+      "model": "lego",
+      "grammar": "is, ere, -, tensum",
+      "citation": "detendo, detendavi, detensum (3ª)",
+      "notation": "four-fields-single",
+      "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+      "perfect": [
+        "dētēndāvī"
+      ],
+      "supine": [
+        "dētēnsŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 20235,
+          "supported": []
+        }
+      ],
+      "reviewState": "dash-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "6964",
+      "head": "divendo",
+      "model": "lego",
+      "grammar": "is, ere, -, uenditum",
+      "citation": "divendo, divendavi, divenditum (3ª)",
+      "notation": "four-fields-single",
+      "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+      "perfect": [
+        "dīvēndāvī"
+      ],
+      "supine": [
+        "dīvēndĭtŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 21716,
+          "supported": []
+        }
+      ],
+      "reviewState": "dash-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "7887",
+      "head": "eviscero",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "eviscero, evisceravi, evisceratum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "ēvīscĕrāvī"
+      ],
+      "supine": [
+        "ēvīscĕrātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 24778,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "8202",
+      "head": "exspargo",
+      "model": "lego",
+      "grammar": "is, ere, -, spersum",
+      "citation": "exspargo, exspargavi, exspersum (3ª)",
+      "notation": "four-fields-single",
+      "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+      "perfect": [
+        "ēxspārgāvī"
+      ],
+      "supine": [
+        "ēxspērsŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 25818,
+          "supported": []
+        }
+      ],
+      "reviewState": "dash-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "11270",
+      "head": "insono",
+      "model": "amo",
+      "grammar": "as, are, sonui, -",
+      "citation": "insono, insonui, insonatum (1ª)",
+      "notation": "four-fields-single",
+      "signature": "printed-matched|generated-despite-dash|explicit|generated-only",
+      "perfect": [
+        "īnsŏnŭī"
+      ],
+      "supine": [
+        "īnsŏnātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 34490,
+          "supported": []
+        }
+      ],
+      "reviewState": "dash-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "15956",
+      "head": "pavefacio",
+      "model": "facio",
+      "grammar": "is, ere, feci, factum",
+      "citation": "pavefacio, pavefaciavi, pavefactum (mx.)",
+      "notation": "four-fields-single",
+      "signature": "printed-not-matched|printed-matched|generated-only|explicit",
+      "perfect": [
+        "păvĕfăcĭāvī"
+      ],
+      "supine": [
+        "păvĕfāctŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 47864,
+          "supported": []
+        }
+      ],
+      "reviewState": "philological-proposal-awaiting-native-qualification",
+      "proposal": {
+        "id": "15956",
+        "proposed": "pavefacio, pavefeci, pavefactum (mx.)",
+        "reference": "https://www.alatius.com/ls/index.php?l=pavefacio",
+        "attestation": "Augustine, Quaestiones in Heptateuchum 7.27 (pavefecit); native supine pavefactum",
+        "note": "Independent feci and native explicit supine. Replace only generated active perfect family after exact source-key and native-row verification."
+      },
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "16355",
+      "head": "permadefacio",
+      "model": "facio",
+      "grammar": "is, ere, feci, factum",
+      "citation": "permadefacio, permadefeci (mx.)",
+      "notation": "four-fields-single",
+      "signature": "printed-matched|printed-but-empty|explicit|empty",
+      "perfect": [
+        "pērmădĕfēcī"
+      ],
+      "supine": [],
+      "dictionary": [
+        {
+          "ordinal": 49033,
+          "supported": []
+        }
+      ],
+      "reviewState": "unresolved-discrepancy",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "17368",
+      "head": "praeacuo",
+      "model": "lego",
+      "grammar": "is, ere, -, ūtum",
+      "citation": "praeacuo, praeacuavi, praeacutum (3ª)",
+      "notation": "four-fields-single",
+      "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+      "perfect": [
+        "prāeăcŭāvī"
+      ],
+      "supine": [
+        "prāĕăcūtŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 51891,
+          "supported": []
+        }
+      ],
+      "reviewState": "dash-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "17643",
+      "head": "praeterago",
+      "model": "lego",
+      "grammar": "is, ere, -, actum",
+      "citation": "praeterago, praeteragavi, praeteractum (3ª)",
+      "notation": "four-fields-single",
+      "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+      "perfect": [
+        "prāetĕrăgāvī"
+      ],
+      "supine": [
+        "prāetĕrāctŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 52770,
+          "supported": []
+        }
+      ],
+      "reviewState": "dash-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "17648",
+      "head": "praeterfluo",
+      "model": "lego",
+      "grammar": "is, ere, -, -",
+      "citation": "praeterfluo, praeterfluavi (3ª)",
+      "notation": "four-fields-single",
+      "signature": "generated-despite-dash|dash-and-empty|generated-only|empty",
+      "perfect": [
+        "prāetērflŭāvī"
+      ],
+      "supine": [],
+      "dictionary": [
+        {
+          "ordinal": 52781,
+          "supported": []
+        }
+      ],
+      "reviewState": "dash-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "18528",
+      "head": "quatio",
+      "model": "capio",
+      "grammar": "is, ere, -, quassum",
+      "citation": "quatio, quatiavi, quassum (mx.)",
+      "notation": "four-fields-single",
+      "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+      "perfect": [
+        "quătĭāvī"
+      ],
+      "supine": [
+        "quāssŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 55223,
+          "supported": []
+        }
+      ],
+      "reviewState": "previous-editorial-layer",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": false
+    },
+    {
+      "id": "18817",
+      "head": "recompono",
+      "model": "lego",
+      "grammar": "is, ere, -, pŏsĭtum",
+      "citation": "recompono, recomponavi, recompositum (3ª)",
+      "notation": "four-fields-single",
+      "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+      "perfect": [
+        "rĕcōmpōnāvī"
+      ],
+      "supine": [
+        "rĕcōmpŏsĭtŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 55978,
+          "supported": []
+        }
+      ],
+      "reviewState": "dash-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "19007",
+      "head": "remollio",
+      "model": "audio",
+      "grammar": "is, ire, -, itum",
+      "citation": "remollio, remolliavi, remollitum (4ª)",
+      "notation": "four-fields-single",
+      "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+      "perfect": [
+        "rĕmōllĭāvī"
+      ],
+      "supine": [
+        "rĕmōllītŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 56563,
+          "supported": []
+        }
+      ],
+      "reviewState": "dash-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "19030",
+      "head": "renodo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "renodo, renodavi, renodatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "rĕnōdāvī"
+      ],
+      "supine": [
+        "rĕnōdātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 56632,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "19177",
+      "head": "retero",
+      "model": "lego",
+      "grammar": "is, ere, -, trītum",
+      "citation": "retero, reteravi, retritum (3ª)",
+      "notation": "four-fields-single",
+      "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+      "perfect": [
+        "rĕtĕrāvī"
+      ],
+      "supine": [
+        "rĕtrītŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 57076,
+          "supported": []
+        }
+      ],
+      "reviewState": "dash-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "19204",
+      "head": "retrudo",
+      "model": "lego",
+      "grammar": "is, ere, -, trusum",
+      "citation": "retrudo, retrudavi, retrusum (3ª)",
+      "notation": "four-fields-single",
+      "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+      "perfect": [
+        "rē̆trūdāvī"
+      ],
+      "supine": [
+        "rē̆trūsŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 57172,
+          "supported": []
+        }
+      ],
+      "reviewState": "dash-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "19288",
+      "head": "rigeo",
+      "model": "moneo",
+      "grammar": "es, ere, -, -",
+      "citation": "rigeo, rigeavi (2ª)",
+      "notation": "four-fields-single",
+      "signature": "generated-despite-dash|dash-and-empty|generated-only|empty",
+      "perfect": [
+        "rĭgĕāvī"
+      ],
+      "supine": [],
+      "dictionary": [
+        {
+          "ordinal": 57494,
+          "supported": []
+        }
+      ],
+      "reviewState": "dash-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "19710",
+      "head": "sapio",
+      "model": "capio",
+      "grammar": "is, ere, ii",
+      "citation": "sapio, sapiavi (mx.)",
+      "notation": "explicit-perfect-only",
+      "signature": "printed-not-matched|unclassified-notation|generated-only|empty",
+      "perfect": [
+        "săpĭāvī"
+      ],
+      "supine": [],
+      "dictionary": [
+        {
+          "ordinal": 58712,
+          "supported": []
+        }
+      ],
+      "reviewState": "previous-editorial-layer",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": false
+    },
+    {
+      "id": "21007",
+      "head": "stello",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "stello, stellavi, stellatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "stēllāvī"
+      ],
+      "supine": [
+        "stēllātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 62662,
+          "supported": []
+        },
+        {
+          "ordinal": 62663,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "21239",
+      "head": "subjicio",
+      "model": "capio",
+      "grammar": "is, ere, ieci, iectum",
+      "citation": "subjicio, subjiciavi (mx.)",
+      "notation": "four-fields-single",
+      "signature": "printed-not-matched|printed-but-empty|generated-only|empty",
+      "perfect": [
+        "sūbjĭcĭāvī"
+      ],
+      "supine": [],
+      "dictionary": [
+        {
+          "ordinal": 63470,
+          "supported": [
+            "subjicio, subjeci, subjectum (mx.)"
+          ]
+        }
+      ],
+      "reviewState": "previous-editorial-layer",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": false
+    },
+    {
+      "id": "40926",
+      "head": "adjugo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "adjugo, adjugavi, adjugatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "ādjŭgāvī"
+      ],
+      "supine": [
+        "ādjŭgātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 1378,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "43790",
+      "head": "attingụo",
+      "model": "lego",
+      "grammar": "no perf., tinctum, ĕre",
+      "citation": "attinguo, attinguavi, attinctum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "āttīngụāvī"
+      ],
+      "supine": [
+        "āttīnctŭm"
+      ],
+      "dictionary": [],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "43807",
+      "head": "attribulo",
+      "model": "amo",
+      "grammar": "no perf., ātum, āre",
+      "citation": "attribulo, attribulavi, attribulatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "āttrĭbŭlāvī"
+      ],
+      "supine": [
+        "āttrĭbŭlātŭm"
+      ],
+      "dictionary": [],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "45126",
+      "head": "caecutio",
+      "model": "audio",
+      "grammar": "no perf., īre, intr.",
+      "citation": "caecutio, caecutiavi (4ª)",
+      "notation": "compact-perfect-only",
+      "signature": "generated-despite-explicit-absence|unclassified-notation|generated-only|empty",
+      "perfect": [
+        "cāecūtĭāvī"
+      ],
+      "supine": [],
+      "dictionary": [
+        {
+          "ordinal": 9400,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "45413",
+      "head": "camino",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "camino, caminavi, caminatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cămīnāvī"
+      ],
+      "supine": [
+        "cămīnātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 9981,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "46528",
+      "head": "chalo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "chalo, chalavi, chalatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "chălāvī"
+      ],
+      "supine": [
+        "chălātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 11878,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "46935",
+      "head": "circumaggero",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "circumaggero, circumaggeravi, circumaggeratum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cīrcū̆māggĕrāvī"
+      ],
+      "supine": [
+        "cīrcū̆māggĕrātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 12576,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "47076",
+      "head": "circumnecto",
+      "model": "lego",
+      "grammar": "no perf., nexum, ĕre",
+      "citation": "circumnecto, circumnectavi, circumnexum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "cīrcūmnēctāvī"
+      ],
+      "supine": [
+        "cīrcūmnēxŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 12744,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "47151",
+      "head": "circumstringo",
+      "model": "lego",
+      "grammar": "no perf., strictum, 3",
+      "citation": "circumstringo, circumstringavi, circumstrictum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "cīrcūmstrīngāvī"
+      ],
+      "supine": [
+        "cīrcūmstrīctŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 12841,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "47196",
+      "head": "circumvincio",
+      "model": "audio",
+      "grammar": "no perf., vinctum, 4",
+      "citation": "circumvincio, circumvinciavi, circumvinctum (4ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "cīrcūmvīncĭāvī"
+      ],
+      "supine": [
+        "cīrcūmvīnctŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 12894,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "47286",
+      "head": "clarigo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1, intr.",
+      "citation": "clarigo, clarigavi, clarigatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "clārĭgāvī"
+      ],
+      "supine": [
+        "clārĭgātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 13081,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "47295",
+      "head": "clathro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "clathro, clathravi, clathratum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "clāthrāvī"
+      ],
+      "supine": [
+        "clāthrātŭm"
+      ],
+      "dictionary": [],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "47296",
+      "head": "clatro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "clatro, clatravi, clatratum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "clātrāvī"
+      ],
+      "supine": [
+        "clātrātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 13110,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "47316",
+      "head": "clavo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "clavo, clavavi, clavatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "clāvāvī"
+      ],
+      "supine": [
+        "clāvātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 13166,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "47428",
+      "head": "clўpeo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "clуpeo, clуpeavi, clуpeatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "clўpĕāvī"
+      ],
+      "supine": [
+        "clўpĕātŭm"
+      ],
+      "dictionary": [],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "47477",
+      "head": "coaedifico",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "coaedifico, coaedificavi, coaedificatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cŏāedĭfĭcāvī"
+      ],
+      "supine": [
+        "cŏāedĭfĭcātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 13454,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "47493",
+      "head": "coaggero",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "coaggero, coaggeravi, coaggeratum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cŏāggĕrāvī"
+      ],
+      "supine": [
+        "cŏāggĕrātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 13473,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "47496",
+      "head": "coagito",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "coagito, coagitavi, coagitatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cŏăgĭtāvī"
+      ],
+      "supine": [
+        "cŏăgĭtātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 13475,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "47520",
+      "head": "coapto",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "coapto, coaptavi, coaptatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cŏāptāvī"
+      ],
+      "supine": [
+        "cŏāptātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 13503,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "47994",
+      "head": "combino",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "combino, combinavi, combinatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cōmbīnāvī"
+      ],
+      "supine": [
+        "cōmbīnātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 14155,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "48050",
+      "head": "commando",
+      "model": "lego",
+      "grammar": "no perf., sum, ĕre",
+      "citation": "commando, commansus sum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "cōmmāndāvī"
+      ],
+      "supine": [
+        "cōmmānsŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 14239,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "48053",
+      "head": "commanduco",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "commanduco, commanducavi, commanducatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cōmmāndūcāvī"
+      ],
+      "supine": [
+        "cōmmāndūcātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 14242,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "48069",
+      "head": "commastico",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "commastico, commasticavi, commasticatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cōmmāstĭcāvī"
+      ],
+      "supine": [
+        "cōmmāstĭcātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 14259,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "48211",
+      "head": "commundo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "commundo, commundavi, commundatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cōmmūndāvī"
+      ],
+      "supine": [
+        "cōmmūndātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 14467,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "48278",
+      "head": "compasco",
+      "model": "lego",
+      "grammar": "no perf., pastum, ĕre",
+      "citation": "compasco, compascavi, compastum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "cōmpāscāvī"
+      ],
+      "supine": [
+        "cōmpāstŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 14559,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "48351",
+      "head": "complanto",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "complanto, complantavi, complantatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cōmplāntāvī"
+      ],
+      "supine": [
+        "cōmplāntātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 14659,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "48423",
+      "head": "compresso",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "compresso, compressavi, compressatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cōmprēssāvī"
+      ],
+      "supine": [
+        "cōmprēssātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 14755,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "48472",
+      "head": "conbino",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "conbino, conbinavi, conbinatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cōnbīnāvī"
+      ],
+      "supine": [
+        "cōnbīnātŭm"
+      ],
+      "dictionary": [],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "48498",
+      "head": "concateno",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "concateno, concatenavi, concatenatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cōncătēnāvī"
+      ],
+      "supine": [
+        "cōncătēnātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 14861,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "48504",
+      "head": "concavo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "concavo, concavavi, concavatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cōncăvāvī"
+      ],
+      "supine": [
+        "cōncăvātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 14867,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "48648",
+      "head": "concrispo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "concrispo, concrispavi, concrispatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cōncrīspāvī"
+      ],
+      "supine": [
+        "cōncrīspātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 15068,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "48834",
+      "head": "configuro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "configuro, configuravi, configuratum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cōnfĭgūrāvī"
+      ],
+      "supine": [
+        "cōnfĭgūrātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 15330,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "48852",
+      "head": "confisco",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "confisco, confiscavi, confiscatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cōnfīscāvī"
+      ],
+      "supine": [
+        "cōnfīscātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 15352,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "48893",
+      "head": "confoedero",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "confoedero, confoederavi, confoederatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cōnfōedĕrāvī"
+      ],
+      "supine": [
+        "cōnfōedĕrātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 15405,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "48930",
+      "head": "confrequento",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "confrequento, confrequentavi, confrequentatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cōnfrĕquēntāvī"
+      ],
+      "supine": [
+        "cōnfrĕquēntātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 15447,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "48969",
+      "head": "congenero",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "congenero, congeneravi, congeneratum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cōngĕnĕrāvī"
+      ],
+      "supine": [
+        "cōngĕnĕrātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 15503,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "48992",
+      "head": "conglacio",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "conglacio, conglaciavi, conglaciatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cōnglăcĭāvī"
+      ],
+      "supine": [
+        "cōnglăcĭātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 15530,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "49119",
+      "head": "consarcino",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "consarcino, consarcinavi, consarcinatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cōnsārcĭnāvī"
+      ],
+      "supine": [
+        "cōnsārcĭnātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 15720,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "49250",
+      "head": "consolido",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "consolido, consolidavi, consolidatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cōnsŏlĭdāvī"
+      ],
+      "supine": [
+        "cōnsŏlĭdātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 15909,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "49306",
+      "head": "consputo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "consputo, consputavi, consputatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cōnspūtāvī"
+      ],
+      "supine": [
+        "cōnspūtātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 15974,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "49487",
+      "head": "contigno",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "contigno, contignavi, contignatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cōntīgnāvī"
+      ],
+      "supine": [
+        "cōntīgnātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 16258,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "49572",
+      "head": "contribulo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "contribulo, contribulavi, contribulatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cōntrībŭlāvī"
+      ],
+      "supine": [
+        "cōntrībŭlātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 16373,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "49678",
+      "head": "convitio",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "convitio, convitiavi, convitiatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cōnvĭtĭāvī"
+      ],
+      "supine": [
+        "cōnvĭtĭātŭm"
+      ],
+      "dictionary": [],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "50057",
+      "head": "crasso",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "crasso, crassavi, crassatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "crāssāvī"
+      ],
+      "supine": [
+        "crāssātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 17232,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "50147",
+      "head": "cribello",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "cribello, cribellavi, cribellatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "crībēllāvī"
+      ],
+      "supine": [
+        "crībēllātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 17411,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "50163",
+      "head": "crinio",
+      "model": "audio",
+      "grammar": "no perf., ītum, 4",
+      "citation": "crinio, criniavi, crinitum (4ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "crīnĭāvī"
+      ],
+      "supine": [
+        "crīnītŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 17439,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "50364",
+      "head": "cultello",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "cultello, cultellavi, cultellatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cūltēllāvī"
+      ],
+      "supine": [
+        "cūltēllātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 17812,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "50523",
+      "head": "cuspido",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "cuspido, cuspidavi, cuspidatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "cūspĭdāvī"
+      ],
+      "supine": [
+        "cūspĭdātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 18094,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "50913",
+      "head": "decorio",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "decorio, decoriavi, decoriatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "dēcŏrĭāvī"
+      ],
+      "supine": [
+        "dēcŏrĭātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 18852,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "50917",
+      "head": "decortico",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "decortico, decorticavi, decorticatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "dēcōrtĭcāvī"
+      ],
+      "supine": [
+        "dēcōrtĭcātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 18857,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "51132",
+      "head": "deglabro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "deglabro, deglabravi, deglabratum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "dēglā̆brāvī"
+      ],
+      "supine": [
+        "dēglā̆brātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 19178,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "51227",
+      "head": "delavo",
+      "model": "amo",
+      "grammar": "no perf., lōtum, āre",
+      "citation": "delavo, delavavi, delotum / delavatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-partial-match|generated-only|explicit",
+      "perfect": [
+        "dēlăvāvī"
+      ],
+      "supine": [
+        "dēlōtŭm",
+        "dēlăvātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 19309,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "51323",
+      "head": "delumbo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "delumbo, delumbavi, delumbatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "dēlūmbāvī"
+      ],
+      "supine": [
+        "dēlūmbātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 19471,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "51392",
+      "head": "demorsito",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "demorsito, demorsitavi, demorsitatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "dēmōrsĭtāvī"
+      ],
+      "supine": [
+        "dēmōrsĭtātŭm"
+      ],
+      "dictionary": [],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "51560",
+      "head": "depolio",
+      "model": "audio",
+      "grammar": "no perf., ītum, 4",
+      "citation": "depolio, depoliavi, depolitum (4ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "dēpŏlĭāvī"
+      ],
+      "supine": [
+        "dēpŏlītŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 19820,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "51665",
+      "head": "deruncino",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "deruncino, deruncinavi, deruncinatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "dērūncĭnāvī"
+      ],
+      "supine": [
+        "dērūncĭnātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 19991,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "51669",
+      "head": "desalto",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "desalto, desaltavi, desaltatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "dēsāltāvī"
+      ],
+      "supine": [
+        "dēsāltātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 19999,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "51706",
+      "head": "desicco",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "desicco, desiccavi, desiccatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "dēsīccāvī"
+      ],
+      "supine": [
+        "dēsīccātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 20048,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "51767",
+      "head": "desponso",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "desponso, desponsavi, desponsatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "dēspōnsāvī"
+      ],
+      "supine": [
+        "dēspōnsātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 20140,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "51830",
+      "head": "detento",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "detento, detentavi, detentatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "dētēntāvī"
+      ],
+      "supine": [
+        "dētēntātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 20240,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "51857",
+      "head": "detorno",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "detorno, detornavi, detornatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "dētōrnāvī"
+      ],
+      "supine": [
+        "dētōrnātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 20282,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "51883",
+      "head": "devasto",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "devasto, devastavi, devastatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "dēvāstāvī"
+      ],
+      "supine": [
+        "dēvāstātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 20344,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "52219",
+      "head": "difringo",
+      "model": "lego",
+      "grammar": "no perf., fractum, 3",
+      "citation": "difringo, difringavi, difractum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "dīfrīngāvī"
+      ],
+      "supine": [
+        "dīfrāctŭm"
+      ],
+      "dictionary": [],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "52265",
+      "head": "dijugo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "dijugo, dijugavi, dijugatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "dījŭgāvī"
+      ],
+      "supine": [
+        "dījŭgātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 20891,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "52544",
+      "head": "disjugo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "disjugo, disjugavi, disjugatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "dīsjŭgāvī"
+      ],
+      "supine": [
+        "dīsjŭgātŭm"
+      ],
+      "dictionary": [],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "53307",
+      "head": "edecimo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "edecimo, edecimavi, edecimatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "ēdĕcĭmāvī"
+      ],
+      "supine": [
+        "ēdĕcĭmātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 22700,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "53308",
+      "head": "edecumo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "edecumo, edecumavi, edecumatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "ēdĕcŭmāvī"
+      ],
+      "supine": [
+        "ēdĕcŭmātŭm"
+      ],
+      "dictionary": [],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "53521",
+      "head": "elaqueo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "elaqueo, elaqueavi, elaqueatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "ēlăquĕāvī"
+      ],
+      "supine": [
+        "ēlăquĕātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 23085,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "53659",
+      "head": "elutrio",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "elutrio, elutriavi, elutriatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "ēlūtrĭāvī"
+      ],
+      "supine": [
+        "ēlūtrĭātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 23337,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "53665",
+      "head": "emacio",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "emacio, emaciavi, emaciatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "ēmăcĭāvī"
+      ],
+      "supine": [
+        "ēmăcĭātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 23351,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "53719",
+      "head": "emeo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "emeo, emeavi, emeatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "ēmĕāvī"
+      ],
+      "supine": [
+        "ēmĕātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 23424,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "53784",
+      "head": "emplastro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "emplastro, emplastravi, emplastratum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "ēmplāstrāvī"
+      ],
+      "supine": [
+        "ēmplāstrātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 23519,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "53830",
+      "head": "emuto",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "emuto, emutavi, emutatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "ēmūtāvī"
+      ],
+      "supine": [
+        "ēmūtātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 23563,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "54270",
+      "head": "erudero",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "erudero, eruderavi, eruderatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "ērūdĕrāvī"
+      ],
+      "supine": [
+        "ērūdĕrātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 24237,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "54358",
+      "head": "etussio",
+      "model": "audio",
+      "grammar": "no perf., ītum, 4",
+      "citation": "etussio, etussiavi, etussitum (4ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "ētūssĭāvī"
+      ],
+      "supine": [
+        "ētūssītŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 24418,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "54368",
+      "head": "evacuo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "evacuo, evacuavi, evacuatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "ēvăcŭāvī"
+      ],
+      "supine": [
+        "ēvăcŭātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 24685,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "54374",
+      "head": "evagino",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "evagino, evaginavi, evaginatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "ēvāgīnāvī"
+      ],
+      "supine": [
+        "ēvāgīnātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 24693,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "54412",
+      "head": "eventilo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "eventilo, eventilavi, eventilatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "ēvēntĭlāvī"
+      ],
+      "supine": [
+        "ēvēntĭlātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 24729,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "54573",
+      "head": "exalbo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "exalbo, exalbavi, exalbatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "ēxālbāvī"
+      ],
+      "supine": [
+        "ēxālbātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 24867,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "55301",
+      "head": "exterebro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "exterebro, exterebravi, exterebratum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "ēxtĕrĕbrāvī"
+      ],
+      "supine": [
+        "ēxtĕrĕbrātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 25957,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "55368",
+      "head": "extussio",
+      "model": "audio",
+      "grammar": "no perf., ītum, 4",
+      "citation": "extussio, extussiavi, extussitum (4ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "ēxtūssĭāvī"
+      ],
+      "supine": [
+        "ēxtūssītŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 26058,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "55389",
+      "head": "exungo",
+      "model": "lego",
+      "grammar": "no perf., unctum, 3",
+      "citation": "exungo, exungavi, exunctum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "ēxūngāvī"
+      ],
+      "supine": [
+        "ēxūnctŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 26083,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "55500",
+      "head": "faeteo",
+      "model": "moneo",
+      "grammar": "no perf., ēre, intr.",
+      "citation": "faeteo, faeteavi (2ª)",
+      "notation": "compact-perfect-only",
+      "signature": "generated-despite-explicit-absence|unclassified-notation|generated-only|empty",
+      "perfect": [
+        "fāetĕāvī"
+      ],
+      "supine": [],
+      "dictionary": [],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "55643",
+      "head": "fascio",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "fascio, fasciavi, fasciatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "fāscĭāvī"
+      ],
+      "supine": [
+        "fāscĭātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 26457,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "55717",
+      "head": "februo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "februo, februavi, februatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "fĕbrŭāvī"
+      ],
+      "supine": [
+        "fĕbrŭātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 26601,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "56013",
+      "head": "fissiculo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "fissiculo, fissiculavi, fissiculatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "fīssĭcŭlāvī"
+      ],
+      "supine": [
+        "fīssĭcŭlātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 27079,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "56022",
+      "head": "fistuco",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "fistuco, fistucavi, fistucatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "fīstūcāvī"
+      ],
+      "supine": [
+        "fīstūcātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 27090,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "56269",
+      "head": "follico",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1, intr.",
+      "citation": "follico, follicavi, follicatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "fōllĭcāvī"
+      ],
+      "supine": [
+        "fōllĭcātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 27443,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "58776",
+      "head": "imagino",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "imagino, imaginavi, imaginatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "ĭmāgĭnāvī"
+      ],
+      "supine": [
+        "ĭmāgĭnātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 31827,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "58787",
+      "head": "imbracteo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "imbracteo, imbracteavi, imbracteatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "īmbrāctĕāvī"
+      ],
+      "supine": [
+        "īmbrāctĕātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 31851,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "58792",
+      "head": "imbrico",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "imbrico, imbricavi, imbricatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "īmbrĭcāvī"
+      ],
+      "supine": [
+        "īmbrĭcātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 31860,
+          "supported": []
+        },
+        {
+          "ordinal": 31861,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "59029",
+      "head": "impingụo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "impinguo, impinguavi, impinguatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "īmpīngụāvī"
+      ],
+      "supine": [
+        "īmpīngụātŭm"
+      ],
+      "dictionary": [],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "59069",
+      "head": "imporco",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "imporco, imporcavi, imporcatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "īmpōrcāvī"
+      ],
+      "supine": [
+        "īmpōrcātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 32267,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "62361",
+      "head": "leno",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "leno, lenavi, lenatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "lēnāvī"
+      ],
+      "supine": [
+        "lēnātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 37455,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "63890",
+      "head": "melioro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "melioro, melioravi, melioratum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "mĕlĭōrāvī"
+      ],
+      "supine": [
+        "mĕlĭōrātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 40524,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "64314",
+      "head": "minio",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "minio, miniavi, miniatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "mĭnĭāvī"
+      ],
+      "supine": [
+        "mĭnĭātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 41353,
+          "supported": []
+        },
+        {
+          "ordinal": 41354,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "64331",
+      "head": "minoro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "minoro, minoravi, minoratum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "mĭnōrāvī"
+      ],
+      "supine": [
+        "mĭnōrātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 41393,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "65585",
+      "head": "nigrefacio",
+      "model": "facio",
+      "grammar": "is, ere, feci, factum",
+      "citation": "nigrefacio, nigrefaciavi (mx.)",
+      "notation": "four-fields-single",
+      "signature": "printed-not-matched|printed-but-empty|generated-only|empty",
+      "perfect": [
+        "nī̆grē̆fā̆cĭāvī"
+      ],
+      "supine": [],
+      "dictionary": [],
+      "reviewState": "unresolved-discrepancy",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "66351",
+      "head": "obvagulo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "obvagulo, obvagulavi, obvagulatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "ōbvāgŭlāvī"
+      ],
+      "supine": [
+        "ōbvāgŭlātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 44938,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "66368",
+      "head": "obvigilo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1, intr.",
+      "citation": "obvigilo, obvigilavi, obvigilatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "ōbvĭgĭlāvī"
+      ],
+      "supine": [
+        "ōbvĭgĭlātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 44956,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "66895",
+      "head": "opprobro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "opprobro, opprobravi, opprobratum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "ōpprō̆brāvī"
+      ],
+      "supine": [
+        "ōpprō̆brātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 45911,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "67370",
+      "head": "palmo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "palmo, palmavi, palmatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "pālmāvī"
+      ],
+      "supine": [
+        "pālmātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 46889,
+          "supported": []
+        },
+        {
+          "ordinal": 46890,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "68448",
+      "head": "performido",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "performido, performidavi, performidatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "pērfōrmīdāvī"
+      ],
+      "supine": [
+        "pērfōrmīdātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 48742,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "68473",
+      "head": "perfrigero",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "perfrigero, perfrigeravi, perfrigeratum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "pērfrīgĕrāvī"
+      ],
+      "supine": [
+        "pērfrīgĕrātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 48772,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "68620",
+      "head": "perlino",
+      "model": "lego",
+      "grammar": "no perf., lĭtum, 3",
+      "citation": "perlino, perlinavi, perlitum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "pērlĭnāvī"
+      ],
+      "supine": [
+        "pērlĭtŭm"
+      ],
+      "dictionary": [],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "68953",
+      "head": "persulco",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "persulco, persulcavi, persulcatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "pērsūlcāvī"
+      ],
+      "supine": [
+        "pērsūlcātŭm"
+      ],
+      "dictionary": [],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "69408",
+      "head": "pilo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "pilo, pilavi, pilatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "pīlāvī"
+      ],
+      "supine": [
+        "pīlātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 50512,
+          "supported": []
+        },
+        {
+          "ordinal": 50513,
+          "supported": []
+        },
+        {
+          "ordinal": 50514,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "69919",
+      "head": "pompo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "pompo, pompavi, pompatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "pōmpāvī"
+      ],
+      "supine": [
+        "pōmpātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 51436,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "70260",
+      "head": "praecognosco",
+      "model": "lego",
+      "grammar": "no perf., gnĭtum, 3",
+      "citation": "praecognosco, praecognoscavi, praecognitum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "prāecōgnōscāvī"
+      ],
+      "supine": [
+        "prāecōgnĭtŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 52022,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "70273",
+      "head": "praeconsumo",
+      "model": "lego",
+      "grammar": "no perf., sumptum, 3",
+      "citation": "praeconsumo, praeconsumavi, praeconsumptum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "prāecōnsūmāvī"
+      ],
+      "supine": [
+        "prāecōnsūmptŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 52040,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "70401",
+      "head": "praeformido",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "praeformido, praeformidavi, praeformidatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "prāefōrmīdāvī"
+      ],
+      "supine": [
+        "prāefōrmīdātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 52221,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "70488",
+      "head": "praelino",
+      "model": "lego",
+      "grammar": "no perf., lĭtum, 3",
+      "citation": "praelino, praelinavi, praelitum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "prāelĭnāvī"
+      ],
+      "supine": [
+        "prāelĭtŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 52328,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "70549",
+      "head": "praemollio",
+      "model": "audio",
+      "grammar": "no perf., ītum, 4",
+      "citation": "praemollio, praemolliavi, praemollitum (4ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "prāemōllĭāvī"
+      ],
+      "supine": [
+        "prāemōllītŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 52398,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "70565",
+      "head": "praemoveo",
+      "model": "moneo",
+      "grammar": "no perf., mōtum, 2",
+      "citation": "praemoveo, praemoveavi, praemotum (2ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "prāemŏvĕāvī"
+      ],
+      "supine": [
+        "prāemōtŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 52418,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "70580",
+      "head": "praenomino",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "praenomino, praenominavi, praenominatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "prāenōmĭnāvī"
+      ],
+      "supine": [
+        "prāenōmĭnātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 52440,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "70624",
+      "head": "praepilo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "praepilo, praepilavi, praepilatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "prāepĭlāvī"
+      ],
+      "supine": [
+        "prāepĭlātŭm"
+      ],
+      "dictionary": [],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "70649",
+      "head": "praerado",
+      "model": "lego",
+      "grammar": "no perf., sum, 3",
+      "citation": "praerado, praerasus sum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "prāerādāvī"
+      ],
+      "supine": [
+        "prāerāsŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 52541,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "70706",
+      "head": "praesemino",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "praesemino, praeseminavi, praeseminatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "prāesēmĭnāvī"
+      ],
+      "supine": [
+        "prāesēmĭnātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 52613,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "70718",
+      "head": "praesento",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "praesento, praesentavi, praesentatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "prāesēntāvī"
+      ],
+      "supine": [
+        "prāesēntātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 52627,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "70814",
+      "head": "praetango",
+      "model": "lego",
+      "grammar": "no perf., tactum, 3",
+      "citation": "praetango, praetangavi, praetactum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "prāetāngāvī"
+      ],
+      "supine": [
+        "prāetāctŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 52752,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "70867",
+      "head": "praetorqueo",
+      "model": "moneo",
+      "grammar": "no perf., tum, 2",
+      "citation": "praetorqueo, praetorqueavi, praetortum (2ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "prāetōrquĕāvī"
+      ],
+      "supine": [
+        "prāetōrtŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 52837,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "70922",
+      "head": "praeungo",
+      "model": "lego",
+      "grammar": "no perf., unctum, 3",
+      "citation": "praeungo, praeungavi, praeunctum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "prăeūngāvī"
+      ],
+      "supine": [
+        "prăeūnctŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 52856,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "71117",
+      "head": "procido",
+      "model": "lego",
+      "grammar": "no perf., īsum, 3",
+      "citation": "procido, procidavi, procisum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "prō̆cīdāvī"
+      ],
+      "supine": [
+        "prō̆cīsŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 53241,
+          "supported": []
+        },
+        {
+          "ordinal": 53242,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "71119",
+      "head": "procieo",
+      "model": "moneo",
+      "grammar": "no perf., cĭtum, 2",
+      "citation": "procieo, procieavi, procitum (2ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "prōcĭĕāvī"
+      ],
+      "supine": [
+        "prōcĭtŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 53244,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "71419",
+      "head": "propagino",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "propagino, propaginavi, propaginatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "prō̆pāgĭnāvī"
+      ],
+      "supine": [
+        "prō̆pāgĭnātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 53727,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "71421",
+      "head": "propalo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "propalo, propalavi, propalatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "prōpălāvī"
+      ],
+      "supine": [
+        "prōpălātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 53732,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "71460",
+      "head": "propio",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1, intr.",
+      "citation": "propio, propiavi, propiatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "prŏpĭāvī"
+      ],
+      "supine": [
+        "prŏpĭātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 53791,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "71510",
+      "head": "proquirito",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "proquirito, proquiritavi, proquiritatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "prōquĭrītāvī"
+      ],
+      "supine": [
+        "prōquĭrītātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 53867,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "71602",
+      "head": "prospergo",
+      "model": "lego",
+      "grammar": "no perf., sum, 3",
+      "citation": "prospergo, prospersus sum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "prōspērgāvī"
+      ],
+      "supine": [
+        "prōspērsŭm"
+      ],
+      "dictionary": [],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "71711",
+      "head": "proverto",
+      "model": "lego",
+      "grammar": "no perf., sum, 3",
+      "citation": "proverto, proversus sum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "prōvērtāvī"
+      ],
+      "supine": [
+        "prōvērsŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 54141,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "71728",
+      "head": "provorto",
+      "model": "lego",
+      "grammar": "no perf., sum, 3",
+      "citation": "provorto, provorsus sum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "prōvōrtāvī"
+      ],
+      "supine": [
+        "prōvōrsŭm"
+      ],
+      "dictionary": [],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "72110",
+      "head": "putisco",
+      "model": "lego",
+      "grammar": "pūtŭi, 3, intr.",
+      "citation": "putisco, putiscavi (3ª)",
+      "notation": "compact-perfect-only",
+      "signature": "printed-not-matched|unclassified-notation|generated-only|empty",
+      "perfect": [
+        "pūtīscāvī"
+      ],
+      "supine": [],
+      "dictionary": [
+        {
+          "ordinal": 54775,
+          "supported": []
+        }
+      ],
+      "reviewState": "philological-proposal-awaiting-native-qualification",
+      "proposal": {
+        "id": "72110",
+        "proposed": "putisco, putui (3ª)",
+        "reference": "https://www.alatius.com/ls/index.php?l=putesco",
+        "attestation": "Lewis & Short, putesco and putisco, putui; Horace Sat. 2.4.66 (putuit).",
+        "note": "No supine added; preserve original identity and verify same-lemma slot before editorial replacement."
+      },
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "72254",
+      "head": "quadripartio",
+      "model": "audio",
+      "grammar": "no perf., ītum, 4",
+      "citation": "quadripartio, quadripartiavi, quadripartitum (4ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "quā̆drĭpārtĭāvī"
+      ],
+      "supine": [
+        "quā̆drĭpārtītŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 55035,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "72279",
+      "head": "quadruplo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "quadruplo, quadruplavi, quadruplatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "quā̆drŭplāvī"
+      ],
+      "supine": [
+        "quā̆drŭplātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 55066,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "72852",
+      "head": "redaccendo",
+      "model": "lego",
+      "grammar": "no perf., sum, 3",
+      "citation": "redaccendo, redaccensus sum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "rĕdāccēndāvī"
+      ],
+      "supine": [
+        "rĕdāccēnsŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 56081,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "73238",
+      "head": "repecto",
+      "model": "lego",
+      "grammar": "no perf., xum, 3",
+      "citation": "repecto, repectavi, repexum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "rĕpēctāvī"
+      ],
+      "supine": [
+        "rĕpēxŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 56682,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "73267",
+      "head": "repigro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "repigro, repigravi, repigratum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "rĕpĭgrāvī"
+      ],
+      "supine": [
+        "rĕpĭgrātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 56725,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "73281",
+      "head": "replumbo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "replumbo, replumbavi, replumbatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "rĕplūmbāvī"
+      ],
+      "supine": [
+        "rĕplūmbātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 56743,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "73316",
+      "head": "reprobo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "reprobo, reprobavi, reprobatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "rĕprŏbāvī"
+      ],
+      "supine": [
+        "rĕprŏbātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 56793,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "73513",
+      "head": "rethibeo",
+      "model": "moneo",
+      "grammar": "no perf., ĭtum, 2",
+      "citation": "rethibeo, rethibeavi, rethibitum (2ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "rĕthĭbĕāvī"
+      ],
+      "supine": [
+        "rĕthĭbĭtŭm"
+      ],
+      "dictionary": [],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "73622",
+      "head": "revivesco",
+      "model": "lego",
+      "grammar": "vixi, 3, intr.",
+      "citation": "revivesco, revivescavi (3ª)",
+      "notation": "compact-perfect-only",
+      "signature": "printed-not-matched|unclassified-notation|generated-only|empty",
+      "perfect": [
+        "rĕvīvēscāvī"
+      ],
+      "supine": [],
+      "dictionary": [
+        {
+          "ordinal": 57246,
+          "supported": []
+        }
+      ],
+      "reviewState": "philological-proposal-awaiting-native-qualification",
+      "proposal": {
+        "id": "73622",
+        "proposed": "revivesco, revixi (3ª)",
+        "reference": "https://cld.bbaw.de/lemma/lat/revivisco",
+        "attestation": "Lewis & Short, revivisco/revivesco, vixi; Cicero Att. 6.2.4 (revixerunt), Livy 26.41.25 (revixisse).",
+        "note": "Do not merge spelling variants or other homographs; leave missing supine unresolved."
+      },
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "73890",
+      "head": "rubrico",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "rubrico, rubricavi, rubricatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "rŭbrīcāvī"
+      ],
+      "supine": [
+        "rŭbrīcātŭm"
+      ],
+      "dictionary": [],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "74027",
+      "head": "saburro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "saburro, saburravi, saburratum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "săbūrrāvī"
+      ],
+      "supine": [
+        "săbūrrātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 58078,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "74134",
+      "head": "sagitto",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "sagitto, sagittavi, sagittatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "săgīttāvī"
+      ],
+      "supine": [
+        "săgīttātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 58264,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "74188",
+      "head": "salivo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "salivo, salivavi, salivatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "sălīvāvī"
+      ],
+      "supine": [
+        "sălīvātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 58378,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "74429",
+      "head": "sarpo",
+      "model": "lego",
+      "grammar": "no perf., sarptum, 3",
+      "citation": "sarpo, sarpavi, sarptum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "sārpāvī"
+      ],
+      "supine": [
+        "sārptŭm"
+      ],
+      "dictionary": [],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "74722",
+      "head": "scirpo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "scirpo, scirpavi, scirpatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "scīrpāvī"
+      ],
+      "supine": [
+        "scīrpātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 59382,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "75218",
+      "head": "semiustulo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "semiustulo, semiustulavi, semiustulatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "sēmĭūstŭlāvī"
+      ],
+      "supine": [
+        "sēmĭūstŭlātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 60228,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "75239",
+      "head": "semustulo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "semustulo, semustulavi, semustulatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "sēmūstŭlāvī"
+      ],
+      "supine": [
+        "sēmūstŭlātŭm"
+      ],
+      "dictionary": [],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "75812",
+      "head": "sincerasco",
+      "model": "amo",
+      "grammar": "rāvi, 1, intr.",
+      "citation": "sincerasco, sincerascavi, sincerascatum (1ª)",
+      "notation": "compact-perfect-only",
+      "signature": "printed-not-matched|unclassified-notation|generated-only|generated-only",
+      "perfect": [
+        "sīncērāscāvī"
+      ],
+      "supine": [
+        "sīncērāscātŭm"
+      ],
+      "dictionary": [],
+      "reviewState": "unresolved-discrepancy",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "75866",
+      "head": "sirpo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "sirpo, sirpavi, sirpatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "sīrpāvī"
+      ],
+      "supine": [
+        "sīrpātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 61509,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "76238",
+      "head": "spico",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "spico, spicavi, spicatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "spīcāvī"
+      ],
+      "supine": [
+        "spīcātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 62250,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "76669",
+      "head": "strio",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "strio, striavi, striatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "strĭāvī"
+      ],
+      "supine": [
+        "strĭātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 63004,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "76829",
+      "head": "subaro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "subaro, subaravi, subaratum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "sŭbărāvī"
+      ],
+      "supine": [
+        "sŭbărātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 63229,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "76836",
+      "head": "subasso",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "subasso, subassavi, subassatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "sŭbāssāvī"
+      ],
+      "supine": [
+        "sŭbāssātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 63236,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "76857",
+      "head": "subcenturio",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "subcenturio, subcenturiavi, subcenturiatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "sūbcēntŭrĭāvī"
+      ],
+      "supine": [
+        "sūbcēntŭrĭātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 63261,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "76880",
+      "head": "subcultro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "subcultro, subcultravi, subcultratum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "sūbcūltrāvī"
+      ],
+      "supine": [
+        "sūbcūltrātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 63290,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "76943",
+      "head": "suberigo",
+      "model": "lego",
+      "grammar": "no perf., ectum, 3",
+      "citation": "suberigo, suberigavi, suberectum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "sŭbērĭgāvī"
+      ],
+      "supine": [
+        "sŭbērēctŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 63366,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "76953",
+      "head": "subfervefacio",
+      "model": "facio",
+      "grammar": "no perf., factum, 3",
+      "citation": "subfervefacio, subfervefaciavi, subfervefactum (mx.)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "sūbfērvēfăcĭāvī"
+      ],
+      "supine": [
+        "sūbfērvēfāctŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 63381,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "77011",
+      "head": "subinvideo",
+      "model": "moneo",
+      "grammar": "no perf., sum, 2",
+      "citation": "subinvideo, subinvisus sum (2ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "sŭbīnvĭdĕāvī"
+      ],
+      "supine": [
+        "sŭbīnvīsŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 63442,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "77218",
+      "head": "subsero",
+      "model": "lego",
+      "grammar": "no perf., sertum, 3",
+      "citation": "subsero, subseravi, subsertum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "sūbsĕrāvī"
+      ],
+      "supine": [
+        "sūbsērtŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 63749,
+          "supported": []
+        },
+        {
+          "ordinal": 63750,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "77349",
+      "head": "subvello",
+      "model": "lego",
+      "grammar": "no perf., 3",
+      "citation": "subvello, subvellavi, subvulsum (3ª)",
+      "notation": "compact-perfect-only",
+      "signature": "generated-despite-explicit-absence|unclassified-notation|generated-only|explicit",
+      "perfect": [
+        "sūbvēllāvī"
+      ],
+      "supine": [
+        "sūbvūlsŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 63933,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "77381",
+      "head": "suburo",
+      "model": "lego",
+      "grammar": "no perf., ustum",
+      "citation": "suburo, suburavi, subustum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "sŭbūrāvī"
+      ],
+      "supine": [
+        "sŭbūstŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 63921,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "77769",
+      "head": "superillino",
+      "model": "lego",
+      "grammar": "no perf., lĭtum, 3",
+      "citation": "superillino, superillinavi, superillitum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "sŭpĕrīllĭnāvī"
+      ],
+      "supine": [
+        "sŭpĕrīllĭtŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 64539,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "77776",
+      "head": "superimpono",
+      "model": "lego",
+      "grammar": "no perf., pŏsitum, 3",
+      "citation": "superimpono, superimponavi, superimpositum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "sŭpĕrīmpōnāvī"
+      ],
+      "supine": [
+        "sŭpĕrīmpŏsĭtŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 64544,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "77801",
+      "head": "superingero",
+      "model": "lego",
+      "grammar": "no perf., gestum, 3",
+      "citation": "superingero, superingeravi, superingestum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "sŭpĕrīngĕrāvī"
+      ],
+      "supine": [
+        "sŭpĕrīngēstŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 64563,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "77807",
+      "head": "superinpono",
+      "model": "lego",
+      "grammar": "no perf., pŏsitum, 3",
+      "citation": "superinpono, superinponavi, superinpositum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "sŭpĕrīnpōnāvī"
+      ],
+      "supine": [
+        "sŭpĕrīnpŏsĭtŭm"
+      ],
+      "dictionary": [],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "77814",
+      "head": "superinstruo",
+      "model": "lego",
+      "grammar": "no perf., ctum, 3",
+      "citation": "superinstruo, superinstruavi, superinstructum (3ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "sŭpĕrīnstrŭāvī"
+      ],
+      "supine": [
+        "sŭpĕrīnstrūctŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 64571,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "78288",
+      "head": "syncopo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1, intr.",
+      "citation": "syncopo, syncopavi, syncopatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "sȳncŏpāvī"
+      ],
+      "supine": [
+        "sȳncŏpātŭm"
+      ],
+      "dictionary": [],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "79292",
+      "head": "torrido",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "torrido, torridavi, torridatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "tōrrĭdāvī"
+      ],
+      "supine": [
+        "tōrrĭdātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 67528,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "80017",
+      "head": "tunico",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "citation": "tunico, tunicavi, tunicatum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "tŭnĭcāvī"
+      ],
+      "supine": [
+        "tŭnĭcātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 68748,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "80455",
+      "head": "verbigero",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1, intr.",
+      "citation": "verbigero, verbigeravi, verbigeratum (1ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|generated-only",
+      "perfect": [
+        "vērbĭgĕrāvī"
+      ],
+      "supine": [
+        "vērbĭgĕrātŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 70487,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "80738",
+      "head": "vieo",
+      "model": "moneo",
+      "grammar": "no perf., ētum, 2",
+      "citation": "vieo, vieavi, vietum (2ª)",
+      "notation": "compact-perfect-supine",
+      "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+      "perfect": [
+        "vĭĕāvī"
+      ],
+      "supine": [
+        "vĭētŭm"
+      ],
+      "dictionary": [
+        {
+          "ordinal": 71075,
+          "supported": []
+        }
+      ],
+      "reviewState": "explicit-absence-needs-authority",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "80994",
+      "head": "vivisco",
+      "model": "lego",
+      "grammar": "vixi, 3, intr.",
+      "citation": "vivisco, viviscavi (3ª)",
+      "notation": "compact-perfect-only",
+      "signature": "printed-not-matched|unclassified-notation|generated-only|empty",
+      "perfect": [
+        "vīvīscāvī"
+      ],
+      "supine": [],
+      "dictionary": [
+        {
+          "ordinal": 71580,
+          "supported": []
+        }
+      ],
+      "reviewState": "philological-proposal-awaiting-native-qualification",
+      "proposal": {
+        "id": "80994",
+        "proposed": "vivisco, vixi (3ª)",
+        "reference": "https://www.alatius.com/ls/index.php?l=vivescit",
+        "attestation": "Lewis & Short, vivesco/vivisco, vixi; Columella Arb. 16.2 (vixerit).",
+        "note": "Do not merge spelling variants or vivo; verify native exact identity."
+      },
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": true
+    },
+    {
+      "id": "81890",
+      "head": "prendo",
+      "model": "lego",
+      "grammar": "is, ere, i, prensum",
+      "citation": "prendo, prendidi (3ª)",
+      "notation": "four-fields-single",
+      "signature": "printed-matched|printed-but-empty|explicit|empty",
+      "perfect": [
+        "prē̆ndīdī"
+      ],
+      "supine": [],
+      "dictionary": [
+        {
+          "ordinal": 52992,
+          "supported": []
+        }
+      ],
+      "reviewState": "previous-editorial-layer",
+      "selected": null,
+      "certified": false,
+      "requiresConfirmation": false
+    }
+  ]
+}

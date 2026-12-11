@@ -16,12 +16,17 @@ const conjugationFor={amo:'1ª',do:'1ª',moneo:'2ª',lego:'3ª',dico:'3ª',capio
 function printedSlot(s,kind){
  if(/^[-–—]$/u.test(s))return {kind:'dash',notation:s};
  const split=(value,inside=false)=>value.split(inside?/\s+(?:o|ou|et|y)\s+|\s*\/\s*|\s*,\s*/u:/\s+(?:o|ou|et|y)\s+|\s*\/\s*/u).map(v=>v.trim());
- // Only a terminal parenthesis containing complete same-slot alternatives
- // is admitted; embedded letter alternations and commentary are not expanded.
+ // Admit typed same-slot alternatives; prose commentary and nested
+ // parentheses remain excluded.
  const parenthetical=s.match(/^(\S+)\s+\(([^()]+)\)$/u);
- const values=parenthetical?[parenthetical[1],...split(parenthetical[2],true)]:split(s);
+ // A single attached optional segment (i(u)i, (to)tondi) has exactly
+ // two literal expansions. No stemming or model-based reconstruction.
+ const optional=!parenthetical?s.match(/^([\p{Script=Latin}]*)\(([\p{Script=Latin}]+)\)([\p{Script=Latin}]+)$/u):null;
+ const rawValues=parenthetical?[parenthetical[1],...split(parenthetical[2],true)]:optional?[optional[1]+optional[3],optional[1]+optional[2]+optional[3]]:split(s);
+ const values=rawValues.map(v=>v.replace(/^[-–](?=\p{Script=Latin})/u,''));
  if(!values.length||values.length>4||values.some(v=>!word.test(v)||!plain(v).endsWith(kind==='perfect'?'i':'um')))return null;
- return values.length===1?{kind:'form-or-suffix',notation:s}:{kind:'explicit-alternatives',notation:s,alternatives:values};
+ const style=optional?'optional-segment':parenthetical?'parenthesized-alternatives':rawValues.some((v,i)=>v!==values[i])?'explicit-suffix-marker':null;
+ return values.length===1?{kind:'form-or-suffix',notation:values[0],...(style?{originalNotation:s,notationStyle:style}:{})}:{kind:'explicit-alternatives',notation:s,alternatives:values,...(style?{notationStyle:style}:{})};
 }
 // Separate only top-level commas. Malformed or nested parentheses are
 // intentionally not parsed; no reconstruction of source strings.

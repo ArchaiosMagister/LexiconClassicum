@@ -73,7 +73,11 @@ test('parenthesized full alternatives and trailing markers are explicit but not 
  assert.equal(parse('is, ere, scĭdi, scissum, 2').kind,'unrecognized-field-count');
  assert.equal(parse('is, ere, scĭdi, scissum, ēre').kind,'unrecognized-field-count');
  assert.equal(parse('(cludo) is, ere, clausi, clausum').headVariant,'cludo');
- for(const bad of ['is, ere, i(u)i, itum','is, ere, (to)tondi, tonsum','is, ere, ieci, iectum (mereri, eor, itus sum)','is, ere, pinsi (pinsui, pinsum','is, ere, pinsi ((pinsui)), pinsum']){
+ assert.deepEqual(parse('is, ere, i(u)i, itum').perfect.alternatives,['ii','iui']);
+ assert.equal(parse('is, ere, i(u)i, itum').perfect.notationStyle,'optional-segment');
+ assert.deepEqual(parse('es, ere, (to)tondi, tonsum','moneo').perfect.alternatives,['tondi','totondi']);
+ assert.deepEqual(parse('is, ire, ii (-iui), itum','audio').perfect.alternatives,['ii','iui']);
+ for(const bad of ['is, ere, i(u)(v)i, itum','is, ere, (to)tondi (prose), tonsum','is, ere, ieci, iectum (mereri, eor, itus sum)','is, ere, pinsi (pinsui, pinsum','is, ere, pinsi ((pinsui)), pinsum']){
   const r=parse(bad);assert.equal(r.perfect,null,bad);assert.equal(r.supine,null,bad);
  }
  const rawGrammar='is, ere, ieci (iaci), iectum',changed={...row,rawGrammar};

@@ -31,6 +31,7 @@ for(let offset=0;offset!==null;){
    count(stats.perfectOutcomes,d.perfect.outcome);count(stats.supineOutcomes,d.supine.outcome);
    const origin=s=>!s.readings.length?'empty':s.explicit&&s.generatedOnly?'mixed':s.explicit?'explicit':'generated-only';
    count(stats.perfectOrigins,origin(d.perfect));count(stats.supineOrigins,origin(d.supine));
+   if(d.sourceId==='4257')console.log('PRINCIPAL_TRANSITIVE_HOMOGRAPH '+JSON.stringify({id:d.sourceId,sourceKey:d.sourceKey,rawLemma:d.rawLemma,homograph:d.homograph,model:d.model,rawGrammar:d.rawGrammar,present:d.present,perfect:d.perfect,supine:d.supine,citation:d.originalCitation}));
    if(!isPrincipalDiscrepancy(d))continue;
    stats.discrepancies++;count(stats.discrepanciesByNotation,profile.kind);if(profile.kind==='four-fields-single')stats.legacyDiscrepancies++;
    const signature=[d.perfect.outcome,d.supine.outcome,origin(d.perfect),origin(d.supine)].join('|');
@@ -44,9 +45,14 @@ for(let offset=0;offset!==null;){
    if(matches.some(m=>m.supported.length)&&stats.corroboratedExamples.length<50)stats.corroboratedExamples.push(example);
    // Compact per-identity queue: no dictionary article text. Full native
    // evidence is regenerated on demand from the pinned source.
-   const compact={id:d.sourceId,head:d.head,model:d.model,grammar:d.rawGrammar,citation:d.originalCitation,notation:profile.kind,signature,
+   const compact={id:d.sourceId,head:d.head,sourceKey:d.sourceKey,rawLemma:d.rawLemma,homograph:d.homograph,model:d.model,grammar:d.rawGrammar,citation:d.originalCitation,notation:profile.kind,signature,
     perfect:d.perfect.readings.map(r=>r.surface),supine:d.supine.readings.map(r=>r.surface),
-    dictionary:matches.map(m=>({ordinal:m.ordinal,supported:m.supported.map(s=>s.entry)}))};
+    dictionary:matches.map(m=>({ordinal:m.ordinal,sourceHead:m.sourceHead,supported:m.supported.map(s=>s.entry)}))};
+   // Narrow actual slot witnesses for the separately documented editorial
+   // candidates. The whole inventory stays in the original vendor data.
+   if(['4256','4257','15956','72110','73622','80994'].includes(d.sourceId)){
+    console.log('PRINCIPAL_TARGET_WITNESS '+JSON.stringify({id:d.sourceId,sourceKey:d.sourceKey,rawLemma:d.rawLemma,homograph:d.homograph,model:d.model,rawGrammar:d.rawGrammar,present:d.present,perfect:d.perfect,supine:d.supine,citation:d.originalCitation}));
+   }
    stats.discrepancyQueue.push(compact);
    if((d.perfect.generatedOnly&&['printed-not-matched','generated-despite-dash','generated-despite-explicit-absence','printed-partial-match'].includes(d.perfect.outcome))||
     (d.supine.generatedOnly&&['printed-not-matched','generated-despite-dash','generated-despite-explicit-absence','printed-partial-match'].includes(d.supine.outcome))||
