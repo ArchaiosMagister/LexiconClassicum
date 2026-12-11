@@ -9,6 +9,8 @@ on:
       - 'experimental/lexicon/greek-elision-context.mjs'
       - 'tests/lexicon/context*.test.mjs'
       - 'experimental/lexicon/citation-coverage-audit.mjs'
+      - 'experimental/lexicon/citation-slot-diagnostics.mjs'
+      - 'tests/lexicon/citation-slot-diagnostics.test.mjs'
       - 'scripts/qualify-citation-coverage.mjs'
       - 'scripts/native-latin-catalogue.mjs'
       - 'scripts/qualify-context-corpus.mjs'
