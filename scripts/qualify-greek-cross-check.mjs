@@ -31,7 +31,7 @@ for(const h of heads){
 }
 const get=id=>idx.bucket(Number(id)%32).get(id);
 const evidence=id=>inspect(id,get(id));
-const wanted=new Set(),requiredRows=[],curriculum={status:'not-requested',rows:0,byMatch:{},byUnit:{},verbalCandidateRows:0,verbalRowsWithAnyPresent:0,verbalRowsAllCandidatesWithPresent:0,verbalRowsWithAnySixSlots:0,verbalRowsAllCandidatesWithSixSlots:0,nominalCandidateRows:0,nominalRowsWithAnyMatchingGenitive:0,nominalRowsAllCandidatesWithMatchingGenitive:0,explicitIdentitiesNotAudited:0};
+const wanted=new Set(),requiredRows=[],curriculum={status:'not-requested',rows:0,byMatch:{},byUnit:{},verbalCandidateRows:0,verbalRowsWithAnyPresent:0,verbalRowsAllCandidatesWithPresent:0,verbalRowsWithAnySixSlots:0,verbalRowsAllCandidatesWithSixSlots:0,nominalCandidateRows:0,nominalRowsWithAnyMatchingGenitive:0,nominalRowsAllCandidatesWithMatchingGenitive:0,explicitIdentitiesNotAudited:0,exceptions:[]};
 if(v.scope==='required'){
  const snap=v.required?await openRequiredExport(await readFile(v.required,'utf8')):await openPinnedRequiredBaseline(await readFile(join(v.host,'required-latin-units.js')));
  curriculum.status='read-only-candidates';curriculum.snapshotHash=snap.hash;
@@ -70,6 +70,13 @@ if(v.scope==='required'){
    if(nominals.some(has))curriculum.nominalRowsWithAnyMatchingGenitive++;
    if(nominals.every(has))curriculum.nominalRowsAllCandidatesWithMatchingGenitive++;
   }
+  const issues=[];
+  if(!candidates.length)issues.push(relation);
+  if(verbs.length&&!verbs.some(c=>c.slots.includes('present')))issues.push('no-native-present');
+  if(nominals.length&&!nominals.every(c=>['singular','plural'].some(n=>c.nominativeNumbers.includes(n)&&c.genitiveNumbers.includes(n))))issues.push('some-nominal-candidate-number-gap');
+  // Public CI reports only stable row hashes, source IDs and issue codes.
+  // The actual teacher text is confined to optional private output.
+  if(issues.length)curriculum.exceptions.push({rowId:row.rowId,unit:row.unit,issues,sourceIds:candidates.map(c=>c.sourceId)});
   requiredRows.push({rowId:row.rowId,entry:row.entry,unit:row.unit,relation,candidates,selected:null,requiresConfirmation:true});
  }
  if(!v.required)assert.equal(curriculum.rows,172);
