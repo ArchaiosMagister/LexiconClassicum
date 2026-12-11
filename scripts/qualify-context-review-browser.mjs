@@ -52,6 +52,28 @@ try{
  const stale=await page.evaluate(async v=>{try{await fixture.save(v);return null;}catch(e){return e.name;}},version);
  assert.equal(stale,'ContextLocalConflict');assert.equal((await page.evaluate(()=>fixture.choices()))[0].traits.gender,'neuter');
  await page.evaluate(async()=>fixture.restore((await fixture.inspect()).version));assert.equal((await page.evaluate(()=>fixture.choices()))[0].traits.gender,'masculine');
- await other.close();assert.deepEqual(errors,[]);
- console.log('Context review '+(process.argv[2]??'chromium')+': explicit confirm, replace, revoke, phrase grouping, Greek alternatives, mobile width, no errors');
+ await other.close();
+ // Separate elision query must survive actual IndexedDB persistence without
+ // turning into a direct analysis of the elided surface.
+ await page.evaluate(()=>fixture.open('grc','ἀπʼ ἀγροῦ'));
+ assert.equal((await page.evaluate(()=>fixture.proposals())).length,1);
+ await p.locator('select').selectOption('0');assert.match(await p.locator('[data-context-reading]').textContent(),/ἀπό/);
+ await act('confirm-context').click();
+ assert.equal((await page.evaluate(()=>fixture.choices()))[0].traits.orthography.original,'ἀπʼ');
+ assert.equal((await page.evaluate(()=>fixture.evidence()))[0].status,'unsupported');
+ await act('tab-review').click();await page.waitForFunction(()=>!document.querySelector('[data-action="save-context-local"]').disabled);await act('save-context-local').click();
+ await page.waitForFunction(()=>document.querySelector('.lc-context-status').textContent.includes('Revisión guardada localmente'));
+ await page.reload();await page.waitForFunction(()=>!!window.fixture);await page.evaluate(()=>fixture.open('grc','ἀπʼ ἀγροῦ'));
+ await act('tab-review').click();await page.waitForFunction(()=>!document.querySelector('[data-action="restore-context-local"]').disabled);await act('restore-context-local').click();await page.waitForFunction(()=>fixture.choices().length===1);
+ assert.equal((await page.evaluate(()=>fixture.choices()))[0].leftReading.query,'ἀπό');
+ assert.equal((await page.evaluate(()=>fixture.choices()))[0].left.exact,'ἀπʼ');await assertWidth('Elision narrow review');
+ await page.evaluate(()=>fixture.open('grc','διὰ φόβου μέγεθος'));
+ const direct=p.locator('.lc-context-relation').filter({hasText:'Régimen preposicional'}),gapped=p.locator('.lc-context-relation').filter({hasText:'Régimen discontinuo'});
+ await direct.locator('select').selectOption('0');await direct.locator('[data-action="confirm-context"]').click();
+ await gapped.locator('select').selectOption('0');assert.equal(await gapped.locator('[data-action="confirm-context"]').isDisabled(),true);assert.match(await gapped.locator('[data-context-conflicts]').textContent(),/incompatibles/);
+ await act('tab-review').click();await act('revoke-context').click();await act('tab-context').click();
+ await gapped.locator('select').selectOption('0');await gapped.locator('[data-action="confirm-context"]').click();
+ assert.equal((await page.evaluate(()=>fixture.choices()))[0].traits.gapKind,'genitive-dependent');await assertWidth('Competing heads');
+ assert.deepEqual(errors,[]);
+ console.log('Context review '+(process.argv[2]??'chromium')+': explicit confirm, replace, revoke, phrase grouping, Greek alternatives, mobile width, elision persistence, incompatible heads, no errors');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
