@@ -163,7 +163,7 @@ export function projectEffectiveParadigm(original,{completeGreek=null}={}){
    const native=sourceRows.find(v=>v.surface===r.editorialCorrection.originalSurface&&v.sourceTagId===r.editorialCorrection.originalSourceTagId&&v.sourceTag===r.editorialCorrection.originalSourceTag);
    if(native)result.push(corrected(native,r));
   }
-  const principal=projectPrincipalRows(original,result);result=principal.rows;excluded=principal.excluded;
+  const principal=projectPrincipalRows(original,result);result=pendingPrincipalRows(pendingPrincipalOriginal(original),principal.rows,{requireSlot:true});excluded=principal.excluded;
  }else{
   // Greek native rows already expose decoded traits. Only the exact
   // direct identity with the documented erratum needs full-inventory proof.
@@ -187,14 +187,14 @@ export function projectEffectiveParadigm(original,{completeGreek=null}={}){
    }
   }
  }
- return {...base,readings:result,editorialCorrections:result.filter(r=>r.editorialCorrection).length,sourceEncodingCorrections:result.filter(r=>r.sourceOrthography).length,...(excluded.length?{excludedReadings:excluded}:{})};
+ return {...base,readings:result,editorialCorrections:result.filter(r=>r.editorialCorrection).length,sourceEncodingCorrections:result.filter(r=>r.sourceOrthography).length,...(result.some(r=>r.principalReview)?{principalReviewCount:result.filter(r=>r.principalReview).length,requiresConfirmation:true}:{}),...(excluded.length?{excludedReadings:excluded}:{})};
 }
 
 
 // Presentation only; the raw and normalized evidence remain accessible.
 export function displayMorphology(reading){
  const r=reading??{};
- return [r.effectiveMorphology||r.raw||r.sourceTag||'',...(r.editorialCorrection?['enmienda '+r.editorialCorrection.id]:[])].filter(Boolean).join(' · ');
+ return [r.effectiveMorphology||r.raw||r.sourceTag||'',...(r.editorialCorrection?['enmienda '+r.editorialCorrection.id]:[]),...(r.principalReview?['perfecto pendiente de cotejo']:[])].filter(Boolean).join(' · ');
 }
 // Compatibility projection for the Latin dictionary's candidate-based
 // lookup. Preserve exact identity/gloss and every normalized reading.
@@ -209,6 +209,18 @@ export function latinSearchDisplayCandidates(analysis){
 // 2016, not a rule that regularizes arbitrary verbs or suppresses rare forms.
 // See docs/audits/principal-origins-20261211.json for original witnesses.
 const principalErrata=Object.freeze({
+ "6452":{"id":"LC-LA-0046","lemma":"desero","sourceKey":"desero2","model":"lego","grammar":"is, ere, -, sĭtum","oldEntry":"desero, deseravi, desitum (3ª)","oldPerfect":"deseravi","oldStem":"deserav","ordinal":null,"kind":"documented-perfect-absence","newEntry":"desero, –, desitum (3ª)","authority":"Lewis & Short, second desero (sow, plant); Varro R.R. 1.23.6; CLD","reference":"https://cld.bbaw.de/lemma/lat/desero","note":"Solo desero2 «sembrar, plantar»; no perf. en Lewis & Short. No se toca la identidad desero «abandonar», deservi/deserui y desertum. El supino desitum se conserva."},
+ "8202":{"id":"LC-LA-0047","lemma":"exspargo","sourceKey":"exspargo","model":"lego","grammar":"is, ere, -, spersum","oldEntry":"exspargo, exspargavi, exspersum (3ª)","oldPerfect":"exspargavi","oldStem":"exspargav","ordinal":null,"kind":"source-conflict-parts","newEntry":"exspargo, exspersi, exspersum (3ª)","additionalPerfect":"exspersi","requiresConfirmation":true,"authority":"Gaffiot 2016, exspergo; LaNe; Lewis & Short exspergo/exspargo, no perf.","reference":"https://logeion.org/exspergo","note":"Gaffiot y LaNe imprimen el perfecto exspersi bajo la variante exspergo; L&S declara no perf. Se ofrece solo como propuesta para la grafía exspargo, sin fusionar entradas ni fabricar familia."},
+ "17368":{"id":"LC-LA-0048","lemma":"praeacuo","sourceKey":"praeacuo","model":"lego","grammar":"is, ere, -, ūtum","oldEntry":"praeacuo, praeacuavi, praeacutum (3ª)","oldPerfect":"praeacuavi","oldStem":"praeacuav","ordinal":null,"kind":"source-conflict-parts","newEntry":"praeacuo, praeacui, praeacutum (3ª)","additionalPerfect":"praeacui","requiresConfirmation":true,"authority":"Georges, prae-acuo (ui); Gaffiot 2016 and Lewis & Short record utum","reference":"https://logeion.org/praeacuo","note":"Georges imprime ui entre paréntesis; Gaffiot y Lewis & Short no enumeran el perfecto. Propuesta lexicográfica aislada, no paradigma completo."},
+ "17648":{"id":"LC-LA-0049","lemma":"praeterfluo","sourceKey":"praeterfluo","model":"lego","grammar":"is, ere, -, -","oldEntry":"praeterfluo, praeterfluavi (3ª)","oldPerfect":"praeterfluavi","oldStem":"praeterfluav","ordinal":null,"kind":"unsupported-classical-perfect","newEntry":"praeterfluo, –, – (3ª)","incomplete":true,"authority":"Lewis & Short, praeterfluo; original Collatinus dash in both slots","reference":"https://logeion.org/praeterfluo","note":"La fuente cotejada no da partes de perfecto ni supino. No se genera el perfecto de fluo para el compuesto; tampoco se afirma ausencia absoluta de testimonios."},
+ "18817":{"id":"LC-LA-0050","lemma":"recompono","sourceKey":"recompono","model":"lego","grammar":"is, ere, -, pŏsĭtum","oldEntry":"recompono, recomponavi, recompositum (3ª)","oldPerfect":"recomponavi","oldStem":"recomponav","ordinal":null,"kind":"documented-perfect-absence","newEntry":"recompono, –, recompositum (3ª)","authority":"Lewis & Short, recompono, no perf.; Ovid Am. 1.7.68; native explicit supine","reference":"https://thrax.mpiwg-berlin.mpg.de/mpiwg-mpdl-cms-web/lt/GetDictionaryEntries?language=lat&outputFormat=html&query=a%2A&resultPageNumber=844","note":"Se excluye el radical recomponav-; se conserva recompositum. La ausencia declarada por una fuente no prueba inexistencia absoluta."},
+ "19007":{"id":"LC-LA-0051","lemma":"remollio","sourceKey":"remollio","model":"audio","grammar":"is, ire, -, itum","oldEntry":"remollio, remolliavi, remollitum (4ª)","oldPerfect":"remolliavi","oldStem":"remolliav","ordinal":null,"kind":"source-conflict-parts","newEntry":"remollio, remollivi, remollitum (4ª)","additionalPerfect":"remollivi","requiresConfirmation":true,"authority":"Georges and Latino-Sinicum, remollio ivi; Lewis & Short no perf.; Gaffiot 2016 omits perfect","reference":"https://logeion.org/remollio","note":"Georges da el perfecto; otras fuentes lo omiten. Se añade exclusivamente remollivi como parte propuesta, sin reconstruir otras formas."},
+ "19204":{"id":"LC-LA-0052","lemma":"retrudo","sourceKey":"retrudo","model":"lego","grammar":"is, ere, -, trusum","oldEntry":"retrudo, retrudavi, retrusum (3ª)","oldPerfect":"retrudavi","oldStem":"retrudav","ordinal":null,"kind":"source-conflict-parts","newEntry":"retrudo, retrusi, retrusum (3ª)","additionalPerfect":"retrusi","requiresConfirmation":true,"authority":"Georges cites Hieronymus Adv. Iovin. 2.31 retrusit; LaNe prints trusi; Lewis & Short no perf.","reference":"https://logeion.org/retrudo","note":"LaNe da retrusi y Georges cita retrusit en Jerónimo. Se conserva la variante tardía como propuesta aislada con confirmación; no se genera la familia."},
+ "47076":{"id":"LC-LA-0053","lemma":"circumnecto","sourceKey":"circumnecto","model":"lego","grammar":"no perf., nexum, ĕre","oldEntry":"circumnecto, circumnectavi, circumnexum (3ª)","oldPerfect":"circumnectavi","oldStem":"circumnectav","ordinal":null,"kind":"historical-lexicon-parts","newEntry":"circumnecto, circumnexui, circumnexum (3ª)","additionalPerfect":"circumnexui","requiresConfirmation":true,"authority":"Kirsch, Cornucopiae, circumnecto nexui/nexum; source Collatinus no perf.","reference":"https://mateo.uni-mannheim.de/camenaref/kirsch/kirsch1/p1/Kirsch_cornucopiae_p1_138_circvmnecto.html","note":"El diccionario histórico da nexui. Solo se ofrece la parte aislada, no se afirma testimonio antiguo verificado."},
+ "47151":{"id":"LC-LA-0054","lemma":"circumstringo","sourceKey":"circumstringo","model":"lego","grammar":"no perf., strictum, 3","oldEntry":"circumstringo, circumstringavi, circumstrictum (3ª)","oldPerfect":"circumstringavi","oldStem":"circumstringav","ordinal":null,"kind":"documented-perfect-absence","newEntry":"circumstringo, –, circumstrictum (3ª)","incomplete":true,"requiresConfirmation":true,"authority":"Lewis & Short, circum-stringo no perf.; Tertullian Pall. 1, 5; native declaration","reference":"https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Alat.ls.perseus-eng2-n8324/","note":"Se retira el radical generado circumstringav-. La raya es ausencia de perfecto confirmado según las fuentes cotejadas, no certificación de ausencia universal."},
+ "47196":{"id":"LC-LA-0055","lemma":"circumvincio","sourceKey":"circumuincio","model":"audio","grammar":"no perf., vinctum, 4","oldEntry":"circumvincio, circumvinciavi, circumvinctum (4ª)","oldPerfect":"circumvinciavi","oldStem":"circumvinciav","ordinal":null,"kind":"documented-perfect-absence","newEntry":"circumvincio, –, circumvinctum (4ª)","incomplete":true,"requiresConfirmation":true,"authority":"Lewis & Short, circum-vincio no perf.; Plautus Rud. 3.4.27; native declaration","reference":"https://www.alatius.com/ls/index.php?l=circumvinciam","note":"Se retira circumvinciav-. No se afirma que circumvinxi sea imposible; cotejar otras tradiciones antes de añadirlo."},
+ "48278":{"id":"LC-LA-0056","lemma":"compasco","sourceKey":"compasco","model":"lego","grammar":"no perf., pastum, ĕre","oldEntry":"compasco, compascavi, compastum (3ª)","oldPerfect":"compascavi","oldStem":"compascav","ordinal":null,"kind":"source-conflict-parts","newEntry":"compasco, compavi, compastum (3ª)","additionalPerfect":"compavi","requiresConfirmation":true,"authority":"Georges and LaNe print (pavi); Lewis & Short no perf.; Gaffiot 2016 omits perfect","reference":"https://logeion.org/compasco","note":"Georges y LaNe dan pavi entre paréntesis. Se incorpora solo la parte lexicográfica candidata."},
+ "52219":{"id":"LC-LA-0057","lemma":"difringo","sourceKey":"difringo","model":"lego","grammar":"no perf., fractum, 3","oldEntry":"difringo, difringavi, difractum (3ª)","oldPerfect":"difringavi","oldStem":"difringav","ordinal":null,"kind":"cross-reference-principal-parts","newEntry":"difringo, diffregi, difractum (3ª)","additionalPerfect":"diffregi","requiresConfirmation":true,"authority":"Gaffiot 1934, diffringo fregi/fractum; Lewis & Short dif-fringo (dīfr-) no perf.","reference":"https://fr.wikisource.org/wiki/Page%3AGaffiot_-_Dictionnaire_illustr%C3%A9_Latin-Fran%C3%A7ais.djvu/533","note":"Gaffiot enuncia el perfecto bajo diffringo. Se presenta la grafía geminada documentada lexicográficamente sin normalizar la identidad difringo ni inventar difregi. Se conserva el supino nativo."},
  "2107":{"id":"LC-LA-0035","lemma":"aspargo","sourceKey":"aspargo","model":"lego","grammar":"is, ere, persi, persum","oldEntry":"aspargo, aspargavi (3ª)","oldPerfect":"aspargavi","oldStem":"aspargav","ordinal":null,"kind":"cross-reference-principal-parts","newEntry":"aspargo, aspersi, aspersum (3ª)","additionalPerfect":"aspersi","supine":"aspersum","requiresConfirmation":true,"authority":"Gaffiot 2016, aspargo 1 → aspergo 1; Lewis & Short, aspargo → aspergo; Georges, aspergo","reference":"https://logeion.org/aspargo","note":"La identidad verbal es distinta del sustantivo aspargo, inis. Se conservan el lema aspargo y su clave; aspersi, aspersum son las partes de la entrada verbal a la que remiten los diccionarios, coherentes con persi/persum. Georges recoge también la grafía asparso. No se fusiona con aspergo ni se proyecta una familia completa sin confirmación."},
  "1415":{"id":"LC-LA-0036","lemma":"ango","sourceKey":"ango","model":"lego","grammar":"is, ere, -, -","oldEntry":"ango, angavi (3ª)","oldPerfect":"angavi","oldStem":"angav","ordinal":null,"kind":"grammatical-tradition-parts","newEntry":"ango, anxi, anctum / anxum (3ª)","additionalPerfect":"anxi","additionalSupines":["anctum","anxum"],"requiresConfirmation":true,"authority":"Lewis & Short, ango: Priscian p. 895 P.; Diomedes p. 366 P.; Paul. ex Fest. p. 24 Müll.","reference":"https://logeion.uchicago.edu/angat","note":"Lewis & Short atribuye las partes anxi, anctum y anxum a la tradición gramatical, no a un paradigma literario completo. Solo se ofrecen estas partes como propuestas; no se genera su familia. Se retira el perfecto automático angavi."},
  "19288":{"id":"LC-LA-0037","lemma":"rigeo","sourceKey":"rigeo","model":"moneo","grammar":"es, ere, -, -","oldEntry":"rigeo, rigeavi (2ª)","oldPerfect":"rigeavi","oldStem":"rigeav","ordinal":null,"kind":"source-conflict-parts","newEntry":"rigeo, rigui (2ª)","additionalPerfect":"rigui","incomplete":true,"requiresConfirmation":true,"authority":"Frieze-Dennison Vergil and LaNe, rigeo; Gaffiot 2016 and Lewis & Short distinguish rigesco, rigui","reference":"https://logeion.org/rigeo","note":"Frieze-Dennison y LaNe dan rigui para rigeo; Gaffiot y Lewis & Short documentan ese perfecto bajo rigesco. Se ofrece únicamente como candidato para la identidad rigeo, sin transferir ni fusionar rigesco. No se añade supino."},
@@ -251,6 +263,193 @@ const principalErrata=Object.freeze({
  '1204':{id:'LC-LA-0008',lemma:'ambigo',model:'lego',grammar:'is, ere, igi, actum',oldStem:'ambigav',oldPerfect:'ambigavi',oldEntry:'ambigo, ambigavi (3ª)',newEntry:'ambigo (3ª)',ordinal:3538,authority:'Gaffiot 2016; Lewis & Short, ambigo (perfect not used)',reference:'https://alatius.com/ls/index.php?l=ambigis',kind:'unsupported-classical-perfect'}
 });
 const foldPrincipal=s=>latinForm(s).replaceAll('j','i').replaceAll('v','u').replaceAll('æ','ae').replaceAll('œ','oe');
+// Frozen source contradiction, NOT an editorial exclusion or a proof of
+// absence. Derived from verified native slots, not from an invented paradigm.
+// Separate from principalErrata: retain every reading and original citation.
+const pendingPrincipalAbsence=new Map([
+ ["7887","eviscero","euiscero","amo","no perf., ātum, 1","evisceravi","eviscero, evisceravi, evisceratum (1ª)"],
+ ["19030","renodo","renodo","amo","no perf., ātum, 1","renodavi","renodo, renodavi, renodatum (1ª)"],
+ ["21007","stello","stello","amo","no perf., ātum, 1","stellavi","stello, stellavi, stellatum (1ª)"],
+ ["40926","adjugo","adiugo","amo","no perf., ātum, 1","adjugavi","adjugo, adjugavi, adjugatum (1ª)"],
+ ["43790","attingụo","attinguo","lego","no perf., tinctum, ĕre","attingụavi","attinguo, attinguavi, attinctum (3ª)"],
+ ["43807","attribulo","attribulo","amo","no perf., ātum, āre","attribulavi","attribulo, attribulavi, attribulatum (1ª)"],
+ ["45126","caecutio","caecutio","audio","no perf., īre, intr.","caecutiavi","caecutio, caecutiavi (4ª)"],
+ ["45413","camino","camino","amo","no perf., ātum, 1","caminavi","camino, caminavi, caminatum (1ª)"],
+ ["46528","chalo","chalo","amo","no perf., ātum, 1","chalavi","chalo, chalavi, chalatum (1ª)"],
+ ["46935","circumaggero","circumaggero","amo","no perf., ātum, 1","circumaggeravi","circumaggero, circumaggeravi, circumaggeratum (1ª)"],
+ ["47286","clarigo","clarigo","amo","no perf., ātum, 1, intr.","clarigavi","clarigo, clarigavi, clarigatum (1ª)"],
+ ["47295","clathro","clathro","amo","no perf., ātum, 1","clathravi","clathro, clathravi, clathratum (1ª)"],
+ ["47296","clatro","clatro","amo","no perf., ātum, 1","clatravi","clatro, clatravi, clatratum (1ª)"],
+ ["47316","clavo","clauo","amo","no perf., ātum, 1","clavavi","clavo, clavavi, clavatum (1ª)"],
+ ["47428","clypeo","clypeo","amo","no perf., ātum, 1","clypeavi","clуpeo, clуpeavi, clуpeatum (1ª)"],
+ ["47477","coaedifico","coaedifico","amo","no perf., ātum, 1","coaedificavi","coaedifico, coaedificavi, coaedificatum (1ª)"],
+ ["47493","coaggero","coaggero","amo","no perf., ātum, 1","coaggeravi","coaggero, coaggeravi, coaggeratum (1ª)"],
+ ["47496","coagito","coagito","amo","no perf., ātum, 1","coagitavi","coagito, coagitavi, coagitatum (1ª)"],
+ ["47520","coapto","coapto","amo","no perf., ātum, 1","coaptavi","coapto, coaptavi, coaptatum (1ª)"],
+ ["47994","combino","combino","amo","no perf., ātum, 1","combinavi","combino, combinavi, combinatum (1ª)"],
+ ["48053","commanduco","commanduco","amo","no perf., ātum, 1","commanducavi","commanduco, commanducavi, commanducatum (1ª)"],
+ ["48069","commastico","commastico","amo","no perf., ātum, 1","commasticavi","commastico, commasticavi, commasticatum (1ª)"],
+ ["48211","commundo","commundo","amo","no perf., ātum, 1","commundavi","commundo, commundavi, commundatum (1ª)"],
+ ["48351","complanto","complanto","amo","no perf., ātum, 1","complantavi","complanto, complantavi, complantatum (1ª)"],
+ ["48423","compresso","compresso","amo","no perf., ātum, 1","compressavi","compresso, compressavi, compressatum (1ª)"],
+ ["48472","conbino","conbino","amo","no perf., ātum, 1","conbinavi","conbino, conbinavi, conbinatum (1ª)"],
+ ["48498","concateno","concateno","amo","no perf., ātum, 1","concatenavi","concateno, concatenavi, concatenatum (1ª)"],
+ ["48504","concavo","concauo","amo","no perf., ātum, 1","concavavi","concavo, concavavi, concavatum (1ª)"],
+ ["48648","concrispo","concrispo","amo","no perf., ātum, 1","concrispavi","concrispo, concrispavi, concrispatum (1ª)"],
+ ["48834","configuro","configuro","amo","no perf., ātum, 1","configuravi","configuro, configuravi, configuratum (1ª)"],
+ ["48852","confisco","confisco","amo","no perf., ātum, 1","confiscavi","confisco, confiscavi, confiscatum (1ª)"],
+ ["48893","confoedero","confoedero","amo","no perf., ātum, 1","confoederavi","confoedero, confoederavi, confoederatum (1ª)"],
+ ["48930","confrequento","confrequento","amo","no perf., ātum, 1","confrequentavi","confrequento, confrequentavi, confrequentatum (1ª)"],
+ ["48969","congenero","congenero","amo","no perf., ātum, 1","congeneravi","congenero, congeneravi, congeneratum (1ª)"],
+ ["48992","conglacio","conglacio","amo","no perf., ātum, 1","conglaciavi","conglacio, conglaciavi, conglaciatum (1ª)"],
+ ["49119","consarcino","consarcino","amo","no perf., ātum, 1","consarcinavi","consarcino, consarcinavi, consarcinatum (1ª)"],
+ ["49250","consolido","consolido","amo","no perf., ātum, 1","consolidavi","consolido, consolidavi, consolidatum (1ª)"],
+ ["49306","consputo","consputo","amo","no perf., ātum, 1","consputavi","consputo, consputavi, consputatum (1ª)"],
+ ["49487","contigno","contigno","amo","no perf., ātum, 1","contignavi","contigno, contignavi, contignatum (1ª)"],
+ ["49572","contribulo","contribulo","amo","no perf., ātum, 1","contribulavi","contribulo, contribulavi, contribulatum (1ª)"],
+ ["49678","convitio","conuitio","amo","no perf., ātum, 1","convitiavi","convitio, convitiavi, convitiatum (1ª)"],
+ ["50057","crasso","crasso","amo","no perf., ātum, 1","crassavi","crasso, crassavi, crassatum (1ª)"],
+ ["50147","cribello","cribello","amo","no perf., ātum, 1","cribellavi","cribello, cribellavi, cribellatum (1ª)"],
+ ["50163","crinio","crinio","audio","no perf., ītum, 4","criniavi","crinio, criniavi, crinitum (4ª)"],
+ ["50364","cultello","cultello","amo","no perf., ātum, 1","cultellavi","cultello, cultellavi, cultellatum (1ª)"],
+ ["50523","cuspido","cuspido","amo","no perf., ātum, 1","cuspidavi","cuspido, cuspidavi, cuspidatum (1ª)"],
+ ["50913","decorio","decorio","amo","no perf., ātum, 1","decoriavi","decorio, decoriavi, decoriatum (1ª)"],
+ ["50917","decortico","decortico","amo","no perf., ātum, 1","decorticavi","decortico, decorticavi, decorticatum (1ª)"],
+ ["51132","deglabro","deglabro","amo","no perf., ātum, 1","deglabravi","deglabro, deglabravi, deglabratum (1ª)"],
+ ["51227","delavo","delauo","amo","no perf., lōtum, āre","delavavi","delavo, delavavi, delotum / delavatum (1ª)"],
+ ["51323","delumbo","delumbo","amo","no perf., ātum, 1","delumbavi","delumbo, delumbavi, delumbatum (1ª)"],
+ ["51392","demorsito","demorsito","amo","no perf., ātum, 1","demorsitavi","demorsito, demorsitavi, demorsitatum (1ª)"],
+ ["51560","depolio","depolio","audio","no perf., ītum, 4","depoliavi","depolio, depoliavi, depolitum (4ª)"],
+ ["51665","deruncino","deruncino","amo","no perf., ātum, 1","deruncinavi","deruncino, deruncinavi, deruncinatum (1ª)"],
+ ["51669","desalto","desalto","amo","no perf., ātum, 1","desaltavi","desalto, desaltavi, desaltatum (1ª)"],
+ ["51706","desicco","desicco","amo","no perf., ātum, 1","desiccavi","desicco, desiccavi, desiccatum (1ª)"],
+ ["51767","desponso","desponso","amo","no perf., ātum, 1","desponsavi","desponso, desponsavi, desponsatum (1ª)"],
+ ["51830","detento","detento","amo","no perf., ātum, 1","detentavi","detento, detentavi, detentatum (1ª)"],
+ ["51857","detorno","detorno","amo","no perf., ātum, 1","detornavi","detorno, detornavi, detornatum (1ª)"],
+ ["51883","devasto","deuasto","amo","no perf., ātum, 1","devastavi","devasto, devastavi, devastatum (1ª)"],
+ ["52265","dijugo","diiugo","amo","no perf., ātum, 1","dijugavi","dijugo, dijugavi, dijugatum (1ª)"],
+ ["52544","disjugo","disiugo","amo","no perf., ātum, 1","disjugavi","disjugo, disjugavi, disjugatum (1ª)"],
+ ["53307","edecimo","edecimo","amo","no perf., ātum, 1","edecimavi","edecimo, edecimavi, edecimatum (1ª)"],
+ ["53308","edecumo","edecumo","amo","no perf., ātum, 1","edecumavi","edecumo, edecumavi, edecumatum (1ª)"],
+ ["53521","elaqueo","elaqueo","amo","no perf., ātum, 1","elaqueavi","elaqueo, elaqueavi, elaqueatum (1ª)"],
+ ["53659","elutrio","elutrio","amo","no perf., ātum, 1","elutriavi","elutrio, elutriavi, elutriatum (1ª)"],
+ ["53665","emacio","emacio","amo","no perf., ātum, 1","emaciavi","emacio, emaciavi, emaciatum (1ª)"],
+ ["53719","emeo","emeo","amo","no perf., ātum, 1","emeavi","emeo, emeavi, emeatum (1ª)"],
+ ["53784","emplastro","emplastro","amo","no perf., ātum, 1","emplastravi","emplastro, emplastravi, emplastratum (1ª)"],
+ ["53830","emuto","emuto","amo","no perf., ātum, 1","emutavi","emuto, emutavi, emutatum (1ª)"],
+ ["54270","erudero","erudero","amo","no perf., ātum, 1","eruderavi","erudero, eruderavi, eruderatum (1ª)"],
+ ["54358","etussio","etussio","audio","no perf., ītum, 4","etussiavi","etussio, etussiavi, etussitum (4ª)"],
+ ["54368","evacuo","euacuo","amo","no perf., ātum, 1","evacuavi","evacuo, evacuavi, evacuatum (1ª)"],
+ ["54374","evagino","euagino","amo","no perf., ātum, 1","evaginavi","evagino, evaginavi, evaginatum (1ª)"],
+ ["54412","eventilo","euentilo","amo","no perf., ātum, 1","eventilavi","eventilo, eventilavi, eventilatum (1ª)"],
+ ["54573","exalbo","exalbo","amo","no perf., ātum, 1","exalbavi","exalbo, exalbavi, exalbatum (1ª)"],
+ ["55301","exterebro","exterebro","amo","no perf., ātum, 1","exterebravi","exterebro, exterebravi, exterebratum (1ª)"],
+ ["55368","extussio","extussio","audio","no perf., ītum, 4","extussiavi","extussio, extussiavi, extussitum (4ª)"],
+ ["55389","exungo","exungo","lego","no perf., unctum, 3","exungavi","exungo, exungavi, exunctum (3ª)"],
+ ["55500","faeteo","faeteo","moneo","no perf., ēre, intr.","faeteavi","faeteo, faeteavi (2ª)"],
+ ["55643","fascio","fascio","amo","no perf., ātum, 1","fasciavi","fascio, fasciavi, fasciatum (1ª)"],
+ ["55717","februo","februo","amo","no perf., ātum, 1","februavi","februo, februavi, februatum (1ª)"],
+ ["56013","fissiculo","fissiculo","amo","no perf., ātum, 1","fissiculavi","fissiculo, fissiculavi, fissiculatum (1ª)"],
+ ["56022","fistuco","fistuco","amo","no perf., ātum, 1","fistucavi","fistuco, fistucavi, fistucatum (1ª)"],
+ ["56269","follico","follico","amo","no perf., ātum, 1, intr.","follicavi","follico, follicavi, follicatum (1ª)"],
+ ["58776","imagino","imagino","amo","no perf., ātum, 1","imaginavi","imagino, imaginavi, imaginatum (1ª)"],
+ ["58787","imbracteo","imbracteo","amo","no perf., ātum, 1","imbracteavi","imbracteo, imbracteavi, imbracteatum (1ª)"],
+ ["58792","imbrico","imbrico","amo","no perf., ātum, 1","imbricavi","imbrico, imbricavi, imbricatum (1ª)"],
+ ["59029","impingụo","impinguo","amo","no perf., ātum, 1","impingụavi","impinguo, impinguavi, impinguatum (1ª)"],
+ ["59069","imporco","imporco","amo","no perf., ātum, 1","imporcavi","imporco, imporcavi, imporcatum (1ª)"],
+ ["62361","leno","leno2","amo","no perf., ātum, 1","lenavi","leno, lenavi, lenatum (1ª)"],
+ ["63890","melioro","melioro","amo","no perf., ātum, 1","melioravi","melioro, melioravi, melioratum (1ª)"],
+ ["64314","minio","minio","amo","no perf., ātum, 1","miniavi","minio, miniavi, miniatum (1ª)"],
+ ["64331","minoro","minoro","amo","no perf., ātum, 1","minoravi","minoro, minoravi, minoratum (1ª)"],
+ ["66351","obvagulo","obuagulo","amo","no perf., ātum, 1","obvagulavi","obvagulo, obvagulavi, obvagulatum (1ª)"],
+ ["66368","obvigilo","obuigilo","amo","no perf., ātum, 1, intr.","obvigilavi","obvigilo, obvigilavi, obvigilatum (1ª)"],
+ ["66895","opprobro","opprobro","amo","no perf., ātum, 1","opprobravi","opprobro, opprobravi, opprobratum (1ª)"],
+ ["67370","palmo","palmo","amo","no perf., ātum, 1","palmavi","palmo, palmavi, palmatum (1ª)"],
+ ["68448","performido","performido","amo","no perf., ātum, 1","performidavi","performido, performidavi, performidatum (1ª)"],
+ ["68473","perfrigero","perfrigero","amo","no perf., ātum, 1","perfrigeravi","perfrigero, perfrigeravi, perfrigeratum (1ª)"],
+ ["68620","perlino","perlino","lego","no perf., lĭtum, 3","perlinavi","perlino, perlinavi, perlitum (3ª)"],
+ ["68953","persulco","persulco","amo","no perf., ātum, 1","persulcavi","persulco, persulcavi, persulcatum (1ª)"],
+ ["69408","pilo","pilo","amo","no perf., ātum, 1","pilavi","pilo, pilavi, pilatum (1ª)"],
+ ["69919","pompo","pompo","amo","no perf., ātum, 1","pompavi","pompo, pompavi, pompatum (1ª)"],
+ ["70260","praecognosco","praecognosco","lego","no perf., gnĭtum, 3","praecognoscavi","praecognosco, praecognoscavi, praecognitum (3ª)"],
+ ["70273","praeconsumo","praeconsumo","lego","no perf., sumptum, 3","praeconsumavi","praeconsumo, praeconsumavi, praeconsumptum (3ª)"],
+ ["70401","praeformido","praeformido","amo","no perf., ātum, 1","praeformidavi","praeformido, praeformidavi, praeformidatum (1ª)"],
+ ["70488","praelino","praelino","lego","no perf., lĭtum, 3","praelinavi","praelino, praelinavi, praelitum (3ª)"],
+ ["70549","praemollio","praemollio","audio","no perf., ītum, 4","praemolliavi","praemollio, praemolliavi, praemollitum (4ª)"],
+ ["70565","praemoveo","praemoueo","moneo","no perf., mōtum, 2","praemoveavi","praemoveo, praemoveavi, praemotum (2ª)"],
+ ["70580","praenomino","praenomino","amo","no perf., ātum, 1","praenominavi","praenomino, praenominavi, praenominatum (1ª)"],
+ ["70624","praepilo","praepilo","amo","no perf., ātum, 1","praepilavi","praepilo, praepilavi, praepilatum (1ª)"],
+ ["70706","praesemino","praesemino","amo","no perf., ātum, 1","praeseminavi","praesemino, praeseminavi, praeseminatum (1ª)"],
+ ["70718","praesento","praesento","amo","no perf., ātum, 1","praesentavi","praesento, praesentavi, praesentatum (1ª)"],
+ ["70814","praetango","praetango","lego","no perf., tactum, 3","praetangavi","praetango, praetangavi, praetactum (3ª)"],
+ ["70867","praetorqueo","praetorqueo","moneo","no perf., tum, 2","praetorqueavi","praetorqueo, praetorqueavi, praetortum (2ª)"],
+ ["70922","praeungo","praeungo","lego","no perf., unctum, 3","praeungavi","praeungo, praeungavi, praeunctum (3ª)"],
+ ["71117","procido","procido2","lego","no perf., īsum, 3","procidavi","procido, procidavi, procisum (3ª)"],
+ ["71119","procieo","procieo","moneo","no perf., cĭtum, 2","procieavi","procieo, procieavi, procitum (2ª)"],
+ ["71419","propagino","propagino","amo","no perf., ātum, 1","propaginavi","propagino, propaginavi, propaginatum (1ª)"],
+ ["71421","propalo","propalo","amo","no perf., ātum, 1","propalavi","propalo, propalavi, propalatum (1ª)"],
+ ["71460","propio","propio","amo","no perf., ātum, 1, intr.","propiavi","propio, propiavi, propiatum (1ª)"],
+ ["71510","proquirito","proquirito","amo","no perf., ātum, 1","proquiritavi","proquirito, proquiritavi, proquiritatum (1ª)"],
+ ["72254","quadripartio","quadripartio","audio","no perf., ītum, 4","quadripartiavi","quadripartio, quadripartiavi, quadripartitum (4ª)"],
+ ["72279","quadruplo","quadruplo","amo","no perf., ātum, 1","quadruplavi","quadruplo, quadruplavi, quadruplatum (1ª)"],
+ ["73238","repecto","repecto","lego","no perf., xum, 3","repectavi","repecto, repectavi, repexum (3ª)"],
+ ["73267","repigro","repigro","amo","no perf., ātum, 1","repigravi","repigro, repigravi, repigratum (1ª)"],
+ ["73281","replumbo","replumbo","amo","no perf., ātum, 1","replumbavi","replumbo, replumbavi, replumbatum (1ª)"],
+ ["73316","reprobo","reprobo","amo","no perf., ātum, 1","reprobavi","reprobo, reprobavi, reprobatum (1ª)"],
+ ["73513","rethibeo","rethibeo","moneo","no perf., ĭtum, 2","rethibeavi","rethibeo, rethibeavi, rethibitum (2ª)"],
+ ["73890","rubrico","rubrico","amo","no perf., ātum, 1","rubricavi","rubrico, rubricavi, rubricatum (1ª)"],
+ ["74027","saburro","saburro","amo","no perf., ātum, 1","saburravi","saburro, saburravi, saburratum (1ª)"],
+ ["74134","sagitto","sagitto","amo","no perf., ātum, 1","sagittavi","sagitto, sagittavi, sagittatum (1ª)"],
+ ["74188","salivo","saliuo","amo","no perf., ātum, 1","salivavi","salivo, salivavi, salivatum (1ª)"],
+ ["74429","sarpo","sarpo","lego","no perf., sarptum, 3","sarpavi","sarpo, sarpavi, sarptum (3ª)"],
+ ["74722","scirpo","scirpo","amo","no perf., ātum, 1","scirpavi","scirpo, scirpavi, scirpatum (1ª)"],
+ ["75218","semiustulo","semiustulo","amo","no perf., ātum, 1","semiustulavi","semiustulo, semiustulavi, semiustulatum (1ª)"],
+ ["75239","semustulo","semustulo","amo","no perf., ātum, 1","semustulavi","semustulo, semustulavi, semustulatum (1ª)"],
+ ["75866","sirpo","sirpo","amo","no perf., ātum, 1","sirpavi","sirpo, sirpavi, sirpatum (1ª)"],
+ ["76238","spico","spico","amo","no perf., ātum, 1","spicavi","spico, spicavi, spicatum (1ª)"],
+ ["76669","strio","strio","amo","no perf., ātum, 1","striavi","strio, striavi, striatum (1ª)"],
+ ["76829","subaro","subaro","amo","no perf., ātum, 1","subaravi","subaro, subaravi, subaratum (1ª)"],
+ ["76836","subasso","subasso","amo","no perf., ātum, 1","subassavi","subasso, subassavi, subassatum (1ª)"],
+ ["76857","subcenturio","subcenturio","amo","no perf., ātum, 1","subcenturiavi","subcenturio, subcenturiavi, subcenturiatum (1ª)"],
+ ["76880","subcultro","subcultro","amo","no perf., ātum, 1","subcultravi","subcultro, subcultravi, subcultratum (1ª)"],
+ ["76943","suberigo","suberigo","lego","no perf., ectum, 3","suberigavi","suberigo, suberigavi, suberectum (3ª)"],
+ ["76953","subfervefacio","subferuefacio","facio","no perf., factum, 3","subfervefaciavi","subfervefacio, subfervefaciavi, subfervefactum (mx.)"],
+ ["77218","subsero","subsero2","lego","no perf., sertum, 3","subseravi","subsero, subseravi, subsertum (3ª)"],
+ ["77349","subvello","subuello","lego","no perf., 3","subvellavi","subvello, subvellavi, subvulsum (3ª)"],
+ ["77381","suburo","suburo","lego","no perf., ustum","suburavi","suburo, suburavi, subustum (3ª)"],
+ ["77769","superillino","superillino","lego","no perf., lĭtum, 3","superillinavi","superillino, superillinavi, superillitum (3ª)"],
+ ["77776","superimpono","superimpono","lego","no perf., pŏsitum, 3","superimponavi","superimpono, superimponavi, superimpositum (3ª)"],
+ ["77801","superingero","superingero","lego","no perf., gestum, 3","superingeravi","superingero, superingeravi, superingestum (3ª)"],
+ ["77807","superinpono","superinpono","lego","no perf., pŏsitum, 3","superinponavi","superinpono, superinponavi, superinpositum (3ª)"],
+ ["77814","superinstruo","superinstruo","lego","no perf., ctum, 3","superinstruavi","superinstruo, superinstruavi, superinstructum (3ª)"],
+ ["78288","syncopo","syncopo","amo","no perf., ātum, 1, intr.","syncopavi","syncopo, syncopavi, syncopatum (1ª)"],
+ ["79292","torrido","torrido","amo","no perf., ātum, 1","torridavi","torrido, torridavi, torridatum (1ª)"],
+ ["80017","tunico","tunico","amo","no perf., ātum, 1","tunicavi","tunico, tunicavi, tunicatum (1ª)"],
+ ["80455","verbigero","uerbigero","amo","no perf., ātum, 1, intr.","verbigeravi","verbigero, verbigeravi, verbigeratum (1ª)"],
+ ["80738","vieo","uieo","moneo","no perf., ētum, 2","vieavi","vieo, vieavi, vietum (2ª)"],
+].map(([sourceId,lemma,sourceKey,model,grammar,oldPerfect,oldEntry])=>[sourceId,{sourceId,lemma,sourceKey,model,grammar,oldPerfect,oldEntry}]));
+function pendingPrincipalKey(id,lemma,key,model){
+ const w=pendingPrincipalAbsence.get(String(id));
+ return w&&foldPrincipal(lemma)===foldPrincipal(w.lemma)&&key===w.sourceKey&&model===w.model?w:null;
+}
+function pendingPrincipalOriginal(p){
+ if(p?.source!=='Collatinus'||p.partOfSpeech!=='v'||p.certified!==false||p.selected!==null)return null;
+ const w=pendingPrincipalKey(p.sourceId,dictionaryLemma(p.rawLemma,'la'),p.sourceKey,p.model);
+ return w&&p.rawGrammar===w.grammar?w:null;
+}
+function pendingPrincipalCandidate(c){
+ if(c?.source!=='Collatinus'||c.lemmaStatus!=='engine-attested'||c.posRaw!=='v'||!c.gloss||String(c.gloss.sourceId)!==c.sourceId)return null;
+ const w=pendingPrincipalKey(c.sourceId,c.lemma,c.gloss.sourceKey,c.gloss.model);
+ return w&&dictionaryLemma(c.gloss.head,'la')===w.lemma?w:null;
+}
+function pendingPrincipalProof(w,r=null){
+ return {kind:'generated-perfect-conflicts-with-source-absence',sourceId:w.sourceId,sourceKey:w.sourceKey,model:w.model,rawGrammar:w.grammar,originalPrincipalPart:w.oldPerfect,origin:'model-generated-radical',requiresConfirmation:true,selected:null,certified:false,
+  ...(r?{originalSurface:r.surface,originalSourceTagId:r.sourceTagId,originalSourceTag:r.sourceTag}:{})};
+}
+function pendingPrincipalRows(w,rows,{requireSlot=false}={}){
+ if(!w||requireSlot&&!rows.some(r=>r.sourceTagId===139&&r.sourceTag==='perfect indicative active 1st singular'&&latinForm(r.surface)===w.oldPerfect))return rows;
+ return rows.map(r=>!r.editorialCorrection&&!r.principalReview&&activePerfectReading(r)&&Number.isInteger(r.sourceTagId)&&latinForm(r.surface).startsWith(w.oldPerfect.slice(0,-1))?{...r,principalReview:pendingPrincipalProof(w,r),requiresConfirmation:true,certified:false}:r);
+}
 const principalKey=(id,lemma,model)=>Object.hasOwn(principalErrata,String(id))&&foldPrincipal(lemma)===foldPrincipal(principalErrata[String(id)].lemma)&&model===principalErrata[String(id)].model?principalErrata[String(id)]:null;
 function principalOriginal(p){
  if(p?.source!=='Collatinus'||p.partOfSpeech!=='v'||p.certified!==false||p.selected!==null)return null;
@@ -316,7 +515,14 @@ function projectPrincipalRows(original,rows){
 }
 export function correctEditorialSchoolCitation(original){
  const spec=principalOriginal(original);
- if(!spec||original.citation?.entry!==spec.oldEntry)return original;
+ if(!spec){
+  const w=pendingPrincipalOriginal(original);
+  if(!w||original.citation?.entry!==w.oldEntry)return original;
+  return {...original,status:'incomplete',citation:{...original.citation,complete:false},originalCitation:structuredClone(original.citation),
+   principalReview:pendingPrincipalProof(w),requiresConfirmation:true,selected:null,certified:false,
+   note:'La fuente declara no perf., pero el modelo genera un perfecto. Se conserva el enunciado original como propuesta pendiente de cotejo; no es una ausencia ni una forma certificada.'};
+ }
+ if(original.citation?.entry!==spec.oldEntry)return original;
  const complete=spec.kind!=='unsupported-classical-perfect'&&!spec.incomplete;
  return {...original,status:complete?'candidate':'incomplete',citation:{...original.citation,entry:spec.newEntry,complete},
   originalCitation:structuredClone(original.citation),editorialCorrection:principalProof(spec,spec.kind==='unsupported-classical-perfect'||spec.kind==='documented-perfect-absence'?'exclude-unsupported-classical-perfect':'replace-incorrect-school-citation'),selected:null,certified:false,
@@ -350,7 +556,7 @@ function excludeWrongPrincipalAnalyses(candidates){
  const active=[],excluded=[];
  for(const c of candidates){
   const spec=principalCandidate(c);
-  if(!spec){active.push(c);continue;}
+  if(!spec){const readings=pendingPrincipalRows(pendingPrincipalCandidate(c),c.readings);active.push(readings.some(r=>r.principalReview)?{...c,readings,requiresConfirmation:true}:c);continue;}
   const readings=c.readings.filter(r=>!wrongPrincipalReading(spec,r));
   if(readings.length===c.readings.length){active.push(c);continue;}
   for(const r of c.readings){const attested=attestedSecondPerson(spec,r);if(attested)readings.push(attested);}

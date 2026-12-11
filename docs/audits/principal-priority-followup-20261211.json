@@ -1,0 +1,2708 @@
+{
+  "schema": "lexicon-principal-priority-followup/1",
+  "date": "2026-12-11",
+  "baseCommit": "692d7b54211f6f4d303b8f5b658f27da93a0772e",
+  "nativeAudit": "docs/audits/principal-priority-native-review-20261211.json",
+  "rows": [
+    {
+      "sourceId": "6452",
+      "id": "LC-LA-0046",
+      "lemma": "desero",
+      "sourceKey": "desero2",
+      "model": "lego",
+      "grammar": "is, ere, -, sĭtum",
+      "oldEntry": "desero, deseravi, desitum (3ª)",
+      "oldPerfect": "deseravi",
+      "oldStem": "deserav",
+      "ordinal": null,
+      "kind": "documented-perfect-absence",
+      "newEntry": "desero, –, desitum (3ª)",
+      "authority": "Lewis & Short, second desero (sow, plant); Varro R.R. 1.23.6; CLD",
+      "reference": "https://cld.bbaw.de/lemma/lat/desero",
+      "note": "Solo desero2 «sembrar, plantar»; no perf. en Lewis & Short. No se toca la identidad desero «abandonar», deservi/deserui y desertum. El supino desitum se conserva.",
+      "originalWitness": {
+        "sourceId": "6452",
+        "head": "dēsĕro",
+        "sourceKey": "desero2",
+        "model": "lego",
+        "rawGrammar": "is, ere, -, sĭtum",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "sembrar, plantar",
+          "via": null
+        },
+        "rawGloss": "sembrar, plantar",
+        "citation": "desero, deseravi, desitum (3ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "dēsĕrō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "dēsĕr",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "dēsĕrāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "dēsĕrāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "dēsĭtŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "dēsĭt",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+        "dictionary": [
+          {
+            "ordinal": 20031,
+            "sourceHead": "1 desero",
+            "supported": []
+          },
+          {
+            "ordinal": 20032,
+            "sourceHead": "2 desero",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "8202",
+      "id": "LC-LA-0047",
+      "lemma": "exspargo",
+      "sourceKey": "exspargo",
+      "model": "lego",
+      "grammar": "is, ere, -, spersum",
+      "oldEntry": "exspargo, exspargavi, exspersum (3ª)",
+      "oldPerfect": "exspargavi",
+      "oldStem": "exspargav",
+      "ordinal": null,
+      "kind": "source-conflict-parts",
+      "newEntry": "exspargo, exspersi, exspersum (3ª)",
+      "additionalPerfect": "exspersi",
+      "requiresConfirmation": true,
+      "authority": "Gaffiot 2016, exspergo; LaNe; Lewis & Short exspergo/exspargo, no perf.",
+      "reference": "https://logeion.org/exspergo",
+      "note": "Gaffiot y LaNe imprimen el perfecto exspersi bajo la variante exspergo; L&S declara no perf. Se ofrece solo como propuesta para la grafía exspargo, sin fusionar entradas ni fabricar familia.",
+      "originalWitness": {
+        "sourceId": "8202",
+        "head": "ēxspārgo",
+        "sourceKey": "exspargo",
+        "model": "lego",
+        "rawGrammar": "is, ere, -, spersum",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "esparcir, dispersar",
+          "via": null
+        },
+        "rawGloss": "esparcir, dispersar",
+        "citation": "exspargo, exspargavi, exspersum (3ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "ēxspārgō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "ēxspārg",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "ēxspārgāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "ēxspārgāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "ēxspērsŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "ēxspērs",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+        "dictionary": [
+          {
+            "ordinal": 25818,
+            "sourceHead": "exspargo",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "17368",
+      "id": "LC-LA-0048",
+      "lemma": "praeacuo",
+      "sourceKey": "praeacuo",
+      "model": "lego",
+      "grammar": "is, ere, -, ūtum",
+      "oldEntry": "praeacuo, praeacuavi, praeacutum (3ª)",
+      "oldPerfect": "praeacuavi",
+      "oldStem": "praeacuav",
+      "ordinal": null,
+      "kind": "source-conflict-parts",
+      "newEntry": "praeacuo, praeacui, praeacutum (3ª)",
+      "additionalPerfect": "praeacui",
+      "requiresConfirmation": true,
+      "authority": "Georges, prae-acuo (ui); Gaffiot 2016 and Lewis & Short record utum",
+      "reference": "https://logeion.org/praeacuo",
+      "note": "Georges imprime ui entre paréntesis; Gaffiot y Lewis & Short no enumeran el perfecto. Propuesta lexicográfica aislada, no paradigma completo.",
+      "originalWitness": {
+        "sourceId": "17368",
+        "head": "prāeăcŭo",
+        "sourceKey": "praeacuo",
+        "model": "lego",
+        "rawGrammar": "is, ere, -, ūtum",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "aguzar por la punta, sacar punta",
+          "via": null
+        },
+        "rawGloss": "aguzar por la punta, sacar punta",
+        "citation": "praeacuo, praeacuavi, praeacutum (3ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "prāeăcŭō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "prāeăcŭ",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "prāeăcŭāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "prāeăcŭāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "prāĕăcūtŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "prāĕăcūt",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+        "dictionary": [
+          {
+            "ordinal": 51891,
+            "sourceHead": "praeacuo",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "17648",
+      "id": "LC-LA-0049",
+      "lemma": "praeterfluo",
+      "sourceKey": "praeterfluo",
+      "model": "lego",
+      "grammar": "is, ere, -, -",
+      "oldEntry": "praeterfluo, praeterfluavi (3ª)",
+      "oldPerfect": "praeterfluavi",
+      "oldStem": "praeterfluav",
+      "ordinal": null,
+      "kind": "unsupported-classical-perfect",
+      "newEntry": "praeterfluo, –, – (3ª)",
+      "incomplete": true,
+      "authority": "Lewis & Short, praeterfluo; original Collatinus dash in both slots",
+      "reference": "https://logeion.org/praeterfluo",
+      "note": "La fuente cotejada no da partes de perfecto ni supino. No se genera el perfecto de fluo para el compuesto; tampoco se afirma ausencia absoluta de testimonios.",
+      "originalWitness": {
+        "sourceId": "17648",
+        "head": "prāetērflŭo",
+        "sourceKey": "praeterfluo",
+        "model": "lego",
+        "rawGrammar": "is, ere, -, -",
+        "sourceGloss": {
+          "lang": "es",
+          "text": "escaparse, perderse, correr cerca de, bañar",
+          "via": null
+        },
+        "rawGloss": "escaparse, perderse, correr cerca de, bañar",
+        "citation": "praeterfluo, praeterfluavi (3ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "prāetērflŭō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "prāetērflŭ",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "prāetērflŭāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "prāetērflŭāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-dash|dash-and-empty|generated-only|empty",
+        "dictionary": [
+          {
+            "ordinal": 52781,
+            "sourceHead": "praeterfluo",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "18817",
+      "id": "LC-LA-0050",
+      "lemma": "recompono",
+      "sourceKey": "recompono",
+      "model": "lego",
+      "grammar": "is, ere, -, pŏsĭtum",
+      "oldEntry": "recompono, recomponavi, recompositum (3ª)",
+      "oldPerfect": "recomponavi",
+      "oldStem": "recomponav",
+      "ordinal": null,
+      "kind": "documented-perfect-absence",
+      "newEntry": "recompono, –, recompositum (3ª)",
+      "authority": "Lewis & Short, recompono, no perf.; Ovid Am. 1.7.68; native explicit supine",
+      "reference": "https://thrax.mpiwg-berlin.mpg.de/mpiwg-mpdl-cms-web/lt/GetDictionaryEntries?language=lat&outputFormat=html&query=a%2A&resultPageNumber=844",
+      "note": "Se excluye el radical recomponav-; se conserva recompositum. La ausencia declarada por una fuente no prueba inexistencia absoluta.",
+      "originalWitness": {
+        "sourceId": "18817",
+        "head": "rĕcōmpōno",
+        "sourceKey": "recompono",
+        "model": "lego",
+        "rawGrammar": "is, ere, -, pŏsĭtum",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "recomponer, arreglar",
+          "via": null
+        },
+        "rawGloss": "recomponer, arreglar",
+        "citation": "recompono, recomponavi, recompositum (3ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "rĕcōmpōnō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "rĕcōmpōn",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "rĕcōmpōnāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "rĕcōmpōnāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "rĕcōmpŏsĭtŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "rĕcōmpŏsĭt",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+        "dictionary": [
+          {
+            "ordinal": 55978,
+            "sourceHead": "recompono",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "19007",
+      "id": "LC-LA-0051",
+      "lemma": "remollio",
+      "sourceKey": "remollio",
+      "model": "audio",
+      "grammar": "is, ire, -, itum",
+      "oldEntry": "remollio, remolliavi, remollitum (4ª)",
+      "oldPerfect": "remolliavi",
+      "oldStem": "remolliav",
+      "ordinal": null,
+      "kind": "source-conflict-parts",
+      "newEntry": "remollio, remollivi, remollitum (4ª)",
+      "additionalPerfect": "remollivi",
+      "requiresConfirmation": true,
+      "authority": "Georges and Latino-Sinicum, remollio ivi; Lewis & Short no perf.; Gaffiot 2016 omits perfect",
+      "reference": "https://logeion.org/remollio",
+      "note": "Georges da el perfecto; otras fuentes lo omiten. Se añade exclusivamente remollivi como parte propuesta, sin reconstruir otras formas.",
+      "originalWitness": {
+        "sourceId": "19007",
+        "head": "rĕmōllĭo",
+        "sourceKey": "remollio",
+        "model": "audio",
+        "rawGrammar": "is, ire, -, itum",
+        "sourceGloss": {
+          "lang": "es",
+          "text": "ablandar, enervar",
+          "via": null
+        },
+        "rawGloss": "ablandar, enervar",
+        "citation": "remollio, remolliavi, remollitum (4ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "rĕmōllĭō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "rĕmōll",
+                    "radicalNumber": 3,
+                    "ending": "ĭō̆",
+                    "rank": 10,
+                    "generator": "2,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "rĕmōllĭāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "rĕmōllĭāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "rĕmōllītŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "rĕmōllīt",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+        "dictionary": [
+          {
+            "ordinal": 56563,
+            "sourceHead": "remollio",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "19204",
+      "id": "LC-LA-0052",
+      "lemma": "retrudo",
+      "sourceKey": "retrudo",
+      "model": "lego",
+      "grammar": "is, ere, -, trusum",
+      "oldEntry": "retrudo, retrudavi, retrusum (3ª)",
+      "oldPerfect": "retrudavi",
+      "oldStem": "retrudav",
+      "ordinal": null,
+      "kind": "source-conflict-parts",
+      "newEntry": "retrudo, retrusi, retrusum (3ª)",
+      "additionalPerfect": "retrusi",
+      "requiresConfirmation": true,
+      "authority": "Georges cites Hieronymus Adv. Iovin. 2.31 retrusit; LaNe prints trusi; Lewis & Short no perf.",
+      "reference": "https://logeion.org/retrudo",
+      "note": "LaNe da retrusi y Georges cita retrusit en Jerónimo. Se conserva la variante tardía como propuesta aislada con confirmación; no se genera la familia.",
+      "originalWitness": {
+        "sourceId": "19204",
+        "head": "rē̆trūdo",
+        "sourceKey": "retrudo",
+        "model": "lego",
+        "rawGrammar": "is, ere, -, trusum",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "empujar hacia atrás, hacer retroceder",
+          "via": null
+        },
+        "rawGloss": "empujar hacia atrás, hacer retroceder",
+        "citation": "retrudo, retrudavi, retrusum (3ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "rē̆trūdō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "rē̆trūd",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "rē̆trūdāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "rē̆trūdāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "rē̆trūsŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "rē̆trūs",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+        "dictionary": [
+          {
+            "ordinal": 57172,
+            "sourceHead": "retrudo",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "47076",
+      "id": "LC-LA-0053",
+      "lemma": "circumnecto",
+      "sourceKey": "circumnecto",
+      "model": "lego",
+      "grammar": "no perf., nexum, ĕre",
+      "oldEntry": "circumnecto, circumnectavi, circumnexum (3ª)",
+      "oldPerfect": "circumnectavi",
+      "oldStem": "circumnectav",
+      "ordinal": null,
+      "kind": "historical-lexicon-parts",
+      "newEntry": "circumnecto, circumnexui, circumnexum (3ª)",
+      "additionalPerfect": "circumnexui",
+      "requiresConfirmation": true,
+      "authority": "Kirsch, Cornucopiae, circumnecto nexui/nexum; source Collatinus no perf.",
+      "reference": "https://mateo.uni-mannheim.de/camenaref/kirsch/kirsch1/p1/Kirsch_cornucopiae_p1_138_circvmnecto.html",
+      "note": "El diccionario histórico da nexui. Solo se ofrece la parte aislada, no se afirma testimonio antiguo verificado.",
+      "originalWitness": {
+        "sourceId": "47076",
+        "head": "cīrcūmnēcto",
+        "sourceKey": "circumnecto",
+        "model": "lego",
+        "rawGrammar": "no perf., nexum, ĕre",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "envolver (con una red), rodear",
+          "via": null
+        },
+        "rawGloss": "envolver (con una red), rodear",
+        "citation": "circumnecto, circumnectavi, circumnexum (3ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "cīrcūmnēctō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "cīrcūmnēct",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "cīrcūmnēctāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "cīrcūmnēctāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "cīrcūmnēxŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "cīrcūmnēx",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+        "dictionary": [
+          {
+            "ordinal": 12744,
+            "sourceHead": "circumnecto",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "47151",
+      "id": "LC-LA-0054",
+      "lemma": "circumstringo",
+      "sourceKey": "circumstringo",
+      "model": "lego",
+      "grammar": "no perf., strictum, 3",
+      "oldEntry": "circumstringo, circumstringavi, circumstrictum (3ª)",
+      "oldPerfect": "circumstringavi",
+      "oldStem": "circumstringav",
+      "ordinal": null,
+      "kind": "documented-perfect-absence",
+      "newEntry": "circumstringo, –, circumstrictum (3ª)",
+      "incomplete": true,
+      "requiresConfirmation": true,
+      "authority": "Lewis & Short, circum-stringo no perf.; Tertullian Pall. 1, 5; native declaration",
+      "reference": "https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Alat.ls.perseus-eng2-n8324/",
+      "note": "Se retira el radical generado circumstringav-. La raya es ausencia de perfecto confirmado según las fuentes cotejadas, no certificación de ausencia universal.",
+      "originalWitness": {
+        "sourceId": "47151",
+        "head": "cīrcūmstrīngo",
+        "sourceKey": "circumstringo",
+        "model": "lego",
+        "rawGrammar": "no perf., strictum, 3",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "ceñir alrededor",
+          "via": null
+        },
+        "rawGloss": "ceñir alrededor",
+        "citation": "circumstringo, circumstringavi, circumstrictum (3ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "cīrcūmstrīngō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "cīrcūmstrīng",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "cīrcūmstrīngāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "cīrcūmstrīngāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "cīrcūmstrīctŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "cīrcūmstrīct",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+        "dictionary": [
+          {
+            "ordinal": 12841,
+            "sourceHead": "circumstringo",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "47196",
+      "id": "LC-LA-0055",
+      "lemma": "circumvincio",
+      "sourceKey": "circumuincio",
+      "model": "audio",
+      "grammar": "no perf., vinctum, 4",
+      "oldEntry": "circumvincio, circumvinciavi, circumvinctum (4ª)",
+      "oldPerfect": "circumvinciavi",
+      "oldStem": "circumvinciav",
+      "ordinal": null,
+      "kind": "documented-perfect-absence",
+      "newEntry": "circumvincio, –, circumvinctum (4ª)",
+      "incomplete": true,
+      "requiresConfirmation": true,
+      "authority": "Lewis & Short, circum-vincio no perf.; Plautus Rud. 3.4.27; native declaration",
+      "reference": "https://www.alatius.com/ls/index.php?l=circumvinciam",
+      "note": "Se retira circumvinciav-. No se afirma que circumvinxi sea imposible; cotejar otras tradiciones antes de añadirlo.",
+      "originalWitness": {
+        "sourceId": "47196",
+        "head": "cīrcūmvīncĭo",
+        "sourceKey": "circumuincio",
+        "model": "audio",
+        "rawGrammar": "no perf., vinctum, 4",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "atar alrededor, agarrotar",
+          "via": null
+        },
+        "rawGloss": "atar alrededor, agarrotar",
+        "citation": "circumvincio, circumvinciavi, circumvinctum (4ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "cīrcūmvīncĭō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "cīrcūmvīnc",
+                    "radicalNumber": 3,
+                    "ending": "ĭō̆",
+                    "rank": 10,
+                    "generator": "2,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "cīrcūmvīncĭāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "cīrcūmvīncĭāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "cīrcūmvīnctŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "cīrcūmvīnct",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+        "dictionary": [
+          {
+            "ordinal": 12894,
+            "sourceHead": "circumvincio",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "48278",
+      "id": "LC-LA-0056",
+      "lemma": "compasco",
+      "sourceKey": "compasco",
+      "model": "lego",
+      "grammar": "no perf., pastum, ĕre",
+      "oldEntry": "compasco, compascavi, compastum (3ª)",
+      "oldPerfect": "compascavi",
+      "oldStem": "compascav",
+      "ordinal": null,
+      "kind": "source-conflict-parts",
+      "newEntry": "compasco, compavi, compastum (3ª)",
+      "additionalPerfect": "compavi",
+      "requiresConfirmation": true,
+      "authority": "Georges and LaNe print (pavi); Lewis & Short no perf.; Gaffiot 2016 omits perfect",
+      "reference": "https://logeion.org/compasco",
+      "note": "Georges y LaNe dan pavi entre paréntesis. Se incorpora solo la parte lexicográfica candidata.",
+      "originalWitness": {
+        "sourceId": "48278",
+        "head": "cōmpāsco",
+        "sourceKey": "compasco",
+        "model": "lego",
+        "rawGrammar": "no perf., pastum, ĕre",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "apacentar en común; alimentar; hacer consumir",
+          "via": null
+        },
+        "rawGloss": "apacentar en común; alimentar; hacer consumir",
+        "citation": "compasco, compascavi, compastum (3ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "cōmpāscō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "cōmpāsc",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "cōmpāscāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "cōmpāscāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "cōmpāstŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "cōmpāst",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+        "dictionary": [
+          {
+            "ordinal": 14559,
+            "sourceHead": "compasco",
+            "supported": []
+          }
+        ],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "52219",
+      "id": "LC-LA-0057",
+      "lemma": "difringo",
+      "sourceKey": "difringo",
+      "model": "lego",
+      "grammar": "no perf., fractum, 3",
+      "oldEntry": "difringo, difringavi, difractum (3ª)",
+      "oldPerfect": "difringavi",
+      "oldStem": "difringav",
+      "ordinal": null,
+      "kind": "cross-reference-principal-parts",
+      "newEntry": "difringo, diffregi, difractum (3ª)",
+      "additionalPerfect": "diffregi",
+      "requiresConfirmation": true,
+      "authority": "Gaffiot 1934, diffringo fregi/fractum; Lewis & Short dif-fringo (dīfr-) no perf.",
+      "reference": "https://fr.wikisource.org/wiki/Page%3AGaffiot_-_Dictionnaire_illustr%C3%A9_Latin-Fran%C3%A7ais.djvu/533",
+      "note": "Gaffiot enuncia el perfecto bajo diffringo. Se presenta la grafía geminada documentada lexicográficamente sin normalizar la identidad difringo ni inventar difregi. Se conserva el supino nativo.",
+      "originalWitness": {
+        "sourceId": "52219",
+        "head": "dīfrīngo",
+        "sourceKey": "difringo",
+        "model": "lego",
+        "rawGrammar": "no perf., fractum, 3",
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "romper en pedazos, hacer añicos",
+          "via": null
+        },
+        "rawGloss": "romper en pedazos, hacer añicos",
+        "citation": "difringo, difringavi, difractum (3ª)",
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "dīfrīngō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "dīfrīng",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "dīfrīngāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "dīfrīngāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "dīfrāctŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "dīfrāct",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
+        "dictionary": [],
+        "selected": null,
+        "certified": false
+      },
+      "selected": null,
+      "certified": false
+    }
+  ],
+  "pendingSourceContradictions": [
+    {
+      "sourceId": "7887",
+      "lemma": "eviscero",
+      "sourceKey": "euiscero",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "evisceravi",
+      "oldEntry": "eviscero, evisceravi, evisceratum (1ª)"
+    },
+    {
+      "sourceId": "19030",
+      "lemma": "renodo",
+      "sourceKey": "renodo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "renodavi",
+      "oldEntry": "renodo, renodavi, renodatum (1ª)"
+    },
+    {
+      "sourceId": "21007",
+      "lemma": "stello",
+      "sourceKey": "stello",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "stellavi",
+      "oldEntry": "stello, stellavi, stellatum (1ª)"
+    },
+    {
+      "sourceId": "40926",
+      "lemma": "adjugo",
+      "sourceKey": "adiugo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "adjugavi",
+      "oldEntry": "adjugo, adjugavi, adjugatum (1ª)"
+    },
+    {
+      "sourceId": "43790",
+      "lemma": "attingụo",
+      "sourceKey": "attinguo",
+      "model": "lego",
+      "grammar": "no perf., tinctum, ĕre",
+      "oldPerfect": "attingụavi",
+      "oldEntry": "attinguo, attinguavi, attinctum (3ª)"
+    },
+    {
+      "sourceId": "43807",
+      "lemma": "attribulo",
+      "sourceKey": "attribulo",
+      "model": "amo",
+      "grammar": "no perf., ātum, āre",
+      "oldPerfect": "attribulavi",
+      "oldEntry": "attribulo, attribulavi, attribulatum (1ª)"
+    },
+    {
+      "sourceId": "45126",
+      "lemma": "caecutio",
+      "sourceKey": "caecutio",
+      "model": "audio",
+      "grammar": "no perf., īre, intr.",
+      "oldPerfect": "caecutiavi",
+      "oldEntry": "caecutio, caecutiavi (4ª)"
+    },
+    {
+      "sourceId": "45413",
+      "lemma": "camino",
+      "sourceKey": "camino",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "caminavi",
+      "oldEntry": "camino, caminavi, caminatum (1ª)"
+    },
+    {
+      "sourceId": "46528",
+      "lemma": "chalo",
+      "sourceKey": "chalo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "chalavi",
+      "oldEntry": "chalo, chalavi, chalatum (1ª)"
+    },
+    {
+      "sourceId": "46935",
+      "lemma": "circumaggero",
+      "sourceKey": "circumaggero",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "circumaggeravi",
+      "oldEntry": "circumaggero, circumaggeravi, circumaggeratum (1ª)"
+    },
+    {
+      "sourceId": "47286",
+      "lemma": "clarigo",
+      "sourceKey": "clarigo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1, intr.",
+      "oldPerfect": "clarigavi",
+      "oldEntry": "clarigo, clarigavi, clarigatum (1ª)"
+    },
+    {
+      "sourceId": "47295",
+      "lemma": "clathro",
+      "sourceKey": "clathro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "clathravi",
+      "oldEntry": "clathro, clathravi, clathratum (1ª)"
+    },
+    {
+      "sourceId": "47296",
+      "lemma": "clatro",
+      "sourceKey": "clatro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "clatravi",
+      "oldEntry": "clatro, clatravi, clatratum (1ª)"
+    },
+    {
+      "sourceId": "47316",
+      "lemma": "clavo",
+      "sourceKey": "clauo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "clavavi",
+      "oldEntry": "clavo, clavavi, clavatum (1ª)"
+    },
+    {
+      "sourceId": "47428",
+      "lemma": "clypeo",
+      "sourceKey": "clypeo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "clypeavi",
+      "oldEntry": "clуpeo, clуpeavi, clуpeatum (1ª)"
+    },
+    {
+      "sourceId": "47477",
+      "lemma": "coaedifico",
+      "sourceKey": "coaedifico",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "coaedificavi",
+      "oldEntry": "coaedifico, coaedificavi, coaedificatum (1ª)"
+    },
+    {
+      "sourceId": "47493",
+      "lemma": "coaggero",
+      "sourceKey": "coaggero",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "coaggeravi",
+      "oldEntry": "coaggero, coaggeravi, coaggeratum (1ª)"
+    },
+    {
+      "sourceId": "47496",
+      "lemma": "coagito",
+      "sourceKey": "coagito",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "coagitavi",
+      "oldEntry": "coagito, coagitavi, coagitatum (1ª)"
+    },
+    {
+      "sourceId": "47520",
+      "lemma": "coapto",
+      "sourceKey": "coapto",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "coaptavi",
+      "oldEntry": "coapto, coaptavi, coaptatum (1ª)"
+    },
+    {
+      "sourceId": "47994",
+      "lemma": "combino",
+      "sourceKey": "combino",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "combinavi",
+      "oldEntry": "combino, combinavi, combinatum (1ª)"
+    },
+    {
+      "sourceId": "48053",
+      "lemma": "commanduco",
+      "sourceKey": "commanduco",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "commanducavi",
+      "oldEntry": "commanduco, commanducavi, commanducatum (1ª)"
+    },
+    {
+      "sourceId": "48069",
+      "lemma": "commastico",
+      "sourceKey": "commastico",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "commasticavi",
+      "oldEntry": "commastico, commasticavi, commasticatum (1ª)"
+    },
+    {
+      "sourceId": "48211",
+      "lemma": "commundo",
+      "sourceKey": "commundo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "commundavi",
+      "oldEntry": "commundo, commundavi, commundatum (1ª)"
+    },
+    {
+      "sourceId": "48351",
+      "lemma": "complanto",
+      "sourceKey": "complanto",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "complantavi",
+      "oldEntry": "complanto, complantavi, complantatum (1ª)"
+    },
+    {
+      "sourceId": "48423",
+      "lemma": "compresso",
+      "sourceKey": "compresso",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "compressavi",
+      "oldEntry": "compresso, compressavi, compressatum (1ª)"
+    },
+    {
+      "sourceId": "48472",
+      "lemma": "conbino",
+      "sourceKey": "conbino",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "conbinavi",
+      "oldEntry": "conbino, conbinavi, conbinatum (1ª)"
+    },
+    {
+      "sourceId": "48498",
+      "lemma": "concateno",
+      "sourceKey": "concateno",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "concatenavi",
+      "oldEntry": "concateno, concatenavi, concatenatum (1ª)"
+    },
+    {
+      "sourceId": "48504",
+      "lemma": "concavo",
+      "sourceKey": "concauo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "concavavi",
+      "oldEntry": "concavo, concavavi, concavatum (1ª)"
+    },
+    {
+      "sourceId": "48648",
+      "lemma": "concrispo",
+      "sourceKey": "concrispo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "concrispavi",
+      "oldEntry": "concrispo, concrispavi, concrispatum (1ª)"
+    },
+    {
+      "sourceId": "48834",
+      "lemma": "configuro",
+      "sourceKey": "configuro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "configuravi",
+      "oldEntry": "configuro, configuravi, configuratum (1ª)"
+    },
+    {
+      "sourceId": "48852",
+      "lemma": "confisco",
+      "sourceKey": "confisco",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "confiscavi",
+      "oldEntry": "confisco, confiscavi, confiscatum (1ª)"
+    },
+    {
+      "sourceId": "48893",
+      "lemma": "confoedero",
+      "sourceKey": "confoedero",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "confoederavi",
+      "oldEntry": "confoedero, confoederavi, confoederatum (1ª)"
+    },
+    {
+      "sourceId": "48930",
+      "lemma": "confrequento",
+      "sourceKey": "confrequento",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "confrequentavi",
+      "oldEntry": "confrequento, confrequentavi, confrequentatum (1ª)"
+    },
+    {
+      "sourceId": "48969",
+      "lemma": "congenero",
+      "sourceKey": "congenero",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "congeneravi",
+      "oldEntry": "congenero, congeneravi, congeneratum (1ª)"
+    },
+    {
+      "sourceId": "48992",
+      "lemma": "conglacio",
+      "sourceKey": "conglacio",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "conglaciavi",
+      "oldEntry": "conglacio, conglaciavi, conglaciatum (1ª)"
+    },
+    {
+      "sourceId": "49119",
+      "lemma": "consarcino",
+      "sourceKey": "consarcino",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "consarcinavi",
+      "oldEntry": "consarcino, consarcinavi, consarcinatum (1ª)"
+    },
+    {
+      "sourceId": "49250",
+      "lemma": "consolido",
+      "sourceKey": "consolido",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "consolidavi",
+      "oldEntry": "consolido, consolidavi, consolidatum (1ª)"
+    },
+    {
+      "sourceId": "49306",
+      "lemma": "consputo",
+      "sourceKey": "consputo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "consputavi",
+      "oldEntry": "consputo, consputavi, consputatum (1ª)"
+    },
+    {
+      "sourceId": "49487",
+      "lemma": "contigno",
+      "sourceKey": "contigno",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "contignavi",
+      "oldEntry": "contigno, contignavi, contignatum (1ª)"
+    },
+    {
+      "sourceId": "49572",
+      "lemma": "contribulo",
+      "sourceKey": "contribulo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "contribulavi",
+      "oldEntry": "contribulo, contribulavi, contribulatum (1ª)"
+    },
+    {
+      "sourceId": "49678",
+      "lemma": "convitio",
+      "sourceKey": "conuitio",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "convitiavi",
+      "oldEntry": "convitio, convitiavi, convitiatum (1ª)"
+    },
+    {
+      "sourceId": "50057",
+      "lemma": "crasso",
+      "sourceKey": "crasso",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "crassavi",
+      "oldEntry": "crasso, crassavi, crassatum (1ª)"
+    },
+    {
+      "sourceId": "50147",
+      "lemma": "cribello",
+      "sourceKey": "cribello",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "cribellavi",
+      "oldEntry": "cribello, cribellavi, cribellatum (1ª)"
+    },
+    {
+      "sourceId": "50163",
+      "lemma": "crinio",
+      "sourceKey": "crinio",
+      "model": "audio",
+      "grammar": "no perf., ītum, 4",
+      "oldPerfect": "criniavi",
+      "oldEntry": "crinio, criniavi, crinitum (4ª)"
+    },
+    {
+      "sourceId": "50364",
+      "lemma": "cultello",
+      "sourceKey": "cultello",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "cultellavi",
+      "oldEntry": "cultello, cultellavi, cultellatum (1ª)"
+    },
+    {
+      "sourceId": "50523",
+      "lemma": "cuspido",
+      "sourceKey": "cuspido",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "cuspidavi",
+      "oldEntry": "cuspido, cuspidavi, cuspidatum (1ª)"
+    },
+    {
+      "sourceId": "50913",
+      "lemma": "decorio",
+      "sourceKey": "decorio",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "decoriavi",
+      "oldEntry": "decorio, decoriavi, decoriatum (1ª)"
+    },
+    {
+      "sourceId": "50917",
+      "lemma": "decortico",
+      "sourceKey": "decortico",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "decorticavi",
+      "oldEntry": "decortico, decorticavi, decorticatum (1ª)"
+    },
+    {
+      "sourceId": "51132",
+      "lemma": "deglabro",
+      "sourceKey": "deglabro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "deglabravi",
+      "oldEntry": "deglabro, deglabravi, deglabratum (1ª)"
+    },
+    {
+      "sourceId": "51227",
+      "lemma": "delavo",
+      "sourceKey": "delauo",
+      "model": "amo",
+      "grammar": "no perf., lōtum, āre",
+      "oldPerfect": "delavavi",
+      "oldEntry": "delavo, delavavi, delotum / delavatum (1ª)"
+    },
+    {
+      "sourceId": "51323",
+      "lemma": "delumbo",
+      "sourceKey": "delumbo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "delumbavi",
+      "oldEntry": "delumbo, delumbavi, delumbatum (1ª)"
+    },
+    {
+      "sourceId": "51392",
+      "lemma": "demorsito",
+      "sourceKey": "demorsito",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "demorsitavi",
+      "oldEntry": "demorsito, demorsitavi, demorsitatum (1ª)"
+    },
+    {
+      "sourceId": "51560",
+      "lemma": "depolio",
+      "sourceKey": "depolio",
+      "model": "audio",
+      "grammar": "no perf., ītum, 4",
+      "oldPerfect": "depoliavi",
+      "oldEntry": "depolio, depoliavi, depolitum (4ª)"
+    },
+    {
+      "sourceId": "51665",
+      "lemma": "deruncino",
+      "sourceKey": "deruncino",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "deruncinavi",
+      "oldEntry": "deruncino, deruncinavi, deruncinatum (1ª)"
+    },
+    {
+      "sourceId": "51669",
+      "lemma": "desalto",
+      "sourceKey": "desalto",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "desaltavi",
+      "oldEntry": "desalto, desaltavi, desaltatum (1ª)"
+    },
+    {
+      "sourceId": "51706",
+      "lemma": "desicco",
+      "sourceKey": "desicco",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "desiccavi",
+      "oldEntry": "desicco, desiccavi, desiccatum (1ª)"
+    },
+    {
+      "sourceId": "51767",
+      "lemma": "desponso",
+      "sourceKey": "desponso",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "desponsavi",
+      "oldEntry": "desponso, desponsavi, desponsatum (1ª)"
+    },
+    {
+      "sourceId": "51830",
+      "lemma": "detento",
+      "sourceKey": "detento",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "detentavi",
+      "oldEntry": "detento, detentavi, detentatum (1ª)"
+    },
+    {
+      "sourceId": "51857",
+      "lemma": "detorno",
+      "sourceKey": "detorno",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "detornavi",
+      "oldEntry": "detorno, detornavi, detornatum (1ª)"
+    },
+    {
+      "sourceId": "51883",
+      "lemma": "devasto",
+      "sourceKey": "deuasto",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "devastavi",
+      "oldEntry": "devasto, devastavi, devastatum (1ª)"
+    },
+    {
+      "sourceId": "52265",
+      "lemma": "dijugo",
+      "sourceKey": "diiugo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "dijugavi",
+      "oldEntry": "dijugo, dijugavi, dijugatum (1ª)"
+    },
+    {
+      "sourceId": "52544",
+      "lemma": "disjugo",
+      "sourceKey": "disiugo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "disjugavi",
+      "oldEntry": "disjugo, disjugavi, disjugatum (1ª)"
+    },
+    {
+      "sourceId": "53307",
+      "lemma": "edecimo",
+      "sourceKey": "edecimo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "edecimavi",
+      "oldEntry": "edecimo, edecimavi, edecimatum (1ª)"
+    },
+    {
+      "sourceId": "53308",
+      "lemma": "edecumo",
+      "sourceKey": "edecumo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "edecumavi",
+      "oldEntry": "edecumo, edecumavi, edecumatum (1ª)"
+    },
+    {
+      "sourceId": "53521",
+      "lemma": "elaqueo",
+      "sourceKey": "elaqueo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "elaqueavi",
+      "oldEntry": "elaqueo, elaqueavi, elaqueatum (1ª)"
+    },
+    {
+      "sourceId": "53659",
+      "lemma": "elutrio",
+      "sourceKey": "elutrio",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "elutriavi",
+      "oldEntry": "elutrio, elutriavi, elutriatum (1ª)"
+    },
+    {
+      "sourceId": "53665",
+      "lemma": "emacio",
+      "sourceKey": "emacio",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "emaciavi",
+      "oldEntry": "emacio, emaciavi, emaciatum (1ª)"
+    },
+    {
+      "sourceId": "53719",
+      "lemma": "emeo",
+      "sourceKey": "emeo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "emeavi",
+      "oldEntry": "emeo, emeavi, emeatum (1ª)"
+    },
+    {
+      "sourceId": "53784",
+      "lemma": "emplastro",
+      "sourceKey": "emplastro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "emplastravi",
+      "oldEntry": "emplastro, emplastravi, emplastratum (1ª)"
+    },
+    {
+      "sourceId": "53830",
+      "lemma": "emuto",
+      "sourceKey": "emuto",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "emutavi",
+      "oldEntry": "emuto, emutavi, emutatum (1ª)"
+    },
+    {
+      "sourceId": "54270",
+      "lemma": "erudero",
+      "sourceKey": "erudero",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "eruderavi",
+      "oldEntry": "erudero, eruderavi, eruderatum (1ª)"
+    },
+    {
+      "sourceId": "54358",
+      "lemma": "etussio",
+      "sourceKey": "etussio",
+      "model": "audio",
+      "grammar": "no perf., ītum, 4",
+      "oldPerfect": "etussiavi",
+      "oldEntry": "etussio, etussiavi, etussitum (4ª)"
+    },
+    {
+      "sourceId": "54368",
+      "lemma": "evacuo",
+      "sourceKey": "euacuo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "evacuavi",
+      "oldEntry": "evacuo, evacuavi, evacuatum (1ª)"
+    },
+    {
+      "sourceId": "54374",
+      "lemma": "evagino",
+      "sourceKey": "euagino",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "evaginavi",
+      "oldEntry": "evagino, evaginavi, evaginatum (1ª)"
+    },
+    {
+      "sourceId": "54412",
+      "lemma": "eventilo",
+      "sourceKey": "euentilo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "eventilavi",
+      "oldEntry": "eventilo, eventilavi, eventilatum (1ª)"
+    },
+    {
+      "sourceId": "54573",
+      "lemma": "exalbo",
+      "sourceKey": "exalbo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "exalbavi",
+      "oldEntry": "exalbo, exalbavi, exalbatum (1ª)"
+    },
+    {
+      "sourceId": "55301",
+      "lemma": "exterebro",
+      "sourceKey": "exterebro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "exterebravi",
+      "oldEntry": "exterebro, exterebravi, exterebratum (1ª)"
+    },
+    {
+      "sourceId": "55368",
+      "lemma": "extussio",
+      "sourceKey": "extussio",
+      "model": "audio",
+      "grammar": "no perf., ītum, 4",
+      "oldPerfect": "extussiavi",
+      "oldEntry": "extussio, extussiavi, extussitum (4ª)"
+    },
+    {
+      "sourceId": "55389",
+      "lemma": "exungo",
+      "sourceKey": "exungo",
+      "model": "lego",
+      "grammar": "no perf., unctum, 3",
+      "oldPerfect": "exungavi",
+      "oldEntry": "exungo, exungavi, exunctum (3ª)"
+    },
+    {
+      "sourceId": "55500",
+      "lemma": "faeteo",
+      "sourceKey": "faeteo",
+      "model": "moneo",
+      "grammar": "no perf., ēre, intr.",
+      "oldPerfect": "faeteavi",
+      "oldEntry": "faeteo, faeteavi (2ª)"
+    },
+    {
+      "sourceId": "55643",
+      "lemma": "fascio",
+      "sourceKey": "fascio",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "fasciavi",
+      "oldEntry": "fascio, fasciavi, fasciatum (1ª)"
+    },
+    {
+      "sourceId": "55717",
+      "lemma": "februo",
+      "sourceKey": "februo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "februavi",
+      "oldEntry": "februo, februavi, februatum (1ª)"
+    },
+    {
+      "sourceId": "56013",
+      "lemma": "fissiculo",
+      "sourceKey": "fissiculo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "fissiculavi",
+      "oldEntry": "fissiculo, fissiculavi, fissiculatum (1ª)"
+    },
+    {
+      "sourceId": "56022",
+      "lemma": "fistuco",
+      "sourceKey": "fistuco",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "fistucavi",
+      "oldEntry": "fistuco, fistucavi, fistucatum (1ª)"
+    },
+    {
+      "sourceId": "56269",
+      "lemma": "follico",
+      "sourceKey": "follico",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1, intr.",
+      "oldPerfect": "follicavi",
+      "oldEntry": "follico, follicavi, follicatum (1ª)"
+    },
+    {
+      "sourceId": "58776",
+      "lemma": "imagino",
+      "sourceKey": "imagino",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "imaginavi",
+      "oldEntry": "imagino, imaginavi, imaginatum (1ª)"
+    },
+    {
+      "sourceId": "58787",
+      "lemma": "imbracteo",
+      "sourceKey": "imbracteo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "imbracteavi",
+      "oldEntry": "imbracteo, imbracteavi, imbracteatum (1ª)"
+    },
+    {
+      "sourceId": "58792",
+      "lemma": "imbrico",
+      "sourceKey": "imbrico",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "imbricavi",
+      "oldEntry": "imbrico, imbricavi, imbricatum (1ª)"
+    },
+    {
+      "sourceId": "59029",
+      "lemma": "impingụo",
+      "sourceKey": "impinguo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "impingụavi",
+      "oldEntry": "impinguo, impinguavi, impinguatum (1ª)"
+    },
+    {
+      "sourceId": "59069",
+      "lemma": "imporco",
+      "sourceKey": "imporco",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "imporcavi",
+      "oldEntry": "imporco, imporcavi, imporcatum (1ª)"
+    },
+    {
+      "sourceId": "62361",
+      "lemma": "leno",
+      "sourceKey": "leno2",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "lenavi",
+      "oldEntry": "leno, lenavi, lenatum (1ª)"
+    },
+    {
+      "sourceId": "63890",
+      "lemma": "melioro",
+      "sourceKey": "melioro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "melioravi",
+      "oldEntry": "melioro, melioravi, melioratum (1ª)"
+    },
+    {
+      "sourceId": "64314",
+      "lemma": "minio",
+      "sourceKey": "minio",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "miniavi",
+      "oldEntry": "minio, miniavi, miniatum (1ª)"
+    },
+    {
+      "sourceId": "64331",
+      "lemma": "minoro",
+      "sourceKey": "minoro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "minoravi",
+      "oldEntry": "minoro, minoravi, minoratum (1ª)"
+    },
+    {
+      "sourceId": "66351",
+      "lemma": "obvagulo",
+      "sourceKey": "obuagulo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "obvagulavi",
+      "oldEntry": "obvagulo, obvagulavi, obvagulatum (1ª)"
+    },
+    {
+      "sourceId": "66368",
+      "lemma": "obvigilo",
+      "sourceKey": "obuigilo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1, intr.",
+      "oldPerfect": "obvigilavi",
+      "oldEntry": "obvigilo, obvigilavi, obvigilatum (1ª)"
+    },
+    {
+      "sourceId": "66895",
+      "lemma": "opprobro",
+      "sourceKey": "opprobro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "opprobravi",
+      "oldEntry": "opprobro, opprobravi, opprobratum (1ª)"
+    },
+    {
+      "sourceId": "67370",
+      "lemma": "palmo",
+      "sourceKey": "palmo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "palmavi",
+      "oldEntry": "palmo, palmavi, palmatum (1ª)"
+    },
+    {
+      "sourceId": "68448",
+      "lemma": "performido",
+      "sourceKey": "performido",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "performidavi",
+      "oldEntry": "performido, performidavi, performidatum (1ª)"
+    },
+    {
+      "sourceId": "68473",
+      "lemma": "perfrigero",
+      "sourceKey": "perfrigero",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "perfrigeravi",
+      "oldEntry": "perfrigero, perfrigeravi, perfrigeratum (1ª)"
+    },
+    {
+      "sourceId": "68620",
+      "lemma": "perlino",
+      "sourceKey": "perlino",
+      "model": "lego",
+      "grammar": "no perf., lĭtum, 3",
+      "oldPerfect": "perlinavi",
+      "oldEntry": "perlino, perlinavi, perlitum (3ª)"
+    },
+    {
+      "sourceId": "68953",
+      "lemma": "persulco",
+      "sourceKey": "persulco",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "persulcavi",
+      "oldEntry": "persulco, persulcavi, persulcatum (1ª)"
+    },
+    {
+      "sourceId": "69408",
+      "lemma": "pilo",
+      "sourceKey": "pilo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "pilavi",
+      "oldEntry": "pilo, pilavi, pilatum (1ª)"
+    },
+    {
+      "sourceId": "69919",
+      "lemma": "pompo",
+      "sourceKey": "pompo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "pompavi",
+      "oldEntry": "pompo, pompavi, pompatum (1ª)"
+    },
+    {
+      "sourceId": "70260",
+      "lemma": "praecognosco",
+      "sourceKey": "praecognosco",
+      "model": "lego",
+      "grammar": "no perf., gnĭtum, 3",
+      "oldPerfect": "praecognoscavi",
+      "oldEntry": "praecognosco, praecognoscavi, praecognitum (3ª)"
+    },
+    {
+      "sourceId": "70273",
+      "lemma": "praeconsumo",
+      "sourceKey": "praeconsumo",
+      "model": "lego",
+      "grammar": "no perf., sumptum, 3",
+      "oldPerfect": "praeconsumavi",
+      "oldEntry": "praeconsumo, praeconsumavi, praeconsumptum (3ª)"
+    },
+    {
+      "sourceId": "70401",
+      "lemma": "praeformido",
+      "sourceKey": "praeformido",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "praeformidavi",
+      "oldEntry": "praeformido, praeformidavi, praeformidatum (1ª)"
+    },
+    {
+      "sourceId": "70488",
+      "lemma": "praelino",
+      "sourceKey": "praelino",
+      "model": "lego",
+      "grammar": "no perf., lĭtum, 3",
+      "oldPerfect": "praelinavi",
+      "oldEntry": "praelino, praelinavi, praelitum (3ª)"
+    },
+    {
+      "sourceId": "70549",
+      "lemma": "praemollio",
+      "sourceKey": "praemollio",
+      "model": "audio",
+      "grammar": "no perf., ītum, 4",
+      "oldPerfect": "praemolliavi",
+      "oldEntry": "praemollio, praemolliavi, praemollitum (4ª)"
+    },
+    {
+      "sourceId": "70565",
+      "lemma": "praemoveo",
+      "sourceKey": "praemoueo",
+      "model": "moneo",
+      "grammar": "no perf., mōtum, 2",
+      "oldPerfect": "praemoveavi",
+      "oldEntry": "praemoveo, praemoveavi, praemotum (2ª)"
+    },
+    {
+      "sourceId": "70580",
+      "lemma": "praenomino",
+      "sourceKey": "praenomino",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "praenominavi",
+      "oldEntry": "praenomino, praenominavi, praenominatum (1ª)"
+    },
+    {
+      "sourceId": "70624",
+      "lemma": "praepilo",
+      "sourceKey": "praepilo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "praepilavi",
+      "oldEntry": "praepilo, praepilavi, praepilatum (1ª)"
+    },
+    {
+      "sourceId": "70706",
+      "lemma": "praesemino",
+      "sourceKey": "praesemino",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "praeseminavi",
+      "oldEntry": "praesemino, praeseminavi, praeseminatum (1ª)"
+    },
+    {
+      "sourceId": "70718",
+      "lemma": "praesento",
+      "sourceKey": "praesento",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "praesentavi",
+      "oldEntry": "praesento, praesentavi, praesentatum (1ª)"
+    },
+    {
+      "sourceId": "70814",
+      "lemma": "praetango",
+      "sourceKey": "praetango",
+      "model": "lego",
+      "grammar": "no perf., tactum, 3",
+      "oldPerfect": "praetangavi",
+      "oldEntry": "praetango, praetangavi, praetactum (3ª)"
+    },
+    {
+      "sourceId": "70867",
+      "lemma": "praetorqueo",
+      "sourceKey": "praetorqueo",
+      "model": "moneo",
+      "grammar": "no perf., tum, 2",
+      "oldPerfect": "praetorqueavi",
+      "oldEntry": "praetorqueo, praetorqueavi, praetortum (2ª)"
+    },
+    {
+      "sourceId": "70922",
+      "lemma": "praeungo",
+      "sourceKey": "praeungo",
+      "model": "lego",
+      "grammar": "no perf., unctum, 3",
+      "oldPerfect": "praeungavi",
+      "oldEntry": "praeungo, praeungavi, praeunctum (3ª)"
+    },
+    {
+      "sourceId": "71117",
+      "lemma": "procido",
+      "sourceKey": "procido2",
+      "model": "lego",
+      "grammar": "no perf., īsum, 3",
+      "oldPerfect": "procidavi",
+      "oldEntry": "procido, procidavi, procisum (3ª)"
+    },
+    {
+      "sourceId": "71119",
+      "lemma": "procieo",
+      "sourceKey": "procieo",
+      "model": "moneo",
+      "grammar": "no perf., cĭtum, 2",
+      "oldPerfect": "procieavi",
+      "oldEntry": "procieo, procieavi, procitum (2ª)"
+    },
+    {
+      "sourceId": "71419",
+      "lemma": "propagino",
+      "sourceKey": "propagino",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "propaginavi",
+      "oldEntry": "propagino, propaginavi, propaginatum (1ª)"
+    },
+    {
+      "sourceId": "71421",
+      "lemma": "propalo",
+      "sourceKey": "propalo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "propalavi",
+      "oldEntry": "propalo, propalavi, propalatum (1ª)"
+    },
+    {
+      "sourceId": "71460",
+      "lemma": "propio",
+      "sourceKey": "propio",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1, intr.",
+      "oldPerfect": "propiavi",
+      "oldEntry": "propio, propiavi, propiatum (1ª)"
+    },
+    {
+      "sourceId": "71510",
+      "lemma": "proquirito",
+      "sourceKey": "proquirito",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "proquiritavi",
+      "oldEntry": "proquirito, proquiritavi, proquiritatum (1ª)"
+    },
+    {
+      "sourceId": "72254",
+      "lemma": "quadripartio",
+      "sourceKey": "quadripartio",
+      "model": "audio",
+      "grammar": "no perf., ītum, 4",
+      "oldPerfect": "quadripartiavi",
+      "oldEntry": "quadripartio, quadripartiavi, quadripartitum (4ª)"
+    },
+    {
+      "sourceId": "72279",
+      "lemma": "quadruplo",
+      "sourceKey": "quadruplo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "quadruplavi",
+      "oldEntry": "quadruplo, quadruplavi, quadruplatum (1ª)"
+    },
+    {
+      "sourceId": "73238",
+      "lemma": "repecto",
+      "sourceKey": "repecto",
+      "model": "lego",
+      "grammar": "no perf., xum, 3",
+      "oldPerfect": "repectavi",
+      "oldEntry": "repecto, repectavi, repexum (3ª)"
+    },
+    {
+      "sourceId": "73267",
+      "lemma": "repigro",
+      "sourceKey": "repigro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "repigravi",
+      "oldEntry": "repigro, repigravi, repigratum (1ª)"
+    },
+    {
+      "sourceId": "73281",
+      "lemma": "replumbo",
+      "sourceKey": "replumbo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "replumbavi",
+      "oldEntry": "replumbo, replumbavi, replumbatum (1ª)"
+    },
+    {
+      "sourceId": "73316",
+      "lemma": "reprobo",
+      "sourceKey": "reprobo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "reprobavi",
+      "oldEntry": "reprobo, reprobavi, reprobatum (1ª)"
+    },
+    {
+      "sourceId": "73513",
+      "lemma": "rethibeo",
+      "sourceKey": "rethibeo",
+      "model": "moneo",
+      "grammar": "no perf., ĭtum, 2",
+      "oldPerfect": "rethibeavi",
+      "oldEntry": "rethibeo, rethibeavi, rethibitum (2ª)"
+    },
+    {
+      "sourceId": "73890",
+      "lemma": "rubrico",
+      "sourceKey": "rubrico",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "rubricavi",
+      "oldEntry": "rubrico, rubricavi, rubricatum (1ª)"
+    },
+    {
+      "sourceId": "74027",
+      "lemma": "saburro",
+      "sourceKey": "saburro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "saburravi",
+      "oldEntry": "saburro, saburravi, saburratum (1ª)"
+    },
+    {
+      "sourceId": "74134",
+      "lemma": "sagitto",
+      "sourceKey": "sagitto",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "sagittavi",
+      "oldEntry": "sagitto, sagittavi, sagittatum (1ª)"
+    },
+    {
+      "sourceId": "74188",
+      "lemma": "salivo",
+      "sourceKey": "saliuo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "salivavi",
+      "oldEntry": "salivo, salivavi, salivatum (1ª)"
+    },
+    {
+      "sourceId": "74429",
+      "lemma": "sarpo",
+      "sourceKey": "sarpo",
+      "model": "lego",
+      "grammar": "no perf., sarptum, 3",
+      "oldPerfect": "sarpavi",
+      "oldEntry": "sarpo, sarpavi, sarptum (3ª)"
+    },
+    {
+      "sourceId": "74722",
+      "lemma": "scirpo",
+      "sourceKey": "scirpo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "scirpavi",
+      "oldEntry": "scirpo, scirpavi, scirpatum (1ª)"
+    },
+    {
+      "sourceId": "75218",
+      "lemma": "semiustulo",
+      "sourceKey": "semiustulo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "semiustulavi",
+      "oldEntry": "semiustulo, semiustulavi, semiustulatum (1ª)"
+    },
+    {
+      "sourceId": "75239",
+      "lemma": "semustulo",
+      "sourceKey": "semustulo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "semustulavi",
+      "oldEntry": "semustulo, semustulavi, semustulatum (1ª)"
+    },
+    {
+      "sourceId": "75866",
+      "lemma": "sirpo",
+      "sourceKey": "sirpo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "sirpavi",
+      "oldEntry": "sirpo, sirpavi, sirpatum (1ª)"
+    },
+    {
+      "sourceId": "76238",
+      "lemma": "spico",
+      "sourceKey": "spico",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "spicavi",
+      "oldEntry": "spico, spicavi, spicatum (1ª)"
+    },
+    {
+      "sourceId": "76669",
+      "lemma": "strio",
+      "sourceKey": "strio",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "striavi",
+      "oldEntry": "strio, striavi, striatum (1ª)"
+    },
+    {
+      "sourceId": "76829",
+      "lemma": "subaro",
+      "sourceKey": "subaro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "subaravi",
+      "oldEntry": "subaro, subaravi, subaratum (1ª)"
+    },
+    {
+      "sourceId": "76836",
+      "lemma": "subasso",
+      "sourceKey": "subasso",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "subassavi",
+      "oldEntry": "subasso, subassavi, subassatum (1ª)"
+    },
+    {
+      "sourceId": "76857",
+      "lemma": "subcenturio",
+      "sourceKey": "subcenturio",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "subcenturiavi",
+      "oldEntry": "subcenturio, subcenturiavi, subcenturiatum (1ª)"
+    },
+    {
+      "sourceId": "76880",
+      "lemma": "subcultro",
+      "sourceKey": "subcultro",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "subcultravi",
+      "oldEntry": "subcultro, subcultravi, subcultratum (1ª)"
+    },
+    {
+      "sourceId": "76943",
+      "lemma": "suberigo",
+      "sourceKey": "suberigo",
+      "model": "lego",
+      "grammar": "no perf., ectum, 3",
+      "oldPerfect": "suberigavi",
+      "oldEntry": "suberigo, suberigavi, suberectum (3ª)"
+    },
+    {
+      "sourceId": "76953",
+      "lemma": "subfervefacio",
+      "sourceKey": "subferuefacio",
+      "model": "facio",
+      "grammar": "no perf., factum, 3",
+      "oldPerfect": "subfervefaciavi",
+      "oldEntry": "subfervefacio, subfervefaciavi, subfervefactum (mx.)"
+    },
+    {
+      "sourceId": "77218",
+      "lemma": "subsero",
+      "sourceKey": "subsero2",
+      "model": "lego",
+      "grammar": "no perf., sertum, 3",
+      "oldPerfect": "subseravi",
+      "oldEntry": "subsero, subseravi, subsertum (3ª)"
+    },
+    {
+      "sourceId": "77349",
+      "lemma": "subvello",
+      "sourceKey": "subuello",
+      "model": "lego",
+      "grammar": "no perf., 3",
+      "oldPerfect": "subvellavi",
+      "oldEntry": "subvello, subvellavi, subvulsum (3ª)"
+    },
+    {
+      "sourceId": "77381",
+      "lemma": "suburo",
+      "sourceKey": "suburo",
+      "model": "lego",
+      "grammar": "no perf., ustum",
+      "oldPerfect": "suburavi",
+      "oldEntry": "suburo, suburavi, subustum (3ª)"
+    },
+    {
+      "sourceId": "77769",
+      "lemma": "superillino",
+      "sourceKey": "superillino",
+      "model": "lego",
+      "grammar": "no perf., lĭtum, 3",
+      "oldPerfect": "superillinavi",
+      "oldEntry": "superillino, superillinavi, superillitum (3ª)"
+    },
+    {
+      "sourceId": "77776",
+      "lemma": "superimpono",
+      "sourceKey": "superimpono",
+      "model": "lego",
+      "grammar": "no perf., pŏsitum, 3",
+      "oldPerfect": "superimponavi",
+      "oldEntry": "superimpono, superimponavi, superimpositum (3ª)"
+    },
+    {
+      "sourceId": "77801",
+      "lemma": "superingero",
+      "sourceKey": "superingero",
+      "model": "lego",
+      "grammar": "no perf., gestum, 3",
+      "oldPerfect": "superingeravi",
+      "oldEntry": "superingero, superingeravi, superingestum (3ª)"
+    },
+    {
+      "sourceId": "77807",
+      "lemma": "superinpono",
+      "sourceKey": "superinpono",
+      "model": "lego",
+      "grammar": "no perf., pŏsitum, 3",
+      "oldPerfect": "superinponavi",
+      "oldEntry": "superinpono, superinponavi, superinpositum (3ª)"
+    },
+    {
+      "sourceId": "77814",
+      "lemma": "superinstruo",
+      "sourceKey": "superinstruo",
+      "model": "lego",
+      "grammar": "no perf., ctum, 3",
+      "oldPerfect": "superinstruavi",
+      "oldEntry": "superinstruo, superinstruavi, superinstructum (3ª)"
+    },
+    {
+      "sourceId": "78288",
+      "lemma": "syncopo",
+      "sourceKey": "syncopo",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1, intr.",
+      "oldPerfect": "syncopavi",
+      "oldEntry": "syncopo, syncopavi, syncopatum (1ª)"
+    },
+    {
+      "sourceId": "79292",
+      "lemma": "torrido",
+      "sourceKey": "torrido",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "torridavi",
+      "oldEntry": "torrido, torridavi, torridatum (1ª)"
+    },
+    {
+      "sourceId": "80017",
+      "lemma": "tunico",
+      "sourceKey": "tunico",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1",
+      "oldPerfect": "tunicavi",
+      "oldEntry": "tunico, tunicavi, tunicatum (1ª)"
+    },
+    {
+      "sourceId": "80455",
+      "lemma": "verbigero",
+      "sourceKey": "uerbigero",
+      "model": "amo",
+      "grammar": "no perf., ātum, 1, intr.",
+      "oldPerfect": "verbigeravi",
+      "oldEntry": "verbigero, verbigeravi, verbigeratum (1ª)"
+    },
+    {
+      "sourceId": "80738",
+      "lemma": "vieo",
+      "sourceKey": "uieo",
+      "model": "moneo",
+      "grammar": "no perf., ētum, 2",
+      "oldPerfect": "vieavi",
+      "oldEntry": "vieo, vieavi, vietum (2ª)"
+    }
+  ],
+  "summary": {
+    "individualOverlays": 12,
+    "pendingSourceContradictions": 160
+  },
+  "status": "implemented-awaiting-qualification"
+}
