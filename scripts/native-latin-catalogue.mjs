@@ -5,13 +5,41 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {adaptLatinMotor} from '../latin-paradigms-adapter.mjs';
 const pins=[['datos.js',9206101,'377828e406db28d3defd9a578a74aaec49c5c0dc'],['incluidos.js',2058669,'911518ebdc1a3a236bdb6a548d497e5a9a4048c7'],['shim.js',7741,'23c94d691337d50a420e8cf5d3c5b64a5bc8139d'],['motor.js',75456,'7985143ca8cc5480ebac752db6ab1df9aa1e85ea']];
-export async function openNativeLatinCatalogue(){
+// Audit-only instrumentation: remember which radical objects existed BEFORE
+// the vendor's ajRadicaux inserts model-generated radicals. No vendor file or
+// production worker changes. Compare all reconstructed slot rows to formsOf.
+function instrumentPrincipalEvidence(source){
+ const change=(s,a,b)=>{assert.equal(s.split(a).length,2,'Unexpected native audit anchor');return s.replace(a,()=>b);};
+ let motor=change(source,'    ajRadicaux(l) {','    ajRadicaux(l) {\n      l.auditExplicitRadicals=new Set([...l.radicaux.values()].flat());');
+ motor=adaptLatinMotor(motor);
+ const needle='const api = {\n  latinCatalogue, latinParadigm, latinParadigms,';
+ return change(motor,needle,String.raw`
+function principalEvidence({sourceId}){
+ const c=prepareParadigmIds(),l=paradigmIds.get(Number(sourceId));
+ if(!l||l.pos!=='v')return null;
+ const slots={};
+ for(const id of [121,139,265]){
+  const readings=new Map(),add=(surface,proof)=>{if(!readings.has(surface))readings.set(surface,[]);readings.get(surface).push(proof);};
+  const irregs=(paradigmIrregRows.get(l)??[]).filter(r=>r.morphos.includes(id));
+  for(const r of irregs)add(r.grq,{kind:'explicit-irregular',exclusive:r.excl});
+  if(!irregs.some(r=>r.excl)&&!l.irrExcl.has(id))for(const ending of l.modele.desinences(id))for(const radical of l.radicaux.get(ending.numRad)??[]){
+   const explicit=l.auditExplicitRadicals?.has(radical);
+   add(radical.grq+ending.grq,{kind:explicit?'explicit-lexical-radical':'model-generated-radical',radical:radical.grq,radicalNumber:ending.numRad,ending:ending.grq,rank:ending.rarete,...(!explicit?{generator:l.modele.genRadical(ending.numRad)}:{})});
+  }
+  slots[id]={sourceTagId:id,sourceTag:c.morphosEn[id-1],readings:[...readings].map(([surface,proofs])=>({surface,proofs})),matchesOriginal:JSON.stringify([...readings.keys()].sort())===JSON.stringify([...new Set(X.formsOf(l,id))].sort())};
+ }
+ return {...paradigmSummary(l),slots};
+}
+const api = {
+  principalEvidence, latinCatalogue, latinParadigm, latinParadigms,`);
+}
+export async function openNativeLatinCatalogue({principalEvidence=false}={}){
  const ctx=vm.createContext({console:{log(){},warn(){},error(){}},setTimeout,clearTimeout,TextEncoder,TextDecoder,URL,AbortController,atob,btoa});ctx.window=ctx;ctx.self=ctx;
  for(const [f,size,sha] of pins){
   const b=await readFile(new URL('../vendor/collatinus/'+f,import.meta.url));
   assert.equal(b.length,size);assert.equal(createHash('sha1').update('blob '+size+'\0').update(b).digest('hex'),sha);
-  vm.runInContext(f==='motor.js'?adaptLatinMotor(b.toString('utf8')):b.toString('utf8'),ctx,{filename:f});
+  vm.runInContext(f==='motor.js'?(principalEvidence?instrumentPrincipalEvidence(b.toString('utf8')):adaptLatinMotor(b.toString('utf8'))):b.toString('utf8'),ctx,{filename:f});
  }
  await ctx.api.call('warm');
- return {latinCatalogue:options=>ctx.api.call('latinCatalogue',options),latin:sourceId=>ctx.api.call('latinParadigm',{sourceId}),schoolCitations:sourceIds=>ctx.api.call('latinParadigms',{sourceIds,schoolOnly:true})};
+ return {latinCatalogue:options=>ctx.api.call('latinCatalogue',options),latin:sourceId=>ctx.api.call('latinParadigm',{sourceId}),schoolCitations:sourceIds=>ctx.api.call('latinParadigms',{sourceIds,schoolOnly:true}),...(principalEvidence?{principalEvidence:sourceId=>ctx.api.call('principalEvidence',{sourceId})}:{})};
 }

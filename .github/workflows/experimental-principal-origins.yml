@@ -1,0 +1,38 @@
+name: Experimental native principal-part origins
+on:
+  push:
+    branches:
+      - experiment/fraseologia-comun-20261211
+    paths:
+      - 'experimental/lexicon/native-principal-review.mjs'
+      - 'scripts/native-latin-catalogue.mjs'
+      - 'scripts/qualify-principal-origins.mjs'
+      - 'tests/lexicon/native-principal-review.test.mjs'
+      - '.github/workflows/experimental-principal-origins.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    if: github.ref == 'refs/heads/experiment/fraseologia-comun-20261211'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read original public Gaffiot edition for noncommercial comparison only
+        uses: actions/checkout@v4
+        with:
+          repository: Gaffiot/digital-gaffiot-json
+          ref: f88dc7480d44e6f3713e46770ef2c473fee77694
+          path: original-gaffiot
+          persist-credentials: false
+          sparse-checkout: |
+            /gaffiot.json
+          sparse-checkout-cone-mode: false
+      - name: Verify original bytes and report aggregates only
+        run: node scripts/qualify-principal-origins.mjs original-gaffiot/gaffiot.json
