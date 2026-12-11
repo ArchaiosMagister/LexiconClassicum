@@ -221,10 +221,16 @@ function principalOriginal(p){
  const spec=principalKey(p.sourceId,dictionaryLemma(p.rawLemma,'la'),p.model);
  return spec&&foldPrincipal(p.sourceKey)===foldPrincipal(spec.lemma)&&p.rawGrammar===spec.grammar?spec:null;
 }
-function principalCandidate(c){
- if(c?.source!=='Collatinus'||c.lemmaStatus!=='engine-attested'||c.posRaw!=='v'||!c.gloss||String(c.gloss.sourceId)!==c.sourceId)return null;
+function principalCandidate(c,{verifiedPrendo=false}={}){
+ if(c?.source!=='Collatinus'||c.lemmaStatus!=='engine-attested'||!c.gloss||String(c.gloss.sourceId)!==c.sourceId)return null;
  const spec=principalKey(c.sourceId,c.lemma,c.gloss.model);
- return spec&&foldPrincipal(dictionaryLemma(c.gloss.head,'la'))===foldPrincipal(spec.lemma)&&foldPrincipal(c.gloss.sourceKey)===foldPrincipal(spec.lemma)?spec:null;
+ if(!spec||foldPrincipal(dictionaryLemma(c.gloss.head,'la'))!==foldPrincipal(spec.lemma)||foldPrincipal(c.gloss.sourceKey)!==foldPrincipal(spec.lemma))return null;
+ // Only this observed native identity has an empty POS on the query path.
+ // Its verb status must already have been independently verified by the paradigm.
+ return c.posRaw==='v'||(verifiedPrendo&&c.sourceId==='81890'&&c.posRaw==='')?spec:null;
+}
+function isAttestedPrendoAnchor(c){
+ return c.sourceId==='81890'&&c.posRaw===''&&Array.isArray(c.readings)&&c.readings.some(r=>latinForm(r.surface)==='prendidi'&&r.sourceTagId===139&&r.sourceTag==='perfect indicative active 1st singular'&&!r.enclitic&&!r.editorialCorrection);
 }
 function principalProof(spec,kind,reading=null){
  return {id:spec.id,kind,authority:spec.authority,reference:spec.reference,dictionaryRevision:'git:3d83c5cb082d1d3ee64c32a939857f784461d336',dictionaryOrdinal:spec.ordinal,rawGrammar:spec.grammar,
@@ -281,12 +287,12 @@ export function principalSupplementRequests(language,query){
 export function supplementPrincipalReadings(query,candidates,original,anchorCandidates){
  const spec=principalOriginal(original);
  if(!spec||(!spec.newStem&&!spec.supine&&!spec.additionalPerfect)||!Array.isArray(anchorCandidates))return candidates;
- const anchor=anchorCandidates.find(c=>c.sourceId===String(original.sourceId)&&principalCandidate(c)===spec);
+ const anchor=anchorCandidates.find(c=>c.sourceId===String(original.sourceId)&&principalCandidate(c,{verifiedPrendo:isAttestedPrendoAnchor(c)})===spec);
  if(!anchor)return candidates;
  const projected=projectEffectiveParadigm(original);
  const rows=projected.readings.filter(r=>r.editorialCorrection?.id===spec.id&&foldPrincipal(r.surface)===foldPrincipal(query));
  if(!rows.length)return candidates;
- const i=candidates.findIndex(c=>c.sourceId===anchor.sourceId&&principalCandidate(c)===spec),current=i<0?[]:candidates[i].readings;
+ const i=candidates.findIndex(c=>c.sourceId===anchor.sourceId&&principalCandidate(c,{verifiedPrendo:isAttestedPrendoAnchor(anchor)})===spec),current=i<0?[]:candidates[i].readings;
  const seen=new Set(current.map(c=>JSON.stringify([c.sourceTagId,c.sourceTag,c.effectiveSlot??null,foldPrincipal(c.surface)])));
  const extra=rows.filter(r=>{const key=JSON.stringify([r.sourceTagId,r.sourceTag,r.effectiveSlot??null,foldPrincipal(r.surface)]);if(seen.has(key))return false;seen.add(key);return true;});
  if(!extra.length)return candidates;

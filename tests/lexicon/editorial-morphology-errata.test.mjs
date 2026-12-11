@@ -260,3 +260,13 @@ test('prendo preserves the documented late perfect and supplements only independ
  assert.deepEqual(principalSupplementRequests('la','prendi'),[{sourceId:'81890',lemma:'prendo',anchorQuery:'prendidi'}]);
  assert.deepEqual(supplementPrincipalReadings('prendi',[],{...p,rawGrammar:'different'},anchor),[]);
 });
+
+test('prendo exact native perfect can anchor the supplement despite the observed missing query POS',()=>{
+ const p=nativeVerb('81890','prendo','prendo','lego','is, ere, i, prensum',[nativePart('prē̆ndīdī',139,perfTag,perfRaw)]);
+ const anchor=nativeAnchor(p,p.readings[0]);anchor[0].posRaw='';
+ const result=supplementPrincipalReadings('prendi',[],p,anchor);
+ assert.equal(result.length,1);assert.equal(result[0].sourceId,'81890');assert.equal(result[0].posRaw,'');assert.equal(result[0].readings[0].surface,'prendi');
+ assert.equal(supplementPrincipalReadings('prensum',[],p,anchor)[0].readings[0].surface,'prensum');
+ for(const a of [ {...anchor[0],sourceId:'999'}, {...anchor[0],posRaw:'n'}, {...anchor[0],readings:[]}, {...anchor[0],readings:[{...anchor[0].readings[0],sourceTagId:140}]}, {...anchor[0],readings:[{...anchor[0].readings[0],surface:'prendi'}]} ])assert.deepEqual(supplementPrincipalReadings('prendi',[],p,[a]),[]);
+ assert.deepEqual(supplementPrincipalReadings('prendi',[],{...p,partOfSpeech:'n'},anchor),[]);
+});
