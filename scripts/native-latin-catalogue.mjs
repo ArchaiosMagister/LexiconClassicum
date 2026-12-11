@@ -28,9 +28,8 @@ function principalEvidence({sourceId}){
   }
   slots[id]={sourceTagId:id,sourceTag:c.morphosEn[id-1],readings:[...readings].map(([surface,proofs])=>({surface,proofs})),matchesOriginal:JSON.stringify([...readings.keys()].sort())===JSON.stringify([...new Set(X.formsOf(l,id))].sort())};
  }
- // For two disputed homographs only, expose the source gloss as a
- // separate audit witness, never as a selected dictionary identity.
- return {...paradigmSummary(l),slots,...(['4256','4257','2107','1415','19288','582','2056','4945','6337','6358','6522','6964','65585','4933','16355','4135','4139','11270'].includes(String(l.uid))?{sourceGloss:c.traduction(l),rawGloss:l.trad}: {})};
+ // Explicit diagnostic witnesses only, never selected dictionary identities.
+ return {...paradigmSummary(l),slots,sourceGloss:c.traduction(l),rawGloss:l.trad};
 }
 const api = {
   principalEvidence, latinCatalogue, latinParadigm, latinParadigms,`);
