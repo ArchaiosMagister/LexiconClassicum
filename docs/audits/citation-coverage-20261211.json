@@ -1,0 +1,995 @@
+{
+  "schema": "lexicon-citation-coverage-audit/1",
+  "run": 48828970681,
+  "job": 150137843766,
+  "commit": "ac36ac6a35474d285bb0b2a7f55b022b2762fdd4",
+  "latin": {
+    "identities": 81981,
+    "status": {
+      "candidate": 79512,
+      "incomplete": 2469
+    },
+    "reasons": {
+      "format-candidate": 79512,
+      "genitive-format-incomplete": 4,
+      "full-format-incomplete": 2207,
+      "third-declension-incomplete": 111,
+      "gender-format-incomplete": 145,
+      "short-format-incomplete": 2
+    },
+    "byPOS": {
+      "r": {
+        "candidate": 37
+      },
+      "i": {
+        "candidate": 101
+      },
+      "n": {
+        "candidate": 46570,
+        "incomplete": 114
+      },
+      "v": {
+        "candidate": 7475,
+        "incomplete": 2207
+      },
+      "a": {
+        "candidate": 20268,
+        "incomplete": 127
+      },
+      "d": {
+        "candidate": 4170
+      },
+      "c": {
+        "candidate": 79
+      },
+      "unknown": {
+        "candidate": 706,
+        "incomplete": 2
+      },
+      "rd": {
+        "candidate": 15
+      },
+      "p": {
+        "incomplete": 13,
+        "candidate": 22
+      },
+      "ci": {
+        "candidate": 1
+      },
+      "m": {
+        "candidate": 26
+      },
+      "am": {
+        "incomplete": 4
+      },
+      "id": {
+        "candidate": 2
+      },
+      "cd": {
+        "candidate": 30
+      },
+      "ap": {
+        "candidate": 6
+      },
+      "e": {
+        "candidate": 1
+      },
+      "cr": {
+        "candidate": 1
+      },
+      "cp": {
+        "incomplete": 1,
+        "candidate": 2
+      },
+      "an": {
+        "incomplete": 1
+      }
+    },
+    "incompleteByModel": {
+      "inv": 20,
+      "moneo": 419,
+      "lego": 1350,
+      "audio": 300,
+      "miles": 77,
+      "ciuis": 31,
+      "animal": 2,
+      "eo": 15,
+      "capio": 108,
+      "deni": 88,
+      "deterior": 24,
+      "uita": 2,
+      "mare": 4,
+      "corpus": 2,
+      "malo": 1,
+      "nemo": 1,
+      "nihil": 1,
+      "nolo": 1,
+      "facio": 10,
+      "fero": 2,
+      "prcum": 4,
+      "quisquis": 1,
+      "uis": 1,
+      "doctus": 1,
+      "aer": 3,
+      "dico": 1
+    },
+    "examples": {
+      "genitive-format-incomplete": [
+        {
+          "sourceId": "6",
+          "head": "Ăbarĭm",
+          "model": "inv",
+          "pos": "n",
+          "entry": "Abarim",
+          "short": null
+        },
+        {
+          "sourceId": "7252",
+          "head": "Ēchō",
+          "model": "inv",
+          "pos": "n",
+          "entry": "Echo",
+          "short": null
+        },
+        {
+          "sourceId": "8994",
+          "head": "Frūgi",
+          "model": "inv",
+          "pos": "n",
+          "entry": "Frugi",
+          "short": null
+        },
+        {
+          "sourceId": "23931",
+          "head": "Vōlscus",
+          "model": "doctus",
+          "pos": "an",
+          "entry": "Volscus",
+          "short": null
+        }
+      ],
+      "full-format-incomplete": [
+        {
+          "sourceId": "28",
+          "head": "ăbhōrrĕo",
+          "model": "moneo",
+          "pos": "v",
+          "entry": "abhorreo, abhorrui (2ª)",
+          "short": "abhorreo (2ª)"
+        },
+        {
+          "sourceId": "34",
+          "head": "ābīto",
+          "model": "lego",
+          "pos": "v",
+          "entry": "abito, abitavi (3ª)",
+          "short": "abito (3ª)"
+        },
+        {
+          "sourceId": "52",
+          "head": "ābnŭo",
+          "model": "lego",
+          "pos": "v",
+          "entry": "abnuo, abnui (3ª)",
+          "short": "abnuo (3ª)"
+        },
+        {
+          "sourceId": "55",
+          "head": "ăbŏlēsco",
+          "model": "lego",
+          "pos": "v",
+          "entry": "abolesco, abolevi (3ª)",
+          "short": "abolesco (3ª)"
+        }
+      ],
+      "third-declension-incomplete": [
+        {
+          "sourceId": "87",
+          "head": "ābsĭs",
+          "model": "miles",
+          "pos": "n",
+          "entry": "absis, absidis",
+          "short": null
+        },
+        {
+          "sourceId": "345",
+          "head": "ădēps",
+          "model": "ciuis",
+          "pos": "n",
+          "entry": "adeps, adipis",
+          "short": null
+        },
+        {
+          "sourceId": "1120",
+          "head": "āltăr",
+          "model": "animal",
+          "pos": "n",
+          "entry": "altar, altaris",
+          "short": null
+        },
+        {
+          "sourceId": "1764",
+          "head": "Ărăr",
+          "model": "miles",
+          "pos": "n",
+          "entry": "Arar, Araris",
+          "short": null
+        }
+      ],
+      "gender-format-incomplete": [
+        {
+          "sourceId": "1042",
+          "head": "ălĭd",
+          "model": "inv",
+          "pos": "p",
+          "entry": "alid (pron.)",
+          "short": null
+        },
+        {
+          "sourceId": "2783",
+          "head": "bīni",
+          "model": "deni",
+          "pos": "a",
+          "entry": "bini, binae",
+          "short": null
+        },
+        {
+          "sourceId": "3865",
+          "head": "cētĕri",
+          "model": "deni",
+          "pos": "a",
+          "entry": "ceteri, ceterae",
+          "short": null
+        },
+        {
+          "sourceId": "4003",
+          "head": "Cĭlīx",
+          "model": "miles",
+          "pos": "a",
+          "entry": "Cilix",
+          "short": null
+        }
+      ],
+      "short-format-incomplete": [
+        {
+          "sourceId": "11176",
+          "head": "īnquĭēs",
+          "model": "inv",
+          "pos": "",
+          "entry": "inquies",
+          "short": "inquies"
+        },
+        {
+          "sourceId": "18461",
+          "head": "quāesō̆",
+          "model": "inv",
+          "pos": "",
+          "entry": "quaeso",
+          "short": "quaeso"
+        }
+      ]
+    }
+  },
+  "greek": {
+    "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9",
+    "direct": {
+      "identities": 98518,
+      "noReadings": 178,
+      "verbalIdentities": 20988,
+      "verbalSlotCounts": {
+        "0": 12955,
+        "1": 3999,
+        "2": 1684,
+        "3": 1160,
+        "4": 639,
+        "5": 321,
+        "6": 230
+      },
+      "missingSlots": {
+        "present": 14499,
+        "future": 17393,
+        "aorist": 17552,
+        "perfectActive": 20063,
+        "perfectMiddlePassive": 20042,
+        "aoristPassive": 19991
+      },
+      "nominalIdentities": 64755,
+      "nominalWithSameNumberGap": 48146,
+      "nominalNoGenitive": 27464,
+      "examples": {
+        "nominal-number-gap": [
+          {
+            "sourceId": "224",
+            "rawLemma": "*(elwro/s",
+            "nominative": [
+              "singular"
+            ],
+            "genitive": []
+          },
+          {
+            "sourceId": "288",
+            "rawLemma": "*(etoimari/dhs",
+            "nominative": [
+              "singular"
+            ],
+            "genitive": []
+          },
+          {
+            "sourceId": "384",
+            "rawLemma": "*(ie/rac",
+            "nominative": [
+              "dual",
+              "plural",
+              "singular"
+            ],
+            "genitive": [
+              "plural",
+              "singular"
+            ]
+          },
+          {
+            "sourceId": "448",
+            "rawLemma": "*(ippokra/ths",
+            "nominative": [
+              "dual",
+              "plural",
+              "singular"
+            ],
+            "genitive": [
+              "plural",
+              "singular"
+            ]
+          }
+        ],
+        "verbal-0": [
+          {
+            "sourceId": "9088",
+            "rawLemma": "*sebasteu/w",
+            "slots": [],
+            "missingSlots": [
+              "present",
+              "future",
+              "aorist",
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "9696",
+            "rawLemma": "*tarantini/zw",
+            "slots": [],
+            "missingSlots": [
+              "present",
+              "future",
+              "aorist",
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "10848",
+            "rawLemma": "a(rmateu/w",
+            "slots": [],
+            "missingSlots": [
+              "present",
+              "future",
+              "aorist",
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "12160",
+            "rawLemma": "a)blaste/w",
+            "slots": [],
+            "missingSlots": [
+              "present",
+              "future",
+              "aorist",
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          }
+        ],
+        "verbal-2": [
+          {
+            "sourceId": "10784",
+            "rawLemma": "a(mmati/zw",
+            "slots": [
+              "present",
+              "aorist"
+            ],
+            "missingSlots": [
+              "future",
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "12928",
+            "rawLemma": "a)fista/w",
+            "slots": [
+              "present",
+              "aorist"
+            ],
+            "missingSlots": [
+              "future",
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "16672",
+            "rawLemma": "a)naplo/w",
+            "slots": [
+              "present",
+              "aorist"
+            ],
+            "missingSlots": [
+              "future",
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "17312",
+            "rawLemma": "a)nei/rw",
+            "slots": [
+              "present",
+              "aorist"
+            ],
+            "missingSlots": [
+              "future",
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          }
+        ],
+        "verbal-1": [
+          {
+            "sourceId": "11488",
+            "rawLemma": "a)/neimi",
+            "slots": [
+              "present"
+            ],
+            "missingSlots": [
+              "future",
+              "aorist",
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "13696",
+            "rawLemma": "a)i/w1",
+            "slots": [
+              "present"
+            ],
+            "missingSlots": [
+              "future",
+              "aorist",
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "16032",
+            "rawLemma": "a)na/|ssw",
+            "slots": [
+              "present"
+            ],
+            "missingSlots": [
+              "future",
+              "aorist",
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "16064",
+            "rawLemma": "a)nablu/zw",
+            "slots": [
+              "future"
+            ],
+            "missingSlots": [
+              "present",
+              "aorist",
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          }
+        ],
+        "verbal-4": [
+          {
+            "sourceId": "13248",
+            "rawLemma": "a)gge/llw",
+            "slots": [
+              "present",
+              "future",
+              "aorist",
+              "perfectMiddlePassive"
+            ],
+            "missingSlots": [
+              "perfectActive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "16160",
+            "rawLemma": "a)nafe/rw",
+            "slots": [
+              "present",
+              "future",
+              "aorist",
+              "perfectActive"
+            ],
+            "missingSlots": [
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "21536",
+            "rawLemma": "a)poteixi/zw",
+            "slots": [
+              "present",
+              "future",
+              "aorist",
+              "perfectMiddlePassive"
+            ],
+            "missingSlots": [
+              "perfectActive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "29376",
+            "rawLemma": "diarrh/gnumi",
+            "slots": [
+              "present",
+              "future",
+              "aorist",
+              "perfectActive"
+            ],
+            "missingSlots": [
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          }
+        ],
+        "verbal-5": [
+          {
+            "sourceId": "17696",
+            "rawLemma": "a)nia/w",
+            "slots": [
+              "present",
+              "future",
+              "aorist",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ],
+            "missingSlots": [
+              "perfectActive"
+            ]
+          },
+          {
+            "sourceId": "21280",
+            "rawLemma": "a)porrh/gnumi",
+            "slots": [
+              "present",
+              "future",
+              "aorist",
+              "perfectActive",
+              "perfectMiddlePassive"
+            ],
+            "missingSlots": [
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "25184",
+            "rawLemma": "bapti/zw",
+            "slots": [
+              "present",
+              "future",
+              "aorist",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ],
+            "missingSlots": [
+              "perfectActive"
+            ]
+          },
+          {
+            "sourceId": "33920",
+            "rawLemma": "e)/rgw1",
+            "slots": [
+              "present",
+              "future",
+              "aorist",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ],
+            "missingSlots": [
+              "perfectActive"
+            ]
+          }
+        ],
+        "verbal-3": [
+          {
+            "sourceId": "19072",
+            "rawLemma": "a)ntita/ssw",
+            "slots": [
+              "present",
+              "future",
+              "aorist"
+            ],
+            "missingSlots": [
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "19840",
+            "rawLemma": "a)pelpi/zw",
+            "slots": [
+              "present",
+              "future",
+              "aoristPassive"
+            ],
+            "missingSlots": [
+              "aorist",
+              "perfectActive",
+              "perfectMiddlePassive"
+            ]
+          },
+          {
+            "sourceId": "20448",
+            "rawLemma": "a)podakru/w",
+            "slots": [
+              "present",
+              "future",
+              "aorist"
+            ],
+            "missingSlots": [
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "21088",
+            "rawLemma": "a)popeira/omai",
+            "slots": [
+              "present",
+              "future",
+              "aoristPassive"
+            ],
+            "missingSlots": [
+              "aorist",
+              "perfectActive",
+              "perfectMiddlePassive"
+            ]
+          }
+        ]
+      }
+    },
+    "compound": {
+      "identities": 19554,
+      "noReadings": 0,
+      "verbalIdentities": 19550,
+      "verbalSlotCounts": {
+        "0": 18120,
+        "1": 1311,
+        "2": 100,
+        "3": 17,
+        "5": 2
+      },
+      "missingSlots": {
+        "present": 19001,
+        "future": 19356,
+        "aorist": 18918,
+        "perfectActive": 19506,
+        "perfectMiddlePassive": 19474,
+        "aoristPassive": 19473
+      },
+      "nominalIdentities": 1,
+      "nominalWithSameNumberGap": 1,
+      "nominalNoGenitive": 0,
+      "examples": {
+        "verbal-0": [
+          {
+            "sourceId": "27200|a)mfi/",
+            "rawLemma": "dai/w1",
+            "slots": [],
+            "missingSlots": [
+              "present",
+              "future",
+              "aorist",
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "46528|a)na/",
+            "rawLemma": "futeu/w",
+            "slots": [],
+            "missingSlots": [
+              "present",
+              "future",
+              "aorist",
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "96224|e)k",
+            "rawLemma": "xe/zw",
+            "slots": [],
+            "missingSlots": [
+              "present",
+              "future",
+              "aorist",
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "46528|e)n",
+            "rawLemma": "futeu/w",
+            "slots": [],
+            "missingSlots": [
+              "present",
+              "future",
+              "aorist",
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          }
+        ],
+        "verbal-1": [
+          {
+            "sourceId": "21568|a)nti/",
+            "rawLemma": "a)poti/nw",
+            "slots": [
+              "aorist"
+            ],
+            "missingSlots": [
+              "present",
+              "future",
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "16160|su/n",
+            "rawLemma": "a)nafe/rw",
+            "slots": [
+              "present"
+            ],
+            "missingSlots": [
+              "future",
+              "aorist",
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "68288|e)pi/",
+            "rawLemma": "oi)ki/zw",
+            "slots": [
+              "aoristPassive"
+            ],
+            "missingSlots": [
+              "present",
+              "future",
+              "aorist",
+              "perfectActive",
+              "perfectMiddlePassive"
+            ]
+          },
+          {
+            "sourceId": "13248|u(po/",
+            "rawLemma": "a)gge/llw",
+            "slots": [
+              "aorist"
+            ],
+            "missingSlots": [
+              "present",
+              "future",
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          }
+        ],
+        "verbal-2": [
+          {
+            "sourceId": "16160|pro/s",
+            "rawLemma": "a)nafe/rw",
+            "slots": [
+              "present",
+              "future"
+            ],
+            "missingSlots": [
+              "aorist",
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "21569|e)n",
+            "rawLemma": "a)poti/qhmi",
+            "slots": [
+              "present",
+              "future"
+            ],
+            "missingSlots": [
+              "aorist",
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "26497|e)pi/",
+            "rawLemma": "bre/xw",
+            "slots": [
+              "present",
+              "future"
+            ],
+            "missingSlots": [
+              "aorist",
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "68225|a)po/,e)pi/",
+            "rawLemma": "oi)a/w",
+            "slots": [
+              "future",
+              "aorist"
+            ],
+            "missingSlots": [
+              "present",
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          }
+        ],
+        "verbal-3": [
+          {
+            "sourceId": "92609|a)na/,a)po/",
+            "rawLemma": "u(/w",
+            "slots": [
+              "present",
+              "future",
+              "aorist"
+            ],
+            "missingSlots": [
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "50466|kata/",
+            "rawLemma": "kai/nw",
+            "slots": [
+              "present",
+              "future",
+              "aorist"
+            ],
+            "missingSlots": [
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "95402|dia/",
+            "rawLemma": "w(ri/zw",
+            "slots": [
+              "future",
+              "aorist",
+              "perfectMiddlePassive"
+            ],
+            "missingSlots": [
+              "present",
+              "perfectActive",
+              "aoristPassive"
+            ]
+          },
+          {
+            "sourceId": "23470|e)n",
+            "rawLemma": "a)teni/zw",
+            "slots": [
+              "present",
+              "future",
+              "aorist"
+            ],
+            "missingSlots": [
+              "perfectActive",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ]
+          }
+        ],
+        "nominal-number-gap": [
+          {
+            "sourceId": "80361|*)allanto",
+            "rawLemma": "pw/lhs",
+            "nominative": [
+              "dual",
+              "singular"
+            ],
+            "genitive": [
+              "plural",
+              "singular"
+            ]
+          }
+        ],
+        "verbal-5": [
+          {
+            "sourceId": "35056|dia/",
+            "rawLemma": "e)gei/rw",
+            "slots": [
+              "present",
+              "future",
+              "aorist",
+              "perfectMiddlePassive",
+              "aoristPassive"
+            ],
+            "missingSlots": [
+              "perfectActive"
+            ]
+          },
+          {
+            "sourceId": "46325|a)na/",
+            "rawLemma": "fu/w",
+            "slots": [
+              "present",
+              "future",
+              "aorist",
+              "perfectActive",
+              "aoristPassive"
+            ],
+            "missingSlots": [
+              "perfectMiddlePassive"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "audit": {
+    "selected": 0,
+    "certified": 0,
+    "correctionWrites": 0,
+    "sourceDataWrites": 0
+  },
+  "interpretation": "Coverage only. Missing native evidence is not proof of a defective citation or nonexistent form; no merging, selection or certification."
+}
