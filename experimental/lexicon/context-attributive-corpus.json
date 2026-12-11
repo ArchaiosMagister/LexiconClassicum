@@ -1,0 +1,822 @@
+{
+  "schema": "lexicon-context-corpus/1",
+  "annotationStatus": "constructed-boundary-contrasts-frozen-before-rules",
+  "frozenAgainst": "a70b4d07d405f8b342842f3e0084401221051d4a",
+  "scope": "Constructed diagnostic contrasts, not literary citations or independent human gold. Negative targets define a conservative rule boundary, not ungrammaticality. Preserve every original reading. Three separately labelled contrast groups.",
+  "sources": [
+    {
+      "id": "greek-pp",
+      "author": "Lexicon Classicum contributors",
+      "work": "Attributive prepositional phrases (constructed contrasts)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "id": "greek-particle",
+      "author": "Lexicon Classicum contributors",
+      "work": "Article, postpositive particle and modifier (constructed contrasts)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "id": "latin-demonstrative",
+      "author": "Lexicon Classicum contributors",
+      "work": "Demonstratives and ambiguous discontinuous agreement (constructed contrasts)",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "greek-pp:1",
+      "language": "grc",
+      "text": "ὁ ἐν πόλει φίλος",
+      "source": "greek-pp",
+      "ref": "case-1",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "ὁ",
+          "rightExact": "φίλος",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "greek-pp:2",
+      "language": "grc",
+      "text": "ἡ ἐκ τῆς νήσου γυνή",
+      "source": "greek-pp",
+      "ref": "case-2",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 4,
+          "leftExact": "ἡ",
+          "rightExact": "γυνή",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "greek-pp:3",
+      "language": "grc",
+      "text": "τὸν ἀπὸ τῆς θαλάττης δρόμον",
+      "source": "greek-pp",
+      "ref": "case-3",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 4,
+          "leftExact": "τὸν",
+          "rightExact": "δρόμον",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "greek-pp:4",
+      "language": "grc",
+      "text": "τὰ πρὸς τὸν ποταμὸν χωρία",
+      "source": "greek-pp",
+      "ref": "case-4",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 4,
+          "leftExact": "τὰ",
+          "rightExact": "χωρία",
+          "case": "accusative",
+          "gender": "neuter",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "greek-pp:5",
+      "language": "grc",
+      "text": "τοῖς κατὰ νόμον δικασταῖς",
+      "source": "greek-pp",
+      "ref": "case-5",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τοῖς",
+          "rightExact": "δικασταῖς",
+          "case": "dative",
+          "gender": "masculine",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "greek-pp:6",
+      "language": "grc",
+      "text": "τῇ ἐν τῷ οἴκῳ γυναικί",
+      "source": "greek-pp",
+      "ref": "case-6",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 4,
+          "leftExact": "τῇ",
+          "rightExact": "γυναικί",
+          "case": "dative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "greek-pp:7",
+      "language": "grc",
+      "text": "ὁ μετὰ τῶν φίλων στρατηγός",
+      "source": "greek-pp",
+      "ref": "case-7",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 4,
+          "leftExact": "ὁ",
+          "rightExact": "στρατηγός",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "greek-pp:8",
+      "language": "grc",
+      "text": "τὰ περὶ τῆς εἰρήνης γράμματα",
+      "source": "greek-pp",
+      "ref": "case-8",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 4,
+          "leftExact": "τὰ",
+          "rightExact": "γράμματα",
+          "case": "nominative",
+          "gender": "neuter",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "greek-pp:9",
+      "language": "grc",
+      "text": "ὁ ἐν πόλει, φίλος",
+      "source": "greek-pp",
+      "ref": "case-9",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "ὁ",
+          "rightExact": "φίλος",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "singular",
+          "absent": true,
+          "reason": "punctuation boundary"
+        }
+      ]
+    },
+    {
+      "id": "greek-pp:10",
+      "language": "grc",
+      "text": "ὁ ἐν πόλει ἔμεινεν",
+      "source": "greek-pp",
+      "ref": "case-10",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "ὁ",
+          "rightExact": "ἔμεινεν",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "singular",
+          "absent": true,
+          "reason": "finite verb is not nominal head"
+        }
+      ]
+    },
+    {
+      "id": "greek-pp:11",
+      "language": "grc",
+      "text": "τὸν ἐν πόλει φίλον",
+      "source": "greek-pp",
+      "ref": "case-11",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "τὸν",
+          "rightExact": "πόλει",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular",
+          "absent": true,
+          "reason": "inner noun incompatible with outer article"
+        }
+      ]
+    },
+    {
+      "id": "greek-pp:12",
+      "language": "grc",
+      "text": "ὁ ἐν πόλεως φίλος",
+      "source": "greek-pp",
+      "ref": "case-12",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "ὁ",
+          "rightExact": "φίλος",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "singular",
+          "absent": true,
+          "reason": "embedded noun has no expected dative"
+        }
+      ]
+    },
+    {
+      "id": "greek-pp:13",
+      "language": "grc",
+      "text": "τὸν κατὰ νόμον ἄνδρα",
+      "source": "greek-pp",
+      "ref": "case-13",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τὸν",
+          "rightExact": "ἄνδρα",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular",
+          "absent": true,
+          "reason": "competing inner accusative: deliberately outside restricted bridge, not a claim of ungrammaticality"
+        }
+      ]
+    },
+    {
+      "id": "greek-pp:14",
+      "language": "grc",
+      "text": "ὁ ἐν τῇ πόλει καὶ φίλος",
+      "source": "greek-pp",
+      "ref": "case-14",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 5,
+          "leftExact": "ὁ",
+          "rightExact": "φίλος",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "singular",
+          "absent": true,
+          "reason": "coordination boundary, beyond bounded PP"
+        }
+      ]
+    },
+    {
+      "id": "greek-particle:1",
+      "language": "grc",
+      "text": "ὁ δὲ σοφὸς ἀνήρ",
+      "source": "greek-particle",
+      "ref": "case-1",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "ὁ",
+          "rightExact": "ἀνήρ",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "greek-particle:2",
+      "language": "grc",
+      "text": "τὴν μὲν μικρὰν πόλιν",
+      "source": "greek-particle",
+      "ref": "case-2",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τὴν",
+          "rightExact": "πόλιν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "greek-particle:3",
+      "language": "grc",
+      "text": "τῷ δὲ δικαίῳ νόμῳ",
+      "source": "greek-particle",
+      "ref": "case-3",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τῷ",
+          "rightExact": "νόμῳ",
+          "case": "dative",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "greek-particle:4",
+      "language": "grc",
+      "text": "οἱ γὰρ ἀγαθοὶ φίλοι",
+      "source": "greek-particle",
+      "ref": "case-4",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "οἱ",
+          "rightExact": "φίλοι",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "greek-particle:5",
+      "language": "grc",
+      "text": "τὰ δὲ καλὰ ἔργα",
+      "source": "greek-particle",
+      "ref": "case-5",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τὰ",
+          "rightExact": "ἔργα",
+          "case": "accusative",
+          "gender": "neuter",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "greek-particle:6",
+      "language": "grc",
+      "text": "τῶν δὲ ἄλλων ἀνδρῶν",
+      "source": "greek-particle",
+      "ref": "case-6",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "τῶν",
+          "rightExact": "ἀνδρῶν",
+          "case": "genitive",
+          "gender": "masculine",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "greek-particle:7",
+      "language": "grc",
+      "text": "ὁ δὲ σοφός, ἀνήρ",
+      "source": "greek-particle",
+      "ref": "case-7",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "ὁ",
+          "rightExact": "ἀνήρ",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "singular",
+          "absent": true,
+          "reason": "punctuation boundary"
+        }
+      ]
+    },
+    {
+      "id": "greek-particle:8",
+      "language": "grc",
+      "text": "ὁ δὲ σοφὴ γυνή",
+      "source": "greek-particle",
+      "ref": "case-8",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "ὁ",
+          "rightExact": "γυνή",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "incompatible article"
+        }
+      ]
+    },
+    {
+      "id": "greek-particle:9",
+      "language": "grc",
+      "text": "ὁ δὲ σοφὸς ἔφυγεν",
+      "source": "greek-particle",
+      "ref": "case-9",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "ὁ",
+          "rightExact": "ἔφυγεν",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "singular",
+          "absent": true,
+          "reason": "finite verb not nominal head"
+        }
+      ]
+    },
+    {
+      "id": "greek-particle:10",
+      "language": "grc",
+      "text": "ὁ δὲ φίλος ἀνήρ",
+      "source": "greek-particle",
+      "ref": "case-10",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "ὁ",
+          "rightExact": "ἀνήρ",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "singular",
+          "absent": true,
+          "reason": "possible competing nominal head; restricted bridge should abstain if noun reading exists"
+        }
+      ]
+    },
+    {
+      "id": "greek-particle:11",
+      "language": "grc",
+      "text": "ὁ δὲ καὶ σοφὸς ἀνήρ",
+      "source": "greek-particle",
+      "ref": "case-11",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 4,
+          "leftExact": "ὁ",
+          "rightExact": "ἀνήρ",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "singular",
+          "absent": true,
+          "reason": "two particles outside specified scope"
+        }
+      ]
+    },
+    {
+      "id": "latin-demonstrative:1",
+      "language": "la",
+      "text": "hanc mihi curam imposuit",
+      "source": "latin-demonstrative",
+      "ref": "case-1",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "hanc",
+          "rightExact": "curam",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "latin-demonstrative:2",
+      "language": "la",
+      "text": "illud tibi donum dedi",
+      "source": "latin-demonstrative",
+      "ref": "case-2",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "illud",
+          "rightExact": "donum",
+          "case": "accusative",
+          "gender": "neuter",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "latin-demonstrative:3",
+      "language": "la",
+      "text": "istam nobis causam exposuit",
+      "source": "latin-demonstrative",
+      "ref": "case-3",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "istam",
+          "rightExact": "causam",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "latin-demonstrative:4",
+      "language": "la",
+      "text": "haec me cura tenet",
+      "source": "latin-demonstrative",
+      "ref": "case-4",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "haec",
+          "rightExact": "cura",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "latin-demonstrative:5",
+      "language": "la",
+      "text": "hoc te metu liberavi",
+      "source": "latin-demonstrative",
+      "ref": "case-5",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "hoc",
+          "rightExact": "metu",
+          "case": "ablative",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "latin-demonstrative:6",
+      "language": "la",
+      "text": "parva quadam spe vivebat",
+      "source": "latin-demonstrative",
+      "ref": "case-6",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "parva",
+          "rightExact": "spe",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "latin-demonstrative:7",
+      "language": "la",
+      "text": "magnam quandam curam habet",
+      "source": "latin-demonstrative",
+      "ref": "case-7",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "magnam",
+          "rightExact": "curam",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "latin-demonstrative:8",
+      "language": "la",
+      "text": "hanc mihi, curam imposuit",
+      "source": "latin-demonstrative",
+      "ref": "case-8",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "hanc",
+          "rightExact": "curam",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "punctuation boundary"
+        }
+      ]
+    },
+    {
+      "id": "latin-demonstrative:9",
+      "language": "la",
+      "text": "hanc mihi curam",
+      "source": "latin-demonstrative",
+      "ref": "case-9",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "hanc",
+          "rightExact": "curam",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "no nearby finite witness in personal-pronoun bridge"
+        }
+      ]
+    },
+    {
+      "id": "latin-demonstrative:10",
+      "language": "la",
+      "text": "hanc illi curam imposuit",
+      "source": "latin-demonstrative",
+      "ref": "case-10",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "hanc",
+          "rightExact": "curam",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "not first or second person personal pronoun"
+        }
+      ]
+    },
+    {
+      "id": "latin-demonstrative:11",
+      "language": "la",
+      "text": "hanc me curam habere dixit",
+      "source": "latin-demonstrative",
+      "ref": "case-11",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "hanc",
+          "rightExact": "curam",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "same case as interposed pronoun"
+        }
+      ]
+    },
+    {
+      "id": "latin-demonstrative:12",
+      "language": "la",
+      "text": "magnam quoddam curam habet",
+      "source": "latin-demonstrative",
+      "ref": "case-12",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "magnam",
+          "rightExact": "curam",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "incompatible interposed determiner"
+        }
+      ]
+    },
+    {
+      "id": "latin-demonstrative:13",
+      "language": "la",
+      "text": "parva quadam, spe vivebat",
+      "source": "latin-demonstrative",
+      "ref": "case-13",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "parva",
+          "rightExact": "spe",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "punctuation boundary"
+        }
+      ]
+    },
+    {
+      "id": "latin-demonstrative:14",
+      "language": "la",
+      "text": "magna hostium manus venit",
+      "source": "latin-demonstrative",
+      "ref": "case-14",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "magna",
+          "rightExact": "manus",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "latin-demonstrative:15",
+      "language": "la",
+      "text": "reliqua militum pars discessit",
+      "source": "latin-demonstrative",
+      "ref": "case-15",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "leftExact": "reliqua",
+          "rightExact": "pars",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    }
+  ]
+}
