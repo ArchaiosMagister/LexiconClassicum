@@ -1,0 +1,587 @@
+{
+  "schema": "lexicon-context-corpus/1",
+  "annotationStatus": "constructed-diagnostic-frozen-before-run",
+  "license": "CC BY-SA 4.0",
+  "frozenAgainst": "32ad244750a5bf970ccb144bb37ef212a8e67b2a",
+  "scope": "Constructed grammatical contrasts and intentionally invalid orthography/boundaries. Not classical attestations or an independent precision estimate.",
+  "sources": [
+    {
+      "id": "constructed",
+      "author": "Lexicon Classicum contributors",
+      "work": "Constructed diagnostic minimal contrasts",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "contrast:0",
+      "language": "grc",
+      "source": "constructed",
+      "ref": "case-1",
+      "text": "ἀπʼ ἀγροῦ",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "ἀπʼ",
+          "rightExact": "ἀγροῦ",
+          "case": "genitive",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "contrast:1",
+      "language": "grc",
+      "source": "constructed",
+      "ref": "case-2",
+      "text": "ἀφ’ ἵππου",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "ἀφ’",
+          "rightExact": "ἵππου",
+          "case": "genitive",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "contrast:2",
+      "language": "grc",
+      "source": "constructed",
+      "ref": "case-3",
+      "text": "ἐπ᾽ ἀγροῦ",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "ἐπ᾽",
+          "rightExact": "ἀγροῦ",
+          "case": "genitive",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "contrast:3",
+      "language": "grc",
+      "source": "constructed",
+      "ref": "case-4",
+      "text": "ἐφ' ἵππου",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "ἐφ'",
+          "rightExact": "ἵππου",
+          "case": "genitive",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "contrast:4",
+      "language": "grc",
+      "source": "constructed",
+      "ref": "case-5",
+      "text": "μετʼ ἐμοῦ",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "μετʼ",
+          "rightExact": "ἐμοῦ",
+          "case": "genitive",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "contrast:5",
+      "language": "grc",
+      "source": "constructed",
+      "ref": "case-6",
+      "text": "μεθʼ ὑμῶν",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "μεθʼ",
+          "rightExact": "ὑμῶν",
+          "case": "genitive",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "contrast:6",
+      "language": "grc",
+      "source": "constructed",
+      "ref": "case-7",
+      "text": "καθʼ ἡμέραν",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "καθʼ",
+          "rightExact": "ἡμέραν",
+          "case": "accusative",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "contrast:7",
+      "language": "grc",
+      "source": "constructed",
+      "ref": "case-8",
+      "text": "κατʼ ἔτος",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "κατʼ",
+          "rightExact": "ἔτος",
+          "case": "accusative",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "contrast:8",
+      "language": "grc",
+      "source": "constructed",
+      "ref": "case-9",
+      "text": "παρʼ ἐμοῦ",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "παρʼ",
+          "rightExact": "ἐμοῦ",
+          "case": "genitive",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "contrast:9",
+      "language": "grc",
+      "source": "constructed",
+      "ref": "case-10",
+      "text": "διʼ ὀργήν",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "διʼ",
+          "rightExact": "ὀργήν",
+          "case": "accusative",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "contrast:10",
+      "language": "grc",
+      "source": "constructed",
+      "ref": "case-11",
+      "text": "ὑπʼ ἐμοῦ",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "ὑπʼ",
+          "rightExact": "ἐμοῦ",
+          "case": "genitive",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "contrast:11",
+      "language": "grc",
+      "source": "constructed",
+      "ref": "case-12",
+      "text": "ὑφʼ ἡμῶν",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "ὑφʼ",
+          "rightExact": "ἡμῶν",
+          "case": "genitive",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "contrast:12",
+      "language": "grc",
+      "source": "constructed",
+      "ref": "case-13",
+      "text": "ἀλλʼ ἀνδρῶν",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "ἀλλʼ",
+          "rightExact": "ἀνδρῶν",
+          "case": "genitive",
+          "absent": true,
+          "reason": "conjunction, not preposition",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "contrast:13",
+      "language": "grc",
+      "source": "constructed",
+      "ref": "case-14",
+      "text": "δʼ ἐμοῦ",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "δʼ",
+          "rightExact": "ἐμοῦ",
+          "case": "genitive",
+          "absent": true,
+          "reason": "particle, not preposition",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "contrast:14",
+      "language": "grc",
+      "source": "constructed",
+      "ref": "case-15",
+      "text": "ἀπʼ, ἀγροῦ",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "ἀπʼ",
+          "rightExact": "ἀγροῦ",
+          "case": "genitive",
+          "absent": true,
+          "reason": "editorial punctuation boundary",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "contrast:15",
+      "language": "grc",
+      "source": "constructed",
+      "ref": "case-16",
+      "text": "ἀπʼ ἵππου",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "ἀπʼ",
+          "rightExact": "ἵππου",
+          "case": "genitive",
+          "absent": true,
+          "reason": "rough breathing requires ἀφʼ in this controlled Attic example",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "contrast:16",
+      "language": "grc",
+      "source": "constructed",
+      "ref": "case-17",
+      "text": "ἀφʼ ἀγροῦ",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "ἀφʼ",
+          "rightExact": "ἀγροῦ",
+          "case": "genitive",
+          "absent": true,
+          "reason": "smooth breathing requires ἀπʼ in this controlled Attic example",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "contrast:17",
+      "language": "grc",
+      "source": "constructed",
+      "ref": "case-18",
+      "text": "ἀπʼ πόλεως",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "ἀπʼ",
+          "rightExact": "πόλεως",
+          "case": "genitive",
+          "absent": true,
+          "reason": "no following vowel for the standard elision",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "contrast:18",
+      "language": "grc",
+      "source": "constructed",
+      "ref": "case-19",
+      "text": "παρʼ ἀνθρώποις",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "παρʼ",
+          "rightExact": "ἀνθρώποις",
+          "case": "dative",
+          "leftIndex": 0,
+          "rightIndex": 1
+        },
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "παρʼ",
+          "rightExact": "ἀνθρώποις",
+          "case": "genitive",
+          "absent": true,
+          "reason": "dative form",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "contrast:19",
+      "language": "la",
+      "source": "constructed",
+      "ref": "case-20",
+      "text": "magna cum cura",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magna",
+          "rightExact": "cura",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 2
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "cum",
+          "rightExact": "cura",
+          "case": "ablative",
+          "leftIndex": 1,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "contrast:20",
+      "language": "la",
+      "source": "constructed",
+      "ref": "case-21",
+      "text": "summo animi studio",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "summo",
+          "rightExact": "studio",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "contrast:21",
+      "language": "la",
+      "source": "constructed",
+      "ref": "case-22",
+      "text": "magna iam cura",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magna",
+          "rightExact": "cura",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "contrast:22",
+      "language": "la",
+      "source": "constructed",
+      "ref": "case-23",
+      "text": "urbem statim magnam cepit.",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "urbem",
+          "rightExact": "magnam",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "contrast:23",
+      "language": "la",
+      "source": "constructed",
+      "ref": "case-24",
+      "text": "magnam vidit urbem.",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magnam",
+          "rightExact": "urbem",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "contrast:24",
+      "language": "la",
+      "source": "constructed",
+      "ref": "case-25",
+      "text": "magna, iam cura",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magna",
+          "rightExact": "cura",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "punctuation boundary",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "contrast:25",
+      "language": "la",
+      "source": "constructed",
+      "ref": "case-26",
+      "text": "magna et cura",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magna",
+          "rightExact": "cura",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "coordination or elliptical fragment; not transparent",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "contrast:26",
+      "language": "la",
+      "source": "constructed",
+      "ref": "case-27",
+      "text": "magnam urbem puellam laudavit.",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magnam",
+          "rightExact": "puellam",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "competing adjacent matching noun urbem",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "contrast:27",
+      "language": "la",
+      "source": "constructed",
+      "ref": "case-28",
+      "text": "magna puella cura laborat.",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magna",
+          "rightExact": "cura",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "magna modifies puella; cura is instrumental",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "contrast:28",
+      "language": "la",
+      "source": "constructed",
+      "ref": "case-29",
+      "text": "magna militum virtute",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magna",
+          "rightExact": "virtute",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "contrast:29",
+      "language": "la",
+      "source": "constructed",
+      "ref": "case-30",
+      "text": "magno animi labore",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magno",
+          "rightExact": "labore",
+          "case": "ablative",
+          "gender": "masculine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    }
+  ]
+}
