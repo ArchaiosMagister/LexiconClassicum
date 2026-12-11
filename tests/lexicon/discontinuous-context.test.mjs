@@ -226,3 +226,17 @@ test('native participial homographs preserve every competing reading and reject 
  const unknown={...f,latinGrammar:{genderFor(c,r){return c.sourceId==='17897'?null:orig(c,r);}}};assert.equal(pick(reviewGrammaticalContext(unknown)),undefined);
  const wrong=build([part,{...noun,sourceId:'999'}]);wrong.latinGrammar=f.latinGrammar;assert.equal(pick(reviewGrammaticalContext(wrong)),undefined);
 });
+
+test('participial homograph profile and confirmation use the same Latin u/v folding',()=>{
+ const n=(lemma,sourceId,pos,forme,morpho,tagId,tag)=>({lemma,sourceId,pos,readings:[{forme,morpho,tagId,tag,enclitic:''}]});
+ const prep=n('in','10','r','in','invariable',500,'preposition'),adj=n('magnus','13062','a','magnis','ablativo neutro plural',48,'neuter ablative plural'),head=n('periculum','16302','n','periculis','ablativo plural',12,'ablative plural');
+ for(const word of ['versatus','uersatus']){
+  const part=n('versor','23539','v',word,'participio de perfecto activo nominativo masculino singular',375,'participle perfect active masculine nominative singular'),other=n('versatus','23534','a',word,'nominativo masculino singular',13,'masculine nominative singular');
+  const f=fixture('la','in magnis '+word+' periculis',[['in',[prep]],['magnis',[adj]],[word,[part,other]],['periculis',[head]]]);
+  f.latinGrammar={genderFor(c){return c.sourceId==='16302'?{genders:['neuter'],provenance:{type:'native-noun-grammar'}}:null;}};
+  const review=reviewGrammaticalContext(f);
+  const s=createContextDecisionSession({language:'la',text:f.text,documentId:'D',revision:'1',review});
+  const p=s.list().find(p=>p.traits.gapKind==='disjoint-participle-homograph');
+  assert.ok(p,word);assert.equal(p.traits.gap[0].exact,word);assert.equal(p.confirmed,false);s.confirm({proposalId:p.proposalId,confirmed:true});
+ }
+});

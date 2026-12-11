@@ -484,7 +484,7 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
    // block ANY compatible inner reading, even an unknown-gender noun.
    // The lexical identities are deliberately bounded to the frozen audit.
    const participialHomographs={
-    versatus:{verbs:{'23539':'versor','23540':'verso'},nouns:{},adjectives:{'23534':'versatus'}},
+    uersatus:{verbs:{'23539':'versor','23540':'verso'},nouns:{},adjectives:{'23534':'versatus'}},
     profectus:{verbs:{'17904':'proficiscor','17903':'proficio'},nouns:{'17897':'profectus'},adjectives:{}},
     progressus:{verbs:{'17929':'progredior'},nouns:{'17931':'progressus'},adjectives:{'17932':'progressus'}}
    };
