@@ -50,7 +50,10 @@ export function createDropboxCorrectionAuth({clientId,redirectUri,pendingStorage
  assert(opaque(clientId)&&clientId.length<=128&&pendingStorage&&typeof pendingStorage.read==='function'&&typeof pendingStorage.write==='function'&&typeof pendingStorage.clear==='function'&&typeof fetchImpl==='function','Explicit public client and isolated OAuth pending storage required');
  const redirect=canonicalRedirect(redirectUri);
  if(credentialStore)assert(['read','write','clear'].every(k=>typeof credentialStore[k]==='function'),'Invalid isolated credential storage adapter');
- let session=null,refreshFlight=null,generation=0;
+ let session=null,refreshFlight=null,generation=0,credentialTail=Promise.resolve();
+ // Serialize credential mutations with disconnect. An asynchronous stale
+ // write must never restore a refresh token after the user unlinks the app.
+ function withCredentials(fn){const task=credentialTail.then(fn);credentialTail=task.catch(()=>{});return task;}
  const options={cryptoImpl};
  function currentTime(){const t=now();assert(Number.isSafeInteger(t)&&t>=0,'Invalid OAuth clock');return t;}
  function assertCurrent(g){assert(g===generation,'OAuth operation superseded');}
@@ -99,14 +102,18 @@ export function createDropboxCorrectionAuth({clientId,redirectUri,pendingStorage
   // A refresh token is only written to an independently provided credential
   // store after explicit consent. Session-only authorization remains in memory.
   if(persist){
-   await credentialStore.write({schema:'lexicon-corrections-credential-pilot/1',clientId,accountId:next.accountId,scopes:[...next.scopes],refreshToken:next.refreshToken});
+   await withCredentials(async()=>{
+    assertCurrent(g);
+    await credentialStore.write({schema:'lexicon-corrections-credential-pilot/1',clientId,accountId:next.accountId,scopes:[...next.scopes],refreshToken:next.refreshToken});
+    if(g!==generation){await credentialStore.clear();assertCurrent(g);}
+   });
    assertCurrent(g);
-  }else if(credentialStore){await credentialStore.clear();assertCurrent(g);}
+  }else if(credentialStore){await withCredentials(async()=>{assertCurrent(g);await credentialStore.clear();});assertCurrent(g);}
   session=next;return {binding:normalizeBinding({clientId,accountId:next.accountId}),cleanUrl:redirect,persistent:persist,offline:p.offline};
  }
  async function restore({expectedAccountId}={}){
   assert(credentialStore&&opaque(expectedAccountId),'Explicit bound account and credential storage required');
-  const g=++generation,raw=await credentialStore.read();assertCurrent(g);
+  const g=++generation,raw=await withCredentials(async()=>{assertCurrent(g);return credentialStore.read();});assertCurrent(g);
   if(raw===null)return false;
   assert(raw?.schema==='lexicon-corrections-credential-pilot/1'&&raw.clientId===clientId&&raw.accountId===expectedAccountId&&opaque(raw.refreshToken)&&Array.isArray(raw.scopes),'Stored Dropbox correction credential incompatible with bound account');
   session={clientId,accountId:raw.accountId,scopes:scopes(undefined,raw.scopes),refreshToken:raw.refreshToken,accessToken:null,expiresAt:0};
@@ -130,7 +137,7 @@ export function createDropboxCorrectionAuth({clientId,redirectUri,pendingStorage
  }
  async function disconnect(){
   ++generation;session=null;refreshFlight=null;pendingStorage.clear();
-  if(credentialStore)await credentialStore.clear();
+  if(credentialStore)await withCredentials(()=>credentialStore.clear());
   // Local unlink only: caller may separately request Dropbox token revocation.
  }
  return Object.freeze({begin,complete,restore,getSession,disconnect,binding:()=>session?{clientId,accountId:session.accountId}:null});

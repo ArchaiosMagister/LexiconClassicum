@@ -97,3 +97,14 @@ test('Web Locks avoid same-app overlap and explicit user recovery options remain
  assert.equal((await c.trigger()).status,'busy');assert.equal(calls.length,0);
  occupied=false;assert.equal((await c.trigger({resumePending:true})).status,'synced');assert.deepEqual(calls,[{resumePending:true}]);assert.equal(names[0].opts.ifAvailable,true);
 });
+
+test('disconnect cannot leave a delayed credential write behind',async()=>{
+ let raw=null,release,started;const began=new Promise(r=>started=r),block=new Promise(r=>release=r);
+ const store={async read(){return structuredClone(raw);},async write(v){started();await block;raw=structuredClone(v);},async clear(){raw=null;}};
+ const f=fixture({credentialStore:store,response:{refresh_token:'synthetic-refresh'}});
+ const b=await f.auth.begin({offline:true});
+ const completion=f.auth.complete(callback(b),{persist:true});
+ const rejected=assert.rejects(completion,/superseded/);await began;
+ const disconnected=f.auth.disconnect();release();await rejected;await disconnected;
+ assert.equal(raw,null);assert.equal(f.auth.binding(),null);
+});

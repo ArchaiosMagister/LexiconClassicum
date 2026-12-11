@@ -40,7 +40,7 @@ export function createDropboxCorrectionTransport({getSession,clientId,fetchImpl=
   assert(session&&sameBinding(expected,{clientId:session.clientId,accountId:session.accountId})&&typeof session.accessToken==='string'&&/^[^\s]+$/u.test(session.accessToken)&&Array.isArray(session.scopes)&&requiredScopes.every(s=>session.scopes.includes(s)),'Dropbox correction account or permissions changed');
   let response;
   try{response=await fetchImpl(api+route,{method:'POST',redirect:'error',cache:'no-store',credentials:'omit',
-   ...(typeof AbortSignal?.timeout==='function'?{signal:AbortSignal.timeout(60000)}:{}),
+   ...(typeof globalThis.AbortSignal?.timeout==='function'?{signal:globalThis.AbortSignal.timeout(60000)}:{}),
    headers:{Authorization:'Bearer '+session.accessToken,'Dropbox-API-Arg':JSON.stringify(args),...(body?{'Content-Type':'application/octet-stream'}:{})},...(body?{body}:{})});}
   catch{throw Error('Dropbox correction network failure; pending state retained');}
   if(response.ok)return response;
