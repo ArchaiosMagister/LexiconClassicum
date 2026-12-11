@@ -87,7 +87,7 @@ test('four individually corroborated source omissions exclude only generated act
   assert.ok(proof.slots[139].readings.length&&proof.slots[139].readings.every(r=>r.proofs.every(p=>p.kind==='model-generated-radical')));
   assert.equal(e.excludedReadings.length,32,w.lemma);excluded+=e.excludedReadings.length;
   assert.deepEqual(canon(e.readings.filter(r=>r.sourceTagId===265).map(r=>r.surface)),canon(p.readings.filter(r=>r.sourceTagId===265).map(r=>r.surface)));
-  assert.deepEqual(p,before);assert.equal(correctEditorialSchoolCitation({...cs[i],sourceKey:'different'}).editorialCorrection,undefined);
+  assert.deepEqual(structuredClone(p),before);assert.equal(correctEditorialSchoolCitation({...cs[i],sourceKey:'different'}).editorialCorrection,undefined);
   const old=normalizeEngineCandidates('la',rawCandidates(await api.analyze(w.oldPerfect))),a=makeAnalysis({language:'la',word:w.oldPerfect,candidates:old});
   assert.ok(old.some(c=>c.sourceId===w.sourceId));assert.ok(!a.candidates.some(c=>c.sourceId===w.sourceId));assert.ok(a.excludedCandidates.some(c=>c.sourceId===w.sourceId));assert.equal(a.selected,null);
  }
