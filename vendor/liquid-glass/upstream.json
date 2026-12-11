@@ -22,6 +22,6 @@
   "schola": {
     "revision": "3242df4fdb3f154838b1fc568f009c1f947d1104",
     "version": "0.1.0-rc.1",
-    "adaptation": "Motor MIT y fuentes intactos. Superficie DOM idéntica a Syntaxis bcc5067: PULL óptico y reposo ante puntero inactivo, ajeno o repetido. Host y controles nativos. Runtime y CSS comunes; preferencias propias."
+    "adaptation": "Motor MIT y fuentes intactos. Superficie DOM idéntica a Syntaxis 602919d: PULL óptico, reposo ante puntero inactivo y pulso táctil optativo. Host y controles nativos. Runtime y CSS comunes; preferencias propias."
   }
 }

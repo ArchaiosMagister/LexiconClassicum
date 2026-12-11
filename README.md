@@ -97,3 +97,8 @@ Elasticidad PULL del motor original en los botones fijos de biblioteca, tema y a
 ### Reposo óptico de la candidata compilada
 
 Se sustituye la superficie por la revisión de Syntaxis bcc5067 (ambos navegadores en verde); se verificó igualdad byte a byte del punto de partida. Los movimientos inactivos y posiciones repetidas no despiertan WebGL, y la liberación de un puntero distinto no altera el tirón activo. Se conserva el foco, el toque nativo, el motor original y los límites GPU. Regresión del contador wake y cancelación, además de validación de consultas offline. No se toca el motor léxico, diccionarios, HTML o worker fuente ni la edición 1.0.0. Candidata sin fusionar/publicar hasta nueva CI y coordinación de publicación. No se ha medido el consumo físico.
+
+
+### Respuesta táctil breve de la candidata compilada
+
+Se sustituye la superficie común por la revisión de Syntaxis 602919d, probada en Chromium y WebKit; se ha cotejado la igualdad byte a byte del punto de partida. PULSE=.16 s de GlassLayer en los mismos comandos PULL de biblioteca, tema y ajustes, sin generar clics ni modificar su área pulsable. Cancelación en arrastre, desplazamiento, cambio de visibilidad, estado deshabilitado y movimiento reducido. Se conservan el reposo gráfico, las consultas, el foco nativo y el aislamiento de datos léxicos. Pruebas numéricas y de geometría con dos eventos consecutivos, recuperación y exclusiones. Sin cambios en motor léxico, diccionarios, HTML/worker fuente o versión 1.0.0; candidata sin publicar, nueva CI y comprobación física pendientes.

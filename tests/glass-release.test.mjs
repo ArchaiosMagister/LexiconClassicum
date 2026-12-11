@@ -103,7 +103,7 @@ test('notice arrival uses the original GlassToast spring',()=>{
 
 test('idle pointer events do not wake the compiled optical surface',async()=>{
  const code=await readFile(join(root,'glass-src/surface.js'),'utf8');
- const helper=code.slice(code.indexOf('export function createOpticalPull'),code.indexOf('export function mountGlassSurface')).replace('export function','function');
+ const helper=code.slice(code.indexOf('export function createOpticalPull'),code.indexOf('// Upstream GlassLayer PULSE=.16.')).replace('export function','function');
  const create=new Function(helper+'\nreturn createOpticalPull;')();
  const gel=create({PULL:{on:true}});
  assert.equal(gel.release(1),false);
@@ -113,4 +113,19 @@ test('idle pointer events do not wake the compiled optical surface',async()=>{
  assert.equal(gel.move(1,100,20),true);
  assert.equal(gel.move(1,100,20),false);
  assert.equal(gel.release(2),false);assert.equal(gel.release(1),true);assert.equal(gel.release(1),false);
+});
+
+
+test('short touch feedback is cancelled by movement or cancellation',async()=>{
+ const code=await readFile(join(root,'glass-src/surface.js'),'utf8');
+ const helper=code.slice(code.indexOf('export const TOUCH_PULSE'),code.indexOf('export function mountGlassSurface')).replaceAll('export ','');
+ const {createTouchTap,TOUCH_PULSE}=new Function(helper+'\nreturn {createTouchTap,TOUCH_PULSE};')();
+assert.equal(TOUCH_PULSE,.16);
+const tap=createTouchTap(),tapRect={left:0,top:0,right:44,bottom:44};
+tap.begin(1,20,20,tapRect);tap.move(2,100,100);assert.equal(tap.finish(2,20,20,tapRect),false);assert.equal(tap.finish(1,21,21,tapRect),true);
+assert.equal(tap.finish(1,21,21,tapRect),false);
+tap.begin(1,20,20,tapRect);tap.move(1,20,40);assert.equal(tap.finish(1,20,20,tapRect),false);
+tap.begin(1,20,20,tapRect);tap.cancel(1);assert.equal(tap.finish(1,20,20,tapRect),false);
+tap.begin(1,43,20,tapRect);assert.equal(tap.finish(1,45,20,tapRect),false);
+tap.begin(1,20,20,tapRect);tap.cancel();assert.equal(tap.finish(1,20,20,tapRect),false);
 });
