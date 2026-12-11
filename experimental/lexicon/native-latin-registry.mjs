@@ -1,6 +1,7 @@
 // Read the complete native Collatinus catalogue, not only the Spanish glosses.
 // Existing worker verifies its local pinned engine. No online requests here.
 import {candidateKey} from '../../portable-identity.mjs';
+import {latinSourceSpelling} from '../../lexicon-contract.mjs';
 import {openPinnedGeneradorCatalogue,pinnedCandidateIdentity} from '../corrections/migration-identities.mjs';
 export const LATIN_NATIVE_COUNT=81981;
 const assert=(ok,msg)=>{if(!ok)throw Error(msg);};
@@ -18,8 +19,9 @@ export function createNativeLatinRegistry(rows,{expectedTotal=LATIN_NATIVE_COUNT
   last=Number(r.sourceId);
   const targetId=candidateKey({source:'Collatinus',sourceId:r.sourceId,lemmaStatus:'engine-attested'});
   const fingerprint=JSON.stringify([r.sourceKey,r.model,r.rawLemma]);
-  const target={language:'la',kind:'lemma',targetId,headword:r.rawLemma,translations:{es:null,'ca-valencia':null},review:'source-morphology-only',
-   provenance:{type:'Collatinus',sourceId:r.sourceId,sourceKey:r.sourceKey,model:r.model,homograph:r.homograph,partOfSpeech:r.partOfSpeech,fingerprint},details:{}};
+  const headword=latinSourceSpelling(r.rawLemma);
+  const target={language:'la',kind:'lemma',targetId,headword,translations:{es:null,'ca-valencia':null},review:'source-morphology-only',
+   provenance:{type:'Collatinus',sourceId:r.sourceId,sourceKey:r.sourceKey,model:r.model,homograph:r.homograph,partOfSpeech:r.partOfSpeech,fingerprint,...(headword!==r.rawLemma?{sourceOrthography:{id:'LC-ORTH-LA-0001',originalHead:r.rawLemma,normalizedHead:headword}}:{})},details:{}};
   out.push(target);byId.set(r.sourceId,target);
   if(fingerprints.has(fingerprint))fingerprints.set(fingerprint,null);else fingerprints.set(fingerprint,target);
  }
@@ -33,7 +35,7 @@ export function createNativeLatinRegistry(rows,{expectedTotal=LATIN_NATIVE_COUNT
  }
  return Object.freeze({rows:()=>copy(out),lookup:fingerprint=>{
   const target=fingerprints.get(fingerprint);return target?pinnedCandidateIdentity(target.targetId):null;
- },stats:Object.freeze({identities:out.length,spanish:glossed.size,withoutSpanish:out.length-glossed.size,numbered:out.filter(r=>r.provenance.homograph!==null).length,ambiguousFingerprints:[...fingerprints.values()].filter(r=>r===null).length})});
+ },stats:Object.freeze({identities:out.length,spanish:glossed.size,withoutSpanish:out.length-glossed.size,numbered:out.filter(r=>r.provenance.homograph!==null).length,sourceEncodingCorrections:out.filter(r=>r.provenance.sourceOrthography).length,ambiguousFingerprints:[...fingerprints.values()].filter(r=>r===null).length})});
 }
 export async function collectNativeLatinRegistry(paradigms,{expectedTotal=LATIN_NATIVE_COUNT,spanishRows=[],pageSize=1000,signal,onProgress=()=>{}}={}){
  assert(typeof paradigms?.latinCatalogue==='function'&&Number.isInteger(pageSize)&&pageSize>=1&&pageSize<=1000&&Number.isSafeInteger(expectedTotal)&&expectedTotal>=1&&expectedTotal<=100000&&typeof onProgress==='function','Native catalogue API required');

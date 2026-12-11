@@ -13,6 +13,7 @@ import {recoverPackage} from './recover-eulexis-from-generador.mjs';
 import {prepareEulexisData} from '../eulexis-data.mjs';
 import {normalizeEngineCandidates,makeAnalysis,needsDocumentedLatinSupplement,documentedLatinVariantQuery,supplementDocumentedLatinForms,projectEffectiveParadigm} from '../lexicon-contract.mjs';
 import {evaluateContextCorpus} from '../experimental/lexicon/context-evaluation.mjs';
+import {buildGreekIndex,parseGreekLemmas,greekParadigm} from '../greek-paradigms.mjs';
 import '../vendor/eulexis/greek-tagged.js';
 if(!process.argv[2])throw Error('Provide pinned local read-only host fixture');
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -97,3 +98,15 @@ assert.ok(projectedQuidam.readings.filter(r=>r.surface.normalize('NFD').replace(
 console.log('EFFECTIVE_NATIVE_PARADIGM '+JSON.stringify({sourceId:projectedQuidam.sourceId,nativeTotal:projectedQuidam.nativeTotal,effectiveRows:projectedQuidam.readings.length,corrections:projectedQuidam.readings.filter(r=>r.editorialCorrection).map(r=>({surface:r.surface,originalTag:r.sourceTagId,correction:r.editorialCorrection.id,effectiveMorphology:r.effectiveMorphology}))}));
 
 console.log('DATIVE_BRIDGE_CATALOGUE '+JSON.stringify(native.filter(r=>['12687','10210','23151','20510','9524','15320'].includes(r.sourceId))));
+
+
+const greekId='91725',bucket=Number(greekId)%32;
+const builder=buildGreekIndex({lemmas:parseGreekLemmas(prepared.files),tags:JSON.parse(files.get('data/morph.json')),bucketOnly:bucket});
+for(let i=0;i<128;i++)builder.addShard(i,files.get('data/f/'+i+'.txt'));
+const index=builder.finish(),originalGreek=greekParadigm(index.bucket(bucket),index.tags,greekId,{offset:0,limit:1000});
+const effectiveGreek=projectEffectiveParadigm(originalGreek);
+assert.equal(originalGreek.nextOffset,null);assert.equal(effectiveGreek.editorialCoverage,'complete-page');
+assert.ok(effectiveGreek.readings.some(r=>r.surface==='τριήρεις'&&r.grammaticalCases.includes('accusative')&&r.genders.includes('feminine')&&r.numbers.includes('plural')));
+let projected=0;for(let offset=0;offset!==null;){const page=greekParadigm(index.bucket(bucket),index.tags,greekId,{offset,limit:3}),e=projectEffectiveParadigm(page,{completeGreek:originalGreek});projected+=e.editorialCorrections;offset=page.nextOffset;}
+assert.equal(projected,effectiveGreek.editorialCorrections);
+console.log('EFFECTIVE_GREEK_PARADIGM '+JSON.stringify({sourceId:greekId,nativeTotal:originalGreek.total,effectiveRows:effectiveGreek.readings.length,corrections:effectiveGreek.readings.filter(r=>r.editorialCorrection).map(r=>({surface:r.surface,originalTag:r.sourceTagId,correction:r.editorialCorrection.id,effectiveMorphology:r.effectiveMorphology,sourceLocation:r.originalReading.sourceLocation})),paginatedCorrections:projected}));

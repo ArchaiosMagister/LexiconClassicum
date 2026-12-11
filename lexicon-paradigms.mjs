@@ -1,4 +1,6 @@
-import {projectEffectiveParadigm} from './lexicon-contract.mjs';
+import * as contract from './lexicon-contract.mjs';
+// Older independently installed Core overlays must still load their native API.
+const projectEffectiveParadigm=contract.projectEffectiveParadigm??(p=>({schema:'lexicon-effective-paradigm/1',source:p?.source??null,sourceId:p?.sourceId??null,status:p?.status??'unavailable',nativeTotal:p?.total??null,nativeOffset:p?.offset??0,nativeNextOffset:p?.nextOffset??null,readings:p?.readings??[],editorialCorrections:0,sourceEncodingCorrections:0,editorialCoverage:'requires-updated-core',selected:null,certified:false}));
 // Optional portable add-on for Core 0.1.0, using the existing local engine stores.
 export const PARADIGMS_VERSION='0.1.0';
 const schema='lexicon-paradigms/1';

@@ -6,6 +6,7 @@ import {pinnedCandidateIdentity,pinnedDictionaryIdentity,parseSenseReference,res
 import {createLatinPhraseology} from '../phraseology/lexicon-phraseology.mjs';
 import {createGreekPhraseology} from '../phraseology/greek-phraseology.mjs';
 import {createGreekOnomastics} from '../phraseology/greek-onomastics.mjs';
+import {latinSourceSpelling} from '../../lexicon-contract.mjs';
 export const REVERSE_SCHEMA='lexicon-reverse-pilot/1';
 const locales=['es','ca-valencia'],languages=['la','grc'],copy=v=>structuredClone(v);
 const assert=(ok,msg)=>{if(!ok)throw Error(msg);};
@@ -36,8 +37,9 @@ export async function buildReverseRows({collatinusCatalogueBytes=null,latinPhras
   const c=await openPinnedGeneradorCatalogue(collatinusCatalogueBytes);
   for(const [fp,id,short,note,full] of c.rows()){
    const mapped=c.lookup(fp);if(!mapped)continue;
-   rows.push(baseRow({language:'la',kind:'lemma',targetId:mapped.targetId,headword:JSON.parse(fp)[2],
-    translations:{es:short,'ca-valencia':null},provenance:{type:'Collatinus',sourceId:id,fingerprint:fp,pin:c.pin.gitBlob},
+   const originalHead=JSON.parse(fp)[2],headword=latinSourceSpelling(originalHead);
+   rows.push(baseRow({language:'la',kind:'lemma',targetId:mapped.targetId,headword,
+    translations:{es:short,'ca-valencia':null},provenance:{type:'Collatinus',sourceId:id,fingerprint:fp,pin:c.pin.gitBlob,...(headword!==originalHead?{sourceOrthography:{id:'LC-ORTH-LA-0001',originalHead,normalizedHead:headword}}:{})},
     review:'source-declared-es',details:{sourceFull:full,sourceNote:note}}));
   }
  }

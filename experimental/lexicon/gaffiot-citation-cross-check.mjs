@@ -29,8 +29,8 @@ function verbEvidence(d,row,input){
  if(d.pos!=='v'||d.diagnostic!=='present-perfect-without-supine-evidence'||d.slots.supineInUm?.length!==0||d.slots.perfectParticipleNomMasc?.length!==0)return [];
  const p=uniqueSlot(d,'presentFirstActive',[121]),perf=uniqueSlot(d,'perfectFirstActive',[139]);
  const m=d.entry.match(/^([^,]+), ([^,]+) \((1ª|2ª|3ª|4ª|mx\.|irr\.)\)$/u);
- if(!p||!perf||!m||m[1]!==p.surface||m[2]!==perf.surface||head(row.latin_raw)!==strict(p.surface)||head(input.head)!==strict(p.surface)||input.genders.length||input.des.length!==1)return [];
- const parts=input.des[0].split(/\s*,\s*/u);
+ if(!p||!perf||!m||m[1]!==p.surface||m[2]!==perf.surface||head(row.latin_raw)!==strict(p.surface)||head(input.head)!==strict(p.surface)||input.genders.length||!input.des.length||input.des.length>3||input.desConnectors?.some(c=>c!==', '))return [];
+ const parts=input.des.flatMap(s=>s.split(/\s*,\s*/u));
  if(parts.length!==3||!parts.every(s=>word.test(s))||!inflectionClass(parts[2],m[3],strict(p.surface)))return [];
  const forms=[],supineNotation=clean(parts[1]),perfectNotation=clean(parts[0]);
  const add=(supine,method,rule=null)=>{

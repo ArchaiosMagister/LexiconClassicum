@@ -88,7 +88,7 @@ export function normalizeEngineCandidates(language,rows){
     const homograph=language==='grc'?(r.homograph?String(r.homograph):null):r.gloss?.homograph??sourceNumber(rawLemma);
     const decomposed=prefixes.length>0||rawLemma.includes(' + ');
     const readings=language==='la'?(r.readings?.length?r.readings.map(m=>({...reading(m.morpho,m.forme,null,'',m.tag,m.tagId,'la'),enclitic:m.enclitic??''})):(r.morphos??[]).map(m=>reading(m,null,null))):(r.readings??[]).map(m=>reading(m.morpho,m.forme,m.exact,m.dial,m.tag,m.tagId));
-    return {id:source+':'+(sourceId??'unidentified')+':'+i,source,sourceId,homograph,...(language==='la'?{gloss:r.gloss??null}:{}),rawLemma,lemma:decomposed?null:base,baseLemma:base,prefixes,lemmaStatus:decomposed?'decomposed':'engine-attested',posRaw:string(r.pos),categoriesRaw:Array.isArray(r.categories)?[...r.categories]:[],exact:typeof r.exact==='boolean'?r.exact:null,caseMatch:typeof r.caseMatch==='boolean'?r.caseMatch:null,readings:correctedReadings(language,sourceId,base,string(r.pos),readings,decomposed),dictionaryMatches:[],dictionaryStatus:'not-requested'};
+    return {id:source+':'+(sourceId??'unidentified')+':'+i,source,sourceId,homograph,...(language==='la'&&latinSourceSpelling(rawLemma)!==rawLemma?{sourceLemmaOrthography:{id:'LC-ORTH-LA-0001',kind:'source-encoding',originalHead:rawLemma,normalizedHead:latinSourceSpelling(rawLemma)}}:{}),...(language==='la'?{gloss:r.gloss??null}:{}),rawLemma,lemma:decomposed?null:base,baseLemma:base,prefixes,lemmaStatus:decomposed?'decomposed':'engine-attested',posRaw:string(r.pos),categoriesRaw:Array.isArray(r.categories)?[...r.categories]:[],exact:typeof r.exact==='boolean'?r.exact:null,caseMatch:typeof r.caseMatch==='boolean'?r.caseMatch:null,readings:correctedReadings(language,sourceId,base,string(r.pos),readings,decomposed),dictionaryMatches:[],dictionaryStatus:'not-requested'};
   });
 }
 // Exact missing Latin forms documented by A&G §151.c. Each spelling
@@ -186,4 +186,18 @@ export function projectEffectiveParadigm(original,{completeGreek=null}={}){
   }
  }
  return {...base,readings:result,editorialCorrections:result.filter(r=>r.editorialCorrection).length,sourceEncodingCorrections:result.filter(r=>r.sourceOrthography).length};
+}
+
+
+// Presentation only; the raw and normalized evidence remain accessible.
+export function displayMorphology(reading){
+ const r=reading??{};
+ return [r.effectiveMorphology||r.raw||r.sourceTag||'',...(r.editorialCorrection?['enmienda '+r.editorialCorrection.id]:[])].filter(Boolean).join(' · ');
+}
+// Compatibility projection for the Latin dictionary's candidate-based
+// lookup. Preserve exact identity/gloss and every normalized reading.
+export function latinSearchDisplayCandidates(analysis){
+ if(analysis?.language!=='la'||!Array.isArray(analysis.candidates))throw TypeError('Normalized Latin analysis required');
+ if(analysis.status==='unavailable')throw Error(analysis.error??'Motor no disponible');
+ return analysis.candidates.map(c=>({...c,lemma:c.lemma??c.rawLemma,morphos:[...new Set(c.readings.map(displayMorphology).filter(Boolean))]}));
 }

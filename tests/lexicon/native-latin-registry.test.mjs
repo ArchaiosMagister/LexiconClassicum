@@ -30,3 +30,13 @@ test('native pages bounded, ordered and abortable; no partial inventory returned
  await assert.rejects(collectNativeLatinRegistry(api,{...opts,pageSize:1,signal:controller.signal,onProgress:()=>controller.abort()}));
  await assert.rejects(collectNativeLatinRegistry({latinCatalogue:async()=>({source:'Collatinus',total:3,offset:0,rows:[],nextOffset:null})},opts));
 });
+
+
+test('source glyph normalization changes display only, never raw native fingerprint or identity',()=>{
+ const input=[row(1,'Scўthae','scythae'),row(2,'Scа','sca')],before=structuredClone(input);
+ const registry=createNativeLatinRegistry(input,{expectedTotal:2}),rows=registry.rows();
+ assert.deepEqual(input,before);assert.equal(rows[0].headword,'Scy\u0306thae');assert.equal(rows[0].provenance.sourceOrthography.originalHead,'Scўthae');
+ assert.equal(registry.lookup(JSON.stringify(['scythae','fixture','Scўthae'])).sourceId,'1');
+ assert.equal(registry.lookup(JSON.stringify(['scythae','fixture','Scy\u0306thae'])),null);
+ assert.equal(rows[1].headword,'Scа');assert.equal(registry.stats.sourceEncodingCorrections,1);
+});

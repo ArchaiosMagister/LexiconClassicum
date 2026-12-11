@@ -9,6 +9,7 @@ import {candidateFrenchText} from './translation.mjs';
 import {parseBaillyArticle,splitBaillyHead} from './bailly-editorial.mjs';
 import {renderBaillyMarkup} from './bailly-reader-view.mjs';
 import {mountParadigmCandidates,candidateLabel} from './paradigm-view.mjs';
+import {displayMorphology} from './lexicon-contract.mjs';
 import {BAILLY_PIN} from './bailly-install.mjs';
 import './vendor/eulexis/greek-tagged.js';
 const $=id=>document.getElementById(id);
@@ -125,7 +126,7 @@ function renderAnalysis(result){
  if(result?.status==='unavailable'){target.append(node('small',result.error??'Motor no disponible.'));return;}
  if(!result?.candidates?.length){target.append(node('small','Sin análisis morfológico.'));return;}
  const heading=node('h2','Análisis de Eulexis');target.append(heading);
- for(const c of result.candidates){const line=node('div',null,'lex-analysis-line'),label=node('span',candidateLabel(c));label.lang='grc';line.append(label,node('small',c.readings.map(r=>[r.raw,...r.dialects].filter(Boolean).join(' · ')).join(' / ')));target.append(line);}
+ for(const c of result.candidates){const line=node('div',null,'lex-analysis-line'),label=node('span',candidateLabel(c));label.lang='grc';line.append(label,node('small',c.readings.map(r=>[displayMorphology(r),...(r.editorialCorrection?[]:r.dialects)].filter(Boolean).join(' · ')).join(' / ')));target.append(line);}
  const host=node('div');target.append(host);mountParadigmCandidates(host,result.candidates,{lexicon,language:'grc'});
 }
 function resetEntry(){entrySeq++;entry=null;editorial=null;resetMeaning();$('grc-entry').hidden=true;$('grc-entry-article').replaceChildren();$('grc-entry-evidence').replaceChildren();$('grc-entry-paradigms').replaceChildren();$('grc-meaning').value='';}

@@ -146,8 +146,8 @@ function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRow
   }else{
    const a=latinNominalRole(l)??(nominalGap?.kind==='personal-pronoun'&&latinDeterminer(l,latinDemonstratives)?'demonstrative':null),b=latinNominalRole(r);
    if((!gap||nominalGap)&&((a==='noun'&&['adjective','participle'].includes(b))||(b==='noun'&&['adjective','participle','demonstrative'].includes(a)))){
-    const leftGender=a==='noun'&&!l.r.genders?.length?latinGrammar?.genderFor(l.c):null,
-     rightGender=b==='noun'&&!r.r.genders?.length?latinGrammar?.genderFor(r.c):null;
+    const leftGender=a==='noun'&&!l.r.genders?.length?latinGrammar?.genderFor(l.c,l.r):null,
+     rightGender=b==='noun'&&!r.r.genders?.length?latinGrammar?.genderFor(r.c,r.r):null;
     for(const traits of agreement(l.r,r.r,{leftGender,rightGender})){
      if(nominalGap?.kind==='preposition'&&a==='noun')continue;
      if(nominalGap?.kind==='personal-pronoun'&&(!['adjective','demonstrative'].includes(a)||b!=='noun'))continue;
@@ -211,7 +211,7 @@ function appendContextRisks(hints,rows,language){
    if(hints.some(o=>o!==h&&o.rule.endsWith('-latin-nominal-agreement')&&(o.left.start!==h.left.start||o.right.start!==h.right.start)&&[o.left.start,o.right.start].some(n=>modifier.includes(n))))risks.push('competing-nominal-neighbour');
   }
   const references=[...(h.governor?.readings??[]),...(h.dependent?.readings??[]),...(h.gap??[]).flatMap(g=>g.readings??[]),...(h.pairs??[]).flatMap(p=>[p.left,p.right,...(p.traits.gap??[]).flatMap(g=>g.readings??[]),...(p.traits.contextWitness?.readings??[])])];
-  if(references.some(r=>r?.editorialCorrection))risks.push('editorial-morphology-evidence');
+  if(references.some(r=>r?.editorialCorrection)||h.pairs?.some(p=>[p.traits.leftGenderEvidence,p.traits.rightGenderEvidence].some(g=>g?.type==='documented-native-plural-gender')))risks.push('editorial-morphology-evidence');
   if(risks.length)h.risks=risks;
  }
 }

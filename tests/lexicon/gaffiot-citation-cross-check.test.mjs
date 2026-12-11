@@ -80,3 +80,10 @@ test('explicit native absence with corroborated variants preserves both perfects
  assert.equal(proposePrintedNativeVerbCitation({...d,rawGrammar:'is, ere, ferui, -'}),null);
  assert.equal(proposePrintedNativeVerbCitation({...d,rawGrammar:'is, ere, ferui o ferbui, intr.'}),null);
 });
+
+
+test('consecutive source descriptors support explicit parts but not alternative connectors',()=>{
+ const g=row('abhorreo','abhorreo','\\des{abhorrui}, \\des{abhorritum}, \\des{ēre} def');
+ const result=compareGaffiotCitation(verb,index(g));assert.equal(result.proposals[0].entry,'abhorreo, abhorrui, abhorritum (2ª)');
+ assert.equal(compareGaffiotCitation(verb,index(row('abhorreo','abhorreo','\\des{abhorrui} ou \\des{abhorritum}, \\des{ēre} def'))).proposals.length,0);
+});

@@ -8,6 +8,7 @@ import {createPdfViewer} from './pdf-viewer.mjs';
 import {createReaderTools} from './reader-ui.mjs';
 import {stripQuantity} from './reading-tools.mjs';
 import {lexicon} from './app-lexicon.mjs';
+import {latinSourceSpelling,displayMorphology,latinSearchDisplayCandidates} from './lexicon-contract.mjs';
 const $=id=>document.getElementById(id);
 const {core}=lexicon;
 let morphPending=0;
@@ -164,7 +165,7 @@ function renderCollatinus(candidates){
     const corrected=preference(id);
     preferred ||= Boolean(corrected||spanish);
     const record=node('details',undefined,'collatinus-record');
-    const summary=node('summary'),head=node('span',gloss.head+(gloss.homograph?' ['+gloss.homograph+']':''));
+    const summary=node('summary'),head=node('span',latinSourceSpelling(gloss.head)+(gloss.homograph?' ['+gloss.homograph+']':''));
     head.lang='la';summary.append(head);
     if(corrected||spanish)summary.append(node('span',' · '+(corrected||spanish)));
     const full=node('p',gloss.resolved.text||gloss.raw.text||'Sin glosa registrada.');
@@ -175,6 +176,8 @@ function renderCollatinus(candidates){
       full.append(node('small',' · idioma sin declarar ('+(gloss.resolved.languageCode||gloss.raw.languageCode||'sin código')+')'));
     }
     record.append(summary,full);
+    const amendments=candidate.readings?.filter(r=>r.editorialCorrection)??[];
+    if(amendments.length){const line=node('p',amendments.map(displayMorphology).join(' / '));line.title=amendments.map(r=>(r.raw||r.sourceTag)+' · ID '+r.sourceTagId).join(' / ');record.append(line);}
     if(gloss.note)record.append(node('small',gloss.note));
     if(gloss.references.length){
       const references=node('p','Remisión a '+gloss.references.map(ref=>ref.head||ref.key).join(' → '));record.append(references);
@@ -226,7 +229,7 @@ async function search({exactOnly=false,back=false,restoreOrdinal=null,savedCandi
     if(!dictionary&&!exactOnly&&/^\p{Script=Latin}[\p{Script=Latin}\p{M}]*$/u.test(query)){
       morphPending++;updateDictionaryButton();status('Consultando Collatinus…');
       try{
-        candidates=back&&savedCandidates?savedCandidates:await core.analyzeRaw(query);
+        candidates=back&&savedCandidates?savedCandidates:latinSearchDisplayCandidates(await core.analyze(query));
         if(token!==searchSeq)return;
         currentSearch.candidates=candidates;
         morphUsed=true;
@@ -242,7 +245,7 @@ async function search({exactOnly=false,back=false,restoreOrdinal=null,savedCandi
     if(!morphUsed&&!back&&!exactOnly&&word&&result.exactCount===0){
       morphPending++;updateDictionaryButton();status('Consultando Collatinus…');
       try{
-        candidates=await core.analyzeRaw(query);morphUsed=true;
+        candidates=latinSearchDisplayCandidates(await core.analyze(query));morphUsed=true;
         if(token!==searchSeq)return;
         if(candidates.length)result=await core.lookup(query,{candidates,exactOnly});
       }catch(error){morphError=' · Collatinus no disponible: '+error.message;}

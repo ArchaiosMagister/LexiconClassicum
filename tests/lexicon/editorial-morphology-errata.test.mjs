@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {normalizeEngineCandidates,makeAnalysis,needsDocumentedLatinSupplement,documentedLatinVariantQuery,supplementDocumentedLatinForms,projectEffectiveParadigm} from '../../lexicon-contract.mjs';
+import {normalizeEngineCandidates,makeAnalysis,needsDocumentedLatinSupplement,documentedLatinVariantQuery,supplementDocumentedLatinForms,projectEffectiveParadigm,latinSearchDisplayCandidates,displayMorphology} from '../../lexicon-contract.mjs';
 import {reviewGrammaticalContext} from '../../experimental/lexicon/contextual-evidence.mjs';
 import {createContextDecisionSession} from '../../experimental/lexicon/context-decisions.mjs';
+import {createLatinContextGrammar} from '../../experimental/lexicon/latin-context-grammar.mjs';
 const la=(lemma,sourceId,pos,forme,morpho,tag,tagId)=>({lemma,sourceId,pos,readings:[{forme,morpho,tag,tagId,enclitic:''}]});
 const gr=(lemma,sourceId,forme,tag,tagId,exact=true)=>({lemma,base:lemma,sourceId,readings:[{forme,tag,tagId,exact,morpho:''}]});
 const bad=la('quidam','18556','p','quāndăm','nominativo femenino singular','feminine nominative singular',25);
@@ -146,4 +147,29 @@ test('adjective dative bridge preserves exact native noun reading, alternatives 
  const wrong=structuredClone(adj);wrong.sourceId='999';assert.equal(find(fixture('la',f.text,[['terram',[noun]],['militibus',[dat]],['idoneam',[wrong]]])),undefined);
  assert.equal(find(fixture('la',f.text,[['terram',[noun]],['militibus',[abl]],['idoneam',[adj]]])),undefined);
  assert.equal(find(fixture('la','terram, militibus idoneam',[['terram',[noun]],['militibus',[dat]],['idoneam',[adj]]])),undefined);
+});
+
+
+test('locus heterogeneous plural has documented exact native neuter evidence only for plural forms',()=>{
+ const row={sourceId:'12687',rawLemma:'lŏcŭm',sourceKey:'locum',model:'templum',partOfSpeech:'n',rawGrammar:'cf. locus'};
+ const grammar=createLatinContextGrammar([row]),raw=la('lŏcŭm','12687','n','loca','acusativo plural','accusative plural',9);
+ raw.gloss={sourceId:'12687',head:row.rawLemma,sourceKey:row.sourceKey,model:row.model};
+ const c=normalizeEngineCandidates('la',[raw])[0],r=c.readings[0];
+ assert.equal(grammar.genderFor(c),null);assert.deepEqual(grammar.genderFor(c,r).genders,['neuter']);assert.equal(grammar.genderFor(c,r).provenance.id,'LC-LA-0005');
+ assert.equal(grammar.genderFor(c,{...r,numbers:['singular'],sourceTagId:3}),null);
+ assert.equal(grammar.genderFor({...c,sourceId:'12690'},r),null);
+ assert.equal(createLatinContextGrammar([{...row,rawGrammar:'cf. alius'}]).genderFor(c,r),null);
+ const adj=la('idoneus','10210','a','idonea','acusativo neutro plural','neuter accusative plural',45);
+ const dat=la('castrum','3574','n','castris','dativo plural','dative plural',11);
+ const f=fixture('la','idonea castris loca',[['idonea',[adj]],['castris',[dat]],['loca',[raw]]]);
+ const h=reviewGrammaticalContext({...f,latinGrammar:grammar}).hints.find(h=>h.pairs?.some(p=>p.traits.gapKind==='adjective-dative-complement'));
+ assert.ok(h);assert.ok(h.risks.includes('editorial-morphology-evidence'));
+ assert.equal(h.pairs[0].traits.rightGenderEvidence.id,'LC-LA-0005');
+});
+test('legacy dictionary search projection presents effective labels without altering raw reading or gloss',()=>{
+ const normalized=makeAnalysis({language:'la',word:'quandam',candidates:normalizeEngineCandidates('la',[bad])});
+ const before=structuredClone(normalized),p=latinSearchDisplayCandidates(normalized)[0];
+ assert.deepEqual(normalized,before);assert.equal(p.sourceId,'18556');assert.match(p.morphos[0],/acusativo femenino singular/);assert.doesNotMatch(p.morphos[0],/nominativo/);
+ assert.equal(p.readings[0].raw,'nominativo femenino singular');assert.match(displayMorphology(p.readings[0]),/LC-LA-0001/);
+ assert.throws(()=>latinSearchDisplayCandidates(makeAnalysis({language:'la',word:'quandam',status:'unavailable',error:'offline'})),/offline/);
 });
