@@ -13,12 +13,12 @@ const lat=(lemma,id,pos,values)=>({lemma,sourceId:String(id),pos,readings:values
 const gr=(lemma,id,forme,tag,tagId)=>({lemma,base:lemma,sourceId:String(id),readings:[{forme,tag,tagId,morpho:'',exact:true}]});
 const core={async analyzeMany(words,{language}){return words.map(word=>{
  const rows=language==='la'?({in:[lat('in',1,'r',[['in','invariable',1]])],summa:[lat('summus',2,'a',[['summa','acusativo neutro plural',2],['summa','ablativo femenino singular',3]])]}[word]??[]):
- ({'τῷ':[gr('ὁ',65371,'τῷ','masc/neut dat sg',257)],'μέσῳ':[gr('μέσος',60665,'μέσῳ','masc/neut dat sg',257)]}[word]??[]);
+ ({'τῷ':[gr('ὁ',65371,'τῷ','masc/neut dat sg',257)],'μέσῳ':[gr('μέσος',60665,'μέσῳ','masc/neut dat sg',257)],'ἀπό':[gr('ἀπό',111,'ἀπό','indeclform (prep)',112)],'ἀγροῦ':[gr('ἀγρός',113,'ἀγροῦ','masc gen sg',114)],'διὰ':[gr('διά',115,'διά','indeclform (prep)',116)],'φόβου':[gr('φόβος',117,'φόβου','masc gen sg',118)],'μέγεθος':[gr('μέγεθος',119,'μέγεθος','neut nom/voc/acc sg',120)]}[word]??[]);
  return makeAnalysis({language,word,candidates:normalizeEngineCandidates(language,rows)});
 });}};
 const backend=await openIndexedDbContextBackend({namespace:'context-review-fixture'});
 let session,panel,persistence;
-async function open(language,text){panel?.dispose();session?.close();session=await api.openDocument({language,text,documentId:'fixture',revision:language,core});
+async function open(language,text){panel?.dispose();session?.close();session=await api.openDocument({language,text,documentId:'fixture',revision:language+':'+text,core,elision:true,discontinuous:true});
  persistence=await openContextLocalPersistence({review:session,backend});
  panel=mountContextReviewPanel({root:document.getElementById('root'),review:session,text,persistence});}
 await open('la','in summa');
