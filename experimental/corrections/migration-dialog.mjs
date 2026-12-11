@@ -18,10 +18,12 @@ const REASONS=Object.freeze({
 const textValue=(field,value)=>field==='legacy-preference'||typeof value==='object'&&value!==null&&!fieldLabels[field]?JSON.stringify(value):displayCorrectionValue(field,value);
 const assert=(ok,msg)=>{if(!ok)throw Error(msg);};
 const mappingKey=(source,key,rowHash)=>JSON.stringify([source,key,rowHash]);
-export function createMigrationReviewDialog(controller,{document:doc=globalThis.document,availableApps=['lexicon'],onExport=null,onChange=()=>{}}={}){
+export function createMigrationReviewDialog(controller,{document:doc=globalThis.document,availableApps=['lexicon'],targets=[],onExport=null,onChange=()=>{}}={}){
  assert(doc?.createElement&&doc.body&&controller?.view&&controller?.capture&&controller?.prepare&&controller?.simulate&&controller?.apply,'Migration controller and DOM required');
  assert(Array.isArray(availableApps)&&availableApps.length&&new Set(availableApps).size===availableApps.length&&availableApps.every(a=>Object.hasOwn(APP_LABELS,a)),'Explicit available legacy stores required');
  assert(onExport===null||typeof onExport==='function','Invalid local export callback');
+ assert(Array.isArray(targets),'Invalid local target registry');
+ const names=new Map(targets.filter(t=>typeof t.targetId==='string'&&typeof t.headword==='string').map(t=>[t.targetId,t.headword]));
  const el=(tag,text,className)=>{const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;if(className)n.className=className;return n;};
  const d=el('dialog',undefined,'lc-corrections lc-migration');d.setAttribute('aria-label','Migrar correcciones docentes');d.dataset.migrationReview='1';
  const header=el('header'),body=el('div',undefined,'lc-body'),footer=el('footer'),status=el('p',undefined,'lc-status');
@@ -75,7 +77,8 @@ export function createMigrationReviewDialog(controller,{document:doc=globalThis.
  }
  function recordCard(r){
   const c=el('section',undefined,'lc-record lc-review-row');c.dataset.rowId=r.rowId;
-  const title=el('strong',r.review?.lemma??r.key);title.lang=r.language==='la'?'la':r.language==='grc'?'el':'es';if(r.review?.lemma&&r.language==='la')title.className='lc-latin';
+  const headword=r.review?.lemma??names.get(r.record?.targetId??r.effect?.record?.targetId);
+  const title=el('strong',headword??String(r.key).slice(0,120));title.lang=r.language==='la'?'la':r.language==='grc'?'el':'es';if(headword&&r.language==='la')title.className='lc-latin';
   c.append(title,el('small',(APP_LABELS[r.source]??r.source)+' · '+(fieldLabels[r.field]??r.field)+' · '+(STATUS[r.status]??r.status)));
   const v=textValue(r.field,r.value);if(v)c.append(el('span',v));
   if(r.reason)c.append(el('small',REASONS[r.reason]??r.reason));
@@ -101,7 +104,7 @@ export function createMigrationReviewDialog(controller,{document:doc=globalThis.
      const c=recordCard(r),q=r.review;
      if(r.status==='review-required'&&q?.choices?.length&&q.eligibleFields?.length){
       const chosen=current.get(mappingKey(r.source,r.key,q.rowHash)),sel=el('select');sel.setAttribute('aria-label','Identidad de '+(q.lemma??r.rowId));sel.append(choice('','Sin resolver'));
-      q.choices.forEach((a,i)=>sel.append(choice(String(i),(a.headword??a.targetId)+' · '+a.source+' · '+a.sourceId+(a.homograph?' · homógrafo '+a.homograph:''))));
+      q.choices.forEach((a,i)=>sel.append(choice(String(i),(a.headword??a.targetId)+' · '+(a.source??a.kind??'Repertorio')+' · '+(a.sourceId??a.targetId)+(a.homograph?' · homógrafo '+a.homograph:''))));
       if(chosen)sel.value=String(q.choices.findIndex(a=>a.targetId===chosen.targetId));
       const fields=[];for(const f of q.eligibleFields){const [l,n]=check(fieldLabels[f]??f,chosen?.fields.includes(f)??false);fields.push([f,n]);c.append(l);}
       const save=btn('Confirmar correspondencia',()=>{assert(sel.value!==''||chosen,'Selecciona una identidad');controller.setMapping({rowId:r.rowId,targetId:sel.value===''?null:q.choices[Number(sel.value)].targetId,fields:fields.filter(([,n])=>n.checked).map(([f])=>f)});return 'Correspondencia revisada.';},'map');
@@ -129,7 +132,7 @@ export function createMigrationReviewDialog(controller,{document:doc=globalThis.
   if(v.stage==='simulation'){
    const s=v.simulation;body.append(el('h3','Resultado previsto'),el('p',s.selectedFields+' campos · '+s.affectedRecords+' registros · '+s.affectedConflicts+' conflictos en la selección'));
    // Only selected fields; limit the DOM while retaining all simulated effects.
-   const rows=s.effects.map((e,i)=>({rowId:String(i),key:e.record.targetId,field:e.record.field,value:e.after.state==='active'?e.after.value:e.after.alternatives??[],source:e.rows[0].source,status:e.after.state==='conflict'?'review-required':'proposed',effect:e}));
+   const rows=s.effects.map((e,i)=>({rowId:String(i),key:e.record.targetId,field:e.record.field,language:e.record.language,record:e.record,value:e.after.state==='active'?e.after.value:e.after.alternatives??[],source:e.rows[0].source,status:e.after.state==='conflict'?'review-required':'proposed',effect:e}));
    listPage(rows,(list,items)=>{for(const r of items){const c=recordCard(r),e=r.effect;c.append(el('small','Resultado: '+(stateLabels[e.after.state]??e.after.state)));if(e.after.state==='conflict')for(const a of e.after.alternatives)c.append(el('span',displayCorrectionValue(r.field,a.value)));list.append(c);}}, {allowFilter:false});
    const [label,scope]=check('Aplicar estos campos al léxico común');body.append(label);
    const apply=btn('Importar selección',async()=>{const result=await controller.apply({approveGeneralScope:scope.checked});try{await onChange(result);}catch{}return 'Importación guardada. Se conserva el historial.';},'apply');apply.disabled=true;scope.addEventListener('change',()=>{apply.disabled=!scope.checked;});

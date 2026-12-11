@@ -1,0 +1,25 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Migration review test fixture</title><link rel="stylesheet" href="/experimental/corrections/manager-dialog.css"><link rel="stylesheet" href="/experimental/corrections/migration-dialog.css"><button id="open">Abrir migración</button><script type="module">
+import {candidateKey} from '/portable-identity.mjs';
+import {openIndexedDbCorrectionBackend} from '/experimental/corrections/local-backend.mjs';
+import {createLocalCorrectionStore} from '/experimental/corrections/local-store.mjs';
+import {createMigrationReviewController} from '/experimental/corrections/migration-review.mjs';
+import {createMigrationReviewDialog} from '/experimental/corrections/migration-dialog.mjs';
+import {readLegacySnapshot} from '/experimental/corrections/legacy-migration.mjs';
+const uid=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0'),key=n=>candidateKey({source:'Collatinus',sourceId:n});
+const pref=n=>'magistergaffiot:collatinus:teacher:'+key(n);
+const notebookKey='atl-v1:cuaderno-examinator.vocabulario.v1';
+const record=n=>({language:'la',kind:'lemma',targetId:key(n),field:'translation',locale:'es'});
+const targets=[{...record(21486),headword:'sumo'},{...record(21487),headword:'sumo'}];
+const backend=await openIndexedDbCorrectionBackend({namespace:'migration-fixture'});
+const store=createLocalCorrectionStore({backend});await store.initialize({datasetId:uid(777)});
+let reads=0,exports=[],changes=0;
+const core={analyzeMany:async words=>words.map(input=>({schema:'lexicon-core/1',language:'la',input,status:'ok',candidates:[21486,21487].map(id=>({source:'Collatinus',sourceId:id,lemmaStatus:'engine-attested',lemma:'sumo',rawLemma:'sumo',readings:[{raw:'fixture'}]}))}))};
+const controller=createMigrationReviewController({store,loadSnapshot:async apps=>{reads++;return readLegacySnapshot({storage:localStorage,apps});},migrationOptions:{core}});
+const dialog=createMigrationReviewDialog(controller,{availableApps:['lexicon','notebook'],targets,onExport:raw=>{exports.push(raw);},onChange:()=>{changes++;}});
+document.getElementById('open').onclick=()=>dialog.show();
+window.fixture={
+ seed(){localStorage.setItem(pref(21486),'tomar');localStorage.setItem(notebookKey,JSON.stringify([{lemma:'sumo',headword:'sumo',meaning:'asir',automaticHead:true,note:'nota privada de prueba'}]));},
+ async edit(){return store.edit({id:uid(123),record:record(21486),operation:'set',value:'coger',origin:{app:'lexicon',deviceId:uid(456)},at:'2026-12-11T00:00:00.000Z',expectedHeads:[]});},
+ async state(){return {reads,exports,changes,old:localStorage.getItem(pref(21486)),notebook:localStorage.getItem(notebookKey),corrections:await store.list(),review:controller.view()};}
+};
+</script></html>
