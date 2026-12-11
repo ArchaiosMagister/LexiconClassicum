@@ -1,0 +1,485 @@
+{
+  "schema": "lexicon-context-corpus/1",
+  "annotationStatus": "provisional-targeted-challenge-frozen-before-run",
+  "license": "CC BY-SA 4.0",
+  "frozenAgainst": "32ad244750a5bf970ccb144bb37ef212a8e67b2a",
+  "scope": "New works, exact section substring verified in pinned XML. Not independent human gold. Only annotated positive targets and explicit controls measured; long spans intentionally included as unsupported targets.",
+  "sources": [
+    {
+      "id": "tac",
+      "language": "la",
+      "author": "Tacitus",
+      "work": "Annales",
+      "editor": "Charles Dennis Fisher",
+      "repository": "PerseusDL/canonical-latinLit",
+      "revision": "ec4cd4eacc2fb15239e769bb45e8cc4770ee2412",
+      "path": "data/phi1351/phi005/phi1351.phi005.perseus-lat2.xml",
+      "sha": "87ad46ed79e900508ab075be82fee51c7c87b699",
+      "attribution": "Perseus Digital Library, Tufts University (https://www.perseus.tufts.edu/)",
+      "license": "CC BY-SA 4.0",
+      "url": "https://github.com/PerseusDL/canonical-latinLit/blob/ec4cd4eacc2fb15239e769bb45e8cc4770ee2412/data/phi1351/phi005/phi1351.phi005.perseus-lat2.xml"
+    },
+    {
+      "id": "dem",
+      "language": "grc",
+      "author": "Demosthenes",
+      "work": "First Olynthiac",
+      "editor": "Samuel Henry Butcher",
+      "repository": "PerseusDL/canonical-greekLit",
+      "revision": "8eaad8b8140c96ff6dbbb3aa750af81b88e46807",
+      "path": "data/tlg0014/tlg001/tlg0014.tlg001.perseus-grc2.xml",
+      "sha": "b794ffda2a17a673a6cd66a842f02ecb992d278d",
+      "attribution": "Perseus Digital Library, Tufts University (https://www.perseus.tufts.edu/)",
+      "license": "CC BY-SA 4.0",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/8eaad8b8140c96ff6dbbb3aa750af81b88e46807/data/tlg0014/tlg001/tlg0014.tlg001.perseus-grc2.xml"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "tac:1.2:0",
+      "language": "la",
+      "source": "tac",
+      "ref": "1.2",
+      "text": "ac novis ex rebus aucti tuta et praesentia quam vetera et periculosa mallent.",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "novis",
+          "rightExact": "rebus",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "plural",
+          "leftIndex": 1,
+          "rightIndex": 3
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "ex",
+          "rightExact": "rebus",
+          "case": "ablative",
+          "leftIndex": 2,
+          "rightIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "tac:1.2:1",
+      "language": "la",
+      "source": "tac",
+      "ref": "1.2",
+      "text": "invalido legum auxilio quae vi ambitu postremo pecunia turbabantur.",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "invalido",
+          "rightExact": "auxilio",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "tac:1.3:2",
+      "language": "la",
+      "source": "tac",
+      "ref": "1.3",
+      "text": "integra etiam tum domo sua.",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "integra",
+          "rightExact": "domo",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "tac:1.3:3",
+      "language": "la",
+      "source": "tac",
+      "ref": "1.3",
+      "text": "ob amissum cum Quintilio Varo exercitum",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "amissum",
+          "rightExact": "exercitum",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular",
+          "leftIndex": 1,
+          "rightIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "tac:1.4:4",
+      "language": "la",
+      "source": "tac",
+      "ref": "1.4",
+      "text": "hunc et prima ab infantia eductum in domo regnatrice;",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "prima",
+          "rightExact": "infantia",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 2,
+          "rightIndex": 4
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "ab",
+          "rightExact": "infantia",
+          "case": "ablative",
+          "leftIndex": 3,
+          "rightIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "tac:1.5:5",
+      "language": "la",
+      "source": "tac",
+      "ref": "1.5",
+      "text": "quippe rumor incesserat paucos ante mensis Augustum",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "paucos",
+          "rightExact": "mensis",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "plural",
+          "leftIndex": 3,
+          "rightIndex": 5
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "ante",
+          "rightExact": "mensis",
+          "case": "accusative",
+          "leftIndex": 4,
+          "rightIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "tac:1.5:6",
+      "language": "la",
+      "source": "tac",
+      "ref": "1.5",
+      "text": "vixdum ingressus Illyricum Tiberius properis matris litteris accitur;",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "properis",
+          "rightExact": "litteris",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "plural",
+          "leftIndex": 4,
+          "rightIndex": 6
+        }
+      ]
+    },
+    {
+      "id": "tac:1.5:7",
+      "language": "la",
+      "source": "tac",
+      "ref": "1.5",
+      "text": "acribus namque custodiis domum et vias saepserat Livia",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "acribus",
+          "rightExact": "custodiis",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "plural",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "tac:1.1:8",
+      "language": "la",
+      "source": "tac",
+      "ref": "1.1",
+      "text": "qui cuncta discordiis civilibus fessa nomine principis sub imperium accepit.",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "sub",
+          "rightExact": "imperium",
+          "case": "accusative",
+          "leftIndex": 7,
+          "rightIndex": 8
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "sub",
+          "rightExact": "imperium",
+          "case": "ablative",
+          "absent": true,
+          "reason": "motion under rule, not ablative; imperium is accusative",
+          "leftIndex": 7,
+          "rightIndex": 8
+        }
+      ]
+    },
+    {
+      "id": "tac:1.2:9",
+      "language": "la",
+      "source": "tac",
+      "ref": "1.2",
+      "text": "suspecto senatus populique imperio ob certamina potentium et avaritiam magistratuum",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "suspecto",
+          "rightExact": "imperio",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 3
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "ob",
+          "rightExact": "certamina",
+          "case": "accusative",
+          "leftIndex": 4,
+          "rightIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "dem:7:10",
+      "language": "grc",
+      "source": "dem",
+      "ref": "7",
+      "text": "εἰ μὲν γὰρ ὑφʼ ὑμῶν πεισθέντες ἀνείλοντο τὸν πόλεμον",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "ὑφʼ",
+          "rightExact": "ὑμῶν",
+          "case": "genitive",
+          "leftIndex": 3,
+          "rightIndex": 4
+        },
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "ὑφʼ",
+          "rightExact": "ὑμῶν",
+          "case": "accusative",
+          "absent": true,
+          "reason": "agent genitive",
+          "leftIndex": 3,
+          "rightIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "dem:9:11",
+      "language": "grc",
+      "source": "dem",
+      "ref": "9",
+      "text": "ἵνα μὴ καθʼ ἕκαστα λέγων διατρίβω",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "καθʼ",
+          "rightExact": "ἕκαστα",
+          "case": "accusative",
+          "leftIndex": 2,
+          "rightIndex": 3
+        },
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "καθʼ",
+          "rightExact": "ἕκαστα",
+          "case": "genitive",
+          "absent": true,
+          "reason": "distributive accusative",
+          "leftIndex": 2,
+          "rightIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "dem:10:12",
+      "language": "grc",
+      "source": "dem",
+      "ref": "10",
+      "text": "τῆς παρʼ ἐκείνων εὐνοίας εὐεργέτημʼ ἂν ἔγωγε θείην.",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "παρʼ",
+          "rightExact": "ἐκείνων",
+          "case": "genitive",
+          "leftIndex": 1,
+          "rightIndex": 2
+        },
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τῆς",
+          "rightExact": "εὐνοίας",
+          "case": "genitive",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "dem:12:13",
+      "language": "grc",
+      "source": "dem",
+      "ref": "12",
+      "text": "καὶ θεωρεῖ τὸν τρόπον διʼ ὃν μέγας γέγονεν ἀσθενὴς ὢν τὸ κατʼ ἀρχὰς Φίλιππος;",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "διʼ",
+          "rightExact": "ὃν",
+          "case": "accusative",
+          "leftIndex": 4,
+          "rightIndex": 5
+        },
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "κατʼ",
+          "rightExact": "ἀρχὰς",
+          "case": "accusative",
+          "leftIndex": 11,
+          "rightIndex": 12
+        }
+      ]
+    },
+    {
+      "id": "dem:13:14",
+      "language": "grc",
+      "source": "dem",
+      "ref": "13",
+      "text": "τὰς δʼ ἐπʼ Ἰλλυριοὺς καὶ Παίονας αὐτοῦ καὶ πρὸς Ἀρύββαν καὶ ὅποι τις ἂν εἴποι παραλείπω στρατείας.",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "ἐπʼ",
+          "rightExact": "Ἰλλυριοὺς",
+          "case": "accusative",
+          "leftIndex": 2,
+          "rightIndex": 3
+        },
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "δʼ",
+          "rightExact": "ἐπʼ",
+          "case": "genitive",
+          "absent": true,
+          "reason": "elided δέ is not a preposition",
+          "leftIndex": 1,
+          "rightIndex": 2
+        },
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τὰς",
+          "rightExact": "στρατείας",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "plural",
+          "leftIndex": 0,
+          "rightIndex": 16
+        }
+      ]
+    },
+    {
+      "id": "dem:1:15",
+      "language": "grc",
+      "source": "dem",
+      "ref": "1",
+      "text": "ὥστʼ ἐξ ἁπάντων ῥᾳδίαν τὴν τοῦ συμφέροντος ὑμῖν αἵρεσιν γενέσθαι.",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "ἐξ",
+          "rightExact": "ἁπάντων",
+          "case": "genitive",
+          "leftIndex": 1,
+          "rightIndex": 2
+        },
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τὴν",
+          "rightExact": "αἵρεσιν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 4,
+          "rightIndex": 8
+        }
+      ]
+    },
+    {
+      "id": "dem:11:16",
+      "language": "grc",
+      "source": "dem",
+      "ref": "11",
+      "text": "μεγάλην ἔχει τῇ τύχῃ τὴν χάριν",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τῇ",
+          "rightExact": "χάριν",
+          "case": "dative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "different nominal groups",
+          "leftIndex": 2,
+          "rightIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "dem:5:17",
+      "language": "grc",
+      "source": "dem",
+      "ref": "5",
+      "text": "οὐ περὶ δόξης οὐδʼ ὑπὲρ μέρους χώρας πολεμοῦσιν",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "περὶ",
+          "rightExact": "δόξης",
+          "case": "genitive",
+          "leftIndex": 1,
+          "rightIndex": 2
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "ὑπὲρ",
+          "rightExact": "μέρους",
+          "case": "genitive",
+          "leftIndex": 4,
+          "rightIndex": 5
+        }
+      ]
+    }
+  ]
+}
