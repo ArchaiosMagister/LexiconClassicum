@@ -8,10 +8,11 @@ import {compileGreekIndex} from '../greek-paradigms.mjs';
 import {auditLatinCitation,prepareGreekCitationCoverage} from '../experimental/lexicon/citation-coverage-audit.mjs';
 import {diagnoseIncompleteLatin,prepareGreekSlotDiagnostics} from '../experimental/lexicon/citation-slot-diagnostics.mjs';
 import {writeFile} from 'node:fs/promises';
+import {proposeNativeCitationSupplement} from '../experimental/lexicon/citation-supplements.mjs';
 const count=(o,k)=>{o[k]=(o[k]??0)+1;};
 const sample=(o,k,value)=>{o[k]??=[];if(o[k].length<4)o[k].push(value);};
 const latin={identities:0,status:{},reasons:{},byPOS:{},incompleteByModel:{},examples:{}};
-const api=await openNativeLatinCatalogue(),detailedLatin={examined:0,byDiagnostic:{},examples:{}};
+const api=await openNativeLatinCatalogue(),detailedLatin={examined:0,byDiagnostic:{},examples:{},supplements:{count:0,byKind:{},examples:{}}};
 const queue=[];
 for(let offset=0;offset!==null;){
  const page=await api.latinCatalogue({offset,limit:1000});assert.equal(page.total,81981);
@@ -28,7 +29,9 @@ for(let offset=0;offset!==null;){
      const row=rows[i],native=await api.latin(row.sourceId),d=diagnoseIncompleteLatin(row,results[i],native);
      detailedLatin.examined++;count(detailedLatin.byDiagnostic,d.diagnostic);
      sample(detailedLatin.examples,d.diagnostic,{sourceId:d.sourceId,head:d.head,rawGrammar:d.rawGrammar,model:d.model,entry:d.entry,slots:Object.fromEntries(Object.entries(d.slots).map(([k,v])=>[k,v.length]))});
-     if(process.argv[3])queue.push(d);
+     const supplement=proposeNativeCitationSupplement(d);
+     if(supplement){detailedLatin.supplements.count++;count(detailedLatin.supplements.byKind,supplement.kind);sample(detailedLatin.supplements.examples,supplement.kind,{sourceId:d.sourceId,original:d.entry,proposal:supplement.entry,rawGrammar:d.rawGrammar});}
+     if(process.argv[3])queue.push({...d,supplement});
     }
     sample(latin.examples,a.reason,{sourceId:a.sourceId,head:a.head,model:a.model,pos:a.pos,entry:a.entry,short:a.short});
    }
