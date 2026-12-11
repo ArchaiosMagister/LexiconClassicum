@@ -9,11 +9,12 @@ import {auditLatinCitation,prepareGreekCitationCoverage} from '../experimental/l
 import {diagnoseIncompleteLatin,prepareGreekSlotDiagnostics} from '../experimental/lexicon/citation-slot-diagnostics.mjs';
 import {writeFile} from 'node:fs/promises';
 import {proposeNativeCitationSupplement} from '../experimental/lexicon/citation-supplements.mjs';
+import {proposePluralAdjective} from '../experimental/lexicon/plural-adjective-review.mjs';
 const count=(o,k)=>{o[k]=(o[k]??0)+1;};
 const sample=(o,k,value)=>{o[k]??=[];if(o[k].length<4)o[k].push(value);};
 const latin={identities:0,status:{},reasons:{},byPOS:{},incompleteByModel:{},examples:{}};
 const api=await openNativeLatinCatalogue(),detailedLatin={examined:0,byDiagnostic:{},examples:{},supplements:{count:0,byKind:{},examples:{}}};
-const queue=[];
+const queue=[],pluralAdjectives={examined:0,proposed:0,byGrammar:{},examples:[],selected:0};
 for(let offset=0;offset!==null;){
  const page=await api.latinCatalogue({offset,limit:1000});assert.equal(page.total,81981);
  for(let start=0;start<page.rows.length;start+=100){
@@ -31,7 +32,12 @@ for(let offset=0;offset!==null;){
      sample(detailedLatin.examples,d.diagnostic,{sourceId:d.sourceId,head:d.head,rawGrammar:d.rawGrammar,model:d.model,entry:d.entry,slots:Object.fromEntries(Object.entries(d.slots).map(([k,v])=>[k,v.length]))});
      const supplement=proposeNativeCitationSupplement(d);
      if(supplement){detailedLatin.supplements.count++;count(detailedLatin.supplements.byKind,supplement.kind);sample(detailedLatin.supplements.examples,supplement.kind,{sourceId:d.sourceId,original:d.entry,proposal:supplement.entry,rawGrammar:d.rawGrammar});}
-     if(process.argv[3])queue.push({...d,supplement});
+     const plural=proposePluralAdjective(d);
+     if(d.model==='deni'&&d.category==='genders'){
+      pluralAdjectives.examined++;count(pluralAdjectives.byGrammar,d.rawGrammar);
+      if(plural){pluralAdjectives.proposed++;assert.equal(plural.selected,null);assert.equal(plural.certified,false);if(pluralAdjectives.examples.length<8)pluralAdjectives.examples.push({sourceId:d.sourceId,original:d.entry,proposal:plural.entry,rawGrammar:d.rawGrammar});}
+     }
+     if(process.argv[3])queue.push({...d,supplement,pluralAdjectiveSupplement:plural});
     }
     sample(latin.examples,a.reason,{sourceId:a.sourceId,head:a.head,model:a.model,pos:a.pos,entry:a.entry,short:a.short});
    }
@@ -41,6 +47,7 @@ for(let offset=0;offset!==null;){
 }
 assert.equal(latin.identities,81981);assert.equal(detailedLatin.examined,latin.status.incomplete);console.log('CITATION_LATIN '+JSON.stringify(latin));
 console.log('CITATION_LATIN_DIAGNOSTICS '+JSON.stringify(detailedLatin));
+console.log('CITATION_PLURAL_ADJECTIVES '+JSON.stringify(pluralAdjectives));
 if(!process.argv[2])throw Error('Provide pinned read-only morphology fixture');
 const recovered=await recoverPackage(process.argv[2]),prepared=await prepareEulexisData(recovered.bytes),idx=compileGreekIndex(prepared.files);
 const inspect=prepareGreekCitationCoverage(idx.tags),diagnose=prepareGreekSlotDiagnostics(idx.tags);
