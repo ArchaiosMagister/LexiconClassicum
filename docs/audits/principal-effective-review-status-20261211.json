@@ -754,7 +754,14 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "pendingEditorialOverlay": {
+        "reviewId": "LC-LA-0070",
+        "reviewKind": "printed-principal-part-correction",
+        "requiresConfirmation": true,
+        "selected": null,
+        "certified": false
+      }
     },
     {
       "id": "8255",
@@ -944,7 +951,14 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "pendingEditorialOverlay": {
+        "reviewId": "LC-LA-0072",
+        "reviewKind": "documented-alternative-parts",
+        "requiresConfirmation": true,
+        "selected": null,
+        "certified": false
+      }
     },
     {
       "id": "12360",
@@ -966,7 +980,14 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|unclassified-notation|explicit|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "pendingEditorialOverlay": {
+        "reviewId": "LC-LA-0071",
+        "reviewKind": "printed-principal-part-correction",
+        "requiresConfirmation": true,
+        "selected": null,
+        "certified": false
+      }
     },
     {
       "id": "13654",
@@ -4295,5 +4316,25 @@
     "certified": false,
     "sourceDataWrites": 0,
     "automaticConfirmations": 0
+  },
+  "pendingEditorial": {
+    "status": "implemented-awaiting-qualification",
+    "audit": "docs/audits/principal-comprehensive-review-20261211.json",
+    "identities": [
+      "8221",
+      "12981",
+      "12196"
+    ],
+    "projectedSummary": {
+      "rawDiscrepancies": 332,
+      "rawPriority": 211,
+      "withOverlay": 67,
+      "priorityWithOverlay": 54,
+      "withoutOverlay": 265,
+      "priorityWithoutOverlay": 157,
+      "priorityPendingWarning": 151,
+      "priorityOtherSpecificWarning": 6,
+      "priorityWithoutOverlayOrWarning": 0
+    }
   }
 }
