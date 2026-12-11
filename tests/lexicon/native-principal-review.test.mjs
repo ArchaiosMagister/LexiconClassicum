@@ -29,7 +29,8 @@ test('three-field and alternative notation gives explicit evidence only for the 
  const p=make('is, ere, ieci');assert.equal(p.printed.kind,'explicit-perfect-only');assert.equal(p.supine.outcome,'unclassified-notation');
  const s=make('is, ere, iectum');assert.equal(s.printed.kind,'explicit-supine-only');assert.equal(s.supine.outcome,'printed-but-empty');assert.equal(s.perfect.outcome,'unclassified-notation');
  const a=make('is, ere, ieci o iaci, iectum');assert.deepEqual(a.printed.perfect.alternatives,['ieci','iaci']);assert.equal(a.perfect.outcome,'printed-not-matched');
- for(const rawGrammar of ['is, ere, ieci or iaci, iectum','is, ere, ieci (iaci), iectum','is, ire, ieci, iectum','is, ere, ieci, -, intr.'])assert.equal(make(rawGrammar).printed,null);
+ for(const rawGrammar of ['is, ere, ieci or iaci, iectum','is, ere, ieci (iaci), iectum','is, ire, ieci, iectum'])assert.equal(make(rawGrammar).printed,null);
+ assert.equal(make('is, ere, ieci, -, intr.').printed.valency,'intr.');
  assert.equal(classifyPrintedFields({...row,rawGrammar:''}).kind,'empty-grammar');
 });
 test('printed alternatives missing from native inventory remain flagged, not silently equated',()=>{
