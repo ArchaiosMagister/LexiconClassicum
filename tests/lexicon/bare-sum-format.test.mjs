@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {openNativeLatinCatalogue} from '../../scripts/native-latin-catalogue.mjs';
 import {LATIN_MOTOR_EXTENSION} from '../../latin-paradigms-adapter.mjs';
+import {projectEffectiveParadigm,correctEditorialSchoolCitation,normalizeEngineCandidates,makeAnalysis,supplementPrincipalReadings,principalSupplementRequests} from '../../lexicon-contract.mjs';
 const frozen=JSON.parse(await readFile(new URL('../../docs/audits/principal-notation-compact-20261211.json',import.meta.url),'utf8'));
 const plain=s=>s.normalize('NFD').replace(/\p{M}/gu,'').normalize('NFC');
 const canon=xs=>[...new Set(xs.map(plain))].sort();
@@ -60,4 +61,95 @@ test('targeted native identity and radical evidence for editorial review',async(
   if(old){assert.equal(r.rawGrammar,old.grammar);assert.deepEqual(canon(r.slots[139].readings.map(x=>x.surface)),canon(old.perfect));assert.deepEqual(canon(r.slots[265].readings.map(x=>x.surface)),canon(old.supine));}
   console.log('TARGET_NATIVE '+JSON.stringify({id,sourceKey:r.sourceKey,rawLemma:r.rawLemma,homograph:r.homograph,model:r.model,rawGrammar:r.rawGrammar,sourceGloss:r.sourceGloss,rawGloss:r.rawGloss,citation:c.citation.entry,slots:r.slots,total:p.total,perfectFamily:p.readings.filter(x=>/^(?:perfect|pluperfect|future perfect) (?:indicative|subjunctive|infinitive) active(?:\s|$)/u.test(x.sourceTag)).length,secondPerson:p.readings.filter(x=>x.sourceTagId===140).map(x=>x.surface)}));
  }
+});
+
+const reviewed=[
+  {
+    "id": "4256",
+    "erratum": "LC-LA-0012",
+    "sourceKey": "claudo2",
+    "grammar": "is, ere, clausi, clausum, intr.",
+    "old": "claudavi",
+    "new": null,
+    "entry": "claudo, –, clausum (3ª)",
+    "incomplete": true
+  },
+  {
+    "id": "15956",
+    "erratum": "LC-LA-0013",
+    "sourceKey": "pauefacio",
+    "grammar": "is, ere, feci, factum",
+    "old": "pavefaciavi",
+    "new": "pavefeci",
+    "entry": "pavefacio, pavefeci, pavefactum (mx.)",
+    "incomplete": false
+  },
+  {
+    "id": "72110",
+    "erratum": "LC-LA-0014",
+    "sourceKey": "putisco",
+    "grammar": "pūtŭi, 3, intr.",
+    "old": "putiscavi",
+    "new": "putui",
+    "entry": "putisco, putui (3ª)",
+    "incomplete": true
+  },
+  {
+    "id": "73622",
+    "erratum": "LC-LA-0015",
+    "sourceKey": "reuiuesco",
+    "grammar": "vixi, 3, intr.",
+    "old": "revivescavi",
+    "new": "revixi",
+    "entry": "revivesco, revixi (3ª)",
+    "incomplete": true
+  },
+  {
+    "id": "80994",
+    "erratum": "LC-LA-0016",
+    "sourceKey": "uiuisco",
+    "grammar": "vixi, 3, intr.",
+    "old": "viviscavi",
+    "new": "vixi",
+    "entry": "vivisco, vixi (3ª)",
+    "incomplete": true
+  }
+];
+
+test('native five editorial corrections retain source identities and exact slots without automatic certification',async()=>{
+ const api=await openNativeLatinCatalogue({principalEvidence:true});
+ const ids=reviewed.map(x=>x.id),citations=await api.schoolCitations([...ids,'4257','4100']);
+ for(let i=0;i<reviewed.length;i++){
+  const w=reviewed[i],original=await api.latin(w.id),proof=await api.principalEvidence(w.id),old=structuredClone(original);
+  assert.equal(original.sourceKey,w.sourceKey);assert.equal(original.rawGrammar,w.grammar);
+  assert.equal(proof.slots[139].readings.length,1);assert.equal(plain(proof.slots[139].readings[0].surface),w.old);
+  assert.ok(proof.slots[139].readings[0].proofs.every(x=>x.kind==='model-generated-radical'));
+  const e=projectEffectiveParadigm(original),c=correctEditorialSchoolCitation(citations[i]);
+  assert.deepEqual(structuredClone(original),old);assert.equal(e.sourceId,w.id);assert.equal(e.sourceKey,w.sourceKey);
+  assert.equal(c.citation.entry,w.entry);assert.equal(c.citation.complete,!w.incomplete);assert.equal(c.certified,false);assert.equal(c.selected,null);assert.equal(c.editorialCorrection.id,w.erratum);
+  assert.equal(c.originalCitation.entry,citations[i].citation.entry);
+  assert.equal(correctEditorialSchoolCitation({...citations[i],sourceKey:'different'}).citation.entry,citations[i].citation.entry);
+  const old139=original.readings.find(r=>r.sourceTagId===139&&plain(r.surface)===w.old),present=original.readings.find(r=>r.sourceTagId===121);
+  const anchor=r=>normalizeEngineCandidates('la',[{lemma:original.rawLemma,sourceId:w.id,pos:'v',gloss:{sourceId:w.id,sourceKey:w.sourceKey,model:original.model,head:original.rawLemma},readings:[{forme:r.surface,morpho:r.raw,tag:r.sourceTag,tagId:r.sourceTagId,enclitic:''}]}]);
+  const a=makeAnalysis({language:'la',word:w.old,candidates:anchor(old139)});
+  assert.equal(a.candidates.length,0);assert.equal(a.excludedCandidates[0].sourceId,w.id);
+  if(w.new){
+   const replacement=e.readings.find(r=>r.sourceTagId===139);
+   assert.equal(replacement.surface,w.new);assert.equal(replacement.editorialCorrection.id,w.erratum);assert.equal(replacement.originalReading.surface,old139.surface);
+   assert.equal(e.readings.filter(r=>r.editorialCorrection?.id===w.erratum).length,32);
+   assert.ok(principalSupplementRequests('la',w.new).some(r=>r.sourceId===w.id));
+   const supplemented=supplementPrincipalReadings(w.new,[],original,anchor(present));
+   assert.ok(supplemented.some(r=>r.sourceId===w.id&&r.readings.some(x=>x.surface===w.new&&x.certified===false)));
+   assert.deepEqual(supplementPrincipalReadings(w.new,[],original,[]),[]);
+  }else{
+   assert.equal(e.excludedReadings.length,32);assert.ok(e.excludedReadings.every(r=>r.editorialCorrection.id===w.erratum));
+   assert.ok(!e.readings.some(r=>r.sourceTagId===139));assert.match(c.note,/4257/);
+  }
+  assert.deepEqual(canon(e.readings.filter(r=>r.sourceTagId===265).map(r=>r.surface)),canon(original.readings.filter(r=>r.sourceTagId===265).map(r=>r.surface)));
+ }
+ const transitive=await api.latin('4257'),c=correctEditorialSchoolCitation(citations[5]);
+ assert.equal(c.citation.entry,'claudo, clausi, clausum (3ª)');assert.equal(c.editorialCorrection,undefined);
+ assert.ok(projectEffectiveParadigm(transitive).readings.some(r=>r.sourceTagId===139&&plain(r.surface)==='clausi'));
+ assert.equal(correctEditorialSchoolCitation(citations[6]).editorialCorrection,undefined); // circumlino needs separate review
+ console.log('NATIVE_EDITORIAL_FIVE '+JSON.stringify({identities:ids.length,replacedPerfectFamilies:4,excludedPerfectFamilies:1,untouchedHomograph:'4257',selected:0,certified:0}));
 });

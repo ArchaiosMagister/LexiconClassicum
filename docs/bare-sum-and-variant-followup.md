@@ -25,3 +25,21 @@ First test attempt at 86898da: 604/605 passed; the sole failure compared a VM ob
 ## Verified format regression
 
 Commit 3cdfa69d9f1b209375c5105c4cc4ef8410952480: [Check 48868181410](https://github.com/ArchaiosMagister/LexiconClassicum/actions/runs/48868181410), 605/605 tests, including all 51 exact native slot corrections and 40 unchanged controls; no selected or certified interpretations. The browser worker's embedded adapter is verified identical to the native test adapter. The exhaustive notation audit still needs its separate job result. Contextual coverage has not been rerun in this change.
+
+## Exact native witnesses and narrowly scoped editorial corrections
+
+The 606/606 passing Check at b5e08c9ec996e25ff3c758399b4195bee3876dfa, run [48868399789](https://github.com/ArchaiosMagister/LexiconClassicum/actions/runs/48868399789), independently verified IDs 4100, 4256, 4257, 15956, 72110, 73622 and 80994 using pinned bytes. ID 4256 has exact key `claudo2` and gloss “cojear, renquear; vacilar”; 4257 has key `claudo` and gloss “cerrar, impedir, terminar, encerrar”. The former has model-generated `claudavi`, explicit `clausum`; the latter explicit `clausi`. Lewis & Short, claudeo/claudo, explicitly states no perfect and prints the supine suffix sum. The editorial correction removes only the unsupported active perfect family from 4256 and keeps the original readings for inspection, preserving native supine and original grammar, with an incomplete, uncertified citation and a review note; 4257 remains untouched. Exact source key (including homograph number) is mandatory, in addition to the prior native identity checks.
+
+Four additional generated-only active perfect families now have narrowly scoped editorial stem replacements, supported by the printed declaration and independent Lewis & Short evidence. No new supines, no source changes, no automatic selection or certification:
+
+| ID | Before | Effective citation |
+|---|---|---|
+| 4256 | claudo, claudavi, clausum (3ª) | claudo, –, clausum (3ª) |
+| 15956 | pavefacio, pavefaciavi, pavefactum (mx.) | pavefacio, pavefeci, pavefactum (mx.) |
+| 72110 | putisco, putiscavi (3ª) | putisco, putui (3ª) |
+| 73622 | revivesco, revivescavi (3ª) | revivesco, revixi (3ª) |
+| 80994 | vivisco, viviscavi (3ª) | vivisco, vixi (3ª) |
+
+The new real-data regression verifies all five editorial changes, original reading preservation, the separate homograph, supine inventory, exact query anchors and uncertified results. Qualification is pending on this new commit. The frozen audit remains a report on the original engine, not a count of unresolved effective errors.
+
+Circumlino 4100: native 139 contains `cīrcūmlĭnīstī` from explicit radical `cīrcūmlĭnīst`; native 140 wrongly appends another ending (`cīrcūmlĭnīstīstī`). Lewis & Short cites the late second-person witness `circumlinisti` (Vulgate Ezek. 23.40), not a first-person attestation. Do not silently normalize that witness to a first-person paradigm; retain raw evidence and queue separate editorial review. The extra isolated-supine case commando 48050 (`no perf., sum, ĕre`) was outside the original 51-case matching signature and must be investigated along with the explicit-absence queue; do not mechanically discard generated forms on the basis of notation alone.
