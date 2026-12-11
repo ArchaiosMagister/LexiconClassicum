@@ -5,8 +5,12 @@ on:
       - experiment/fraseologia-comun-20261211
     paths:
       - 'experimental/lexicon/context*.mjs'
-      - 'experimental/lexicon/context-corpus.json'
-      - 'experimental/lexicon/context-challenge-corpus.json'
+      - 'experimental/lexicon/context*-corpus.json'
+      - 'experimental/lexicon/greek-elision-context.mjs'
+      - 'tests/lexicon/context*.test.mjs'
+      - 'experimental/lexicon/citation-coverage-audit.mjs'
+      - 'scripts/qualify-citation-coverage.mjs'
+      - 'scripts/native-latin-catalogue.mjs'
       - 'scripts/qualify-context-corpus.mjs'
       - '.github/workflows/experimental-context-evaluation.yml'
   workflow_dispatch:
@@ -35,3 +39,4 @@ jobs:
             /vendor/morphology/
           sparse-checkout-cone-mode: false
       - run: node scripts/qualify-context-corpus.mjs host-fixture
+      - run: node scripts/qualify-citation-coverage.mjs host-fixture
