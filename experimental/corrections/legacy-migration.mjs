@@ -3,6 +3,7 @@
 import {emptyJournal,appendCorrection,mergeJournals,listCorrections,correctionKey} from './journal.mjs';
 import {makeEnvelope} from './envelope.mjs';
 import {pinnedCandidateIdentity,describeGeneradorLegacyId,openPinnedGeneradorCatalogue,pinnedGlossIdentity,makeSenseReference} from './migration-identities.mjs';
+import {openPinnedLegacyGreekIndex} from './eulexis-legacy-identities.mjs';
 const assert=(ok,msg)=>{if(!ok)throw Error(msg);};
 const copy=v=>structuredClone(v);
 const encoder=new TextEncoder();
@@ -45,10 +46,11 @@ export function readLegacySnapshot({storage,apps=[]}={}){
  return validateSnapshot({lexicon,generador:apps.includes('generador')?storage.getItem(GENERADOR_LEGACY_KEY):null,examinator:apps.includes('examinator')?storage.getItem(EXAMINATOR_LEGACY_KEY):null});
 }
 function mapRecord(target,field,locale){return {language:target.language,kind:target.kind,targetId:target.targetId,field,locale};}
-export async function createLegacyMigration({store,snapshot,generadorCatalogueBytes=null,loadGlosses=null,cryptoImpl=globalThis.crypto}={}){
+export async function createLegacyMigration({store,snapshot,generadorCatalogueBytes=null,eulexisPackageBytes=null,loadGlosses=null,cryptoImpl=globalThis.crypto}={}){
  assert(store?.read&&store?.transition,'Transactional correction store required');
  const captured=validateSnapshot(snapshot),sourceHash=hex(await digest(canonical(captured),'SHA-256',cryptoImpl));
  const catalogue=generadorCatalogueBytes===null?null:await openPinnedGeneradorCatalogue(generadorCatalogueBytes);
+ const greek=eulexisPackageBytes===null?null:await openPinnedLegacyGreekIndex(eulexisPackageBytes);
  assert(loadGlosses===null||typeof loadGlosses==='function','Invalid local dictionary resolver');
  const rows=[],issues=[];
  const current=await store.read();assert(current,'Initialize corrections before migration');
@@ -73,8 +75,9 @@ export async function createLegacyMigration({store,snapshot,generadorCatalogueBy
   if(plain(legacy)&&Object.keys(legacy).length<=MAX_ROWS)for(const [key,value] of Object.entries(legacy).sort((a,b)=>sort(a[0],b[0]))){
    if(!plain(value)){row({source:'generador',key,field:'unknown',value,reason:'malformed-record'});continue;}
    const d=describeGeneradorLegacyId(key);
-   const target=d?.kind==='legacy-collatinus'?catalogue?.lookup(d.fingerprint)??null:null;
-   const why=target?null:d?.kind==='legacy-collatinus'?'fingerprint-not-verified':d?.kind==='legacy-eulexis'?'eulexis-cross-engine-mapping-required':d?.kind?.startsWith('document-')?'document-or-curriculum-identity-not-general':'unknown-legacy-identity';
+   const greekMatch=d?.kind==='legacy-eulexis'?greek?.lookupLegacy(key)??null:null;
+   const target=d?.kind==='legacy-collatinus'?catalogue?.lookup(d.fingerprint)??null:greekMatch?.target??null;
+   const why=target?null:d?.kind==='legacy-collatinus'?'fingerprint-not-verified':d?.kind==='legacy-eulexis'?(greekMatch?'eulexis-'+greekMatch.status:'eulexis-private-package-required'):d?.kind?.startsWith('document-')?'document-or-curriculum-identity-not-general':'unknown-legacy-identity';
    for(const f of ['meaning','meaning_va'])if(Object.hasOwn(value,f)){
     const r=propose('generador',key,'translation',value[f],target,f==='meaning'?'es':'ca-valencia');r.language=d?.language??null;if(why)r.reason=why;
    }

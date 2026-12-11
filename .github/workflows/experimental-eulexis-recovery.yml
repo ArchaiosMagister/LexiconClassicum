@@ -1,0 +1,36 @@
+name: Experimental Eulexis recovery and legacy identity qualification
+on:
+  push:
+    branches:
+      - experiment/fraseologia-comun-20261211
+    paths:
+      - 'scripts/recover-eulexis-from-generador.mjs'
+      - 'scripts/qualify-eulexis-legacy.mjs'
+      - 'experimental/corrections/eulexis-*.mjs'
+      - 'experimental/corrections/legacy-migration.mjs'
+      - '.github/workflows/experimental-eulexis-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    if: github.ref == 'refs/heads/experiment/fraseologia-comun-20261211'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read exact already-preserved public host fixture
+        uses: actions/checkout@v4
+        with:
+          repository: ArchaiosMagister/GeneradorExamenes
+          ref: c8ee78ed5314a50c0baca1116acd4c464507bdf1
+          path: host-fixture
+          persist-credentials: false
+          sparse-checkout: vendor/morphology
+      - name: Reconstruct and verify in runner memory only
+        run: node scripts/qualify-eulexis-legacy.mjs host-fixture
