@@ -1,0 +1,447 @@
+{
+  "schema": "lexicon-context-corpus/1",
+  "annotationStatus": "constructed-boundary-contrasts-and-pinned-historical-excerpts-frozen-before-rules",
+  "frozenAgainst": "fb401ab76d2c18acae55c402499cc8204bd78f46",
+  "scope": "Bounded Ionic psilosis, exact enclitic genitives, interposed magis+non-agreeing adjective, and non...sed contrast. Controls constrain these patterns; not universal syntactic precision.",
+  "sources": [
+    {
+      "id": "constructed",
+      "author": "Lexicon Classicum contributors",
+      "work": "Bounded final closure contrasts",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "id": "her",
+      "language": "grc",
+      "author": "Herodotus",
+      "work": "Histories",
+      "editor": "A. D. Godley",
+      "repository": "PerseusDL/canonical-greekLit",
+      "revision": "8eaad8b8140c96ff6dbbb3aa750af81b88e46807",
+      "path": "data/tlg0016/tlg001/tlg0016.tlg001.perseus-grc2.xml",
+      "sha": "1e99b8f1e81d6477b4231c969201c388a46a4c80",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/8eaad8b8140c96ff6dbbb3aa750af81b88e46807/data/tlg0016/tlg001/tlg0016.tlg001.perseus-grc2.xml",
+      "attribution": "Perseus Digital Library, Tufts University",
+      "license": "CC BY-SA 4.0",
+      "urn": "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2"
+    },
+    {
+      "id": "liv",
+      "language": "la",
+      "author": "Livy",
+      "work": "Ab urbe condita",
+      "editor": "Wilhelm Weissenborn",
+      "repository": "PerseusDL/canonical-latinLit",
+      "revision": "ec4cd4eacc2fb15239e769bb45e8cc4770ee2412",
+      "path": "data/phi0914/phi001/phi0914.phi001.perseus-lat2.xml",
+      "sha": "318131209af76744e1dcd2a54a714d42b7177978",
+      "url": "https://github.com/PerseusDL/canonical-latinLit/blob/ec4cd4eacc2fb15239e769bb45e8cc4770ee2412/data/phi0914/phi001/phi0914.phi001.perseus-lat2.xml",
+      "attribution": "Perseus Digital Library, Tufts University",
+      "license": "CC BY-SA 4.0",
+      "urn": "urn:cts:latinLit:phi0914.phi001.perseus-lat2"
+    },
+    {
+      "id": "tac",
+      "language": "la",
+      "author": "Tacitus",
+      "work": "Annales",
+      "editor": "Charles Dennis Fisher",
+      "repository": "PerseusDL/canonical-latinLit",
+      "revision": "ec4cd4eacc2fb15239e769bb45e8cc4770ee2412",
+      "path": "data/phi1351/phi005/phi1351.phi005.perseus-lat2.xml",
+      "sha": "87ad46ed79e900508ab075be82fee51c7c87b699",
+      "attribution": "Perseus Digital Library, Tufts University (https://www.perseus.tufts.edu/)",
+      "license": "CC BY-SA 4.0",
+      "url": "https://github.com/PerseusDL/canonical-latinLit/blob/ec4cd4eacc2fb15239e769bb45e8cc4770ee2412/data/phi1351/phi005/phi1351.phi005.perseus-lat2.xml"
+    },
+    {
+      "id": "cic",
+      "language": "la",
+      "author": "Cicero",
+      "work": "In Catilinam",
+      "editor": "Albert Curtis Clark",
+      "repository": "PerseusDL/canonical-latinLit",
+      "revision": "ec4cd4eacc2fb15239e769bb45e8cc4770ee2412",
+      "path": "data/phi0474/phi013/phi0474.phi013.perseus-lat2.xml",
+      "sha": "2ba22f006bbae4664c0d1603c296644394e80bd5",
+      "attribution": "Perseus Digital Library, Tufts University (https://www.perseus.tufts.edu/)",
+      "license": "CC BY-SA 4.0",
+      "url": "https://github.com/PerseusDL/canonical-latinLit/blob/ec4cd4eacc2fb15239e769bb45e8cc4770ee2412/data/phi0474/phi013/phi0474.phi013.perseus-lat2.xml"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "closure:1",
+      "language": "grc",
+      "text": "ἀπʼ ὅτευ",
+      "source": "her",
+      "ref": "1.7.3",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 1,
+          "leftExact": "ἀπʼ",
+          "rightExact": "ὅτευ",
+          "case": "genitive"
+        }
+      ]
+    },
+    {
+      "id": "closure:2",
+      "language": "grc",
+      "text": "ἀπ’ ὅτευ",
+      "source": "constructed",
+      "ref": "case-2",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 1,
+          "leftExact": "ἀπ’",
+          "rightExact": "ὅτευ",
+          "case": "genitive"
+        }
+      ]
+    },
+    {
+      "id": "closure:3",
+      "language": "grc",
+      "text": "ἀπʼ ὑμῶν",
+      "source": "constructed",
+      "ref": "case-3",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 1,
+          "leftExact": "ἀπʼ",
+          "rightExact": "ὑμῶν",
+          "case": "genitive",
+          "absent": true,
+          "reason": "No distinct Ionic witness"
+        }
+      ]
+    },
+    {
+      "id": "closure:4",
+      "language": "grc",
+      "text": "ἀπʼ ὅτου",
+      "source": "constructed",
+      "ref": "case-4",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 1,
+          "leftExact": "ἀπʼ",
+          "rightExact": "ὅτου",
+          "case": "genitive",
+          "absent": true,
+          "reason": "No exact dialect-specific witness"
+        }
+      ]
+    },
+    {
+      "id": "closure:5",
+      "language": "grc",
+      "text": "ἀπʼ, ὅτευ",
+      "source": "constructed",
+      "ref": "case-5",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftIndex": 0,
+          "rightIndex": 1,
+          "leftExact": "ἀπʼ",
+          "rightExact": "ὅτευ",
+          "case": "genitive",
+          "absent": true,
+          "reason": "Punctuation"
+        }
+      ]
+    },
+    {
+      "id": "closure:6",
+      "language": "la",
+      "text": "suspecto senatus populique imperio",
+      "source": "tac",
+      "ref": "1.2",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "suspecto",
+          "rightExact": "imperio",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "closure:7",
+      "language": "la",
+      "text": "magno patris fratrisque beneficio",
+      "source": "constructed",
+      "ref": "case-7",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "magno",
+          "rightExact": "beneficio",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "closure:8",
+      "language": "la",
+      "text": "suspecto senatus populoque imperio",
+      "source": "constructed",
+      "ref": "case-8",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "suspecto",
+          "rightExact": "imperio",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "singular",
+          "absent": true,
+          "reason": "No genitive on second noun"
+        }
+      ]
+    },
+    {
+      "id": "closure:9",
+      "language": "la",
+      "text": "suspecto senatus populive imperio",
+      "source": "constructed",
+      "ref": "case-9",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "suspecto",
+          "rightExact": "imperio",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "singular",
+          "absent": true,
+          "reason": "Different enclitic"
+        }
+      ]
+    },
+    {
+      "id": "closure:10",
+      "language": "la",
+      "text": "suspecto senatus populique, imperio",
+      "source": "constructed",
+      "ref": "case-10",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "suspecto",
+          "rightExact": "imperio",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "singular",
+          "absent": true,
+          "reason": "Punctuation"
+        }
+      ]
+    },
+    {
+      "id": "closure:11",
+      "language": "la",
+      "text": "poeticis magis decora fabulis",
+      "source": "liv",
+      "ref": "praef. 6",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "poeticis",
+          "rightExact": "fabulis",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "closure:12",
+      "language": "la",
+      "text": "antiquis magis nota fabulis",
+      "source": "constructed",
+      "ref": "case-12",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "antiquis",
+          "rightExact": "fabulis",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "closure:13",
+      "language": "la",
+      "text": "poeticis magis decoris fabulis",
+      "source": "constructed",
+      "ref": "case-13",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "poeticis",
+          "rightExact": "fabulis",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "plural",
+          "absent": true,
+          "reason": "Intervening adjective itself agrees"
+        }
+      ]
+    },
+    {
+      "id": "closure:14",
+      "language": "la",
+      "text": "poeticis magis decora, fabulis",
+      "source": "constructed",
+      "ref": "case-14",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 0,
+          "rightIndex": 3,
+          "leftExact": "poeticis",
+          "rightExact": "fabulis",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "plural",
+          "absent": true,
+          "reason": "Punctuation"
+        }
+      ]
+    },
+    {
+      "id": "closure:15",
+      "language": "la",
+      "text": "non publico me praesidio, sed privata diligentia defendi",
+      "source": "cic",
+      "ref": "1.11",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "publico",
+          "rightExact": "praesidio",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "closure:16",
+      "language": "la",
+      "text": "non magno me beneficio, sed parva cura defendi",
+      "source": "constructed",
+      "ref": "case-16",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "magno",
+          "rightExact": "beneficio",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "closure:17",
+      "language": "la",
+      "text": "non publico me praesidio. Sed privata diligentia defendi",
+      "source": "constructed",
+      "ref": "case-17",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "publico",
+          "rightExact": "praesidio",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "singular",
+          "absent": true,
+          "reason": "Sentence boundary"
+        }
+      ]
+    },
+    {
+      "id": "closure:18",
+      "language": "la",
+      "text": "non publico me praesidio, privata diligentia defendi",
+      "source": "constructed",
+      "ref": "case-18",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "publico",
+          "rightExact": "praesidio",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "singular",
+          "absent": true,
+          "reason": "No explicit contrasting conjunction"
+        }
+      ]
+    },
+    {
+      "id": "closure:19",
+      "language": "la",
+      "text": "non publico me, praesidio sed privata diligentia defendi",
+      "source": "constructed",
+      "ref": "case-19",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "publico",
+          "rightExact": "praesidio",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "singular",
+          "absent": true,
+          "reason": "Punctuation inside outer phrase"
+        }
+      ]
+    }
+  ]
+}
