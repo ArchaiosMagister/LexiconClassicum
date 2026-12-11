@@ -48,8 +48,9 @@ export async function evaluateContextCorpus({corpus,core,latinGrammar=null}={}){
    }
    details.push({id:f.id,language:f.language,source:f.source,ref:f.ref,text:f.text,target:e,outcome,
     baselineMatched:old.some(h=>compatible(h,e)),risks:[...new Set(actual.flatMap(h=>h.risks??[]))],alternatives:actual.map(h=>h.expectedCase??h.pairs?.map(p=>p.traits)),
+    editorialCorrections:[...new Set(actual.flatMap(h=>[...(h.governor?.readings??[]),...(h.dependent?.readings??[]),...(h.gap??[]).flatMap(g=>g.readings??[]),...(h.pairs??[]).flatMap(p=>[p.left,p.right,...(p.traits.gap??[]).flatMap(g=>g.readings??[])])]).map(r=>r.editorialCorrection?.id).filter(Boolean))],
     ...(e.rule==='elided-preposition-case'?{elisionStatus:elisionEvidence.find(v=>v.start===a.start)?.status??'unsupported'}:{}),
-    ...(outcome==='uncovered'||outcome==='unavailable'||outcome==='control-hint'?{evidence:evidence.filter(v=>v.start>=a.start&&v.end<=b.end).map(v=>({exact:v.exact,status:v.status,candidates:v.analysis?.candidates.map(c=>({sourceId:c.sourceId,lemma:c.lemma,posRaw:c.posRaw,model:c.gloss?.model??null,genderEvidence:latinGrammar?.genderFor(c)??null,readings:c.readings.map(r=>({surface:r.surface,sourceTag:r.sourceTag,sourceTagId:r.sourceTagId,exact:r.exact}))}))}))}:{})});
+    ...(outcome==='uncovered'||outcome==='unavailable'||outcome==='control-hint'?{evidence:evidence.filter(v=>v.start>=a.start&&v.end<=b.end).map(v=>({exact:v.exact,status:v.status,candidates:v.analysis?.candidates.map(c=>({sourceId:c.sourceId,lemma:c.lemma,posRaw:c.posRaw,model:c.gloss?.model??null,genderEvidence:latinGrammar?.genderFor(c)??null,readings:c.readings.map(r=>({surface:r.surface,sourceTag:r.sourceTag,sourceTagId:r.sourceTagId,exact:r.exact,...(r.editorialCorrection?{editorialCorrection:r.editorialCorrection,effectiveMorphology:r.effectiveMorphology}:{})}))}))}))}:{})});
   }
  }
  return {schema:'lexicon-context-evaluation/1',annotationStatus:corpus.annotationStatus,counts,details,automaticConfirmations:0,

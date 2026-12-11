@@ -4,6 +4,8 @@ on:
     branches:
       - experiment/fraseologia-comun-20261211
     paths:
+      - 'lexicon-contract.mjs'
+      - 'tests/lexicon/editorial-morphology-errata.test.mjs'
       - 'experimental/lexicon/context*.mjs'
       - 'experimental/lexicon/context*-corpus.json'
       - 'experimental/lexicon/greek-elision-context.mjs'

@@ -4,6 +4,7 @@ on:
     branches:
       - experiment/fraseologia-comun-20261211
     paths:
+      - 'lexicon-contract.mjs'
       - 'experimental/lexicon/context-*.mjs'
       - 'experimental/lexicon/context-review-panel.css'
       - 'experimental/lexicon/contextual-evidence.mjs'

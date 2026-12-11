@@ -1,0 +1,47 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {normalizeEngineCandidates,makeAnalysis} from '../../lexicon-contract.mjs';
+import {reviewGrammaticalContext} from '../../experimental/lexicon/contextual-evidence.mjs';
+import {createContextDecisionSession} from '../../experimental/lexicon/context-decisions.mjs';
+const la=(lemma,sourceId,pos,forme,morpho,tag,tagId)=>({lemma,sourceId,pos,readings:[{forme,morpho,tag,tagId,enclitic:''}]});
+const gr=(lemma,sourceId,forme,tag,tagId,exact=true)=>({lemma,base:lemma,sourceId,readings:[{forme,tag,tagId,exact,morpho:''}]});
+const bad=la('quidam','18556','p','quāndăm','nominativo femenino singular','feminine nominative singular',25);
+test('quandam correction replaces erroneous effective case, not source identity or raw data',()=>{
+ const before=structuredClone(bad),c=normalizeEngineCandidates('la',[bad])[0],r=c.readings[0];
+ assert.deepEqual(bad,before);assert.equal(c.sourceId,'18556');assert.equal(c.lemma,'quidam');assert.equal(r.sourceTagId,25);assert.equal(r.sourceTag,'feminine nominative singular');assert.equal(r.raw,'nominativo femenino singular');
+ assert.deepEqual(r.grammaticalCases,['accusative']);assert.equal(r.effectiveMorphology,'acusativo femenino singular');assert.equal(r.editorialCorrection.id,'LC-LA-0001');assert.deepEqual(r.editorialCorrection.originalCases,['nominative']);
+});
+test('quandam erratum is bound to the exact source identity, spelling, original tag and case',()=>{
+ for(const patch of [x=>x.sourceId='18557',x=>x.lemma='qui',x=>x.pos='n',x=>x.readings[0].forme='quaedam',x=>x.readings[0].tagId=27,x=>x.readings[0].tag='feminine accusative singular',x=>x.readings[0].morpho='acusativo femenino singular',x=>x.readings[0].enclitic='que']){
+  const x=structuredClone(bad);patch(x);assert.equal(normalizeEngineCandidates('la',[x])[0].readings[0].editorialCorrection,undefined);
+ }
+});
+const ship=gr('τριήρης','91725','τριήρεις','fem nom/voc pl (attic epic ionic)',5130);
+test('Greek documented missing accusative remains a separate non-native reading and retains nominative/vocative',()=>{
+ const before=structuredClone(ship),c=normalizeEngineCandidates('grc',[ship])[0],r=c.readings;
+ assert.deepEqual(ship,before);assert.equal(r.length,2);assert.deepEqual(r[0].grammaticalCases,['nominative','vocative']);assert.equal(r[0].editorialCorrection,undefined);
+ assert.deepEqual(r[1].grammaticalCases,['accusative']);assert.deepEqual(r[1].dialects,['attic']);assert.equal(r[1].sourceTagId,5130);assert.equal(r[1].sourceTag,r[0].sourceTag);assert.equal(r[1].editorialCorrection.id,'LC-GRC-0001');assert.equal(r[1].editorialCorrection.nativeReading,false);
+});
+test('Greek supplement does not attach to relaxed matches, other lemmata or already available native accusative',()=>{
+ for(const change of [x=>x.sourceId='91726',x=>x.lemma=x.base='ἄλλος',x=>x.readings[0].exact=false,x=>x.readings[0].tagId=9972,x=>x.readings[0].forme='τριήρης']){
+  const x=structuredClone(ship);change(x);assert.equal(normalizeEngineCandidates('grc',[x])[0].readings.length,1);
+ }
+ const x=structuredClone(ship);x.readings.push({forme:'τριήρεις',tag:'fem acc pl',tagId:4,morpho:'',exact:true});assert.equal(normalizeEngineCandidates('grc',[x])[0].readings.length,2);
+});
+function fixture(language,text,words){
+ let cursor=0;const evidence=words.map(([word,rows])=>{const start=text.indexOf(word,cursor);cursor=start+word.length;return {start,end:cursor,exact:word,status:'ok',analysis:makeAnalysis({language,word,candidates:normalizeEngineCandidates(language,rows)})};});
+ return {language,text,evidence,extended:true,discontinuous:true};
+}
+test('corrected quandam supplies exact contextual evidence, never automatic confirmation',()=>{
+ const f=fixture('la','magnam quandam curam',[['magnam',[la('magnus','10','a','magnam','acusativo femenino singular','feminine accusative singular',27)]],['quandam',[bad]],['curam',[la('cura','11','n','curam','acusativo femenino singular','accusative singular',3)]]]);
+ const before=structuredClone(f),review=reviewGrammaticalContext(f);
+ const s=createContextDecisionSession({language:f.language,text:f.text,documentId:'D',revision:'1',review});
+ const p=s.list().find(x=>x.traits.gapKind==='indefinite-determiner');assert.ok(p);assert.deepEqual(p.traits.cases,['accusative']);assert.ok(p.risks.includes('editorial-morphology-evidence'));assert.equal(p.traits.gap[0].readings[0].editorialCorrection.id,'LC-LA-0001');
+ assert.equal(s.confirmed().length,0);assert.throws(()=>s.confirm({proposalId:p.proposalId}),/Explicit/);s.confirm({proposalId:p.proposalId,confirmed:true});assert.deepEqual(f,before);
+ const changed=structuredClone(review);for(const h of changed.hints)for(const q of h.pairs??[])for(const g of q.traits.gap??[])for(const r of g.readings??[])if(r.editorialCorrection)r.editorialCorrection.id='changed';
+ const s2=createContextDecisionSession({language:f.language,text:f.text,documentId:'D',revision:'1',review:changed});assert.throws(()=>s2.restore(s.snapshot()),/stale/);
+});
+test('Greek supplemented accusative supports article agreement with traceable provenance',()=>{
+ const f=fixture('grc','τὰς τριήρεις',[['τὰς',[gr('ὁ','65371','τὰς','fem acc pl',176)]],['τριήρεις',[ship]]]);
+ const review=reviewGrammaticalContext(f),p=review.hints.find(h=>h.rule==='adjacent-greek-article-agreement');assert.ok(p);assert.equal(p.selected,null);assert.ok(p.risks.includes('editorial-morphology-evidence'));assert.deepEqual(p.pairs[0].traits.cases,['accusative']);assert.equal(p.pairs[0].right.editorialCorrection.id,'LC-GRC-0001');
+});

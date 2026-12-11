@@ -199,6 +199,8 @@ function appendContextRisks(hints,rows,language){
    const modifier=h.pairs.flatMap(p=>p.traits.leftRole==='adjective'||p.traits.leftRole==='participle'||p.traits.leftRole==='demonstrative'?[h.left.start]:p.traits.rightRole==='adjective'||p.traits.rightRole==='participle'?[h.right.start]:[]);
    if(hints.some(o=>o!==h&&o.rule.endsWith('-latin-nominal-agreement')&&(o.left.start!==h.left.start||o.right.start!==h.right.start)&&[o.left.start,o.right.start].some(n=>modifier.includes(n))))risks.push('competing-nominal-neighbour');
   }
+  const references=[...(h.governor?.readings??[]),...(h.dependent?.readings??[]),...(h.gap??[]).flatMap(g=>g.readings??[]),...(h.pairs??[]).flatMap(p=>[p.left,p.right,...(p.traits.gap??[]).flatMap(g=>g.readings??[]),...(p.traits.contextWitness?.readings??[])])];
+  if(references.some(r=>r?.editorialCorrection))risks.push('editorial-morphology-evidence');
   if(risks.length)h.risks=risks;
  }
 }
@@ -219,7 +221,7 @@ function alignedReading(r,t,key,language){
 }
 function ref(c,ci,r,ri,identity){
  return {candidateIndex:ci,readingIndex:ri,identity,source:c.source,sourceId:c.sourceId,
-  lemma:c.lemma,sourceTagId:r.sourceTagId,sourceTag:r.sourceTag};
+  lemma:c.lemma,sourceTagId:r.sourceTagId,sourceTag:r.sourceTag,...(r.editorialCorrection?{editorialCorrection:structuredClone(r.editorialCorrection),effectiveMorphology:r.effectiveMorphology}:{})};
 }
 function checkedRanges(text,ranges){
  if(!Array.isArray(ranges)||ranges.some(r=>!r||!Number.isInteger(r.start)||!Number.isInteger(r.end)||r.start<0||r.end<=r.start||r.end>text.length))throw TypeError('Invalid protected ranges');

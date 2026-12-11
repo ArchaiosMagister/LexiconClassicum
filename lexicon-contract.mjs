@@ -49,6 +49,27 @@ export function dictionaryLemma(value,language){
 function reading(raw,surface,exact,dialect='',tag=null,tagId=null,language='grc'){
   return {...parseMorphology(raw,dialect),...(language==='grc'&&typeof tag==='string'&&tag?decodeGreekTag(tag):{}),sourceTag:typeof tag==='string'?tag:null,sourceTagId:Number.isInteger(tagId)?tagId:null,surface:surface??null,exact:typeof exact==='boolean'?exact:null};
 }
+// Editorial errata in normalized analysis, separate from the source record.
+// Original tag IDs remain provenance anchors, not editorial tags.
+const stripQuantity=s=>String(s??'').normalize('NFD').replace(/[\u0304\u0306]/gu,'').normalize('NFC');
+const same=(xs,ys)=>Array.isArray(xs)&&xs.length===ys.length&&ys.every(x=>xs.includes(x));
+function correctedReadings(language,sourceId,lemma,pos,readings,decomposed){
+ if(decomposed)return readings;
+ if(language==='la'&&sourceId==='18556'&&lemma==='quidam'&&pos==='p'){
+  return readings.map(r=>{
+   if(stripQuantity(r.surface)!=='quandam'||r.enclitic||r.sourceTagId!==25||r.sourceTag!=='feminine nominative singular'||!same(r.grammaticalCases,['nominative'])||!same(r.genders,['feminine'])||!same(r.numbers,['singular'])||r.moods.length||r.persons.length)return r;
+   return {...r,grammaticalCases:['accusative'],effectiveMorphology:'acusativo femenino singular',
+    editorialCorrection:{id:'LC-LA-0001',kind:'replace-incorrect-case',originalCases:[...r.grammaticalCases],effectiveCases:['accusative'],authority:'Allen & Greenough, New Latin Grammar §151.c',reference:'https://grammars.alpheios.net/allen-greenough/pronouns.htm',originalSourceTagId:r.sourceTagId,originalSourceTag:r.sourceTag,nativeReading:false}};
+  });
+ }
+ if(language==='grc'&&sourceId==='91725'&&lemma.normalize('NFC')==='τριήρης'){
+  const exact=readings.filter(r=>r.exact===true&&r.surface?.normalize('NFC')==='τριήρεις');
+  if(exact.some(r=>r.grammaticalCases.includes('accusative')&&r.genders.includes('feminine')&&r.numbers.includes('plural')))return readings;
+  const witness=exact.find(r=>r.sourceTagId===5130&&r.sourceTag==='fem nom/voc pl (attic epic ionic)'&&same(r.grammaticalCases,['nominative','vocative'])&&same(r.genders,['feminine'])&&same(r.numbers,['plural'])&&!r.moods.length&&!r.persons.length&&r.dialects.includes('attic'));
+  if(witness)return [...readings,{...witness,grammaticalCases:['accusative'],dialects:['attic'],dialect:'attic',effectiveMorphology:'acusativo femenino plural (ático)',editorialCorrection:{id:'LC-GRC-0001',kind:'supplement-missing-case',originalCases:[...witness.grammaticalCases],originalDialects:[...witness.dialects],effectiveCases:['accusative'],effectiveDialects:['attic'],authority:'H. W. Smyth, Greek Grammar §264',reference:'https://www.ccel.org/s/smyth/grammar/html/smyth_2f_uni.htm',originalSourceTagId:witness.sourceTagId,originalSourceTag:witness.sourceTag,nativeReading:false}}];
+ }
+ return readings;
+}
 export function normalizeEngineCandidates(language,rows){
   requireLanguage(language);if(!Array.isArray(rows))throw TypeError('Invalid engine result');
   return rows.map((r,i)=>{
@@ -59,7 +80,7 @@ export function normalizeEngineCandidates(language,rows){
     const homograph=language==='grc'?(r.homograph?String(r.homograph):null):r.gloss?.homograph??sourceNumber(rawLemma);
     const decomposed=prefixes.length>0||rawLemma.includes(' + ');
     const readings=language==='la'?(r.readings?.length?r.readings.map(m=>({...reading(m.morpho,m.forme,null,'',m.tag,m.tagId,'la'),enclitic:m.enclitic??''})):(r.morphos??[]).map(m=>reading(m,null,null))):(r.readings??[]).map(m=>reading(m.morpho,m.forme,m.exact,m.dial,m.tag,m.tagId));
-    return {id:source+':'+(sourceId??'unidentified')+':'+i,source,sourceId,homograph,...(language==='la'?{gloss:r.gloss??null}:{}),rawLemma,lemma:decomposed?null:base,baseLemma:base,prefixes,lemmaStatus:decomposed?'decomposed':'engine-attested',posRaw:string(r.pos),categoriesRaw:Array.isArray(r.categories)?[...r.categories]:[],exact:typeof r.exact==='boolean'?r.exact:null,caseMatch:typeof r.caseMatch==='boolean'?r.caseMatch:null,readings,dictionaryMatches:[],dictionaryStatus:'not-requested'};
+    return {id:source+':'+(sourceId??'unidentified')+':'+i,source,sourceId,homograph,...(language==='la'?{gloss:r.gloss??null}:{}),rawLemma,lemma:decomposed?null:base,baseLemma:base,prefixes,lemmaStatus:decomposed?'decomposed':'engine-attested',posRaw:string(r.pos),categoriesRaw:Array.isArray(r.categories)?[...r.categories]:[],exact:typeof r.exact==='boolean'?r.exact:null,caseMatch:typeof r.caseMatch==='boolean'?r.caseMatch:null,readings:correctedReadings(language,sourceId,base,string(r.pos),readings,decomposed),dictionaryMatches:[],dictionaryStatus:'not-requested'};
   });
 }
 export function makeAnalysis({language,word,notation='unicode',candidates=[],status='ok',error=null}){
