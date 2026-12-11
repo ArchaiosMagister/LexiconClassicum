@@ -95,7 +95,7 @@ function perfectPair(part,aux,key){
  // inferred from a morphological passive tag. Predicative uses remain possible.
  return {number,person,mood,possibleTense:possible[tense],participleVoice:voice,...(voice==='active'&&model?{nativeDeponentModel:model}:{})};
 }
-function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRows=null,nominalGap=null,genitiveGap=null}={}){
+function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRows=null,nominalGap=null,genitiveGap=null,clauseWitness=null}={}){
  const left=readingRows(ga,g,key,language),right=readingRows(da,d,key,language),relations=new Map();
  function add(rule,l,r,traits,note){
   let h=relations.get(rule);
@@ -117,7 +117,7 @@ function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRow
        const supporting=modifierRows.rows.filter(m=>includes(m.r,'grammaticalCases',c)&&includes(m.r,'genders',traits.gender)&&includes(m.r,'numbers',traits.number));
        if(supporting.length)add('gapped-greek-article-agreement',l,r,{...traits,cases:[c],gap:[{...modifierRows.anchor,readings:supporting.map(m=>m.reference)}]},'Cadena nominal compatible; no determina cuál es el núcleo ni excluye un uso pronominal.');
       }
-     }else add(gap?'gapped-greek-article-agreement':'adjacent-greek-article-agreement',l,r,{...traits,...(gap?{gap}:{})},gap?'Concordancia a través de una partícula documentada; no demuestra función sintáctica.':'Concordancia compatible con un artículo; no demuestra la función ni distingue sustantivo, adjetivo sustantivado o participio.');
+     }else add(gap?'gapped-greek-article-agreement':'adjacent-greek-article-agreement',l,r,{...traits,...(gap?{gap}:{}),...(clauseWitness?{contextWitness:clauseWitness}: {})},clauseWitness?'Posible concordancia a través de partícula pospositiva con evidencia verbal próxima; no determina si el artículo tiene uso pronominal.':gap?'Concordancia a través de una partícula documentada; no demuestra función sintáctica.':'Concordancia compatible con un artículo; no demuestra la función ni distingue sustantivo, adjetivo sustantivado o participio.');
     }
    }
   }else{
@@ -145,7 +145,8 @@ function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRow
 // transparent tokens, but each must still have aligned native lexical evidence.
 // Never skip an arbitrary word or cross punctuation/protected text.
 const greekPrepParticles=new Set(['δέ','μέν','γάρ','οὖν','γε','δή','τε','γοῦν'].map(foldGreek));
-const greekArticleParticles=new Set(['τε','γοῦν','δέ','μέν'].map(foldGreek));
+const greekArticleParticles=new Set(['τε','γοῦν'].map(foldGreek));
+const greekPostpositiveArticleParticles=new Set(['δέ','μέν'].map(foldGreek));
 const latinPerfectAdverbs=new Set(['non','iam','tum','etiam','quoque'].map(fold));
 const latinNominalAdverbs=new Set(['non','iam','tum','etiam','quoque','statim','interdum','magis'].map(fold));
 function anchorOf(t){return {start:t.start,end:t.end,exact:t.word};}
@@ -169,6 +170,7 @@ function appendContextRisks(hints,rows,language){
   }
   if(h.rule==='gapped-latin-nominal-agreement')risks.push('gapped-nominal-attachment-unresolved');
   if(h.gapKind==='latin-genitive-dependent'||h.pairs?.some(p=>['embedded-genitive-np','bare-genitive'].includes(p.traits.gapKind)))risks.push('embedded-genitive-attachment-unresolved');
+  if(h.pairs?.some(p=>p.traits.contextWitness))risks.push('postpositive-article-attachment-unresolved');
   if(h.rule.endsWith('-latin-nominal-agreement')){
    const modifier=h.pairs.flatMap(p=>p.traits.leftRole==='adjective'||p.traits.leftRole==='participle'?[h.left.start]:p.traits.rightRole==='adjective'||p.traits.rightRole==='participle'?[h.right.start]:[]);
    if(hints.some(o=>o!==h&&o.rule.endsWith('-latin-nominal-agreement')&&(o.left.start!==h.left.start||o.right.start!==h.right.start)&&[o.left.start,o.right.start].some(n=>modifier.includes(n))))risks.push('competing-nominal-neighbour');
@@ -351,6 +353,16 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
    if(proof){
     prepositionHints(g,d,ga,da,[proof]);
     if(greekArticleParticles.has(key(mid.word)))hints.push(...pairRelations(g,d,ga,da,key,language,latinGrammar,{gap:[proof]}));
+    else if(greekPostpositiveArticleParticles.has(key(mid.word))){
+     // A bare three-word fragment remains insufficient. Require a nearby
+     // finite verb or participle in the same punctuation-free span. This
+     // gate supplies context, not a dependency decision.
+     for(let j=i+3;j<tokens.length&&j<=i+5&&safeSpan(i,j);j++){
+      const t=tokens[j];evidenceFor(t);
+      const verbal=(rows.get(t.start)??[]).filter(m=>m.r.tenses?.length&&m.r.moods?.some(v=>v==='participle'||['indicative','subjunctive','optative','imperative'].includes(v)&&m.r.persons?.length));
+      if(verbal.length){const clauseWitness={...anchorOf(t),readings:verbal.map(m=>m.reference)};hints.push(...pairRelations(g,d,ga,da,key,language,latinGrammar,{gap:[proof],clauseWitness}));break;}
+     }
+    }
     // Only the explicit two-particle sequence μὲν οὖν may span two words.
     if(key(mid.word)===key('μέν')&&key(d.word)===key('οὖν')&&tokens[i+3]&&safeSpan(i,i+3)){
      const second=transparent(d,da,key,language,greekPrepParticles),end=tokens[i+3],ea=evidenceFor(end);
