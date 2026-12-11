@@ -173,3 +173,22 @@ test('legacy dictionary search projection presents effective labels without alte
  assert.equal(p.readings[0].raw,'nominativo femenino singular');assert.match(displayMorphology(p.readings[0]),/LC-LA-0001/);
  assert.throws(()=>latinSearchDisplayCandidates(makeAnalysis({language:'la',word:'quandam',status:'unavailable',error:'offline'})),/offline/);
 });
+
+
+test('outer Greek genitive permits an inner distinct-gender genitive without deciding the dependency',()=>{
+ const a=gr('ὁ','65371','τῆς','fem gen sg',125);
+ const mid=gr('Κροῖσος','5903','Κροίσου','masc gen sg',126);
+ const noun=gr('ἀρχή','22749','ἀρχῆς','fem gen sg',125);
+ const verbal=gr('κροίω','999','Κροίσου','imperat pres mid 2nd sg',240);
+ const find=f=>reviewGrammaticalContext(f).hints.find(h=>h.pairs?.some(p=>p.traits.gapKind==='disjoint-genitive'));
+ const f=fixture('grc','τῆς Κροίσου ἀρχῆς',[['τῆς',[a]],['Κροίσου',[mid,verbal]],['ἀρχῆς',[noun]]]);
+ const h=find(f);assert.ok(h);assert.equal(h.selected,null);assert.ok(h.risks.includes('embedded-genitive-attachment-unresolved'));assert.ok(h.risks.includes('interposed-category-ambiguous'));
+ const p=h.pairs.find(p=>p.traits.gapKind==='disjoint-genitive');assert.deepEqual(p.traits.cases,['genitive']);assert.equal(p.traits.gender,'feminine');assert.equal(p.traits.embedded.gender,'masculine');assert.equal(p.traits.gap[0].readings[0].sourceId,'5903');
+ const session=createContextDecisionSession({language:f.language,text:f.text,documentId:'D',revision:'1',review:reviewGrammaticalContext(f)});
+ const q=session.list().find(p=>p.traits.gapKind==='disjoint-genitive');assert.equal(session.confirmed().length,0);session.confirm({proposalId:q.proposalId,confirmed:true});assert.equal(session.confirmed().length,1);
+ const compatible=gr('ἄλλη','998','Κροίσου','fem gen sg',125);
+ assert.equal(find(fixture('grc',f.text,[['τῆς',[a]],['Κροίσου',[mid,compatible]],['ἀρχῆς',[noun]]])),undefined);
+ const acc=gr('Κροῖσος','5903','Κροίσου','masc acc sg',127);
+ assert.equal(find(fixture('grc',f.text,[['τῆς',[a]],['Κροίσου',[acc]],['ἀρχῆς',[noun]]])),undefined);
+ assert.equal(find(fixture('grc','τῆς, Κροίσου ἀρχῆς',[['τῆς',[a]],['Κροίσου',[mid]],['ἀρχῆς',[noun]]])),undefined);
+});

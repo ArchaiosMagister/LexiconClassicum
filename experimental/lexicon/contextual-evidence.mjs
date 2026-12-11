@@ -131,8 +131,15 @@ function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRow
        }
       }
      }else if(genitiveGap){
-      const cases=genitiveGap.kind==='bare-genitive'?traits.cases.filter(c=>c!=='genitive'):traits.cases;
-      if(cases.length)add('gapped-greek-article-agreement',l,r,{...traits,cases,gap:genitiveGap.gap,gapKind:genitiveGap.kind,...(genitiveGap.embedded?{embedded:genitiveGap.embedded}:{})},'Posible concordancia externa con genitivo interpuesto documentado; no determina la dependencia de ese genitivo ni excluye otras lecturas.');
+      let cases=genitiveGap.kind==='bare-genitive'?traits.cases.filter(c=>c!=='genitive'):traits.cases;
+      if(genitiveGap.kind==='disjoint-genitive'){
+       // Both exterior and interior readings can be genitive, but none
+       // of the aligned internal genitives may agree in gender/number
+       // with this exterior pair. Do not equate POS or select a head.
+       if(genitiveGap.competitors.some(m=>includes(m.r,'genders',traits.gender)&&includes(m.r,'numbers',traits.number)))continue;
+       cases=traits.cases.filter(c=>c==='genitive');
+      }
+      if(cases.length)add('gapped-greek-article-agreement',l,r,{...traits,cases,gap:genitiveGap.gap,gapKind:genitiveGap.kind,...(genitiveGap.embedded?{embedded:genitiveGap.embedded}:{}),...(genitiveGap.competingCategory?{competingCategory:true}:{})},'Posible concordancia externa con genitivo interpuesto documentado; no determina la dependencia de ese genitivo ni excluye otras lecturas.');
      }else if(modifierRows){
       // Three-way compatibility is not a dependency parse. Retain the exact
       // intervening readings supporting each individual case.
@@ -197,13 +204,14 @@ function appendContextRisks(hints,rows,language){
    if(hints.some(o=>o!==h&&o.governor?.start===h.governor.start&&o.dependent?.start!==h.dependent.start&&(o.gapKind==='genitive-dependent'||h.gapKind==='genitive-dependent')))risks.push('competing-governed-head');
   }
   if(h.rule==='gapped-latin-nominal-agreement')risks.push('gapped-nominal-attachment-unresolved');
-  if(h.gapKind==='latin-genitive-dependent'||h.pairs?.some(p=>['embedded-genitive-np','bare-genitive'].includes(p.traits.gapKind)))risks.push('embedded-genitive-attachment-unresolved');
+  if(h.gapKind==='latin-genitive-dependent'||h.pairs?.some(p=>['embedded-genitive-np','bare-genitive','disjoint-genitive'].includes(p.traits.gapKind)))risks.push('embedded-genitive-attachment-unresolved');
   if(h.rule==='gapped-greek-article-agreement'&&h.pairs?.some(p=>p.traits.contextWitness))risks.push('postpositive-article-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='personal-pronoun'))risks.push('personal-pronoun-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.leftRole==='demonstrative'))risks.push('demonstrative-pronominal-use-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='indefinite-determiner'))risks.push('indefinite-determiner-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='genitive-nominal-competition'))risks.push('genitive-nominal-role-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='adjective-dative-complement'))risks.push('adjective-dative-attachment-unresolved');
+  if(h.pairs?.some(p=>p.traits.gapKind==='disjoint-genitive'&&p.traits.competingCategory))risks.push('interposed-category-ambiguous');
   if(h.pairs?.some(p=>p.traits.gapKind==='embedded-preposition-np'))risks.push('embedded-preposition-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='particle-nominal-chain'))risks.push('postpositive-nominal-head-unresolved');
   if(h.rule.endsWith('-latin-nominal-agreement')){
@@ -470,6 +478,16 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
     if(middle.length&&!middle.some(m=>article(m,mid))){
      const gen=middle.filter(m=>nominal(m.r)&&includes(m.r,'grammaticalCases','genitive')&&m.r.genders?.length&&m.r.numbers?.length);
      if(gen.length){const gap=[{...anchorOf(mid),readings:gen.map(m=>m.reference)}];hints.push(...pairRelations(g,d,ga,da,key,language,latinGrammar,{gap,genitiveGap:{kind:'bare-genitive',gap}}));}
+     // Outer genitive article + genitive dependent with disjoint features.
+     // Keep any verb homograph visible as a competing category. Every
+     // case-bearing nonverbal analysis must have explicit features.
+     const nominalCases=middle.filter(m=>nominal(m.r)&&m.r.grammaticalCases?.length);
+     if(nominalCases.length&&nominalCases.every(m=>m.r.genders?.length&&m.r.numbers?.length)&&gen.every(m=>!m.r.moods?.length)){
+      for(const m of gen)for(const gender of m.r.genders)for(const number of m.r.numbers){
+       const gap=[{...anchorOf(mid),readings:[m.reference]}],embedded={case:'genitive',gender,number};
+       hints.push(...pairRelations(g,d,ga,da,key,language,latinGrammar,{gap,genitiveGap:{kind:'disjoint-genitive',gap,embedded,competitors:gen,competingCategory:middle.some(m=>!nominal(m.r))}}));
+      }
+     }
     }
     // An inner genitive article and nominal must themselves agree; record
     // exact supporting pairs, not a Cartesian product of unrelated tags.
