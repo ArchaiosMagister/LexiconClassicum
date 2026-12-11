@@ -5,6 +5,8 @@ on:
       - experiment/fraseologia-comun-20261211
     paths:
       - 'experimental/lexicon/curriculum-bridge.mjs'
+      - 'experimental/lexicon/native-latin-registry.mjs'
+      - 'scripts/native-latin-catalogue.mjs'
       - 'scripts/qualify-required-comparison.mjs'
       - '.github/workflows/experimental-required-comparison.yml'
   workflow_dispatch:
