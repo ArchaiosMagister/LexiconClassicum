@@ -1,5 +1,6 @@
 // Document-scoped explicit confirmations; never a lexical correction or
 // automatic filtering of morphology. Snapshot is separate from shared journals.
+import {checkGreekElision} from './greek-elision-context.mjs';
 export const CONTEXT_DECISION_SCHEMA='lexicon-context-decisions/1';
 const copy=structuredClone;
 const nonempty=v=>typeof v==='string'&&v.trim().length>0;
@@ -58,6 +59,13 @@ export function createContextDecisionSession({language,documentId,revision,text,
   const exactGap=n=>traits.gap?.length===n&&traits.gap.every(g=>g.readings.length===1);
   const nominalTraits=t=>t&&['masculine','feminine','neuter'].includes(t.gender)&&['singular','plural','dual'].includes(t.number);
   if(traits.gapKind==='embedded-preposition-np'&&(language!=='grc'||h.rule!=='gapped-greek-article-agreement'||!(exactGap(2)||exactGap(3))||!nominalTraits(traits.embedded)||!['genitive','dative','accusative'].includes(traits.embedded.case)))throw Error('Invalid embedded preposition proof');
+  if(traits.embeddedElision!==undefined){
+   if(language!=='grc'||traits.gapKind!=='embedded-preposition-np'||!exactGap(2))throw Error('Invalid embedded elision proof');
+   const [prep,obj]=traits.gap,reading=prep.readings[0],verified=checkGreekElision({...prep,word:prep.exact},{...obj,word:obj.exact},text);
+   const proof=traits.embeddedElision;
+   if(!verified||['kind','original','query','following','breathing'].some(k=>proof?.[k]!==verified[k])||
+    reading.query!==verified.query||typeof reading.sourceSurface!=='string'||reading.source!=='Eulexis')throw Error('Invalid embedded elision witness');
+  }
   if(traits.gapKind==='particle-nominal-chain'&&(language!=='grc'||h.rule!=='gapped-greek-article-agreement'||!exactGap(2)||!nominalTraits(traits)||!Array.isArray(traits.cases)||traits.cases.length!==1))throw Error('Invalid particle chain proof');
   if(traits.gapKind==='genitive-nominal-competition'&&(language!=='la'||h.rule!=='gapped-latin-nominal-agreement'||!exactGap(1)||traits.embedded?.case!=='genitive'||traits.embedded?.number!=='plural'||!['noun','participle'].includes(traits.embedded?.sourceRole)||!Array.isArray(traits.cases)||!traits.cases.length||traits.cases.some(c=>!['nominative','accusative','ablative','dative'].includes(c))||traits.leftRole!=='adjective'||traits.rightRole!=='noun'))throw Error('Invalid genitive competition proof');
   if(traits.gapKind==='disjoint-genitive'&&(language!=='grc'||h.rule!=='gapped-greek-article-agreement'||!exactGap(1)||!nominalTraits(traits.embedded)||!nominalTraits(traits)||traits.embedded.case!=='genitive'||!Array.isArray(traits.cases)||traits.cases.length!==1||traits.cases[0]!=='genitive'||traits.embedded.gender===traits.gender&&traits.embedded.number===traits.number))throw Error('Invalid disjoint genitive proof');

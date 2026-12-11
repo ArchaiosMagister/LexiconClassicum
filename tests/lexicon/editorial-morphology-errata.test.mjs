@@ -270,3 +270,25 @@ test('prendo exact native perfect can anchor the supplement despite the observed
  for(const a of [ {...anchor[0],sourceId:'999'}, {...anchor[0],posRaw:'n'}, {...anchor[0],readings:[]}, {...anchor[0],readings:[{...anchor[0].readings[0],sourceTagId:140}]}, {...anchor[0],readings:[{...anchor[0].readings[0],surface:'prendi'}]} ])assert.deepEqual(supplementPrincipalReadings('prendi',[],p,[a]),[]);
  assert.deepEqual(supplementPrincipalReadings('prendi',[],{...p,partOfSpeech:'n'},anchor),[]);
 });
+
+
+test('embedded Greek elision uses the separately verified full preposition, original span and disjoint nominal features',()=>{
+ const text='τῆς παρʼ ἐκείνων εὐνοίας',a=gr('ὁ','65371','τῆς','fem gen sg',125),d=gr('ἐκεῖνος','999','ἐκείνων','masc/neut gen pl',120),n=gr('εὔνοια','998','εὐνοίας','fem gen sg',125);
+ const full=gr('παρά','997','παρά','indeclform (prep)',500);
+ const f=fixture('grc',text,[['τῆς',[a]],['ἐκείνων',[d]],['εὐνοίας',[n]]]),start=text.indexOf('παρʼ');
+ f.elisionEvidence=[{start,end:start+'παρʼ'.length,exact:'παρʼ',query:'παρά',status:'ok',analysis:makeAnalysis({language:'grc',word:'παρά',candidates:normalizeEngineCandidates('grc',[full])})}];
+ const find=f=>reviewGrammaticalContext(f).hints.find(h=>h.pairs?.some(p=>p.traits.embeddedElision));
+ const before=structuredClone(f),h=find(f);assert.ok(h);assert.equal(h.selected,null);assert.ok(h.risks.includes('embedded-elision-expansion'));
+ const p=h.pairs[0];assert.equal(p.traits.embedded.case,'genitive');assert.equal(p.traits.embedded.number,'plural');assert.deepEqual(p.traits.cases,['genitive']);
+ assert.equal(p.traits.gap[0].exact,'παρʼ');assert.equal(p.traits.gap[0].readings[0].query,'παρά');assert.equal(p.traits.gap[0].readings[0].sourceSurface,'παρά');
+ assert.deepEqual(f,before);
+ const review=reviewGrammaticalContext(f),session=createContextDecisionSession({language:'grc',text,documentId:'D',revision:'1',review});
+ const q=session.list().find(p=>p.traits.embeddedElision);assert.equal(session.confirmed().length,0);session.confirm({proposalId:q.proposalId,confirmed:true});assert.equal(session.confirmed().length,1);
+ const modified=structuredClone(review);modified.hints.find(h=>h.pairs?.some(p=>p.traits.embeddedElision)).pairs[0].traits.embeddedElision.query='ἀπό';
+ assert.throws(()=>createContextDecisionSession({language:'grc',text,documentId:'D',revision:'1',review:modified}),/Invalid embedded elision witness/);
+ assert.equal(find({...f,elisionEvidence:[]}),undefined);
+ assert.equal(find({...f,protectedRanges:[{start,end:start+1}]}),undefined);
+ assert.equal(find({...f,elisionEvidence:[...f.elisionEvidence,...f.elisionEvidence]}),undefined);
+ const bad=structuredClone(f);bad.evidence[1].analysis.candidates.push(normalizeEngineCandidates('grc',[gr('ἐκεῖνος','9987','ἐκείνων','fem gen sg',125)])[0]);
+ assert.equal(find(bad),undefined);
+});

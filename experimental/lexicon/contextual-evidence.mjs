@@ -123,7 +123,7 @@ function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRow
       if(r.r.moods?.length)continue;
       if(greekBridge.kind==='embedded-preposition-np'){
        const cases=traits.cases.filter(c=>!greekBridge.blocked.some(b=>b.case===c&&(!b.gender||b.gender===traits.gender&&b.number===traits.number)));
-       if(cases.length)add('gapped-greek-article-agreement',l,r,{...traits,cases,gap:greekBridge.gap,gapKind:greekBridge.kind,embedded:greekBridge.embedded},'Posible concordancia externa con sintagma preposicional interpuesto, acreditado por las lecturas originales; no se determina la dependencia ni el valor del sintagma.');
+       if(cases.length)add('gapped-greek-article-agreement',l,r,{...traits,cases,gap:greekBridge.gap,gapKind:greekBridge.kind,embedded:greekBridge.embedded,...(greekBridge.orthography?{embeddedElision:greekBridge.orthography}:{})},'Posible concordancia externa con sintagma preposicional interpuesto, acreditado por las lecturas originales; no se determina la dependencia ni el valor del sintagma.');
       }else if(greekBridge.kind==='particle-nominal-chain'){
        for(const c of traits.cases){
         const supporting=greekBridge.modifiers.filter(m=>includes(m.r,'grammaticalCases',c)&&includes(m.r,'genders',traits.gender)&&includes(m.r,'numbers',traits.number));
@@ -213,6 +213,7 @@ function appendContextRisks(hints,rows,language){
   if(h.pairs?.some(p=>p.traits.gapKind==='adjective-dative-complement'))risks.push('adjective-dative-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='disjoint-genitive'&&p.traits.competingCategory))risks.push('interposed-category-ambiguous');
   if(h.pairs?.some(p=>p.traits.gapKind==='embedded-preposition-np'))risks.push('embedded-preposition-attachment-unresolved');
+  if(h.pairs?.some(p=>p.traits.embeddedElision))risks.push('embedded-elision-expansion');
   if(h.pairs?.some(p=>p.traits.gapKind==='particle-nominal-chain'))risks.push('postpositive-nominal-head-unresolved');
   if(h.rule.endsWith('-latin-nominal-agreement')){
    const modifier=h.pairs.flatMap(p=>p.traits.leftRole==='adjective'||p.traits.leftRole==='participle'||p.traits.leftRole==='demonstrative'?[h.left.start]:p.traits.rightRole==='adjective'||p.traits.rightRole==='participle'?[h.right.start]:[]);
@@ -545,6 +546,39 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
       }
      }
     }
+  }
+ }
+ // A separate pass is essential: the elided token deliberately has no
+ // direct aligned analysis. Reuse ONLY independently verified immediate
+ // elision hypotheses from the first pass, without substituting the token.
+ if(extended&&discontinuous&&language==='grc'){
+  const prepHints=hints.filter(h=>h.rule==='elided-preposition-case'&&h.orthography?.kind==='bounded-attic-elision');
+  for(let i=0;i+3<tokens.length;i++){
+   if(!safeSpan(i,i+3))continue;
+   const g=tokens[i],p=tokens[i+1],d=tokens[i+2],end=tokens[i+3];
+   const ga=evidenceFor(g),da=evidenceFor(d),ea=evidenceFor(end);
+   if(!ga||!da||!ea||!(rows.get(g.start)??[]).some(m=>article(m,g)))continue;
+   const inner=rows.get(d.start)??[];
+   // A bare nominal object only. Do not skip a second article, participle,
+   // finite verb, or nested phrase. Preserve nonnominal competitors.
+   if(inner.some(m=>article(m,d)))continue;
+   const nominalRows=inner.filter(m=>nominal(m.r)&&m.r.grammaticalCases?.length);
+   const objectRows=nominalRows.filter(m=>!m.r.moods?.length&&m.r.genders?.length&&m.r.numbers?.length);
+   if(!objectRows.length)continue;
+   // Block an exterior proposal if ANY original inner nominal reading can
+   // itself carry the same case, gender and number. Unknown features block
+   // by case. Same-case but demonstrably distinct features are permitted.
+   const blocked=nominalRows.flatMap(m=>m.r.grammaticalCases.flatMap(c=>
+    m.r.genders?.length&&m.r.numbers?.length?m.r.genders.flatMap(gender=>m.r.numbers.map(number=>({case:c,gender,number}))):[{case:c}]));
+   for(const h of prepHints.filter(h=>h.governor.start===p.start&&h.governor.end===p.end&&h.dependent.start===d.start&&h.dependent.end===d.end)){
+    const c=h.expectedCase;
+    const witnesses=objectRows.filter(m=>includes(m.r,'grammaticalCases',c)&&h.dependent.readings.some(r=>r.identity===m.reference.identity&&r.readingIndex===m.reference.readingIndex&&r.sourceTagId===m.reference.sourceTagId));
+    for(const m of witnesses)for(const pr of h.governor.readings){
+     const gap=[{...anchorOf(p),readings:[pr]},{...anchorOf(d),readings:[m.reference]}];
+     for(const gender of m.r.genders)for(const number of m.r.numbers)
+      hints.push(...pairRelations(g,end,ga,ea,key,language,latinGrammar,{greekBridge:{kind:'embedded-preposition-np',gap,embedded:{case:c,gender,number},blocked,orthography:h.orthography}}));
+    }
+   }
   }
  }
  if(extended)appendContextRisks(hints,rows,language);
