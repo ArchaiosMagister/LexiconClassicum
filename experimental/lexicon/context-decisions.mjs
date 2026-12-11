@@ -14,6 +14,7 @@ function endpoints(p){
  // pair. Unlike a generic multiple-reading bridge, their case/gender/number
  // are explicit parts of this review proposal.
  if(t.gapKind==='embedded-genitive-np'&&t.embedded)for(const g of t.gap)result.push({anchor:g,reading:g.readings[0],cases:['genitive'],gender:t.embedded.gender,number:t.embedded.number});
+ if(t.gapKind==='personal-pronoun')result.push({anchor:t.gap[0],reading:t.gap[0].readings[0],cases:[t.gapCase]});
  return result;
 }
 function conflict(a,b){
@@ -41,7 +42,8 @@ export function createContextDecisionSession({language,documentId,revision,text,
    if(!Array.isArray(traits.gap)||traits.gap.length<1||traits.gap.length>2||traits.gap.some((t,i)=>!valid(t)||t.start<(i?traits.gap[i-1].end:l.end)||t.end>r.start||!Array.isArray(t.readings)||!t.readings.length||t.readings.some(v=>!nonempty(v.identity)||!Number.isInteger(v.sourceTagId))))throw Error('Invalid contextual gap evidence');
   }
   if(traits.gapKind==='embedded-genitive-np'&&(!traits.embedded||traits.embedded.case!=='genitive'||!['masculine','feminine','neuter'].includes(traits.embedded.gender)||!['singular','plural','dual'].includes(traits.embedded.number)||traits.gap?.length!==2||traits.gap.some(g=>g.readings.length!==1)))throw Error('Invalid embedded genitive proof');
-  if(traits.contextWitness!==undefined){const t=traits.contextWitness;if(h.rule!=='gapped-greek-article-agreement'||!valid(t)||t.start<r.end||!Array.isArray(t.readings)||!t.readings.length||t.readings.some(v=>!nonempty(v.identity)||!Number.isInteger(v.sourceTagId)))throw Error('Invalid contextual clause witness');}
+  if(traits.gapKind==='personal-pronoun'&&(h.rule!=='gapped-latin-nominal-agreement'||!['accusative','dative'].includes(traits.gapCase)||!traits.contextWitness||traits.gap?.length!==1||traits.gap[0].readings.length!==1||!Array.isArray(traits.cases)||traits.cases.includes(traits.gapCase)||traits.leftRole!=='adjective'||traits.rightRole!=='noun'))throw Error('Invalid personal pronoun proof');
+  if(traits.contextWitness!==undefined){const t=traits.contextWitness;if(!(h.rule==='gapped-greek-article-agreement'||h.rule==='gapped-latin-nominal-agreement'&&traits.gapKind==='personal-pronoun')||!valid(t)||t.start<r.end||!Array.isArray(t.readings)||!t.readings.length||t.readings.some(v=>!nonempty(v.identity)||!Number.isInteger(v.sourceTagId)))throw Error('Invalid contextual clause witness');}
   const scope=JSON.stringify([h.rule,l.start,l.end,r.start,r.end]);
   // The full original reading refs and traits are part of the key, so a
   // changed tag, order, native identity or provenance cannot silently rebind.
