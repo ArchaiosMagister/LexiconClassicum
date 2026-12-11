@@ -1,4 +1,4 @@
-# Lexicon Classicum portable 1.0.0-rc.11
+# Lexicon Classicum portable 1.0.0
 
 El paquete integra Lexicon Core 0.2.0, Lexicon Paradigms y el lector de Morpheus. Su contrato es `lexicon-classicum/1`. Cada aplicación instala y conserva sus propios recursos, sirve el código en su propio origen y puede funcionar con el diccionario, los motores o ambos.
 

@@ -38,5 +38,5 @@ jobs:
       - run: node scripts/package-core.mjs
       - run: node scripts/prepare-eulexis.mjs .lexicon-local/eulexis
       - run: node scripts/pack-eulexis.mjs
-      - run: node host-fixture/pilots/lexicon-core/stage.mjs "$PWD/build/lexicon-core" "$RUNNER_TEMP/lexicon-pilot-site"
+      - run: node scripts/stage-current-core-pilot.mjs "$PWD/host-fixture" "$PWD/build/lexicon-core" "$RUNNER_TEMP/lexicon-pilot-site"
       - run: node host-fixture/pilots/lexicon-core/browser-smoke.mjs "$RUNNER_TEMP/lexicon-pilot-site" ${{ matrix.browser }} "$PWD/.lexicon-local/eulexis-local.json"
