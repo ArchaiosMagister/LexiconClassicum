@@ -1,0 +1,1071 @@
+{
+  "schema": "lexicon-context-corpus/1",
+  "annotationStatus": "independent-authentic-excerpts-frozen-before-rules",
+  "frozenAgainst": "2a8f2ae52983cade620684346a78423922ccebef",
+  "scope": "Exact NFC/whitespace-normalized excerpts of pinned editions, notes excluded, no changes to words. Targets reflect intended grammatical relations; alternatives are retained, not an exhaustive dependency tree. Annotations provisional, no teacher certification.",
+  "sources": [
+    {
+      "id": "cic",
+      "language": "la",
+      "author": "Cicero",
+      "work": "In Catilinam",
+      "editor": "Albert Curtis Clark",
+      "repository": "PerseusDL/canonical-latinLit",
+      "revision": "ec4cd4eacc2fb15239e769bb45e8cc4770ee2412",
+      "path": "data/phi0474/phi013/phi0474.phi013.perseus-lat2.xml",
+      "sha": "2ba22f006bbae4664c0d1603c296644394e80bd5",
+      "attribution": "Perseus Digital Library, Tufts University (https://www.perseus.tufts.edu/)",
+      "license": "CC BY-SA 4.0",
+      "url": "https://github.com/PerseusDL/canonical-latinLit/blob/ec4cd4eacc2fb15239e769bb45e8cc4770ee2412/data/phi0474/phi013/phi0474.phi013.perseus-lat2.xml"
+    },
+    {
+      "id": "xen",
+      "language": "grc",
+      "author": "Xenophon",
+      "work": "Hellenica",
+      "editor": "Edgar Cardew Marchant",
+      "repository": "PerseusDL/canonical-greekLit",
+      "revision": "8eaad8b8140c96ff6dbbb3aa750af81b88e46807",
+      "path": "data/tlg0032/tlg001/tlg0032.tlg001.perseus-grc2.xml",
+      "sha": "0d1132570738b11e55796baba67a32da82030450",
+      "attribution": "Perseus Digital Library, Tufts University (https://www.perseus.tufts.edu/)",
+      "license": "CC BY-SA 4.0",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/8eaad8b8140c96ff6dbbb3aa750af81b88e46807/data/tlg0032/tlg001/tlg0032.tlg001.perseus-grc2.xml"
+    },
+    {
+      "id": "apol",
+      "language": "grc",
+      "author": "Pseudo-Apollodorus",
+      "work": "Bibliotheca",
+      "editor": "Sir James George Frazer",
+      "repository": "PerseusDL/canonical-greekLit",
+      "revision": "8eaad8b8140c96ff6dbbb3aa750af81b88e46807",
+      "path": "data/tlg0548/tlg001/tlg0548.tlg001.perseus-grc2.xml",
+      "sha": "7edefadf103b07e12853aa6560dc16f730886488",
+      "attribution": "Perseus Digital Library, Tufts University (https://www.perseus.tufts.edu/)",
+      "license": "CC BY-SA 4.0",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/8eaad8b8140c96ff6dbbb3aa750af81b88e46807/data/tlg0548/tlg001/tlg0548.tlg001.perseus-grc2.xml"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "independent:cic:1.1:0",
+      "language": "la",
+      "source": "cic",
+      "ref": "1.1",
+      "text": "quo usque tandem abutere, Catilina, patientia nostra?",
+      "expect": [
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "patientia",
+          "rightExact": "nostra",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 5,
+          "rightIndex": 6
+        }
+      ]
+    },
+    {
+      "id": "independent:cic:1.1:2",
+      "language": "la",
+      "source": "cic",
+      "ref": "1.1",
+      "text": "patere tua consilia non sentis, constrictam iam horum omnium scientia teneri coniurationem tuam non vides?",
+      "expect": [
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "tua",
+          "rightExact": "consilia",
+          "case": "accusative",
+          "gender": "neuter",
+          "number": "plural",
+          "leftIndex": 1,
+          "rightIndex": 2
+        },
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "coniurationem",
+          "rightExact": "tuam",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 11,
+          "rightIndex": 12
+        }
+      ]
+    },
+    {
+      "id": "independent:cic:1.3:5",
+      "language": "la",
+      "source": "cic",
+      "ref": "1.3",
+      "text": "novis rebus studentem manu sua occidit.",
+      "expect": [
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "novis",
+          "rightExact": "rebus",
+          "case": "dative",
+          "gender": "feminine",
+          "number": "plural",
+          "leftIndex": 0,
+          "rightIndex": 1
+        },
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "manu",
+          "rightExact": "sua",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 3,
+          "rightIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "independent:cic:1.3:6",
+      "language": "la",
+      "source": "cic",
+      "ref": "1.3",
+      "text": "acrioribus suppliciis civem perniciosum quam acerbissimum hostem coercerent.",
+      "expect": [
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "acrioribus",
+          "rightExact": "suppliciis",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "plural",
+          "leftIndex": 0,
+          "rightIndex": 1
+        },
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "civem",
+          "rightExact": "perniciosum",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular",
+          "leftIndex": 2,
+          "rightIndex": 3
+        },
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "acerbissimum",
+          "rightExact": "hostem",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular",
+          "leftIndex": 5,
+          "rightIndex": 6
+        }
+      ]
+    },
+    {
+      "id": "independent:cic:1.4:7",
+      "language": "la",
+      "source": "cic",
+      "ref": "1.4",
+      "text": "interfectus est propter quasdam seditionum suspiciones",
+      "expect": [
+        {
+          "rule": "adjacent-latin-perfect-construction",
+          "leftExact": "interfectus",
+          "rightExact": "est",
+          "tense": "perfect",
+          "leftIndex": 0,
+          "rightIndex": 1
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "propter",
+          "rightExact": "quasdam",
+          "case": "accusative",
+          "leftIndex": 2,
+          "rightIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "independent:cic:1.4:8",
+      "language": "la",
+      "source": "cic",
+      "ref": "1.4",
+      "text": "occisus est cum liberis",
+      "expect": [
+        {
+          "rule": "adjacent-latin-perfect-construction",
+          "leftExact": "occisus",
+          "rightExact": "est",
+          "tense": "perfect",
+          "leftIndex": 0,
+          "rightIndex": 1
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "cum",
+          "rightExact": "liberis",
+          "case": "ablative",
+          "leftIndex": 2,
+          "rightIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "independent:cic:1.4:9",
+      "language": "la",
+      "source": "cic",
+      "ref": "1.4",
+      "text": "in tantis rei publicae periculis non dissolutum videri",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "in",
+          "rightExact": "tantis",
+          "case": "ablative",
+          "leftIndex": 0,
+          "rightIndex": 1
+        },
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "rei",
+          "rightExact": "publicae",
+          "case": "genitive",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 2,
+          "rightIndex": 3
+        },
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "tantis",
+          "rightExact": "periculis",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "plural",
+          "leftIndex": 1,
+          "rightIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "independent:cic:1.5:10",
+      "language": "la",
+      "source": "cic",
+      "ref": "1.5",
+      "text": "contra populum Romanum in Etruriae faucibus conlocata",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "contra",
+          "rightExact": "populum",
+          "case": "accusative",
+          "leftIndex": 0,
+          "rightIndex": 1
+        },
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "populum",
+          "rightExact": "Romanum",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular",
+          "leftIndex": 1,
+          "rightIndex": 2
+        },
+        {
+          "rule": "gapped-preposition-case",
+          "leftExact": "in",
+          "rightExact": "faucibus",
+          "case": "ablative",
+          "leftIndex": 3,
+          "rightIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "independent:cic:1.5:11",
+      "language": "la",
+      "source": "cic",
+      "ref": "1.5",
+      "text": "verum ego hoc quod iam pridem factum esse oportuit certa de causa nondum adducor ut faciam.",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "certa",
+          "rightExact": "causa",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 9,
+          "rightIndex": 11
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "de",
+          "rightExact": "causa",
+          "case": "ablative",
+          "leftIndex": 10,
+          "rightIndex": 11
+        },
+        {
+          "rule": "adjacent-latin-perfect-construction",
+          "leftExact": "factum",
+          "rightExact": "esse",
+          "tense": "perfect",
+          "absent": true,
+          "reason": "Infinitive, not a finite perfect construction",
+          "leftIndex": 6,
+          "rightIndex": 7
+        }
+      ]
+    },
+    {
+      "id": "independent:cic:1.6:12",
+      "language": "la",
+      "source": "cic",
+      "ref": "1.6",
+      "text": "multis meis et firmis praesidiis obsessus ne commovere te contra rem publicam possis.",
+      "expect": [
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "firmis",
+          "rightExact": "praesidiis",
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "plural",
+          "leftIndex": 3,
+          "rightIndex": 4
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "contra",
+          "rightExact": "rem",
+          "case": "accusative",
+          "leftIndex": 9,
+          "rightIndex": 10
+        },
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "rem",
+          "rightExact": "publicam",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 10,
+          "rightIndex": 11
+        }
+      ]
+    },
+    {
+      "id": "independent:cic:1.10:13",
+      "language": "la",
+      "source": "cic",
+      "ref": "1.10",
+      "text": "Magno me metu liberaveris, modo inter me atque te murus intersit.",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "Magno",
+          "rightExact": "metu",
+          "case": "ablative",
+          "gender": "masculine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 2
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "inter",
+          "rightExact": "me",
+          "case": "accusative",
+          "leftIndex": 5,
+          "rightIndex": 6
+        }
+      ]
+    },
+    {
+      "id": "independent:xen:1.1.13:14",
+      "language": "grc",
+      "source": "xen",
+      "ref": "1.1.13",
+      "text": "τῇ ἄλλῃ ἡμέρᾳ περὶ ἀρίστου ὥραν ἧκον εἰς Προκόννησον.",
+      "expect": [
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "τῇ",
+          "rightExact": "ἄλλῃ",
+          "case": "dative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 1
+        },
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τῇ",
+          "rightExact": "ἡμέρᾳ",
+          "case": "dative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 2
+        },
+        {
+          "rule": "gapped-preposition-case",
+          "leftExact": "περὶ",
+          "rightExact": "ὥραν",
+          "case": "accusative",
+          "leftIndex": 3,
+          "rightIndex": 5
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "περὶ",
+          "rightExact": "ἀρίστου",
+          "case": "genitive",
+          "absent": true,
+          "reason": "The intended head is ὥραν; the genitive is adnominal",
+          "leftIndex": 3,
+          "rightIndex": 4
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "εἰς",
+          "rightExact": "Προκόννησον",
+          "case": "accusative",
+          "leftIndex": 7,
+          "rightIndex": 8
+        }
+      ]
+    },
+    {
+      "id": "independent:xen:1.1.14:15",
+      "language": "grc",
+      "source": "xen",
+      "ref": "1.1.14",
+      "text": "τῇ δὲ ὑστεραίᾳ Ἀλκιβιάδης ἐκκλησίαν ποιήσας παρεκελεύετο αὐτοῖς",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τῇ",
+          "rightExact": "ὑστεραίᾳ",
+          "case": "dative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "independent:xen:1.1.15:16",
+      "language": "grc",
+      "source": "xen",
+      "ref": "1.1.15",
+      "text": "παρʼ ἑαυτόν, ὅπως μηδεὶς ἐξαγγείλαι τοῖς πολεμίοις τὸ πλῆθος τῶν νεῶν",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "παρʼ",
+          "rightExact": "ἑαυτόν",
+          "case": "accusative",
+          "leftIndex": 0,
+          "rightIndex": 1
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "τοῖς",
+          "rightExact": "πολεμίοις",
+          "case": "dative",
+          "gender": "masculine",
+          "number": "plural",
+          "leftIndex": 5,
+          "rightIndex": 6
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "τὸ",
+          "rightExact": "πλῆθος",
+          "case": "accusative",
+          "gender": "neuter",
+          "number": "singular",
+          "leftIndex": 7,
+          "rightIndex": 8
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "τῶν",
+          "rightExact": "νεῶν",
+          "case": "genitive",
+          "gender": "feminine",
+          "number": "plural",
+          "leftIndex": 9,
+          "rightIndex": 10
+        }
+      ]
+    },
+    {
+      "id": "independent:xen:1.1.16:17",
+      "language": "grc",
+      "source": "xen",
+      "ref": "1.1.16",
+      "text": "μετὰ δὲ τὴν ἐκκλησίαν παρασκευασάμενος ὡς ἐπὶ ναυμαχίαν ἀνηγάγετο",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftExact": "μετὰ",
+          "rightExact": "τὴν",
+          "case": "accusative",
+          "leftIndex": 0,
+          "rightIndex": 2
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "τὴν",
+          "rightExact": "ἐκκλησίαν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 2,
+          "rightIndex": 3
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "ἐπὶ",
+          "rightExact": "ναυμαχίαν",
+          "case": "accusative",
+          "leftIndex": 6,
+          "rightIndex": 7
+        }
+      ]
+    },
+    {
+      "id": "independent:xen:1.1.16:18",
+      "language": "grc",
+      "source": "xen",
+      "ref": "1.1.16",
+      "text": "καθορᾷ τὰς τοῦ Μινδάρου ναῦς γυμναζομένας πόρρω ἀπὸ τοῦ λιμένος καὶ ἀπειλημμένας ὑπʼ αὐτοῦ",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τὰς",
+          "rightExact": "ναῦς",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "plural",
+          "leftIndex": 1,
+          "rightIndex": 4
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "τοῦ",
+          "rightExact": "Μινδάρου",
+          "case": "genitive",
+          "gender": "masculine",
+          "number": "singular",
+          "leftIndex": 2,
+          "rightIndex": 3
+        },
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "ὑπʼ",
+          "rightExact": "αὐτοῦ",
+          "case": "genitive",
+          "leftIndex": 12,
+          "rightIndex": 13
+        }
+      ]
+    },
+    {
+      "id": "independent:xen:1.1.17:19",
+      "language": "grc",
+      "source": "xen",
+      "ref": "1.1.17",
+      "text": "οἱ δὲ Πελοποννήσιοι ἰδόντες τὰς τῶν Ἀθηναίων τριήρεις οὔσας",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "οἱ",
+          "rightExact": "Πελοποννήσιοι",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "plural",
+          "leftIndex": 0,
+          "rightIndex": 2
+        },
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τὰς",
+          "rightExact": "τριήρεις",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "plural",
+          "leftIndex": 4,
+          "rightIndex": 7
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "τῶν",
+          "rightExact": "Ἀθηναίων",
+          "case": "genitive",
+          "gender": "masculine",
+          "number": "plural",
+          "leftIndex": 5,
+          "rightIndex": 6
+        }
+      ]
+    },
+    {
+      "id": "independent:xen:1.1.18:20",
+      "language": "grc",
+      "source": "xen",
+      "ref": "1.1.18",
+      "text": "οἱ δὲ μετʼ αὐτοῦ ὄντες ἔφυγον.",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "μετʼ",
+          "rightExact": "αὐτοῦ",
+          "case": "genitive",
+          "leftIndex": 2,
+          "rightIndex": 3
+        },
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "οἱ",
+          "rightExact": "αὐτοῦ",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "plural",
+          "absent": true,
+          "reason": "The intervening preposition governs the singular genitive, not the article",
+          "leftIndex": 0,
+          "rightIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "independent:xen:1.1.18:21",
+      "language": "grc",
+      "source": "xen",
+      "ref": "1.1.18",
+      "text": "τὰς δὲ ναῦς οἱ Ἀθηναῖοι ᾤχοντο ἄγοντες ἁπάσας εἰς Προκόννησον",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τὰς",
+          "rightExact": "ναῦς",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "plural",
+          "leftIndex": 0,
+          "rightIndex": 2
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "οἱ",
+          "rightExact": "Ἀθηναῖοι",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "plural",
+          "leftIndex": 3,
+          "rightIndex": 4
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "εἰς",
+          "rightExact": "Προκόννησον",
+          "case": "accusative",
+          "leftIndex": 8,
+          "rightIndex": 9
+        }
+      ]
+    },
+    {
+      "id": "independent:xen:1.1.24:22",
+      "language": "grc",
+      "source": "xen",
+      "ref": "1.1.24",
+      "text": "παντὶ τῷ τῶν Πελοποννησίων στρατεύματι καὶ τοῖς συμμάχοις",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τῷ",
+          "rightExact": "στρατεύματι",
+          "case": "dative",
+          "gender": "neuter",
+          "number": "singular",
+          "leftIndex": 1,
+          "rightIndex": 4
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "τῶν",
+          "rightExact": "Πελοποννησίων",
+          "case": "genitive",
+          "gender": "masculine",
+          "number": "plural",
+          "leftIndex": 2,
+          "rightIndex": 3
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "τοῖς",
+          "rightExact": "συμμάχοις",
+          "case": "dative",
+          "gender": "masculine",
+          "number": "plural",
+          "leftIndex": 6,
+          "rightIndex": 7
+        }
+      ]
+    },
+    {
+      "id": "independent:apol:1.1.2:23",
+      "language": "grc",
+      "source": "apol",
+      "ref": "1.1.2",
+      "text": "τοσοῦτον ἀπὸ γῆς ἔχων διάστημα ὅσον ἀπʼ οὐρανοῦ γῆ",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "ἀπὸ",
+          "rightExact": "γῆς",
+          "case": "genitive",
+          "leftIndex": 1,
+          "rightIndex": 2
+        },
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "ἀπʼ",
+          "rightExact": "οὐρανοῦ",
+          "case": "genitive",
+          "leftIndex": 6,
+          "rightIndex": 7
+        }
+      ]
+    },
+    {
+      "id": "independent:apol:1.1.4:24",
+      "language": "grc",
+      "source": "apol",
+      "ref": "1.1.4",
+      "text": "ἐπὶ τῇ ἀπωλείᾳ τῶν εἰς Τάρταρον ῥιφέντων παίδων",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "ἐπὶ",
+          "rightExact": "τῇ",
+          "case": "dative",
+          "leftIndex": 0,
+          "rightIndex": 1
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "τῇ",
+          "rightExact": "ἀπωλείᾳ",
+          "case": "dative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 1,
+          "rightIndex": 2
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "εἰς",
+          "rightExact": "Τάρταρον",
+          "case": "accusative",
+          "leftIndex": 4,
+          "rightIndex": 5
+        },
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τῶν",
+          "rightExact": "Τάρταρον",
+          "case": "genitive",
+          "gender": "masculine",
+          "number": "plural",
+          "absent": true,
+          "reason": "Τάρταρον belongs to a prepositional phrase",
+          "leftIndex": 3,
+          "rightIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "independent:apol:1.1.4:25",
+      "language": "grc",
+      "source": "apol",
+      "ref": "1.1.4",
+      "text": "ἐκ δὲ τῶν σταλαγμῶν τοῦ ῥέοντος αἵματος ἐρινύες ἐγένοντο",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftExact": "ἐκ",
+          "rightExact": "τῶν",
+          "case": "genitive",
+          "leftIndex": 0,
+          "rightIndex": 2
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "τῶν",
+          "rightExact": "σταλαγμῶν",
+          "case": "genitive",
+          "gender": "masculine",
+          "number": "plural",
+          "leftIndex": 2,
+          "rightIndex": 3
+        },
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τοῦ",
+          "rightExact": "αἵματος",
+          "case": "genitive",
+          "gender": "neuter",
+          "number": "singular",
+          "leftIndex": 4,
+          "rightIndex": 6
+        }
+      ]
+    },
+    {
+      "id": "independent:apol:1.1.5:26",
+      "language": "grc",
+      "source": "apol",
+      "ref": "1.1.5",
+      "text": "τὴν δὲ ἀδελφὴν Ῥέαν γήμας",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τὴν",
+          "rightExact": "ἀδελφὴν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "independent:apol:1.1.5:27",
+      "language": "grc",
+      "source": "apol",
+      "ref": "1.1.5",
+      "text": "εἶτα Δήμητραν καὶ Ἥραν, μεθʼ ἃς Πλούτωνα καὶ Ποσειδῶνα.",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "μεθʼ",
+          "rightExact": "ἃς",
+          "case": "accusative",
+          "leftIndex": 4,
+          "rightIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "independent:apol:1.1.6:28",
+      "language": "grc",
+      "source": "apol",
+      "ref": "1.1.6",
+      "text": "ταῖς Μελισσέως παισὶ νύμφαις",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "ταῖς",
+          "rightExact": "παισὶ",
+          "case": "dative",
+          "gender": "feminine",
+          "number": "plural",
+          "leftIndex": 0,
+          "rightIndex": 2
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "ταῖς",
+          "rightExact": "Μελισσέως",
+          "case": "dative",
+          "gender": "feminine",
+          "number": "plural",
+          "absent": true,
+          "reason": "The proper name is a dependent genitive",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "independent:apol:1.1.7:29",
+      "language": "grc",
+      "source": "apol",
+      "ref": "1.1.7",
+      "text": "τὸν παῖδα ἔτρεφον τῷ τῆς Ἀμαλθείας γάλακτι",
+      "expect": [
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "τὸν",
+          "rightExact": "παῖδα",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 1
+        },
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τῷ",
+          "rightExact": "γάλακτι",
+          "case": "dative",
+          "gender": "neuter",
+          "number": "singular",
+          "leftIndex": 3,
+          "rightIndex": 6
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "τῆς",
+          "rightExact": "Ἀμαλθείας",
+          "case": "genitive",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 4,
+          "rightIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "independent:apol:1.1.7:30",
+      "language": "grc",
+      "source": "apol",
+      "ref": "1.1.7",
+      "text": "ἵνα μὴ τῆς τοῦ παιδὸς φωνῆς ὁ Κρόνος ἀκούσῃ.",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τῆς",
+          "rightExact": "φωνῆς",
+          "case": "genitive",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 2,
+          "rightIndex": 5
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "τοῦ",
+          "rightExact": "παιδὸς",
+          "case": "genitive",
+          "gender": "masculine",
+          "number": "singular",
+          "leftIndex": 3,
+          "rightIndex": 4
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "ὁ",
+          "rightExact": "Κρόνος",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "singular",
+          "leftIndex": 6,
+          "rightIndex": 7
+        }
+      ]
+    },
+    {
+      "id": "independent:apol:1.1.7:31",
+      "language": "grc",
+      "source": "apol",
+      "ref": "1.1.7",
+      "text": "ὡς τὸν γεγεννημένον παῖδα.",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τὸν",
+          "rightExact": "παῖδα",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular",
+          "leftIndex": 1,
+          "rightIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "independent:apol:1.2.1:32",
+      "language": "grc",
+      "source": "apol",
+      "ref": "1.2.1",
+      "text": "ὑφʼ οὗ ἐκεῖνος ἀναγκασθεὶς πρῶτον μὲν ἐξεμεῖ τὸν λίθον",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "ὑφʼ",
+          "rightExact": "οὗ",
+          "case": "genitive",
+          "leftIndex": 0,
+          "rightIndex": 1
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "τὸν",
+          "rightExact": "λίθον",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular",
+          "leftIndex": 7,
+          "rightIndex": 8
+        }
+      ]
+    },
+    {
+      "id": "independent:apol:1.2.5:33",
+      "language": "grc",
+      "source": "apol",
+      "ref": "1.2.5",
+      "text": "ἀνθʼ ὧν αὐτῷ κατὰ Τιτάνων μετὰ τῶν τέκνων συνεμάχησε.",
+      "expect": [
+        {
+          "rule": "elided-preposition-case",
+          "leftExact": "ἀνθʼ",
+          "rightExact": "ὧν",
+          "case": "genitive",
+          "leftIndex": 0,
+          "rightIndex": 1
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "κατὰ",
+          "rightExact": "Τιτάνων",
+          "case": "genitive",
+          "leftIndex": 3,
+          "rightIndex": 4
+        },
+        {
+          "rule": "adjacent-preposition-case",
+          "leftExact": "μετὰ",
+          "rightExact": "τῶν",
+          "case": "genitive",
+          "leftIndex": 5,
+          "rightIndex": 6
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftExact": "τῶν",
+          "rightExact": "τέκνων",
+          "case": "genitive",
+          "gender": "neuter",
+          "number": "plural",
+          "leftIndex": 6,
+          "rightIndex": 7
+        }
+      ]
+    }
+  ]
+}
