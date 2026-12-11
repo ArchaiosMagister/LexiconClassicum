@@ -2,18 +2,20 @@
   "schema": "lexicon-principal-effective-review-status/1",
   "date": "2026-12-11",
   "baseAudit": "docs/audits/principal-notation-expanded-20261211.json",
-  "qualifiedEditorialCommit": "1161f3030879fa1a8dc98fa6e22d470d03d7b79e",
+  "qualifiedEditorialCommit": "13d9c4533ec8a2b746bbac9b2ae619746d8dab43",
   "scope": "An editorial overlay is not a certification or proof that all discrepancies on an identity are resolved.",
   "summary": {
     "rawDiscrepancies": 332,
     "rawPriority": 211,
-    "withOverlay": 64,
+    "withOverlay": 67,
     "priorityWithOverlay": 54,
-    "withoutOverlay": 268,
+    "withoutOverlay": 265,
     "priorityWithoutOverlay": 157,
     "priorityPendingWarning": 151,
     "priorityOtherSpecificWarning": 6,
-    "priorityWithoutOverlayOrWarning": 0
+    "priorityWithoutOverlayOrWarning": 0,
+    "nonpriorityAdvisory": 108,
+    "withoutOverlayOrWarning": 0
   },
   "rows": [
     {
@@ -25,7 +27,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-matched|printed-not-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "582",
@@ -61,7 +64,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "1415",
@@ -86,7 +90,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-not-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "2056",
@@ -125,7 +130,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|dash-and-empty|explicit|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "2306",
@@ -136,7 +142,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "3049",
@@ -147,7 +154,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "4088",
@@ -158,7 +166,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "4100",
@@ -182,7 +191,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|unclassified-notation|explicit|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "4135",
@@ -232,7 +242,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|unclassified-notation|explicit|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "4327",
@@ -243,7 +254,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-not-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "4614",
@@ -254,7 +266,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-matched|printed-not-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "4725",
@@ -265,7 +278,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-partial-match|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "4766",
@@ -276,7 +290,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "4837",
@@ -287,7 +302,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "4847",
@@ -337,7 +353,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "5312",
@@ -348,7 +365,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-matched|printed-partial-match|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "6149",
@@ -359,7 +377,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|dash-and-empty|explicit|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "6157",
@@ -370,7 +389,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "6253",
@@ -381,7 +401,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "6254",
@@ -434,7 +455,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "6374",
@@ -445,7 +467,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-not-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "6446",
@@ -497,7 +520,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "6703",
@@ -508,7 +532,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "6832",
@@ -519,7 +544,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-not-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "6883",
@@ -530,7 +556,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "6899",
@@ -541,7 +568,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "6918",
@@ -552,7 +580,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-not-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "6963",
@@ -563,7 +592,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-matched|printed-partial-match|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "6964",
@@ -588,7 +618,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "7399",
@@ -612,7 +643,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-matched|printed-not-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "7870",
@@ -623,7 +655,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-matched|printed-partial-match|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "7880",
@@ -634,7 +667,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-partial-match|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "7884",
@@ -645,7 +679,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "7887",
@@ -672,7 +707,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "8085",
@@ -696,7 +732,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "8163",
@@ -707,7 +744,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-matched|printed-not-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "8167",
@@ -718,7 +756,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "8193",
@@ -729,7 +768,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "8202",
@@ -751,17 +791,13 @@
       "sourceKey": "exsugo",
       "rawGrammar": "is, ere, suxi, suctum",
       "priority": false,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-matched|explicit|explicit",
       "selected": null,
       "certified": false,
-      "pendingEditorialOverlay": {
-        "reviewId": "LC-LA-0070",
-        "reviewKind": "printed-principal-part-correction",
-        "requiresConfirmation": true,
-        "selected": null,
-        "certified": false
-      }
+      "reviewId": "LC-LA-0070",
+      "reviewKind": "printed-principal-part-correction",
+      "requiresConfirmation": true
     },
     {
       "id": "8255",
@@ -772,7 +808,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-not-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "8272",
@@ -783,7 +820,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-not-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "8662",
@@ -794,7 +832,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "9090",
@@ -805,7 +844,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "10422",
@@ -816,7 +856,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "10718",
@@ -827,7 +868,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|unclassified-notation|explicit|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "10840",
@@ -838,7 +880,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "11182",
@@ -849,7 +892,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "11237",
@@ -860,7 +904,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "11245",
@@ -871,7 +916,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "11270",
@@ -896,7 +942,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-matched|printed-not-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "11361",
@@ -907,7 +954,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "11436",
@@ -918,7 +966,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-matched|printed-partial-match|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "11453",
@@ -929,7 +978,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-matched|printed-partial-match|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "11998",
@@ -940,7 +990,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "12196",
@@ -948,17 +999,13 @@
       "sourceKey": "lasciuio",
       "rawGrammar": "is, ire, ii, itum",
       "priority": false,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
       "certified": false,
-      "pendingEditorialOverlay": {
-        "reviewId": "LC-LA-0072",
-        "reviewKind": "documented-alternative-parts",
-        "requiresConfirmation": true,
-        "selected": null,
-        "certified": false
-      }
+      "reviewId": "LC-LA-0072",
+      "reviewKind": "documented-alternative-parts",
+      "requiresConfirmation": true
     },
     {
       "id": "12360",
@@ -969,7 +1016,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "12981",
@@ -977,17 +1025,13 @@
       "sourceKey": "macresco",
       "rawGrammar": "is, ere, macrŭi, intr.",
       "priority": false,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|unclassified-notation|explicit|empty",
       "selected": null,
       "certified": false,
-      "pendingEditorialOverlay": {
-        "reviewId": "LC-LA-0071",
-        "reviewKind": "printed-principal-part-correction",
-        "requiresConfirmation": true,
-        "selected": null,
-        "certified": false
-      }
+      "reviewId": "LC-LA-0071",
+      "reviewKind": "printed-principal-part-correction",
+      "requiresConfirmation": true
     },
     {
       "id": "13654",
@@ -998,7 +1042,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "13728",
@@ -1022,7 +1067,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "14978",
@@ -1033,7 +1079,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-matched|printed-not-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "14982",
@@ -1044,7 +1091,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "15011",
@@ -1055,7 +1103,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-matched|printed-partial-match|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "15956",
@@ -1077,7 +1126,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|unclassified-notation|explicit|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "16355",
@@ -1102,7 +1152,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "16623",
@@ -1113,7 +1164,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "16928",
@@ -1137,7 +1189,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-not-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "17260",
@@ -1148,7 +1201,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "17368",
@@ -1173,7 +1227,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "17521",
@@ -1238,7 +1293,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "18528",
@@ -1302,7 +1358,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "19110",
@@ -1326,7 +1383,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "19126",
@@ -1337,7 +1395,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|unclassified-notation|explicit|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "19177",
@@ -1390,7 +1449,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-matched|printed-partial-match|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "19602",
@@ -1401,7 +1461,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-matched|printed-partial-match|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "19671",
@@ -1412,7 +1473,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-matched|printed-partial-match|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "19710",
@@ -1434,7 +1496,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "20329",
@@ -1445,7 +1508,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "20615",
@@ -1456,7 +1520,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|dash-and-empty|explicit|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "21007",
@@ -1481,7 +1546,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-not-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "21239",
@@ -1503,7 +1569,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|unclassified-notation|explicit|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "21365",
@@ -1514,7 +1581,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-partial-match|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "21544",
@@ -1525,7 +1593,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "21944",
@@ -1536,7 +1605,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-matched|printed-partial-match|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "22475",
@@ -1547,7 +1617,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "22519",
@@ -1558,7 +1629,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|dash-and-empty|explicit|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "23525",
@@ -1569,7 +1641,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "23549",
@@ -1580,7 +1653,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-partial-match|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "23597",
@@ -1591,7 +1665,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "40224",
@@ -1602,7 +1677,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "40926",
@@ -1655,7 +1731,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "44543",
@@ -1666,7 +1743,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "45126",
@@ -1763,7 +1841,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "47196",
@@ -2125,7 +2204,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|unclassified-notation|explicit|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "48930",
@@ -2192,7 +2272,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-not-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "49250",
@@ -2231,7 +2312,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|unclassified-notation|explicit|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "49487",
@@ -2256,7 +2338,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "49572",
@@ -2407,7 +2490,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "51227",
@@ -2530,7 +2614,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "51830",
@@ -2821,7 +2906,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "54661",
@@ -2832,7 +2918,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "55301",
@@ -3013,7 +3100,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "59029",
@@ -3122,7 +3210,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-partial-match|unclassified-notation|explicit|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "66351",
@@ -3245,7 +3334,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "69408",
@@ -3312,7 +3402,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "70401",
@@ -3337,7 +3428,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "70488",
@@ -3473,7 +3565,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "70867",
@@ -4101,7 +4194,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-matched|printed-partial-match|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "77769",
@@ -4140,7 +4234,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "77801",
@@ -4193,7 +4288,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "77934",
@@ -4204,7 +4300,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|explicit|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "78288",
@@ -4296,7 +4393,8 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "unclassified-notation|printed-partial-match|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "runtimeReview": "nonpriority-advisory"
     },
     {
       "id": "81890",
@@ -4311,30 +4409,10 @@
     }
   ],
   "qualification": {
-    "checkRun": 48878671251,
-    "queryRun": 48878407467,
+    "checkRun": 48880696020,
+    "queryRun": 48880696036,
     "certified": false,
     "sourceDataWrites": 0,
     "automaticConfirmations": 0
-  },
-  "pendingEditorial": {
-    "status": "implemented-awaiting-qualification",
-    "audit": "docs/audits/principal-comprehensive-review-20261211.json",
-    "identities": [
-      "8221",
-      "12981",
-      "12196"
-    ],
-    "projectedSummary": {
-      "rawDiscrepancies": 332,
-      "rawPriority": 211,
-      "withOverlay": 67,
-      "priorityWithOverlay": 54,
-      "withoutOverlay": 265,
-      "priorityWithoutOverlay": 157,
-      "priorityPendingWarning": 151,
-      "priorityOtherSpecificWarning": 6,
-      "priorityWithoutOverlayOrWarning": 0
-    }
   }
 }

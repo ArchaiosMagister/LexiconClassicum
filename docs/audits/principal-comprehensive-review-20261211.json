@@ -2328,7 +2328,8 @@
       "reviewId": "LC-LA-0070",
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "qualification": "qualified-implementation-not-certified"
     },
     {
       "sourceId": "8255",
@@ -2940,7 +2941,8 @@
       "reviewId": "LC-LA-0072",
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "qualification": "qualified-implementation-not-certified"
     },
     {
       "sourceId": "12360",
@@ -3022,7 +3024,8 @@
       "reviewId": "LC-LA-0071",
       "selected": null,
       "certified": false,
-      "requiresConfirmation": true
+      "requiresConfirmation": true,
+      "qualification": "qualified-implementation-not-certified"
     },
     {
       "sourceId": "13654",
@@ -11920,7 +11923,7 @@
     }
   ],
   "runtimeAdvisories": {
-    "status": "implemented-awaiting-qualification",
+    "status": "qualified",
     "identities": [
       "471",
       "1210",
@@ -12033,6 +12036,26 @@
     ],
     "citationFormatUnchanged": true,
     "selected": 0,
+    "certified": 0,
+    "checkRun": 48880696020
+  },
+  "qualification": {
+    "commit": "13d9c4533ec8a2b746bbac9b2ae619746d8dab43",
+    "checkRun": 48880696020,
+    "queryRun": 48880696036,
+    "verifiedNativeIdentities": 332,
+    "selected": 0,
+    "certified": false,
+    "sourceDataWrites": 0
+  },
+  "postQualificationSummary": {
+    "identities": 332,
+    "overlays": 67,
+    "advisories": 265,
+    "priorityOverlays": 54,
+    "priorityAdvisories": 157,
+    "nonpriorityAdvisories": 108,
+    "unclassified": 0,
     "certified": 0
   }
 }

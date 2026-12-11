@@ -1,0 +1,1766 @@
+{
+  "schema": "lexicon-citation-closure/1",
+  "date": "2026-12-11",
+  "commit": "13d9c4533ec8a2b746bbac9b2ae619746d8dab43",
+  "workflowRun": 48880696036,
+  "job": 150321151471,
+  "report": {
+    "schema": "lexicon-gaffiot-cross-check-qualification/1",
+    "sourceRevision": "git:3d83c5cb082d1d3ee64c32a939857f784461d336",
+    "dictionaryEntries": 72163,
+    "nativeIdentities": 81981,
+    "incomplete": 2469,
+    "byStatus": {
+      "no-unique-native-query": 152,
+      "no-supported-supplement": 1948,
+      "multiple-dictionary-identities": 18,
+      "review-candidate": 29,
+      "no-dictionary-match": 322
+    },
+    "proposals": 50,
+    "identitiesWithProposals": 47,
+    "uniqueDictionaryIdentityWithProposal": 29,
+    "ambiguousDictionaryIdentityWithProposal": 18,
+    "additionalIdentitiesWithProposals": 42,
+    "overlapNativeSupplement": 5,
+    "byKind": {
+      "dictionary-supine-review": 7,
+      "dictionary-gender-review": 43
+    },
+    "byMethod": {
+      "bounded-source-suffix": 7,
+      "native-genitive-matches-shared-prefix-suffix": 10,
+      "native-genitive-matches-source-suffix": 32,
+      "full-printed-genitive": 1
+    },
+    "selected": 0,
+    "certified": 0,
+    "correctionWrites": 0,
+    "sourceDataWrites": 0,
+    "dispositions": {
+      "ambiguous-or-missing-native-query": 68,
+      "documented-review-proposal": 210,
+      "insufficient-independent-principal-or-gender-evidence": 1867,
+      "editorial-completion-candidate": 5,
+      "no-independent-dictionary-match": 319
+    },
+    "combined": {
+      "proposedIdentities": 210,
+      "remainingWithoutProposal": 2259,
+      "bySourceSet": {
+        "none": 2259,
+        "native": 78,
+        "Gaffiot": 42,
+        "plural": 82,
+        "exceptional": 3,
+        "native+Gaffiot": 5
+      },
+      "remainingByDiagnostic": {
+        "no-matching-nom-gen-number": 2,
+        "present-perfect-without-supine-evidence": 2127,
+        "restricted-or-missing-gender-evidence": 63,
+        "nom-gen-present-gender-not-parsed": 65,
+        "no-present-in-queried-slots": 1,
+        "no-perfect-in-queried-slots": 1
+      },
+      "remainingByModel": {
+        "inv": 19,
+        "lego": 1293,
+        "audio": 300,
+        "moneo": 397,
+        "eo": 15,
+        "capio": 107,
+        "miles": 45,
+        "deterior": 24,
+        "uita": 2,
+        "ciuis": 22,
+        "corpus": 1,
+        "mare": 3,
+        "malo": 1,
+        "nemo": 1,
+        "nihil": 1,
+        "nolo": 1,
+        "deni": 6,
+        "facio": 10,
+        "fero": 2,
+        "prcum": 4,
+        "quisquis": 1,
+        "aer": 3,
+        "dico": 1
+      },
+      "remainingByPOS": {
+        "n": 67,
+        "v": 2127,
+        "p": 13,
+        "a": 45,
+        "am": 4,
+        "unknown": 2,
+        "cp": 1
+      },
+      "exceptionalByKind": {
+        "explicit-source-indeclinable-proper-name": 1,
+        "native-irregular-plural-citation-review": 1,
+        "native-mixed-noun-adjective-review": 1
+      },
+      "exceptionalExamples": [
+        {
+          "sourceId": "8994",
+          "original": "Frugi",
+          "proposal": "Frugi (nombre propio indecl.)",
+          "rawGrammar": "n. pr. indecl."
+        },
+        {
+          "sourceId": "23837",
+          "original": "vis (f.)",
+          "proposal": "vis (f.); pl. vires, virium",
+          "rawGrammar": "-, f."
+        },
+        {
+          "sourceId": "23931",
+          "original": "Volscus",
+          "proposal": "Volscus, Volsca, Volscum",
+          "rawGrammar": "a, um, nombre y adj."
+        }
+      ],
+      "printedByKind": {},
+      "printedExamples": []
+    },
+    "notationDiagnostics": {
+      "nativeShapes": {
+        "word+other+other": 144,
+        "word+word+word": 106,
+        "word+other": 652,
+        "word+word+other": 123,
+        "word+word": 262,
+        "word+word+word+other": 108,
+        "word+word+other+other": 6,
+        "word+word+word+word": 9,
+        "word+word+dash+dash": 4,
+        "word": 607,
+        "word+word+word+dash": 11,
+        "word+word+dash": 1,
+        "word+word+word+word+other": 1,
+        "word+word+other+dash": 3,
+        "other": 34,
+        "other+word+dash": 1,
+        "other+word+other": 5,
+        "word+other+word": 1,
+        "other+word+word": 1,
+        "word+word+word+dash+word": 1,
+        "other+other": 36,
+        "other+other+word+other": 1,
+        "word+other+other+other": 1,
+        "other+other+other": 6,
+        "other+word+other+other": 1,
+        "word+other+word+other": 1,
+        "empty": 1
+      },
+      "nativeMarkers": {
+        "none": 2106,
+        "dash": 21
+      },
+      "dictionaryShapes": {
+        "1|word-re": 1259,
+        "1|word+word-re": 341,
+        "2|word+word+word-re": 10,
+        "0|": 180,
+        "1|word+word-um+word-re": 22,
+        "1|word": 29,
+        "1|word-um+word-re": 5,
+        "1|word+word-um": 1,
+        "2|word+word-re": 1,
+        "2|word+word-um+word-um+word-re": 1,
+        "1|word+word+word-re": 2,
+        "3|word+word+word-re": 3,
+        "2|word+word+word-um+word-re": 2,
+        "1|word+word+word": 1,
+        "1|other+word+word": 1,
+        "1|word+other": 1,
+        "3|word+other+other+word-re": 1,
+        "1|word+word": 1
+      },
+      "dictionaryMarkers": {
+        "none": 1861
+      },
+      "nativeExamples": [
+        {
+          "sourceId": "34",
+          "head": "ābīto",
+          "rawGrammar": "ĕre, 3, intr.",
+          "shape": "word+other+other"
+        },
+        {
+          "sourceId": "52",
+          "head": "ābnŭo",
+          "rawGrammar": "is, ere, abnui",
+          "shape": "word+word+word"
+        },
+        {
+          "sourceId": "55",
+          "head": "ăbŏlēsco",
+          "rawGrammar": "ēvi, intr.",
+          "shape": "word+other"
+        },
+        {
+          "sourceId": "84",
+          "head": "ābsĭlĭo",
+          "rawGrammar": "is, ire, ivi (ui)",
+          "shape": "word+word+other"
+        },
+        {
+          "sourceId": "172",
+          "head": "āccŏlo",
+          "rawGrammar": "is, ere",
+          "shape": "word+word"
+        },
+        {
+          "sourceId": "194",
+          "head": "ăcĕo",
+          "rawGrammar": "ui, intr.",
+          "shape": "word+other"
+        },
+        {
+          "sourceId": "211",
+          "head": "ăcēsco",
+          "rawGrammar": "is, ere, acacui, intr.",
+          "shape": "word+word+word+other"
+        },
+        {
+          "sourceId": "321",
+          "head": "ădāugēsco",
+          "rawGrammar": "is, ĕre, intr.",
+          "shape": "word+word+other"
+        },
+        {
+          "sourceId": "324",
+          "head": "ādbīto",
+          "rawGrammar": "is, ĕre, intr.",
+          "shape": "word+word+other"
+        },
+        {
+          "sourceId": "329",
+          "head": "āddēnsĕo",
+          "rawGrammar": "es, ēre",
+          "shape": "word+word"
+        },
+        {
+          "sourceId": "332",
+          "head": "āddīsco",
+          "rawGrammar": "is, ere, addidici",
+          "shape": "word+word+word"
+        },
+        {
+          "sourceId": "366",
+          "head": "ādflēcto",
+          "rawGrammar": "is, ere",
+          "shape": "word+word"
+        },
+        {
+          "sourceId": "378",
+          "head": "ādfūlgĕo",
+          "rawGrammar": "es, ere, ulsi, intr.",
+          "shape": "word+word+word+other"
+        },
+        {
+          "sourceId": "442",
+          "head": "ādlūcĕo",
+          "rawGrammar": "es, ere, luxi, intr.",
+          "shape": "word+word+word+other"
+        },
+        {
+          "sourceId": "443",
+          "head": "ādlŭo",
+          "rawGrammar": "is, ere, lui",
+          "shape": "word+word+word"
+        },
+        {
+          "sourceId": "473",
+          "head": "ādmūgĭo",
+          "rawGrammar": "is, ire, iui-ii, intr.",
+          "shape": "word+word+other+other"
+        },
+        {
+          "sourceId": "1204",
+          "head": "āmbĭgo",
+          "rawGrammar": "is, ere, igi, actum",
+          "shape": "word+word+word+word"
+        },
+        {
+          "sourceId": "1415",
+          "head": "āngo",
+          "rawGrammar": "is, ere, -, -",
+          "shape": "word+word+dash+dash"
+        },
+        {
+          "sourceId": "1683",
+          "head": "āppōsco",
+          "rawGrammar": "ĕre",
+          "shape": "word"
+        },
+        {
+          "sourceId": "2056",
+          "head": "āscālpo",
+          "rawGrammar": "is, ere, -, -",
+          "shape": "word+word+dash+dash"
+        },
+        {
+          "sourceId": "2107",
+          "head": "āspārgo",
+          "rawGrammar": "is, ere, persi, persum",
+          "shape": "word+word+word+word"
+        },
+        {
+          "sourceId": "2139",
+          "head": "āssĭlĭo",
+          "rawGrammar": "is, ire, silui, -",
+          "shape": "word+word+word+dash"
+        },
+        {
+          "sourceId": "2547",
+          "head": "bālbūtĭo",
+          "rawGrammar": "is, iui, -",
+          "shape": "word+word+dash"
+        },
+        {
+          "sourceId": "2816",
+          "head": "bīto",
+          "rawGrammar": "ĕre, intr.",
+          "shape": "word+other"
+        },
+        {
+          "sourceId": "4061",
+          "head": "cīrcŭĕo",
+          "rawGrammar": "is, ire, ii, itum",
+          "shape": "word+word+word+word"
+        },
+        {
+          "sourceId": "4752",
+          "head": "cōncălĕo",
+          "rawGrammar": "eo, es, ere, ŭi, intr.",
+          "shape": "word+word+word+word+other"
+        },
+        {
+          "sourceId": "6007",
+          "head": "dēbāttŭo",
+          "rawGrammar": "ĕre",
+          "shape": "word"
+        },
+        {
+          "sourceId": "6149",
+          "head": "dēfērvēsco",
+          "rawGrammar": "is, ere, ferui o ferbui, -",
+          "shape": "word+word+other+dash"
+        },
+        {
+          "sourceId": "6261",
+          "head": "dēlĭtēsco,dēlĭtīsco",
+          "rawGrammar": "is, ere, litui, -",
+          "shape": "word+word+word+dash"
+        },
+        {
+          "sourceId": "6431",
+          "head": "dērĭgēsco",
+          "rawGrammar": "i, ere, rigui, -",
+          "shape": "word+word+word+dash"
+        },
+        {
+          "sourceId": "6874",
+          "head": "dīspŭdĕt",
+          "rawGrammar": "(me)",
+          "shape": "other"
+        },
+        {
+          "sourceId": "8024",
+          "head": "ēxhōrrĕo",
+          "rawGrammar": "ēre",
+          "shape": "word"
+        },
+        {
+          "sourceId": "8547",
+          "head": "fĕrōcĭo",
+          "rawGrammar": "is, ire, īvi (ĭi), intr.",
+          "shape": "word+word+other+other"
+        },
+        {
+          "sourceId": "10043",
+          "head": "hōrrēsco",
+          "rawGrammar": "is ere, horrui, -",
+          "shape": "other+word+dash"
+        },
+        {
+          "sourceId": "10097",
+          "head": "hūmēsco",
+          "rawGrammar": "iѕ, ĕre, intr.",
+          "shape": "other+word+other"
+        },
+        {
+          "sourceId": "10399",
+          "head": "īmmūgĭo",
+          "rawGrammar": "is, ire, īvi (ĭià, intr.",
+          "shape": "word+word+other+other"
+        },
+        {
+          "sourceId": "10621",
+          "head": "īncēsso",
+          "rawGrammar": "cessivi, (cessi), ere",
+          "shape": "word+other+word"
+        },
+        {
+          "sourceId": "12462",
+          "head": "lĭbĕo",
+          "rawGrammar": "v.",
+          "shape": "other"
+        },
+        {
+          "sourceId": "14603",
+          "head": "nōlo",
+          "rawGrammar": "non uis, nolle, nolui",
+          "shape": "other+word+word"
+        },
+        {
+          "sourceId": "14974",
+          "head": "ōbstŭpēsco,ōbstĭpēsco",
+          "rawGrammar": "is, ere, stupui (stipui), -",
+          "shape": "word+word+other+dash"
+        },
+        {
+          "sourceId": "15032",
+          "head": "ōccĭno",
+          "rawGrammar": "is, ere, cecini (cecinui), -",
+          "shape": "word+word+other+dash"
+        },
+        {
+          "sourceId": "15624",
+          "head": "pāllēsco",
+          "rawGrammar": "pallŭi, 3, intr.",
+          "shape": "word+other+other"
+        },
+        {
+          "sourceId": "17648",
+          "head": "prāetērflŭo",
+          "rawGrammar": "is, ere, -, -",
+          "shape": "word+word+dash+dash"
+        },
+        {
+          "sourceId": "19370",
+          "head": "rŭbēsco",
+          "rawGrammar": "is, ere, bui, -, ere",
+          "shape": "word+word+word+dash+word"
+        },
+        {
+          "sourceId": "22527",
+          "head": "trānslūcĕo",
+          "rawGrammar": "es ēre, intr.",
+          "shape": "other+other"
+        },
+        {
+          "sourceId": "23564",
+          "head": "vēsānĭo",
+          "rawGrammar": "īre, 4, intr.",
+          "shape": "word+other+other"
+        },
+        {
+          "sourceId": "40365",
+          "head": "ābtōrquĕo",
+          "rawGrammar": "ēre (= obtorqueo)",
+          "shape": "other"
+        },
+        {
+          "sourceId": "41189",
+          "head": "ādtŏlo",
+          "rawGrammar": "no perf. or sup., 3",
+          "shape": "other+other"
+        },
+        {
+          "sourceId": "43874",
+          "head": "ăvĕō",
+          "rawGrammar": "(hăvĕo), ēre, intr.",
+          "shape": "other+word+other"
+        },
+        {
+          "sourceId": "45126",
+          "head": "cāecūtĭo",
+          "rawGrammar": "no perf., īre, intr.",
+          "shape": "other+word+other"
+        },
+        {
+          "sourceId": "47277",
+          "head": "clāngo",
+          "rawGrammar": "no perf., no perf., ĕre, 3",
+          "shape": "other+other+word+other"
+        },
+        {
+          "sourceId": "48711",
+          "head": "cōndēscēndo",
+          "rawGrammar": "ĕre, no perf., 3, intr.",
+          "shape": "word+other+other+other"
+        },
+        {
+          "sourceId": "49082",
+          "head": "cōnnīvĕo",
+          "rawGrammar": "nīvi or nixi, 2, intr.",
+          "shape": "other+other+other"
+        },
+        {
+          "sourceId": "55501",
+          "head": "fāetēsco",
+          "rawGrammar": "no perf. nor sup., 3, intr.",
+          "shape": "other+other+other"
+        },
+        {
+          "sourceId": "55866",
+          "head": "fētēsco",
+          "rawGrammar": "no perf. nor sup., 3, intr.",
+          "shape": "other+other+other"
+        },
+        {
+          "sourceId": "58292",
+          "head": "hūmĕo",
+          "rawGrammar": "no perf. nor sup., ēre, 2, intr.",
+          "shape": "other+word+other+other"
+        },
+        {
+          "sourceId": "59671",
+          "head": "īncūrvēsco",
+          "rawGrammar": "3, intr.",
+          "shape": "other+other"
+        },
+        {
+          "sourceId": "69797",
+          "head": "pōenĭtĕo",
+          "rawGrammar": "ui, no sup., ēre, 2",
+          "shape": "word+other+word+other"
+        },
+        {
+          "sourceId": "81880",
+          "head": "parvĭpēndo",
+          "rawGrammar": "",
+          "shape": "empty"
+        }
+      ],
+      "printedReviewInputs": [
+        {
+          "sourceId": "1204",
+          "head": "āmbĭgo",
+          "entry": "ambigo, ambigavi (3ª)",
+          "rawGrammar": "is, ere, igi, actum",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "āmbĭgō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "āmbĭgāvī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "1415",
+          "head": "āngo",
+          "entry": "ango, angavi (3ª)",
+          "rawGrammar": "is, ere, -, -",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "āngō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "āngāvī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "2056",
+          "head": "āscālpo",
+          "entry": "ascalpo, ascalpavi (3ª)",
+          "rawGrammar": "is, ere, -, -",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "āscālpō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "āscālpāvī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "2107",
+          "head": "āspārgo",
+          "entry": "aspargo, aspargavi (3ª)",
+          "rawGrammar": "is, ere, persi, persum",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "āspārgō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "āspārgāvī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "2139",
+          "head": "āssĭlĭo",
+          "entry": "assilio, assilui / assilivi (4ª)",
+          "rawGrammar": "is, ire, silui, -",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "āssĭlĭō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "āssĭlŭī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              },
+              {
+                "surface": "ā̆ssī̆līvī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "2547",
+          "head": "bālbūtĭo",
+          "entry": "balbutio, balbutivi (4ª)",
+          "rawGrammar": "is, iui, -",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "bālbūtĭō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "bālbūtīvī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "4061",
+          "head": "cīrcŭĕo",
+          "entry": "circueo, circuii / circuivi (irr.)",
+          "rawGrammar": "is, ire, ii, itum",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "cīrcŭĕō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "cīrcŭĭī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              },
+              {
+                "surface": "cīrcŭīvī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "4933",
+          "head": "cōnflŭo",
+          "entry": "confluo, confluxi (3ª)",
+          "rawGrammar": "is, ere, fluxi, fluctum",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "cōnflŭō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "cōnflūxī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "6149",
+          "head": "dēfērvēsco",
+          "entry": "defervesco, defervui / deferbui (3ª)",
+          "rawGrammar": "is, ere, ferui o ferbui, -",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "dēfērvēscō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "dēfērvŭī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              },
+              {
+                "surface": "dēfērbŭī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "6261",
+          "head": "dēlĭtēsco,dēlĭtīsco",
+          "entry": "delitesco, delitui (3ª)",
+          "rawGrammar": "is, ere, litui, -",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "dēlĭtēscō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              },
+              {
+                "surface": "dēlĭtīscō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "dēlĭtŭī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "6431",
+          "head": "dērĭgēsco",
+          "entry": "derigesco, derigui (3ª)",
+          "rawGrammar": "i, ere, rigui, -",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "dērĭgēscō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "dērĭgŭī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "7391",
+          "head": "ēlāngụēsco",
+          "entry": "elanguesco, elangui (3ª)",
+          "rawGrammar": "is, ere, gui, -",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "ēlāngụēscō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "ēlāngŭī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "10043",
+          "head": "hōrrēsco",
+          "entry": "horresco, horrui (3ª)",
+          "rawGrammar": "is ere, horrui, -",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "hōrrēscō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "hōrrŭī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "12106",
+          "head": "lāngụēsco",
+          "entry": "languesco, langui (3ª)",
+          "rawGrammar": "is, ere, langui, -",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "lāngụēscō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "lāngŭī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "12568",
+          "head": "lĭgūrrĭo",
+          "entry": "ligurrio, ligurrivi (4ª)",
+          "rawGrammar": "is, ite, iui, -",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "lĭgūrrĭō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "lĭgūrrīvī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "14974",
+          "head": "ōbstŭpēsco,ōbstĭpēsco",
+          "entry": "obstupesco, obstupui / obstipui (3ª)",
+          "rawGrammar": "is, ere, stupui (stipui), -",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "ōbstŭpēscō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              },
+              {
+                "surface": "ōbstĭpēscō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "ōbstŭpŭī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              },
+              {
+                "surface": "ōbstĭpŭī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "15032",
+          "head": "ōccĭno",
+          "entry": "occino, occecini / occecinui (3ª)",
+          "rawGrammar": "is, ere, cecini (cecinui), -",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "ōccĭnō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "ōccĕcĭnī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              },
+              {
+                "surface": "ōccĕcĭnŭī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "15832",
+          "head": "pārtŭrĭo",
+          "entry": "parturio, parturivi (4ª)",
+          "rawGrammar": "is, ite, iui, -",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "pārtŭrĭō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "pārtŭrīvī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "16355",
+          "head": "pērmădĕfăcĭo",
+          "entry": "permadefacio, permadefeci (mx.)",
+          "rawGrammar": "is, ere, feci, factum",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "pērmădĕfăcĭō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "pērmădĕfēcī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "17648",
+          "head": "prāetērflŭo",
+          "entry": "praeterfluo, praeterfluavi (3ª)",
+          "rawGrammar": "is, ere, -, -",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "prāetērflŭō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "prāetērflŭāvī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "18962",
+          "head": "rĕlāngụēsco",
+          "entry": "relanguesco, relangui (3ª)",
+          "rawGrammar": "is, ere, ui, -",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "rĕlāngụēscō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "rĕlāngŭī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "19288",
+          "head": "rĭgĕo",
+          "entry": "rigeo, rigeavi (2ª)",
+          "rawGrammar": "es, ere, -, -",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "rĭgĕō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "rĭgĕāvī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "19370",
+          "head": "rŭbēsco",
+          "entry": "rubesco, rubui (3ª)",
+          "rawGrammar": "is, ere, bui, -, ere",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "rŭbēscō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "rŭbŭī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "20615",
+          "head": "sĭtĭo",
+          "entry": "sitio, sitii / sitivi (4ª)",
+          "rawGrammar": "is, ire, iui, -",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "sĭtĭō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "sĭtĭī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              },
+              {
+                "surface": "sĭtīvī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "21239",
+          "head": "sūbjĭcĭo",
+          "entry": "subjicio, subjiciavi (mx.)",
+          "rawGrammar": "is, ere, ieci, iectum",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "sūbjĭcĭō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "sūbjĭcĭāvī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "22519",
+          "head": "trānsĭlĭo",
+          "entry": "transilio, transilui / transilivi (4ª)",
+          "rawGrammar": "is, ire, ilui, -",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "trānsĭlĭō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "trānsĭlŭī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              },
+              {
+                "surface": "trā̆nsī̆līvī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "23101",
+          "head": "ūrgụĕo",
+          "entry": "urgueo, ursi (2ª)",
+          "rawGrammar": "es, ere, ursi, -",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "ūrgụĕō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "ūrsī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "65585",
+          "head": "nī̆grefacĭo",
+          "entry": "nigrefacio, nigrefaciavi (mx.)",
+          "rawGrammar": "is, ere, feci, factum",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "nī̆grē̆fā̆cĭō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "nī̆grē̆fā̆cĭāvī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        },
+        {
+          "sourceId": "81890",
+          "head": "prendo",
+          "entry": "prendo, prendidi (3ª)",
+          "rawGrammar": "is, ere, i, prensum",
+          "category": "verb",
+          "slots": {
+            "present": [
+              {
+                "surface": "prē̆ndō̆",
+                "sourceTagId": 121,
+                "sourceTag": "present indicative active 1st singular",
+                "raw": "presente de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "perfect": [
+              {
+                "surface": "prē̆ndīdī",
+                "sourceTagId": 139,
+                "sourceTag": "perfect indicative active 1st singular",
+                "raw": "perfecto de indicativo activo, 1ª pers. singular"
+              }
+            ],
+            "participle": []
+          }
+        }
+      ]
+    },
+    "editorial": {
+      "changed": 67,
+      "correctedIncomplete": 5,
+      "alreadyComplete": 51,
+      "stillIncomplete": 11,
+      "overlapReview": 0,
+      "examples": [
+        {
+          "sourceId": "582",
+          "original": "adsugo, adsugavi, adsuctum (3ª)",
+          "effective": "adsugo, –, adsuctum (3ª)",
+          "correction": "LC-LA-0038"
+        },
+        {
+          "sourceId": "1204",
+          "original": "ambigo, ambigavi (3ª)",
+          "effective": "ambigo (3ª)",
+          "correction": "LC-LA-0008"
+        },
+        {
+          "sourceId": "1415",
+          "original": "ango, angavi (3ª)",
+          "effective": "ango, anxi, anctum / anxum (3ª)",
+          "correction": "LC-LA-0036"
+        },
+        {
+          "sourceId": "2056",
+          "original": "ascalpo, ascalpavi (3ª)",
+          "effective": "ascalpo, –, – (3ª)",
+          "correction": "LC-LA-0039"
+        },
+        {
+          "sourceId": "2107",
+          "original": "aspargo, aspargavi (3ª)",
+          "effective": "aspargo, aspersi, aspersum (3ª)",
+          "correction": "LC-LA-0035"
+        },
+        {
+          "sourceId": "4100",
+          "original": "circumlino, circumlinisti, circumlitum (3ª)",
+          "effective": "circumlino, –, circumlitum (3ª)",
+          "correction": "LC-LA-0026"
+        },
+        {
+          "sourceId": "4256",
+          "original": "claudo, claudavi, clausum (3ª)",
+          "effective": "claudo, –, clausum (3ª)",
+          "correction": "LC-LA-0012"
+        },
+        {
+          "sourceId": "4847",
+          "original": "concustodio, concustodivi, concustodi(um (4ª)",
+          "effective": "concustodio, concustodivi, concustoditum (4ª)",
+          "correction": "LC-LA-0007"
+        },
+        {
+          "sourceId": "4945",
+          "original": "confulcio, confulciavi, confultum (4ª)",
+          "effective": "confulcio, –, confultum (4ª)",
+          "correction": "LC-LA-0040"
+        },
+        {
+          "sourceId": "6254",
+          "original": "delino, delinavi, delitum (3ª)",
+          "effective": "delino, –, delitum (3ª)",
+          "correction": "LC-LA-0060"
+        },
+        {
+          "sourceId": "6337",
+          "original": "denseo, denseavi, densetum (2ª)",
+          "effective": "denseo, densi, densetum (2ª)",
+          "correction": "LC-LA-0041"
+        },
+        {
+          "sourceId": "6358",
+          "original": "depango, depangavi, depactum (3ª)",
+          "effective": "depango, –, depactum (3ª)",
+          "correction": "LC-LA-0042"
+        },
+        {
+          "sourceId": "6446",
+          "original": "descisco, descivi, descitum (3ª)",
+          "effective": "descisco, descivi / descii, descitum (3ª)",
+          "correction": "LC-LA-0032"
+        },
+        {
+          "sourceId": "6452",
+          "original": "desero, deseravi, desitum (3ª)",
+          "effective": "desero, –, desitum (3ª)",
+          "correction": "LC-LA-0046"
+        },
+        {
+          "sourceId": "6522",
+          "original": "detendo, detendavi, detensum (3ª)",
+          "effective": "detendo, detendi, detensum (3ª)",
+          "correction": "LC-LA-0043"
+        },
+        {
+          "sourceId": "6964",
+          "original": "divendo, divendavi, divenditum (3ª)",
+          "effective": "divendo, divendidi, divenditum (3ª)",
+          "correction": "LC-LA-0044"
+        },
+        {
+          "sourceId": "7399",
+          "original": "elavo, elavavi, elautum / elotum (1ª)",
+          "effective": "elavo, elavi, elautum / elotum (1ª)",
+          "correction": "LC-LA-0027"
+        },
+        {
+          "sourceId": "7887",
+          "original": "eviscero, evisceravi, evisceratum (1ª)",
+          "effective": "eviscero, –, evisceratum (1ª)",
+          "correction": "LC-LA-0066"
+        },
+        {
+          "sourceId": "8085",
+          "original": "expando, expandi, expansum (3ª)",
+          "effective": "expando, expandi, expansum / expassum (3ª)",
+          "correction": "LC-LA-0029"
+        },
+        {
+          "sourceId": "8202",
+          "original": "exspargo, exspargavi, exspersum (3ª)",
+          "effective": "exspargo, exspersi, exspersum (3ª)",
+          "correction": "LC-LA-0047"
+        },
+        {
+          "sourceId": "8221",
+          "original": "exsugo, exi, exsuctum (3ª)",
+          "effective": "exsugo, exsuxi, exsuctum (3ª)",
+          "correction": "LC-LA-0070"
+        },
+        {
+          "sourceId": "12196",
+          "original": "lascivio, lascivi / lascii, lascitum (4ª)",
+          "effective": "lascivio, lascivii, lascivitum (4ª)",
+          "correction": "LC-LA-0072"
+        },
+        {
+          "sourceId": "12981",
+          "original": "macresco, macrescrui (3ª)",
+          "effective": "macresco, macrui (3ª)",
+          "correction": "LC-LA-0071"
+        },
+        {
+          "sourceId": "13728",
+          "original": "mingo, minxi, minctum (3ª)",
+          "effective": "mingo, minxi, minctum / mictum (3ª)",
+          "correction": "LC-LA-0030"
+        },
+        {
+          "sourceId": "15956",
+          "original": "pavefacio, pavefaciavi, pavefactum (mx.)",
+          "effective": "pavefacio, pavefeci, pavefactum (mx.)",
+          "correction": "LC-LA-0013"
+        },
+        {
+          "sourceId": "16928",
+          "original": "piso, pinsi, pinsum (3ª)",
+          "effective": "piso, pinsi / pinsui, pinsum / pinsitum / pistum (3ª)",
+          "correction": "LC-LA-0028"
+        },
+        {
+          "sourceId": "17368",
+          "original": "praeacuo, praeacuavi, praeacutum (3ª)",
+          "effective": "praeacuo, praeacui, praeacutum (3ª)",
+          "correction": "LC-LA-0048"
+        },
+        {
+          "sourceId": "17521",
+          "original": "praemordeo, praemorsi, praemorsum (2ª)",
+          "effective": "praemordeo, praemorsi / praemordi, praemorsum (2ª)",
+          "correction": "LC-LA-0034"
+        },
+        {
+          "sourceId": "17643",
+          "original": "praeterago, praeteragavi, praeteractum (3ª)",
+          "effective": "praeterago, –, praeteractum (3ª)",
+          "correction": "LC-LA-0058"
+        },
+        {
+          "sourceId": "17648",
+          "original": "praeterfluo, praeterfluavi (3ª)",
+          "effective": "praeterfluo, –, – (3ª)",
+          "correction": "LC-LA-0049"
+        },
+        {
+          "sourceId": "17862",
+          "original": "procurro, procurri, procursum (3ª)",
+          "effective": "procurro, procurri / procucurri, procursum (3ª)",
+          "correction": "LC-LA-0031"
+        },
+        {
+          "sourceId": "18528",
+          "original": "quatio, quatiavi, quassum (mx.)",
+          "effective": "quatio, –, quassum (mx.)",
+          "correction": "LC-LA-0011"
+        },
+        {
+          "sourceId": "18817",
+          "original": "recompono, recomponavi, recompositum (3ª)",
+          "effective": "recompono, –, recompositum (3ª)",
+          "correction": "LC-LA-0050"
+        },
+        {
+          "sourceId": "19007",
+          "original": "remollio, remolliavi, remollitum (4ª)",
+          "effective": "remollio, remollivi, remollitum (4ª)",
+          "correction": "LC-LA-0051"
+        },
+        {
+          "sourceId": "19110",
+          "original": "rescisco, rescivi, rescitum (3ª)",
+          "effective": "rescisco, rescivi / rescii, rescitum (3ª)",
+          "correction": "LC-LA-0033"
+        },
+        {
+          "sourceId": "19177",
+          "original": "retero, reteravi, retritum (3ª)",
+          "effective": "retero, –, retritum (3ª)",
+          "correction": "LC-LA-0059"
+        },
+        {
+          "sourceId": "19204",
+          "original": "retrudo, retrudavi, retrusum (3ª)",
+          "effective": "retrudo, retrusi, retrusum (3ª)",
+          "correction": "LC-LA-0052"
+        },
+        {
+          "sourceId": "19288",
+          "original": "rigeo, rigeavi (2ª)",
+          "effective": "rigeo, rigui (2ª)",
+          "correction": "LC-LA-0037"
+        },
+        {
+          "sourceId": "19710",
+          "original": "sapio, sapiavi (mx.)",
+          "effective": "sapio, sapii / sapivi / sapui (mx.)",
+          "correction": "LC-LA-0010"
+        },
+        {
+          "sourceId": "21239",
+          "original": "subjicio, subjiciavi (mx.)",
+          "effective": "subjicio, subjeci, subjectum (mx.)",
+          "correction": "LC-LA-0006"
+        },
+        {
+          "sourceId": "45126",
+          "original": "caecutio, caecutiavi (4ª)",
+          "effective": "caecutio, – (4ª)",
+          "correction": "LC-LA-0067"
+        },
+        {
+          "sourceId": "47076",
+          "original": "circumnecto, circumnectavi, circumnexum (3ª)",
+          "effective": "circumnecto, circumnexui, circumnexum (3ª)",
+          "correction": "LC-LA-0053"
+        },
+        {
+          "sourceId": "47151",
+          "original": "circumstringo, circumstringavi, circumstrictum (3ª)",
+          "effective": "circumstringo, –, circumstrictum (3ª)",
+          "correction": "LC-LA-0054"
+        },
+        {
+          "sourceId": "47196",
+          "original": "circumvincio, circumvinciavi, circumvinctum (4ª)",
+          "effective": "circumvincio, –, circumvinctum (4ª)",
+          "correction": "LC-LA-0055"
+        },
+        {
+          "sourceId": "47477",
+          "original": "coaedifico, coaedificavi, coaedificatum (1ª)",
+          "effective": "coaedifico, –, coaedificatum (1ª)",
+          "correction": "LC-LA-0068"
+        },
+        {
+          "sourceId": "48050",
+          "original": "commando, commansus sum (3ª)",
+          "effective": "commando, –, commansum (3ª)",
+          "correction": "LC-LA-0017"
+        },
+        {
+          "sourceId": "48278",
+          "original": "compasco, compascavi, compastum (3ª)",
+          "effective": "compasco, compavi, compastum (3ª)",
+          "correction": "LC-LA-0056"
+        },
+        {
+          "sourceId": "51560",
+          "original": "depolio, depoliavi, depolitum (4ª)",
+          "effective": "depolio, –, depolitum (4ª)",
+          "correction": "LC-LA-0061"
+        },
+        {
+          "sourceId": "52219",
+          "original": "difringo, difringavi, difractum (3ª)",
+          "effective": "difringo, diffregi, difractum (3ª)",
+          "correction": "LC-LA-0057"
+        },
+        {
+          "sourceId": "55500",
+          "original": "faeteo, faeteavi (2ª)",
+          "effective": "faeteo, – (2ª)",
+          "correction": "LC-LA-0069"
+        },
+        {
+          "sourceId": "65585",
+          "original": "nigrefacio, nigrefaciavi (mx.)",
+          "effective": "nigrefacio, nigrefeci, nigrefactum (mx.)",
+          "correction": "LC-LA-0045"
+        },
+        {
+          "sourceId": "70260",
+          "original": "praecognosco, praecognoscavi, praecognitum (3ª)",
+          "effective": "praecognosco, praecognovi, praecognitum (3ª)",
+          "correction": "LC-LA-0062"
+        },
+        {
+          "sourceId": "70273",
+          "original": "praeconsumo, praeconsumavi, praeconsumptum (3ª)",
+          "effective": "praeconsumo, –, praeconsumptum (3ª)",
+          "correction": "LC-LA-0063"
+        },
+        {
+          "sourceId": "70649",
+          "original": "praerado, praerasus sum (3ª)",
+          "effective": "praerado, –, praerasum (3ª)",
+          "correction": "LC-LA-0018"
+        },
+        {
+          "sourceId": "71602",
+          "original": "prospergo, prospersus sum (3ª)",
+          "effective": "prospergo, –, prospersum (3ª)",
+          "correction": "LC-LA-0019"
+        },
+        {
+          "sourceId": "71711",
+          "original": "proverto, proversus sum (3ª)",
+          "effective": "proverto, –, proversum (3ª)",
+          "correction": "LC-LA-0020"
+        },
+        {
+          "sourceId": "71728",
+          "original": "provorto, provorsus sum (3ª)",
+          "effective": "provorto, –, provorsum (3ª)",
+          "correction": "LC-LA-0021"
+        },
+        {
+          "sourceId": "72110",
+          "original": "putisco, putiscavi (3ª)",
+          "effective": "putisco, putui (3ª)",
+          "correction": "LC-LA-0014"
+        },
+        {
+          "sourceId": "72657",
+          "original": "raucio, rausus sum (4ª)",
+          "effective": "raucio, rausi, rausum (4ª)",
+          "correction": "LC-LA-0024"
+        },
+        {
+          "sourceId": "72852",
+          "original": "redaccendo, redaccensus sum (3ª)",
+          "effective": "redaccendo, –, redaccensum (3ª)",
+          "correction": "LC-LA-0022"
+        },
+        {
+          "sourceId": "73088",
+          "original": "relido, relisus sum (3ª)",
+          "effective": "relido, relisi, relisum (3ª)",
+          "correction": "LC-LA-0025"
+        },
+        {
+          "sourceId": "73622",
+          "original": "revivesco, revivescavi (3ª)",
+          "effective": "revivesco, revixi (3ª)",
+          "correction": "LC-LA-0015"
+        },
+        {
+          "sourceId": "77011",
+          "original": "subinvideo, subinvisus sum (2ª)",
+          "effective": "subinvideo, –, subinvisum (2ª)",
+          "correction": "LC-LA-0023"
+        },
+        {
+          "sourceId": "77381",
+          "original": "suburo, suburavi, subustum (3ª)",
+          "effective": "suburo, subussi, subustum (3ª)",
+          "correction": "LC-LA-0064"
+        },
+        {
+          "sourceId": "77776",
+          "original": "superimpono, superimponavi, superimpositum (3ª)",
+          "effective": "superimpono, superimposui, superimpositum (3ª)",
+          "correction": "LC-LA-0065"
+        },
+        {
+          "sourceId": "80994",
+          "original": "vivisco, viviscavi (3ª)",
+          "effective": "vivisco, vixi (3ª)",
+          "correction": "LC-LA-0016"
+        },
+        {
+          "sourceId": "81890",
+          "original": "prendo, prendidi (3ª)",
+          "effective": "prendo, prendi / prendidi, prensum (3ª)",
+          "correction": "LC-LA-0009"
+        }
+      ]
+    },
+    "remainingWithoutProposalOrEditorialCompletion": 2254
+  },
+  "scope": "210 distinct review proposals and five editorial completion candidates; neither implies automatic teacher confirmation. No private dictionary article bodies or reconstructed unattested forms."
+}
