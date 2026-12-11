@@ -1,0 +1,666 @@
+{
+  "schema": "lexicon-elision-principal-followup/1",
+  "date": "2026-12-11",
+  "qualifiedCode": "09e42d9160516c7bcd4a2585870e80f0c9de76a4",
+  "core": {
+    "runId": 48861681036,
+    "jobId": 150253971108,
+    "tests": 602,
+    "passed": 602
+  },
+  "context": {
+    "runId": 48861456152,
+    "jobId": 150253178198,
+    "fixtures": 398,
+    "positive": 471,
+    "controls": 109,
+    "extendedMatched": 459,
+    "uncovered": 10,
+    "unavailable": 2,
+    "controlAbstained": 98,
+    "controlHint": 10,
+    "controlUnavailable": 1,
+    "automaticConfirmations": 0,
+    "corpora": [
+      {
+        "corpus": "context-corpus",
+        "fixtures": 88,
+        "positive": 91,
+        "controls": 4,
+        "baselineMatched": 28,
+        "extendedMatched": 91,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 4,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 118,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-challenge-corpus",
+        "fixtures": 30,
+        "positive": 107,
+        "controls": 8,
+        "baselineMatched": 17,
+        "extendedMatched": 101,
+        "uncovered": 4,
+        "unavailable": 2,
+        "controlAbstained": 5,
+        "controlHint": 3,
+        "controlUnavailable": 0,
+        "distinctForms": 545,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-third-corpus",
+        "fixtures": 18,
+        "positive": 26,
+        "controls": 5,
+        "baselineMatched": 3,
+        "extendedMatched": 22,
+        "uncovered": 4,
+        "unavailable": 0,
+        "controlAbstained": 4,
+        "controlHint": 0,
+        "controlUnavailable": 1,
+        "distinctForms": 659,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-contrast-corpus",
+        "fixtures": 30,
+        "positive": 21,
+        "controls": 11,
+        "baselineMatched": 0,
+        "extendedMatched": 21,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 11,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 681,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-ambiguity-corpus",
+        "fixtures": 18,
+        "positive": 14,
+        "controls": 10,
+        "baselineMatched": 3,
+        "extendedMatched": 14,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 5,
+        "controlHint": 5,
+        "controlUnavailable": 0,
+        "distinctForms": 696,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-cum-corpus",
+        "fixtures": 8,
+        "positive": 10,
+        "controls": 2,
+        "baselineMatched": 0,
+        "extendedMatched": 10,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 2,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 706,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-classical-fourth-corpus",
+        "fixtures": 30,
+        "positive": 71,
+        "controls": 5,
+        "baselineMatched": 7,
+        "extendedMatched": 71,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 4,
+        "controlHint": 1,
+        "controlUnavailable": 0,
+        "distinctForms": 855,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-embedded-corpus",
+        "fixtures": 19,
+        "positive": 11,
+        "controls": 8,
+        "baselineMatched": 0,
+        "extendedMatched": 10,
+        "uncovered": 1,
+        "unavailable": 0,
+        "controlAbstained": 8,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 876,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-classical-fifth-corpus",
+        "fixtures": 24,
+        "positive": 42,
+        "controls": 1,
+        "baselineMatched": 2,
+        "extendedMatched": 41,
+        "uncovered": 1,
+        "unavailable": 0,
+        "controlAbstained": 1,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 982,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-personal-pronoun-corpus",
+        "fixtures": 13,
+        "positive": 6,
+        "controls": 7,
+        "baselineMatched": 0,
+        "extendedMatched": 6,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 7,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 993,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-attributive-corpus",
+        "fixtures": 40,
+        "positive": 23,
+        "controls": 17,
+        "baselineMatched": 0,
+        "extendedMatched": 23,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 16,
+        "controlHint": 1,
+        "controlUnavailable": 0,
+        "distinctForms": 1040,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-errata-genitive-corpus",
+        "fixtures": 15,
+        "positive": 9,
+        "controls": 6,
+        "baselineMatched": 0,
+        "extendedMatched": 9,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 6,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 1058,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-source-orthography-corpus",
+        "fixtures": 11,
+        "positive": 6,
+        "controls": 5,
+        "baselineMatched": 1,
+        "extendedMatched": 6,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 5,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 1064,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-dative-bridge-corpus",
+        "fixtures": 18,
+        "positive": 11,
+        "controls": 7,
+        "baselineMatched": 0,
+        "extendedMatched": 11,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 7,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 1086,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-genitive-disjoint-corpus",
+        "fixtures": 16,
+        "positive": 11,
+        "controls": 5,
+        "baselineMatched": 0,
+        "extendedMatched": 11,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 5,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 1098,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-elided-embedded-corpus",
+        "fixtures": 20,
+        "positive": 12,
+        "controls": 8,
+        "baselineMatched": 0,
+        "extendedMatched": 12,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 8,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 1110,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      }
+    ]
+  },
+  "bilingual": {
+    "runId": 48861456260,
+    "chromiumAndWebkit": "success",
+    "jobs": [
+      150253178377,
+      150253178795
+    ]
+  },
+  "panel": {
+    "runId": 48861456283,
+    "chromiumAndWebkit": "success",
+    "jobs": [
+      150253178366,
+      150253178922
+    ]
+  },
+  "nativeErrata": [
+    {
+      "id": "21239",
+      "head": "subjicio",
+      "originalCitation": "subjicio, subjiciavi (mx.)",
+      "correctedCitation": "subjicio, subjeci, subjectum (mx.)",
+      "nativeRows": 189,
+      "effectiveRows": 190,
+      "corrections": 33,
+      "excluded": 0,
+      "principal": [
+        {
+          "surface": "subjeci",
+          "originalSurface": "sūbjĭcĭāvī",
+          "sourceTagId": 139,
+          "correction": "LC-LA-0006"
+        },
+        {
+          "surface": "subjectum",
+          "originalSurface": null,
+          "sourceTagId": null,
+          "correction": "LC-LA-0006"
+        }
+      ]
+    },
+    {
+      "id": "4847",
+      "head": "concustodio",
+      "originalCitation": "concustodio, concustodivi, concustodi(um (4ª)",
+      "correctedCitation": "concustodio, concustodivi, concustoditum (4ª)",
+      "nativeRows": 263,
+      "effectiveRows": 263,
+      "corrections": 74,
+      "excluded": 0,
+      "principal": [
+        {
+          "surface": "concustoditum",
+          "originalSurface": "cōncūstōdī(ŭm",
+          "sourceTagId": 265,
+          "correction": "LC-LA-0007"
+        }
+      ]
+    },
+    {
+      "id": "1204",
+      "head": "ambigo",
+      "originalCitation": "ambigo, ambigavi (3ª)",
+      "correctedCitation": "ambigo (3ª)",
+      "nativeRows": 189,
+      "effectiveRows": 157,
+      "corrections": 0,
+      "excluded": 32,
+      "principal": []
+    },
+    {
+      "id": "81890",
+      "head": "prendo",
+      "originalCitation": "prendo, prendidi (3ª)",
+      "correctedCitation": "prendo, prendi / prendidi, prensum (3ª)",
+      "nativeRows": 189,
+      "effectiveRows": 191,
+      "corrections": 2,
+      "excluded": 0,
+      "principal": [
+        {
+          "surface": "prensum",
+          "originalSurface": null,
+          "sourceTagId": null,
+          "correction": "LC-LA-0009"
+        }
+      ]
+    },
+    {
+      "id": "19710",
+      "head": "sapio",
+      "originalCitation": "sapio, sapiavi (mx.)",
+      "correctedCitation": "sapio, sapii / sapivi / sapui (mx.)",
+      "nativeRows": 189,
+      "effectiveRows": 191,
+      "corrections": 34,
+      "excluded": 0,
+      "principal": [
+        {
+          "surface": "sapivi",
+          "originalSurface": "săpĭāvī",
+          "sourceTagId": 139,
+          "correction": "LC-LA-0010"
+        }
+      ]
+    },
+    {
+      "id": "18528",
+      "head": "quatio",
+      "originalCitation": "quatio, quatiavi, quassum (mx.)",
+      "correctedCitation": "quatio, –, quassum (mx.)",
+      "nativeRows": 263,
+      "effectiveRows": 231,
+      "corrections": 0,
+      "excluded": 32,
+      "principal": []
+    }
+  ],
+  "queryChecks": [
+    {
+      "word": "subjiciavi",
+      "id": "21239",
+      "active": [],
+      "excluded": 1
+    },
+    {
+      "word": "subjeci",
+      "id": "21239",
+      "active": [
+        {
+          "surface": "subjeci",
+          "sourceTagId": 139,
+          "erratum": "LC-LA-0006"
+        }
+      ],
+      "excluded": 0
+    },
+    {
+      "word": "subjecisti",
+      "id": "21239",
+      "active": [
+        {
+          "surface": "subjecisti",
+          "sourceTagId": 140,
+          "erratum": "LC-LA-0006"
+        }
+      ],
+      "excluded": 0
+    },
+    {
+      "word": "subjectum",
+      "id": "21239",
+      "active": [
+        {
+          "surface": "subjectum",
+          "sourceTagId": null,
+          "erratum": "LC-LA-0006"
+        }
+      ],
+      "excluded": 0
+    },
+    {
+      "word": "concustoditum",
+      "id": "4847",
+      "active": [
+        {
+          "surface": "concustoditum",
+          "sourceTagId": 265,
+          "erratum": "LC-LA-0007"
+        },
+        {
+          "surface": "concustoditum",
+          "sourceTagId": 305,
+          "erratum": "LC-LA-0007"
+        },
+        {
+          "surface": "concustoditum",
+          "sourceTagId": 327,
+          "erratum": "LC-LA-0007"
+        },
+        {
+          "surface": "concustoditum",
+          "sourceTagId": 328,
+          "erratum": "LC-LA-0007"
+        },
+        {
+          "surface": "concustoditum",
+          "sourceTagId": 329,
+          "erratum": "LC-LA-0007"
+        }
+      ],
+      "excluded": 0
+    },
+    {
+      "word": "concustoditus",
+      "id": "4847",
+      "active": [
+        {
+          "surface": "concustoditus",
+          "sourceTagId": 303,
+          "erratum": "LC-LA-0007"
+        }
+      ],
+      "excluded": 0
+    },
+    {
+      "word": "ambigavi",
+      "id": "1204",
+      "active": [],
+      "excluded": 1
+    },
+    {
+      "word": "prendidi",
+      "id": "81890",
+      "active": [
+        {
+          "surface": "prē̆ndīdī",
+          "sourceTagId": 139,
+          "erratum": null
+        }
+      ],
+      "excluded": 0
+    },
+    {
+      "word": "prendi",
+      "id": "81890",
+      "active": [
+        {
+          "surface": "prendi",
+          "sourceTagId": null,
+          "erratum": "LC-LA-0009"
+        }
+      ],
+      "excluded": 0
+    },
+    {
+      "word": "prensum",
+      "id": "81890",
+      "active": [
+        {
+          "surface": "prensum",
+          "sourceTagId": null,
+          "erratum": "LC-LA-0009"
+        }
+      ],
+      "excluded": 0
+    },
+    {
+      "word": "sapiavi",
+      "id": "19710",
+      "active": [],
+      "excluded": 1
+    },
+    {
+      "word": "sapii",
+      "id": "19710",
+      "active": [
+        {
+          "surface": "sapii",
+          "sourceTagId": null,
+          "erratum": "LC-LA-0010"
+        }
+      ],
+      "excluded": 0
+    },
+    {
+      "word": "sapivi",
+      "id": "19710",
+      "active": [
+        {
+          "surface": "sapivi",
+          "sourceTagId": 139,
+          "erratum": "LC-LA-0010"
+        }
+      ],
+      "excluded": 0
+    },
+    {
+      "word": "sapivisti",
+      "id": "19710",
+      "active": [
+        {
+          "surface": "sapivisti",
+          "sourceTagId": 140,
+          "erratum": "LC-LA-0010"
+        }
+      ],
+      "excluded": 0
+    },
+    {
+      "word": "sapui",
+      "id": "19710",
+      "active": [
+        {
+          "surface": "sapui",
+          "sourceTagId": null,
+          "erratum": "LC-LA-0010"
+        }
+      ],
+      "excluded": 0
+    },
+    {
+      "word": "quatiavi",
+      "id": "18528",
+      "active": [],
+      "excluded": 1
+    },
+    {
+      "word": "quassum",
+      "id": "18528",
+      "active": [
+        {
+          "surface": "quāssŭm",
+          "sourceTagId": 329,
+          "erratum": null
+        },
+        {
+          "surface": "quāssŭm",
+          "sourceTagId": 328,
+          "erratum": null
+        },
+        {
+          "surface": "quāssŭm",
+          "sourceTagId": 327,
+          "erratum": null
+        },
+        {
+          "surface": "quāssŭm",
+          "sourceTagId": 305,
+          "erratum": null
+        },
+        {
+          "surface": "quāssŭm",
+          "sourceTagId": 265,
+          "erratum": null
+        }
+      ],
+      "excluded": 0
+    }
+  ],
+  "firstPass": {
+    "runId": 48860354545,
+    "jobId": 150249283411,
+    "printedProfiles": 1468,
+    "discrepancies": 109,
+    "prioritySize": 30
+  },
+  "compactPass": {
+    "runId": 48861456229,
+    "jobId": 150253177794,
+    "status": "completed",
+    "conclusion": "success",
+    "printedProfiles": 2901,
+    "discrepancies": 317,
+    "prioritySize": 210,
+    "bareSumFormatSize": 51,
+    "notationClasses": {
+      "present-infinitive-only": 1911,
+      "four-fields-single": 1413,
+      "unsupported-model": 1104,
+      "infinitive-only": 3183,
+      "compact-perfect-supine": 808,
+      "explicit-perfect-only": 227,
+      "compact-perfect-only": 408,
+      "unrecognized-part-fields": 91,
+      "unrecognized-third-field": 29,
+      "unrecognized-prefix": 447,
+      "four-fields-alternatives": 10,
+      "unrecognized-field-count": 15,
+      "explicit-supine-only": 1,
+      "compact-supine-only": 34,
+      "empty-grammar": 1
+    },
+    "unclassifiedNoParts": 5094
+  },
+  "limitations": [
+    "No publication or merge; other repositories read-only.",
+    "The compact notation parser is an audit classifier, not an automatic correction rule.",
+    "The 109 first-stage discrepancies include previous corrected identities and legitimate variants.",
+    "Sapio remains incomplete: no invented supine. Quatio explicitly lacks active perfect and its supine remains valid.",
+    "The bare-sum ambiguity is a diagnostic queue, not yet a qualified formatting fix.",
+    "Private Bailly and Morpheus and physical iPad remain unqualified."
+  ]
+}
