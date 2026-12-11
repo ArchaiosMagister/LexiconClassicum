@@ -138,3 +138,13 @@ for(const [word,id,present] of [['subjiciavi','21239',false],['subjeci','21239',
  assert.equal(rows.length>0,present,word+' editorial analysis');
  console.log('PRINCIPAL_ERRATA_QUERY '+JSON.stringify({word,id,active:rows.map(r=>({surface:r.surface,sourceTagId:r.sourceTagId,erratum:r.editorialCorrection?.id??null})),excluded:a.excludedCandidates?.filter(c=>c.sourceId===id).flatMap(c=>c.readings).length??0}));
 }
+
+// Exact query path, separate from the reconstructed native slot regression.
+for(const w of [{"word":"commandavi","id":"48050","expected":"excluded"},{"word":"praeradavi","id":"70649","expected":"excluded"},{"word":"prospergavi","id":"71602","expected":"excluded"},{"word":"provertavi","id":"71711","expected":"excluded"},{"word":"provortavi","id":"71728","expected":"excluded"},{"word":"redaccendavi","id":"72852","expected":"excluded"},{"word":"subinvideavi","id":"77011","expected":"excluded"},{"word":"rausi","id":"72657","expected":"retained"},{"word":"relisi","id":"73088","expected":"retained"},{"word":"circumlinisti","id":"4100","expected":"second-person"},{"word":"circumlinististi","id":"4100","expected":"excluded"},{"word":"elavavi","id":"7399","expected":"excluded"},{"word":"elavi","id":"7399","expected":"corrected"},{"word":"pinstum","id":"16928","expected":"excluded"},{"word":"pistum","id":"16928","expected":"corrected"},{"word":"expassum","id":"8085","expected":"corrected"},{"word":"mictum","id":"13728","expected":"corrected"},{"word":"procucurri","id":"17862","expected":"corrected"},{"word":"descii","id":"6446","expected":"corrected"},{"word":"rescii","id":"19110","expected":"corrected"},{"word":"praemordi","id":"17521","expected":"corrected"}]){
+ const a=await analyze(w.word,'la'),rows=a.candidates.filter(c=>c.sourceId===w.id).flatMap(c=>c.readings),excluded=a.excludedCandidates?.filter(c=>c.sourceId===w.id).flatMap(c=>c.readings)??[];
+ console.log('PRINCIPAL_ABSENCE_VARIANT_QUERY '+JSON.stringify({...w,active:rows.map(r=>({surface:r.surface,tag:r.sourceTagId,effectiveSlot:r.effectiveSlot??null,persons:r.persons,correction:r.editorialCorrection?.id??null})),excluded:excluded.length}));
+ if(w.expected==='excluded')assert.equal(rows.length,0,w.word+' '+w.id);
+ else if(w.expected==='second-person')assert.ok(rows.some(r=>r.effectiveSlot==='attested-perfect-second-person'&&r.persons.includes(2)),w.word);
+ else if(w.expected==='corrected')assert.ok(rows.some(r=>r.editorialCorrection&&r.surface.toLowerCase().normalize('NFD').replace(/\\p{M}/gu,'')===w.word.toLowerCase()),w.word+' '+w.id);
+ else assert.ok(rows.some(r=>r.sourceTagId===139),w.word);
+}

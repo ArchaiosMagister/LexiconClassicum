@@ -150,6 +150,6 @@ test('native five editorial corrections retain source identities and exact slots
  const transitive=await api.latin('4257'),c=correctEditorialSchoolCitation(citations[5]);
  assert.equal(c.citation.entry,'claudo, clausi, clausum (3ª)');assert.equal(c.editorialCorrection,undefined);
  assert.ok(projectEffectiveParadigm(transitive).readings.some(r=>r.sourceTagId===139&&plain(r.surface)==='clausi'));
- assert.equal(correctEditorialSchoolCitation(citations[6]).editorialCorrection,undefined); // circumlino needs separate review
+ assert.equal(correctEditorialSchoolCitation(citations[6]).citation.entry,'circumlino, –, circumlitum (3ª)'); // independently attested second person only
  console.log('NATIVE_EDITORIAL_FIVE '+JSON.stringify({identities:ids.length,replacedPerfectFamilies:4,excludedPerfectFamilies:1,untouchedHomograph:'4257',selected:0,certified:0}));
 });
