@@ -1,0 +1,277 @@
+{
+  "schema": "lexicon-context-corpus/1",
+  "annotationStatus": "constructed-boundary-contrasts-frozen-before-rules",
+  "frozenAgainst": "285c5d862f13a9ad718e8ed0f8d83bcbe4bb3c8e",
+  "scope": "Diagnostic controls for bounded personal pronoun bridge; negative controls mean rule abstention outside scope, not necessarily ungrammatical Latin.",
+  "sources": [
+    {
+      "id": "constructed-personal",
+      "author": "Lexicon Classicum contributors",
+      "work": "Personal pronoun bridge contrasts",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "personal:1",
+      "source": "constructed-personal",
+      "ref": "case-1",
+      "language": "la",
+      "text": "magna me cura tenet",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magna",
+          "rightExact": "cura",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "personal:2",
+      "source": "constructed-personal",
+      "ref": "case-2",
+      "language": "la",
+      "text": "magno te metu liberavi",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magno",
+          "rightExact": "metu",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "case": "ablative",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "personal:3",
+      "source": "constructed-personal",
+      "ref": "case-3",
+      "language": "la",
+      "text": "magna me cura liberavit",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magna",
+          "rightExact": "cura",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "personal:4",
+      "source": "constructed-personal",
+      "ref": "case-4",
+      "language": "la",
+      "text": "magna me, cura liberavit",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magna",
+          "rightExact": "cura",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "Outside the deliberately restricted personal-pronoun bridge (case, boundary, witness or pronoun identity)."
+        }
+      ]
+    },
+    {
+      "id": "personal:5",
+      "source": "constructed-personal",
+      "ref": "case-5",
+      "language": "la",
+      "text": "magna me cura",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magna",
+          "rightExact": "cura",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "Outside the deliberately restricted personal-pronoun bridge (case, boundary, witness or pronoun identity)."
+        }
+      ]
+    },
+    {
+      "id": "personal:6",
+      "source": "constructed-personal",
+      "ref": "case-6",
+      "language": "la",
+      "text": "magna me cura liberavit",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magna",
+          "rightExact": "cura",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "case": "genitive",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "Outside the deliberately restricted personal-pronoun bridge (case, boundary, witness or pronoun identity)."
+        }
+      ]
+    },
+    {
+      "id": "personal:7",
+      "source": "constructed-personal",
+      "ref": "case-7",
+      "language": "la",
+      "text": "magna eum cura tenet",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magna",
+          "rightExact": "cura",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "Outside the deliberately restricted personal-pronoun bridge (case, boundary, witness or pronoun identity)."
+        }
+      ]
+    },
+    {
+      "id": "personal:8",
+      "source": "constructed-personal",
+      "ref": "case-8",
+      "language": "la",
+      "text": "magnam me curam habere dixit",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magnam",
+          "rightExact": "curam",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "Outside the deliberately restricted personal-pronoun bridge (case, boundary, witness or pronoun identity)."
+        }
+      ]
+    },
+    {
+      "id": "personal:9",
+      "source": "constructed-personal",
+      "ref": "case-9",
+      "language": "la",
+      "text": "magna nobis cura manet",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magna",
+          "rightExact": "cura",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "personal:10",
+      "source": "constructed-personal",
+      "ref": "case-10",
+      "language": "la",
+      "text": "magna te cura? liberavit",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magna",
+          "rightExact": "cura",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "Outside the deliberately restricted personal-pronoun bridge (case, boundary, witness or pronoun identity)."
+        }
+      ]
+    },
+    {
+      "id": "personal:11",
+      "source": "constructed-personal",
+      "ref": "case-11",
+      "language": "la",
+      "text": "magna mihi cura est",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magna",
+          "rightExact": "cura",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "personal:12",
+      "source": "constructed-personal",
+      "ref": "case-12",
+      "language": "la",
+      "text": "magnus me timor tenet",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magnus",
+          "rightExact": "timor",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "personal:13",
+      "source": "constructed-personal",
+      "ref": "case-13",
+      "language": "la",
+      "text": "magnum me timorem tenet",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magnum",
+          "rightExact": "timorem",
+          "leftIndex": 0,
+          "rightIndex": 2,
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular",
+          "absent": true,
+          "reason": "Outside the deliberately restricted personal-pronoun bridge (case, boundary, witness or pronoun identity)."
+        }
+      ]
+    }
+  ]
+}
