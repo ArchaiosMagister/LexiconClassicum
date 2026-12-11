@@ -1,0 +1,151 @@
+{
+  "schema": "lexicon-context-expansion-audit/1",
+  "frozenFrom": "32ad244750a5bf970ccb144bb37ef212a8e67b2a",
+  "before": {
+    "run": 48827745735,
+    "job": 150133499638,
+    "commit": "6b312a5489f58a160f776658606a7ceb38c990d4",
+    "summary": [
+      {
+        "corpus": "context-corpus",
+        "fixtures": 88,
+        "positive": 91,
+        "controls": 4,
+        "baselineMatched": 28,
+        "extendedMatched": 91,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 4,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 118,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-challenge-corpus",
+        "fixtures": 30,
+        "positive": 107,
+        "controls": 8,
+        "baselineMatched": 16,
+        "extendedMatched": 94,
+        "uncovered": 11,
+        "unavailable": 2,
+        "controlAbstained": 5,
+        "controlHint": 3,
+        "controlUnavailable": 0,
+        "distinctForms": 542,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-third-corpus",
+        "fixtures": 18,
+        "positive": 26,
+        "controls": 5,
+        "baselineMatched": 3,
+        "extendedMatched": 8,
+        "uncovered": 12,
+        "unavailable": 6,
+        "controlAbstained": 2,
+        "controlHint": 0,
+        "controlUnavailable": 3,
+        "distinctForms": 650,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-contrast-corpus",
+        "fixtures": 30,
+        "positive": 21,
+        "controls": 11,
+        "baselineMatched": 0,
+        "extendedMatched": 0,
+        "uncovered": 9,
+        "unavailable": 12,
+        "controlAbstained": 4,
+        "controlHint": 0,
+        "controlUnavailable": 7,
+        "distinctForms": 671,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      }
+    ]
+  },
+  "after": {
+    "run": 48828201538,
+    "job": 150135125178,
+    "commit": "eee4fb2da8104e0c37c08ff0e19926d7eb18f08f",
+    "summary": [
+      {
+        "corpus": "context-corpus",
+        "fixtures": 88,
+        "positive": 91,
+        "controls": 4,
+        "baselineMatched": 28,
+        "extendedMatched": 91,
+        "uncovered": 0,
+        "unavailable": 0,
+        "controlAbstained": 4,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 118,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-challenge-corpus",
+        "fixtures": 30,
+        "positive": 107,
+        "controls": 8,
+        "baselineMatched": 16,
+        "extendedMatched": 96,
+        "uncovered": 9,
+        "unavailable": 2,
+        "controlAbstained": 5,
+        "controlHint": 3,
+        "controlUnavailable": 0,
+        "distinctForms": 545,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-third-corpus",
+        "fixtures": 18,
+        "positive": 26,
+        "controls": 5,
+        "baselineMatched": 3,
+        "extendedMatched": 21,
+        "uncovered": 5,
+        "unavailable": 0,
+        "controlAbstained": 4,
+        "controlHint": 0,
+        "controlUnavailable": 1,
+        "distinctForms": 659,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      },
+      {
+        "corpus": "context-contrast-corpus",
+        "fixtures": 30,
+        "positive": 21,
+        "controls": 11,
+        "baselineMatched": 0,
+        "extendedMatched": 20,
+        "uncovered": 1,
+        "unavailable": 0,
+        "controlAbstained": 11,
+        "controlHint": 0,
+        "controlUnavailable": 0,
+        "distinctForms": 681,
+        "automaticConfirmations": 0,
+        "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+      }
+    ]
+  },
+  "notes": [
+    "No changed frozen expectations. The new elision rule is distinct from adjacent-preposition-case; previous expectations have not been relabeled.",
+    "Abstained controls and unavailable controls are distinct. Coverage is not general syntactic accuracy.",
+    "No source identities or lexical corrections were modified."
+  ]
+}
