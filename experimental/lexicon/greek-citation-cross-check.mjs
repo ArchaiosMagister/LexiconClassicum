@@ -48,7 +48,7 @@ function checkNative(original){
 // No private source article is copied into a public report.
 export function compareGreekSources(original,{generated=null,articles=null}={}){
  const identity=checkNative(original),head=original.lemma,headKey=greekEvidenceKey(head),native=Object.fromEntries(CITATION_SLOTS.map(s=>[s,surfaces(original.principalParts[s])]));
- const slots=CITATION_SLOTS.map(slot=>({slot,native:copy(original.principalParts[slot]),morpheus:[],bailly:[],status:native[slot].size?'native-recorded':'no-native-principal-part'}));
+ const slots=CITATION_SLOTS.map(slot=>({slot,native:copy(original.principalParts[slot]),nativeRenderableCount:native[slot].size,morpheus:[],bailly:[],status:native[slot].size?'native-recorded':original.principalParts[slot].length?'native-non-single-word':'no-native-principal-part'}));
  const genitives={native:copy(original.genitives),bailly:[]};
  const generatedGroups=[],dictionaryMatches=[],unresolvedDictionaryForms=[];
  let generationStatus='not-provided';
@@ -105,7 +105,7 @@ export function compareGreekSources(original,{generated=null,articles=null}={}){
   }
  }
  for(const s of slots){
-  if(s.native.length)continue;
+  if(s.nativeRenderableCount)continue;
   // Do not call an explicit dictionary tense label a complete first-person
   // form: person and mood are not necessarily stated in the header.
   if(s.morpheus.length)s.status='generated-review-available';
