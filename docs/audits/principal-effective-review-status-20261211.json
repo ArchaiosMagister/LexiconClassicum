@@ -2,15 +2,15 @@
   "schema": "lexicon-principal-effective-review-status/1",
   "date": "2026-12-11",
   "baseAudit": "docs/audits/principal-notation-expanded-20261211.json",
-  "qualifiedEditorialCommit": "f8891b7edb2fb3c73fc15d3e267dec375a7618fc",
+  "qualifiedEditorialCommit": "b4257a3afcbc3cab3aa7db391f789a2efc62f4f9",
   "scope": "An editorial overlay is not a certification or proof that all discrepancies on an identity are resolved.",
   "summary": {
     "rawDiscrepancies": 332,
     "rawPriority": 211,
-    "withOverlay": 29,
-    "priorityWithOverlay": 19,
-    "withoutOverlay": 303,
-    "priorityWithoutOverlay": 192
+    "withOverlay": 40,
+    "priorityWithOverlay": 30,
+    "withoutOverlay": 292,
+    "priorityWithoutOverlay": 181
   },
   "rows": [
     {
@@ -30,10 +30,13 @@
       "sourceKey": "adsugo",
       "rawGrammar": "is, ere, -, ctum",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0038",
+      "requiresConfirmation": false,
+      "reviewKind": "documented-perfect-absence"
     },
     {
       "id": "1204",
@@ -63,10 +66,13 @@
       "sourceKey": "ango",
       "rawGrammar": "is, ere, -, -",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|dash-and-empty|generated-only|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0036",
+      "requiresConfirmation": true,
+      "reviewKind": "grammatical-tradition-parts"
     },
     {
       "id": "1686",
@@ -85,10 +91,13 @@
       "sourceKey": "ascalpo",
       "rawGrammar": "is, ere, -, -",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|dash-and-empty|generated-only|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0039",
+      "requiresConfirmation": false,
+      "reviewKind": "unsupported-classical-perfect"
     },
     {
       "id": "2107",
@@ -96,10 +105,13 @@
       "sourceKey": "aspargo",
       "rawGrammar": "is, ere, persi, persum",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-but-empty|generated-only|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0035",
+      "requiresConfirmation": true,
+      "reviewKind": "cross-reference-principal-parts"
     },
     {
       "id": "2139",
@@ -296,10 +308,13 @@
       "sourceKey": "confulcio",
       "rawGrammar": "is, ire, -, fultum",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0040",
+      "requiresConfirmation": false,
+      "reviewKind": "documented-perfect-absence"
     },
     {
       "id": "5048",
@@ -373,10 +388,13 @@
       "sourceKey": "denseo",
       "rawGrammar": "es, ere, - ,etum",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0041",
+      "requiresConfirmation": true,
+      "reviewKind": "grammatical-tradition-parts"
     },
     {
       "id": "6358",
@@ -384,10 +402,13 @@
       "sourceKey": "depango",
       "rawGrammar": "is, ere, -, pactum",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0042",
+      "requiresConfirmation": true,
+      "reviewKind": "documented-perfect-absence"
     },
     {
       "id": "6362",
@@ -441,10 +462,13 @@
       "sourceKey": "detendo",
       "rawGrammar": "is, ere, -, tensum",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0043",
+      "requiresConfirmation": true,
+      "reviewKind": "source-conflict-parts"
     },
     {
       "id": "6664",
@@ -529,10 +553,13 @@
       "sourceKey": "diuendo",
       "rawGrammar": "is, ere, -, uenditum",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0044",
+      "requiresConfirmation": true,
+      "reviewKind": "source-conflict-parts"
     },
     {
       "id": "7079",
@@ -1269,10 +1296,13 @@
       "sourceKey": "rigeo",
       "rawGrammar": "es, ere, -, -",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|dash-and-empty|generated-only|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0037",
+      "requiresConfirmation": true,
+      "reviewKind": "source-conflict-parts"
     },
     {
       "id": "19424",
@@ -2701,10 +2731,13 @@
       "sourceKey": "nigrefacio",
       "rawGrammar": "is, ere, feci, factum",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|printed-but-empty|generated-only|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0045",
+      "requiresConfirmation": true,
+      "reviewKind": "historical-lexicon-parts"
     },
     {
       "id": "65946",

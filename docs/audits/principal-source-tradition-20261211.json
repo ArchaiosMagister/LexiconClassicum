@@ -1072,5 +1072,44 @@
   ],
   "selected": 0,
   "certified": 0,
-  "status": "implemented-awaiting-qualification"
+  "status": "native-and-real-query-qualified",
+  "qualification": {
+    "commit": "b4257a3afcbc3cab3aa7db391f789a2efc62f4f9",
+    "runId": 48872032062,
+    "jobId": 150290805838,
+    "passedTests": 615,
+    "failedTests": 0,
+    "identities": 11,
+    "excluded": 352,
+    "supplements": 11,
+    "queries": 22,
+    "selected": 0,
+    "certified": 0,
+    "workflows": [
+      {
+        "name": "Experimental classical context evaluation",
+        "runId": 48872031827,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "Check",
+        "runId": 48872032062,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Experimental context review browser",
+        "runId": 48872031927,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Experimental bilingual application qualification",
+        "runId": 48872031946,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  }
 }
