@@ -1,0 +1,36 @@
+name: Experimental required vocabulary comparison
+on:
+  push:
+    branches:
+      - experiment/fraseologia-comun-20261211
+    paths:
+      - 'experimental/lexicon/curriculum-bridge.mjs'
+      - 'scripts/qualify-required-comparison.mjs'
+      - '.github/workflows/experimental-required-comparison.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    if: github.ref == 'refs/heads/experiment/fraseologia-comun-20261211'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read pinned public host resources
+        uses: actions/checkout@v4
+        with:
+          repository: ArchaiosMagister/GeneradorExamenes
+          ref: c8ee78ed5314a50c0baca1116acd4c464507bdf1
+          path: host-fixture
+          persist-credentials: false
+          sparse-checkout: |
+            /required-latin-units.js
+            /vendor/morphology/
+          sparse-checkout-cone-mode: false
+      - run: node scripts/qualify-required-comparison.mjs host-fixture
