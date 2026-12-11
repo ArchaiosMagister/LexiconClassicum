@@ -21,9 +21,11 @@ for(const row of rows){
  assert.equal(match.target.targetId,candidateKey({source:'Eulexis',sourceId:row.id}));
  checked++;
 }
-const group=rows.find(r=>r.head==='λόγος')??rows.find(r=>r.head==='λύω');
-assert(group,'Expected common lexical head');
-const ids=rows.filter(r=>r.head===group.head);
+const groups=new Map();
+for(const r of rows){const bucket=groups.get(r.head)??[];bucket.push(r);groups.set(r.head,bucket);}
+const ids=[...groups.values()].find(group=>group.length>1&&group.every(r=>r.beta.match(/\d$/u)))??[...groups.values()].find(group=>group.length>1);
+assert(ids&&ids.length>1,'Expected actual distinct homograph identities');
+const group=ids[0];
 const corrections={};
 for(const row of ids.slice(0,3))corrections[legacy(row)]={meaning:'fixture español '+row.id,meaning_va:'fixture valencià '+row.id};
 const s=createLocalCorrectionStore({backend:createMemoryCorrectionBackend()});await s.initialize();

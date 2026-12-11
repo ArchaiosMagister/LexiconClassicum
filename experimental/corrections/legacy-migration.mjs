@@ -4,6 +4,7 @@ import {emptyJournal,appendCorrection,mergeJournals,listCorrections,correctionKe
 import {makeEnvelope} from './envelope.mjs';
 import {pinnedCandidateIdentity,describeGeneradorLegacyId,openPinnedGeneradorCatalogue,pinnedGlossIdentity,makeSenseReference} from './migration-identities.mjs';
 import {openPinnedLegacyGreekIndex} from './eulexis-legacy-identities.mjs';
+import {SCRINIUM_NOTEBOOK_KEY,inspectScriniumPreferences,selectScriniumMappings} from './scrinium-preferences.mjs';
 const assert=(ok,msg)=>{if(!ok)throw Error(msg);};
 const copy=v=>structuredClone(v);
 const encoder=new TextEncoder();
@@ -29,13 +30,13 @@ async function stableUuid(name,cryptoImpl){
  const h=hex(hash);return [h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-');
 }
 function validateSnapshot(s){
- assert(plain(s)&&Array.isArray(s.lexicon)&&s.lexicon.length<=MAX_ROWS&&(s.generador===null||typeof s.generador==='string')&&(s.examinator===null||typeof s.examinator==='string')&&Object.keys(s).length===3,'Invalid local legacy snapshot');
+ assert(plain(s)&&Array.isArray(s.lexicon)&&s.lexicon.length<=MAX_ROWS&&(s.generador===null||typeof s.generador==='string')&&(s.examinator===null||typeof s.examinator==='string')&&Object.keys(s).every(k=>['lexicon','generador','examinator','notebook'].includes(k))&&(!Object.hasOwn(s,'notebook')||s.notebook===null||typeof s.notebook==='string'),'Invalid local legacy snapshot');
  assert(s.lexicon.every(x=>Array.isArray(x)&&x.length===2&&typeof x[0]==='string'&&x[0].startsWith(PREFIX)&&typeof x[1]==='string')&&new Set(s.lexicon.map(x=>x[0])).size===s.lexicon.length,'Invalid Lexicon preference snapshot');
  assert(encoder.encode(canonical(s)).byteLength<=MAX_SNAPSHOT,'Legacy snapshot exceeds safe size limit');
- return {lexicon:s.lexicon.map(copy).sort((a,b)=>sort(a[0],b[0])),generador:s.generador,examinator:s.examinator};
+ return {lexicon:s.lexicon.map(copy).sort((a,b)=>sort(a[0],b[0])),generador:s.generador,examinator:s.examinator,...(Object.hasOwn(s,'notebook')?{notebook:s.notebook}:{})};
 }
 export function readLegacySnapshot({storage,apps=[]}={}){
- assert(storage&&typeof storage.getItem==='function'&&Array.isArray(apps)&&apps.length>0&&apps.every(a=>['lexicon','generador','examinator'].includes(a)),'Select legacy stores explicitly');
+ assert(storage&&typeof storage.getItem==='function'&&Array.isArray(apps)&&apps.length>0&&apps.every(a=>['lexicon','generador','examinator','notebook'].includes(a)),'Select legacy stores explicitly');
  const lexicon=[];
  if(apps.includes('lexicon')){
   assert(typeof storage.key==='function'&&Number.isSafeInteger(storage.length)&&storage.length<=100000,'Legacy preference enumeration unavailable');
@@ -43,10 +44,10 @@ export function readLegacySnapshot({storage,apps=[]}={}){
    const k=storage.key(i);if(typeof k==='string'&&k.startsWith(PREFIX)){const v=storage.getItem(k);if(v!==null)lexicon.push([k,v]);}
   }
  }
- return validateSnapshot({lexicon,generador:apps.includes('generador')?storage.getItem(GENERADOR_LEGACY_KEY):null,examinator:apps.includes('examinator')?storage.getItem(EXAMINATOR_LEGACY_KEY):null});
+ return validateSnapshot({lexicon,generador:apps.includes('generador')?storage.getItem(GENERADOR_LEGACY_KEY):null,examinator:apps.includes('examinator')?storage.getItem(EXAMINATOR_LEGACY_KEY):null,...(apps.includes('notebook')?{notebook:storage.getItem(SCRINIUM_NOTEBOOK_KEY)}:{})});
 }
 function mapRecord(target,field,locale){return {language:target.language,kind:target.kind,targetId:target.targetId,field,locale};}
-export async function createLegacyMigration({store,snapshot,generadorCatalogueBytes=null,eulexisPackageBytes=null,loadGlosses=null,cryptoImpl=globalThis.crypto}={}){
+export async function createLegacyMigration({store,snapshot,generadorCatalogueBytes=null,eulexisPackageBytes=null,loadGlosses=null,core=null,latinPhraseology=null,scriniumSelections=[],cryptoImpl=globalThis.crypto}={}){
  assert(store?.read&&store?.transition,'Transactional correction store required');
  const captured=validateSnapshot(snapshot),sourceHash=hex(await digest(canonical(captured),'SHA-256',cryptoImpl));
  const catalogue=generadorCatalogueBytes===null?null:await openPinnedGeneradorCatalogue(generadorCatalogueBytes);
@@ -55,9 +56,9 @@ export async function createLegacyMigration({store,snapshot,generadorCatalogueBy
  const rows=[],issues=[];
  const current=await store.read();assert(current,'Initialize corrections before migration');
  let serial=0;
- function row({source,key,field,value,language=null,record=null,reason=null,requiresGeneralApproval=true}){
+ function row({source,key,field,value,language=null,record=null,reason=null,requiresGeneralApproval=true,review=null}){
   assert(rows.length<MAX_ROWS,'Legacy migration exceeds record limit');
-  const r={rowId:'r'+(++serial),source,key,field,value,language,record,reason,requiresGeneralApproval,status:record?'proposed':'review-required'};
+  const r={rowId:'r'+(++serial),source,key,field,value,language,record,reason,requiresGeneralApproval,status:record?'proposed':'review-required',...(review?{review}:{})};
   rows.push(r);return r;
  }
  function propose(source,key,field,value,target,locale){
@@ -100,10 +101,17 @@ export async function createLegacyMigration({store,snapshot,generadorCatalogueBy
    for(const f of Object.keys(value).filter(f=>!legacyFields.includes(f)))row({source:'generador',key,field:f,value:value[f],language:d?.language??null,reason:'unknown-field-not-migrated'});
   }
  }
- if(captured.examinator!==null){
-  let parsed=null;try{parsed=JSON.parse(captured.examinator);}catch{}
-  if(!Array.isArray(parsed)||parsed.length>MAX_ROWS)issues.push({source:'examinator',reason:'invalid-or-unknown-preference-format-retained'});
-  else for(let i=0;i<parsed.length;i++)row({source:'examinator',key:'row:'+i,field:'legacy-preference',value:parsed[i],language:'la',reason:'spelling-based-or-contextual-preference-requires-explicit-identity-and-scope-review'});
+ const scrinium=await inspectScriniumPreferences({notebook:captured.notebook??null,examinator:captured.examinator,core,latinPhraseology,cryptoImpl});
+ issues.push(...scrinium.issues);
+ for(const r of selectScriniumMappings(scrinium,scriniumSelections)){
+  const info={rowHash:r.rowHash,choices:r.choices,lemma:r.data?.lemma??null,automaticHead:r.data?.automaticHead??null,
+   eligibleFields:r.data?.allowedFields??[],notesRetainedLocally:r.data?.notesRetainedLocally??false,formsRetainedLocally:r.data?.formsRetainedLocally??0};
+  if(!r.selected){row({source:r.source,key:r.key,field:'legacy-preference',value:r.value,language:'la',reason:r.reason,review:info});continue;}
+  const {target,fields}=r.selected;
+  for(const field of fields){
+   const value=field==='translation'?r.data.translation:r.data.head;
+   row({source:r.source,key:r.key,field,value,language:'la',record:mapRecord(target,field,field==='translation'?'es':null),review:info});
+  }
  }
  // All root events use deterministic UUIDv5 and an explicit unknown-date
  // sentinel, so repeat import on another device is byte-identical.
