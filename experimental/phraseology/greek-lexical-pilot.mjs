@@ -4,7 +4,7 @@ import {createGreekPhraseology,tokenizeGreek} from './greek-phraseology.mjs';
 import {createGreekOnomastics,GREEK_CASES} from './greek-onomastics.mjs';
 import {formatVocabularyEntry} from './vocabulary-format.mjs';
 export const GREEK_LEXICAL_SCHEMA='lexicon-greek-lexical-pilot/1';
-const locales=new Set(['es','ca-valencia']),copy=structuredClone;
+const locales=new Set(['es','ca-valencia']),copy=value=>structuredClone(value);
 const require=(ok,msg)=>{if(!ok)throw Error(msg);};
 const nonempty=v=>typeof v==='string'&&v.trim().length>0&&v.length<=4096;
 const key=(id,locale)=>JSON.stringify([id,locale]);

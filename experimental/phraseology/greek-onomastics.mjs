@@ -4,7 +4,7 @@ import {formatVocabularyEntry} from './vocabulary-format.mjs';
 export const GREEK_ONOMASTICS_SCHEMA='lexicon-greek-onomastics/1';
 export const GREEK_CASES=Object.freeze(['nominative','genitive','dative','accusative','vocative']);
 const locales=new Set(['es','ca-valencia']);
-const copy=structuredClone;
+const copy=value=>structuredClone(value);
 const nonempty=v=>typeof v==='string'&&v.trim().length>0&&v.length<=4096;
 const word=/^(?=\p{L})\p{Script=Greek}(?:(?=\p{L})\p{Script=Greek}|\p{M})*$/u;
 const idPattern=/^grc:proper:[a-z0-9-]+$/u;
