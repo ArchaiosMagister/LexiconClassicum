@@ -36,3 +36,4 @@ jobs:
           sparse-checkout-cone-mode: false
       - run: node --test tests/lexicon/greek-citation-cross-check.test.mjs
       - run: node scripts/qualify-greek-cross-check.mjs --host host-fixture
+      - run: node scripts/qualify-greek-cross-check.mjs --host host-fixture --scope all
