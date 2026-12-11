@@ -1,0 +1,100 @@
+{
+  "schema": "lexicon-greek-supplement/1",
+  "previousCommit": "d881db7e9c3e98233d264874fe7d146693bc2db1",
+  "sourceRevision": "8eaad8b8140c96ff6dbbb3aa750af81b88e46807",
+  "screenedCleanParagraphs": 2731,
+  "sources": [
+    {
+      "id": "xen-an",
+      "author": "Jenofonte",
+      "work": "Anábasis",
+      "edition": "E. C. Marchant, Opera omnia III, Oxford, 1904 (reimp. 1961)",
+      "urn": "urn:cts:greekLit:tlg0032.tlg006.perseus-grc2",
+      "path": "data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml",
+      "sha": "8b86dd210ded03419a8f42c69af1457eb98ad05e",
+      "layout": "book-chapter-section",
+      "repository": "PerseusDL/canonical-greekLit",
+      "revision": "8eaad8b8140c96ff6dbbb3aa750af81b88e46807",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Perseus Digital Library, Tufts University",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/8eaad8b8140c96ff6dbbb3aa750af81b88e46807/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml"
+    },
+    {
+      "id": "xen-hell",
+      "author": "Jenofonte",
+      "work": "Helénicas",
+      "edition": "E. C. Marchant, Xenophontis opera omnia I, Oxford, 1900 (reimp. 1968)",
+      "urn": "urn:cts:greekLit:tlg0032.tlg001.perseus-grc2",
+      "path": "data/tlg0032/tlg001/tlg0032.tlg001.perseus-grc2.xml",
+      "sha": "0d1132570738b11e55796baba67a32da82030450",
+      "layout": "book-chapter-section",
+      "repository": "PerseusDL/canonical-greekLit",
+      "revision": "8eaad8b8140c96ff6dbbb3aa750af81b88e46807",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Perseus Digital Library, Tufts University",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/8eaad8b8140c96ff6dbbb3aa750af81b88e46807/data/tlg0032/tlg001/tlg0032.tlg001.perseus-grc2.xml"
+    },
+    {
+      "id": "apol-bibl",
+      "author": "Pseudo-Apolodoro",
+      "work": "Biblioteca",
+      "edition": "J. G. Frazer, The Library, I–II, Loeb Classical Library, 1921",
+      "urn": "urn:cts:greekLit:tlg0548.tlg001.perseus-grc2",
+      "path": "data/tlg0548/tlg001/tlg0548.tlg001.perseus-grc2.xml",
+      "sha": "7edefadf103b07e12853aa6560dc16f730886488",
+      "layout": "book-chapter-section",
+      "repository": "PerseusDL/canonical-greekLit",
+      "revision": "8eaad8b8140c96ff6dbbb3aa750af81b88e46807",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Perseus Digital Library, Tufts University",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/8eaad8b8140c96ff6dbbb3aa750af81b88e46807/data/tlg0548/tlg001/tlg0548.tlg001.perseus-grc2.xml"
+    },
+    {
+      "id": "apol-epit",
+      "author": "Pseudo-Apolodoro",
+      "work": "Epítome",
+      "edition": "J. G. Frazer, The Library, II, Loeb Classical Library, 1921",
+      "urn": "urn:cts:greekLit:tlg0548.tlg002.perseus-grc2",
+      "path": "data/tlg0548/tlg002/tlg0548.tlg002.perseus-grc2.xml",
+      "sha": "f9fdce3cd05647601997348663f92fef7be287f9",
+      "layout": "chapter-section",
+      "repository": "PerseusDL/canonical-greekLit",
+      "revision": "8eaad8b8140c96ff6dbbb3aa750af81b88e46807",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Perseus Digital Library, Tufts University",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/8eaad8b8140c96ff6dbbb3aa750af81b88e46807/data/tlg0548/tlg002/tlg0548.tlg002.perseus-grc2.xml"
+    }
+  ],
+  "newIds": [
+    "grc:phrase:men-de",
+    "grc:phrase:oute-oute",
+    "grc:phrase:te-hysteraia",
+    "grc:phrase:dia-pantos",
+    "grc:phrase:en-mesoi",
+    "grc:phrase:en-tois-hoplois",
+    "grc:phrase:kata-poleis",
+    "grc:phrase:kata-komas",
+    "grc:phrase:en-eirenei",
+    "grc:phrase:pros-allelous"
+  ],
+  "totals": {
+    "previous": 163,
+    "added": 10,
+    "current": 173
+  },
+  "excluded": [
+    {
+      "candidate": "ἐν ὀλίγῳ",
+      "reason": "first attestations concern an elliptical or expressed χωρίῳ; not a general time formula"
+    },
+    {
+      "candidate": "ἐν ἴσῳ",
+      "reason": "contextual interpretation differs; no uniform gloss assigned"
+    },
+    {
+      "candidate": "διὰ παντὸς πολέμου",
+      "reason": "παντός modifies πόλεμος; not the independent adverbial expression"
+    }
+  ],
+  "policy": "Only short attested surfaces and exact references, suggestions, not certified complete lexical entries. Corpus not copied."
+}

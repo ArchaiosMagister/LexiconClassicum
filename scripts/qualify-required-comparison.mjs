@@ -20,7 +20,7 @@ for(const r of greek.entries())rows.push({language:'grc',kind:'lemma',targetId:c
 const native=await collectNativeLatinRegistry(await openNativeLatinCatalogue(),{spanishRows:rows.filter(r=>r.provenance.type==='Collatinus')});
 const legacyIndex=createCurriculumIndex(rows);
 const index=createCurriculumIndex([...native.rows(),...rows.filter(r=>r.provenance.type!=='Collatinus')]),results={},unmatched=[];
-assert.equal(index.size,81981+98518+939);
+assert.equal(index.size,81981+98518+949);
 for(const course of ['latin1','latin4','greek1']){
  const all=compareRequired(snapshot,{course,index,includeReserve:true}),normal=compareRequired(snapshot,{course,index});
  assert.equal(all.counts.confirmed,0); // normative rows lack explicit identities
@@ -35,4 +35,9 @@ const ud4=compareRequired(snapshot,{course:'latin1',throughUnit:'UD4',index});
 const heads=new Set(ud4.rows.map(x=>spellingKey(x.row.entry,'la',{relaxed:true})));
 for(const h of ['bos','probus','rex','civis','corpus','silva','peto','porta'])assert(!heads.has(spellingKey(h,'la',{relaxed:true})),h);
 for(const h of ['dux','consul','miles','hostis','urbs','castra','vinco'])assert(heads.has(spellingKey(h,'la',{relaxed:true})),h);
+const probes={};
+for(const [lang,query] of [['la','lavo'],['grc','πρῶτος'],['grc','ἐκ'],['grc','ἐξ'],['grc','θάλασσα'],['grc','νεανίας'],['grc','νεανίης'],['grc','ἀποθνήσκω'],['grc','θνῄσκω'],['grc','θνήσκω'],['grc','σώζω']])probes[query]=index.lookup(query,lang).slice(0,20).map(t=>({head:t.headword,id:t.provenance.sourceId??null,source:t.provenance.type}));
+const strip=s=>s.normalize('NFD').toLowerCase().replace(/\p{M}/gu,'').replaceAll('ς','σ');
+const nearbyGreek=greek.entries().filter(r=>/^(νεανι|αποθνησκ|σωι?ζ|θαλαττ|θαλασσ)/u.test(strip(r.head))).slice(0,80);
+console.log(JSON.stringify({probes,nearbyGreek}));
 console.log(JSON.stringify({snapshotRows:snapshot.rows.length,indexSize:index.size,nativeLatin:native.stats,results,latin1UD4:ud4.counts,unmatched,automaticConfirmations:0}));

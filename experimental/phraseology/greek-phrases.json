@@ -5257,6 +5257,411 @@
         "ca-valencia": null
       },
       "designationOnly": true
+    },
+    {
+      "id": "grc:phrase:men-de",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "μέν … δέ",
+      "meaning": "por una parte … por otra; unos … otros",
+      "category": "correlativa",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "μέν",
+            "δέ"
+          ],
+          "maxGap": 4,
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "4.2.5",
+              "paragraph": 1,
+              "surfaceParts": [
+                "μὲν",
+                "δὲ"
+              ],
+              "gapWords": 2,
+              "example": "τοὺς μὲν κατακαίνοντες τοὺς δὲ καταδιώξαντες"
+            },
+            {
+              "source": "xen-an",
+              "ref": "4.5.26",
+              "paragraph": 1,
+              "surfaceParts": [
+                "μὲν",
+                "δὲ"
+              ],
+              "gapWords": 2,
+              "example": "οἱ μὲν μείζους οἱ δὲ ἐλάττους"
+            },
+            {
+              "source": "xen-an",
+              "ref": "4.8.17",
+              "paragraph": 1,
+              "surfaceParts": [
+                "μὲν",
+                "δὲ"
+              ],
+              "gapWords": 4,
+              "example": "οἱ μὲν ἐπὶ τὸ δεξιὸν οἱ δὲ ἐπὶ τὸ εὐώνυμον"
+            }
+          ]
+        }
+      ],
+      "note": "Correlación distributiva o contrastiva; no siempre se traducen ambas partículas. Sólo sugerir cuando ambos miembros aparecen próximos, sin absorber las palabras intermedias. No implica que toda secuencia μέν/δέ constituya un par.",
+      "translations": {
+        "es": "por una parte … por otra; unos … otros",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:oute-oute",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "οὔτε … οὔτε",
+      "meaning": "ni … ni",
+      "category": "correlativa",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "οὔτε",
+            "οὔτε"
+          ],
+          "maxGap": 9,
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.3.11",
+              "paragraph": 1,
+              "surfaceParts": [
+                "οὔτε",
+                "οὔτε"
+              ],
+              "gapWords": 1,
+              "example": "οὔτε στρατηγοῦ οὔτε ἰδιώτου"
+            },
+            {
+              "source": "xen-an",
+              "ref": "1.4.14",
+              "paragraph": 1,
+              "surfaceParts": [
+                "οὔτε",
+                "οὔτε"
+              ],
+              "gapWords": 1,
+              "example": "οὔτε κινδυνεύσαντες οὔτε πονήσαντες"
+            },
+            {
+              "source": "xen-an",
+              "ref": "1.6.11",
+              "paragraph": 1,
+              "surfaceParts": [
+                "οὔτε",
+                "οὔτε"
+              ],
+              "gapWords": 2,
+              "example": "οὔτε ζῶντα Ὀρόνταν οὔτε τεθνηκότα"
+            },
+            {
+              "source": "xen-an",
+              "ref": "1.2.26",
+              "paragraph": 1,
+              "surfaceParts": [
+                "οὔτε",
+                "οὔτε"
+              ],
+              "gapWords": 9,
+              "example": "οὔτε πρότερον οὐδενί πω κρείττονι ἑαυτοῦ εἰς χεῖρας ἐλθεῖν ἔφη οὔτε"
+            }
+          ]
+        }
+      ],
+      "note": "Coordinación negativa. En series de más de dos miembros, revisar las propuestas solapadas; no se agrupan automáticamente.",
+      "translations": {
+        "es": "ni … ni",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:te-hysteraia",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "τῇ ὑστεραίᾳ",
+      "meaning": "al día siguiente",
+      "category": "temporal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "τῇ ὑστεραίᾳ"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.7.19",
+              "paragraph": 1,
+              "surface": "τῇ ὑστεραίᾳ"
+            },
+            {
+              "source": "xen-an",
+              "ref": "2.2.18",
+              "paragraph": 1,
+              "surface": "τῇ ὑστεραίᾳ"
+            }
+          ]
+        }
+      ],
+      "note": "Dativo temporal con sustantivo ἡμέρᾳ elíptico.",
+      "translations": {
+        "es": "al día siguiente",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:dia-pantos",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "διὰ παντός",
+      "meaning": "continuamente, para siempre",
+      "category": "temporal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "διὰ παντὸς"
+          ],
+          "evidence": [
+            {
+              "source": "apol-bibl",
+              "ref": "1.7.5",
+              "paragraph": 1,
+              "surface": "διὰ παντὸς"
+            }
+          ]
+        }
+      ],
+      "note": "Endimión elige dormir continuamente. No confundir con διὰ παντὸς πολέμου (An. 3.2.8), donde παντός determina un sustantivo.",
+      "translations": {
+        "es": "continuamente, para siempre",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:en-mesoi",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἐν μέσῳ",
+      "meaning": "en medio, entre",
+      "category": "espacial",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἐν μέσῳ"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.7.6",
+              "paragraph": 1,
+              "surface": "ἐν μέσῳ"
+            },
+            {
+              "source": "xen-an",
+              "ref": "2.2.3",
+              "paragraph": 1,
+              "surface": "ἐν μέσῳ"
+            }
+          ]
+        }
+      ],
+      "note": "Puede llevar complemento en genitivo.",
+      "translations": {
+        "es": "en medio, entre",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:en-tois-hoplois",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἐν τοῖς ὅπλοις",
+      "meaning": "sobre las armas, armado",
+      "category": "militar",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἐν τοῖς ὅπλοις"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "3.2.28",
+              "paragraph": 1,
+              "surface": "ἐν τοῖς ὅπλοις"
+            },
+            {
+              "source": "xen-an",
+              "ref": "4.3.7",
+              "paragraph": 1,
+              "surface": "ἐν τοῖς ὅπλοις"
+            }
+          ]
+        }
+      ],
+      "note": "En An. 3.2.28 se contrapone a transportar el bagaje: estar en armas.",
+      "translations": {
+        "es": "sobre las armas, armado",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:kata-poleis",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "κατὰ πόλεις",
+      "meaning": "por ciudades",
+      "category": "distributiva",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "κατὰ πόλεις"
+          ],
+          "evidence": [
+            {
+              "source": "xen-hell",
+              "ref": "2.3.3",
+              "paragraph": 1,
+              "surface": "κατὰ πόλεις"
+            },
+            {
+              "source": "xen-hell",
+              "ref": "2.3.7",
+              "paragraph": 1,
+              "surface": "κατὰ πόλεις"
+            }
+          ]
+        }
+      ],
+      "note": "Uso distributivo de κατά con acusativo.",
+      "translations": {
+        "es": "por ciudades",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:kata-komas",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "κατὰ κώμας",
+      "meaning": "por aldeas",
+      "category": "distributiva",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "κατὰ κώμας"
+          ],
+          "evidence": [
+            {
+              "source": "xen-hell",
+              "ref": "5.2.5",
+              "paragraph": 1,
+              "surface": "κατὰ κώμας"
+            }
+          ]
+        }
+      ],
+      "note": "Disgregación de una ciudad en aldeas.",
+      "translations": {
+        "es": "por aldeas",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:en-eirenei",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἐν εἰρήνῃ",
+      "meaning": "en paz",
+      "category": "modal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἐν εἰρήνῃ"
+          ],
+          "evidence": [
+            {
+              "source": "xen-hell",
+              "ref": "2.4.22",
+              "paragraph": 1,
+              "surface": "ἐν εἰρήνῃ"
+            },
+            {
+              "source": "xen-hell",
+              "ref": "3.2.9",
+              "paragraph": 1,
+              "surface": "ἐν εἰρήνῃ"
+            }
+          ]
+        }
+      ],
+      "note": "Situación política o modo de vida; sugerencia contextual.",
+      "translations": {
+        "es": "en paz",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:pros-allelous",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "πρὸς ἀλλήλους",
+      "meaning": "entre sí, unos con otros",
+      "category": "reciproca",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "πρὸς ἀλλήλους"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "3.5.10",
+              "paragraph": 1,
+              "surface": "πρὸς ἀλλήλους"
+            },
+            {
+              "source": "xen-an",
+              "ref": "4.7.12",
+              "paragraph": 1,
+              "surface": "πρὸς ἀλλήλους"
+            }
+          ]
+        }
+      ],
+      "note": "Reciprocidad; en la primera referencia unión física de odres, en la segunda competición.",
+      "translations": {
+        "es": "entre sí, unos con otros",
+        "ca-valencia": null
+      }
     }
   ],
   "excludedUnverified": []

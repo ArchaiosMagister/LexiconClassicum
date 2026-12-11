@@ -7,7 +7,8 @@ const data=JSON.parse(readFileSync(new URL('../../experimental/phraseology/greek
 const audit=JSON.parse(readFileSync(new URL('../../docs/audits/greek-expansion-20261211.json',import.meta.url),'utf8'));
 const g=createGreekPhraseology(data);
 test('new entries have source anchors, stable IDs and no inferred new surface patterns',()=>{
- assert.equal(data.entries.length,audit.totals.current);
+ assert.equal(audit.totals.current,163);
+ assert.equal(data.entries.length,audit.totals.current+10);
  assert.equal(new Set(data.entries.map(e=>e.id)).size,data.entries.length);
  for(const id of audit.newIds){
   const e=g.entry(id);assert.ok(e&&e.requiresConfirmation&&e.mode==='suggest');

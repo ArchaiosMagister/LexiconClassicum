@@ -12,7 +12,7 @@ const find=(q,x)=>n.lookup(q).matches.find(m=>m.entry.id===id(x));
 const open=(text,opts={})=>g.openDocument({documentId:'fixture',revision:'r1',text,...opts});
 test('all simple-name identities and form evidence validated independently of pluriverbal catalogue',()=>{
  assert.equal(n.stats.entries,420);assert.equal(n.stats.forms,1159);assert.equal(n.stats.collisions,2);
- assert.equal(n.stats.entries,audit.totals.entries);assert.equal(g.stats.multiword.entries,163);
+ assert.equal(n.stats.entries,audit.totals.entries);assert.equal(g.stats.multiword.entries,173);
  for(const e of names.entries){
   const p=n.paradigm(e.id);assert.deepEqual(p.cases.map(c=>c.case),GREEK_CASES);
   for(const f of e.forms){

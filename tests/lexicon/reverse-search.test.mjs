@@ -15,7 +15,7 @@ const origin={app:'lexicon',deviceId:id(100)};
 const row=(n,head,es,va=null)=>({language:'la',kind:'lemma',targetId:target(n),headword:head,translations:{es,'ca-valencia':va},provenance:{type:'fixture'},review:'fixture',details:{}});
 const change=(j,n,t,value,locale='es',field='translation',expectedHeads=[],more={})=>appendCorrection(j,{id:id(n),record:{language:'la',kind:'lemma',targetId:t,field,locale},operation:'set',value,origin,at:'2026-12-11T00:00:00.000Z',expectedHeads,...more});
 test('all real phrase and name identities searchable without merging language or source',()=>{
- assert.equal(r.stats.entries,939);assert.equal(r.stats.byLanguage.la,356);assert.equal(r.stats.byLanguage.grc,583);
+ assert.equal(r.stats.entries,949);assert.equal(r.stats.byLanguage.la,356);assert.equal(r.stats.byLanguage.grc,593);
  assert.ok(r.search('amanecer',{language:'la',limit:100}).matches.some(m=>m.headword==='prima luce'));
  assert.ok(r.search('Heracles',{language:'grc'}).matches.some(m=>m.provenance.id==='grc:proper:herakles'));
  assert.ok(r.search('amanecer',{language:'grc'}).matches.some(m=>m.headword.includes('ἡμέρ')));
