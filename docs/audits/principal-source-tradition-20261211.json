@@ -1,0 +1,1076 @@
+{
+  "schema": "lexicon-principal-source-tradition-review/1",
+  "date": "2026-12-11",
+  "baseCommit": "94a99ad72243c0e3c557c0e17054fdf2683f7bc2",
+  "nativeWitnessCommit": "68947a7dd78f28f2319ed5ab9560890deffeba33",
+  "nativeWitnessRun": 48871454574,
+  "rows": [
+    {
+      "sourceId": "2107",
+      "id": "LC-LA-0035",
+      "lemma": "aspargo",
+      "sourceKey": "aspargo",
+      "model": "lego",
+      "grammar": "is, ere, persi, persum",
+      "oldEntry": "aspargo, aspargavi (3ª)",
+      "oldPerfect": "aspargavi",
+      "oldStem": "aspargav",
+      "ordinal": null,
+      "kind": "cross-reference-principal-parts",
+      "newEntry": "aspargo, aspersi, aspersum (3ª)",
+      "additionalPerfect": "aspersi",
+      "supine": "aspersum",
+      "requiresConfirmation": true,
+      "authority": "Gaffiot 2016, aspargo 1 → aspergo 1; Lewis & Short, aspargo → aspergo; Georges, aspergo",
+      "reference": "https://logeion.org/aspargo",
+      "note": "La identidad verbal es distinta del sustantivo aspargo, inis. Se conservan el lema aspargo y su clave; aspersi, aspersum son las partes de la entrada verbal a la que remiten los diccionarios, coherentes con persi/persum. Georges recoge también la grafía asparso. No se fusiona con aspergo ni se proyecta una familia completa sin confirmación.",
+      "originalWitness": {
+        "sourceId": "2107",
+        "rawLemma": "āspārgo",
+        "sourceKey": "aspargo",
+        "model": "lego",
+        "partOfSpeech": "v",
+        "rawGrammar": "is, ere, persi, persum",
+        "homograph": null,
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "āspārgō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "āspārg",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "āspārgāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "āspārgāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [],
+            "matchesOriginal": true
+          }
+        },
+        "sourceGloss": {
+          "lang": "es",
+          "text": "esparcir, distribuir, añadir",
+          "via": null
+        },
+        "rawGloss": "esparcir, distribuir, añadir",
+        "citation": "aspargo, aspargavi (3ª)"
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "1415",
+      "id": "LC-LA-0036",
+      "lemma": "ango",
+      "sourceKey": "ango",
+      "model": "lego",
+      "grammar": "is, ere, -, -",
+      "oldEntry": "ango, angavi (3ª)",
+      "oldPerfect": "angavi",
+      "oldStem": "angav",
+      "ordinal": null,
+      "kind": "grammatical-tradition-parts",
+      "newEntry": "ango, anxi, anctum / anxum (3ª)",
+      "additionalPerfect": "anxi",
+      "additionalSupines": [
+        "anctum",
+        "anxum"
+      ],
+      "requiresConfirmation": true,
+      "authority": "Lewis & Short, ango: Priscian p. 895 P.; Diomedes p. 366 P.; Paul. ex Fest. p. 24 Müll.",
+      "reference": "https://logeion.uchicago.edu/angat",
+      "note": "Lewis & Short atribuye las partes anxi, anctum y anxum a la tradición gramatical, no a un paradigma literario completo. Solo se ofrecen estas partes como propuestas; no se genera su familia. Se retira el perfecto automático angavi.",
+      "originalWitness": {
+        "sourceId": "1415",
+        "rawLemma": "āngo",
+        "sourceKey": "ango",
+        "model": "lego",
+        "partOfSpeech": "v",
+        "rawGrammar": "is, ere, -, -",
+        "homograph": null,
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "āngō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "āng",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "āngāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "āngāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [],
+            "matchesOriginal": true
+          }
+        },
+        "sourceGloss": {
+          "lang": "es",
+          "text": "estrechar, estrangular, atormentar, inquietar",
+          "via": null
+        },
+        "rawGloss": "estrechar, estrangular, atormentar, inquietar",
+        "citation": "ango, angavi (3ª)"
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "19288",
+      "id": "LC-LA-0037",
+      "lemma": "rigeo",
+      "sourceKey": "rigeo",
+      "model": "moneo",
+      "grammar": "es, ere, -, -",
+      "oldEntry": "rigeo, rigeavi (2ª)",
+      "oldPerfect": "rigeavi",
+      "oldStem": "rigeav",
+      "ordinal": null,
+      "kind": "source-conflict-parts",
+      "newEntry": "rigeo, rigui (2ª)",
+      "additionalPerfect": "rigui",
+      "incomplete": true,
+      "requiresConfirmation": true,
+      "authority": "Frieze-Dennison Vergil and LaNe, rigeo; Gaffiot 2016 and Lewis & Short distinguish rigesco, rigui",
+      "reference": "https://logeion.org/rigeo",
+      "note": "Frieze-Dennison y LaNe dan rigui para rigeo; Gaffiot y Lewis & Short documentan ese perfecto bajo rigesco. Se ofrece únicamente como candidato para la identidad rigeo, sin transferir ni fusionar rigesco. No se añade supino.",
+      "originalWitness": {
+        "sourceId": "19288",
+        "rawLemma": "rĭgĕo",
+        "sourceKey": "rigeo",
+        "model": "moneo",
+        "partOfSpeech": "v",
+        "rawGrammar": "es, ere, -, -",
+        "homograph": null,
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "rĭgĕō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "rĭg",
+                    "radicalNumber": 0,
+                    "ending": "ĕō̆",
+                    "rank": 10,
+                    "generator": "2,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "rĭgĕāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "rĭgĕāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [],
+            "matchesOriginal": true
+          }
+        },
+        "sourceGloss": {
+          "lang": "es",
+          "text": "ser o estar rígido, endurecido o helado",
+          "via": null
+        },
+        "rawGloss": "ser o estar rígido, endurecido o helado",
+        "citation": "rigeo, rigeavi (2ª)"
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "582",
+      "id": "LC-LA-0038",
+      "lemma": "adsugo",
+      "sourceKey": "adsugo",
+      "model": "lego",
+      "grammar": "is, ere, -, ctum",
+      "oldEntry": "adsugo, adsugavi, adsuctum (3ª)",
+      "oldPerfect": "adsugavi",
+      "oldStem": "adsugav",
+      "ordinal": null,
+      "kind": "documented-perfect-absence",
+      "newEntry": "adsugo, –, adsuctum (3ª)",
+      "authority": "Gaffiot 1934, adsugo; Collatinus explicit dash and native supine",
+      "reference": "https://fr.wikisource.org/wiki/Dictionnaire_illustr%C3%A9_Latin-Fran%C3%A7ais/Adnutativus_%C3%A0_Aliquantum",
+      "note": "Gaffiot recoge el supino y no registra perfecto; se excluye el radical adsugav- generado por el modelo, conservando el supino original. No se afirma la inexistencia absoluta de otros testimonios.",
+      "originalWitness": {
+        "sourceId": "582",
+        "rawLemma": "ādsūgo",
+        "sourceKey": "adsugo",
+        "model": "lego",
+        "partOfSpeech": "v",
+        "rawGrammar": "is, ere, -, ctum",
+        "homograph": null,
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "ādsūgō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "ādsūg",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "ādsūgāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "ādsūgāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "ādsūctŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "ādsūct",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "atraer chupando, chupar",
+          "via": null
+        },
+        "rawGloss": "atraer chupando, chupar",
+        "citation": "adsugo, adsugavi, adsuctum (3ª)"
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "2056",
+      "id": "LC-LA-0039",
+      "lemma": "ascalpo",
+      "sourceKey": "ascalpo",
+      "model": "lego",
+      "grammar": "is, ere, -, -",
+      "oldEntry": "ascalpo, ascalpavi (3ª)",
+      "oldPerfect": "ascalpavi",
+      "oldStem": "ascalpav",
+      "ordinal": null,
+      "kind": "unsupported-classical-perfect",
+      "newEntry": "ascalpo, –, – (3ª)",
+      "incomplete": true,
+      "authority": "Gaffiot 2016, Lewis & Short, Georges, ascalpo; Apuleius Met. 6.9",
+      "reference": "https://logeion.org/ascalpo",
+      "note": "Las fuentes cotejadas registran el presente y el infinitivo; no se justifican ascalpavi ni un supino. La ficha queda incompleta.",
+      "originalWitness": {
+        "sourceId": "2056",
+        "rawLemma": "āscālpo",
+        "sourceKey": "ascalpo",
+        "model": "lego",
+        "partOfSpeech": "v",
+        "rawGrammar": "is, ere, -, -",
+        "homograph": null,
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "āscālpō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "āscālp",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "āscālpāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "āscālpāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [],
+            "matchesOriginal": true
+          }
+        },
+        "sourceGloss": {
+          "lang": "es",
+          "text": "raer, raspar, rascar",
+          "via": null
+        },
+        "rawGloss": "raer, raspar, rascar",
+        "citation": "ascalpo, ascalpavi (3ª)"
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "4945",
+      "id": "LC-LA-0040",
+      "lemma": "confulcio",
+      "sourceKey": "confulcio",
+      "model": "audio",
+      "grammar": "is, ire, -, fultum",
+      "oldEntry": "confulcio, confulciavi, confultum (4ª)",
+      "oldPerfect": "confulciavi",
+      "oldStem": "confulciav",
+      "ordinal": null,
+      "kind": "documented-perfect-absence",
+      "newEntry": "confulcio, –, confultum (4ª)",
+      "authority": "Gaffiot 1934, confulcio, fultum; Collatinus original declaration; Lewis & Short, confultus",
+      "reference": "https://fr.wikisource.org/wiki/Page:Gaffiot_-_Dictionnaire_illustr%C3%A9_Latin-Fran%C3%A7ais.djvu/397",
+      "note": "Gaffiot registra confultum (Lucr. 2,98); Lewis & Short da confultus como adjetivo/participio. Se conserva la parte original, sin reconstruir un perfecto de fulcio ni inventar confulciavi.",
+      "originalWitness": {
+        "sourceId": "4945",
+        "rawLemma": "cōnfūlcĭo",
+        "sourceKey": "confulcio",
+        "model": "audio",
+        "partOfSpeech": "v",
+        "rawGrammar": "is, ire, -, fultum",
+        "homograph": null,
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "cōnfūlcĭō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "cōnfūlc",
+                    "radicalNumber": 3,
+                    "ending": "ĭō̆",
+                    "rank": 10,
+                    "generator": "2,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "cōnfūlcĭāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "cōnfūlcĭāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "cōnfūltŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "cōnfūlt",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "apuntalar bien",
+          "via": null
+        },
+        "rawGloss": "apuntalar bien",
+        "citation": "confulcio, confulciavi, confultum (4ª)"
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "6337",
+      "id": "LC-LA-0041",
+      "lemma": "denseo",
+      "sourceKey": "denseo",
+      "model": "moneo",
+      "grammar": "es, ere, - ,etum",
+      "oldEntry": "denseo, denseavi, densetum (2ª)",
+      "oldPerfect": "denseavi",
+      "oldStem": "denseav",
+      "ordinal": null,
+      "kind": "grammatical-tradition-parts",
+      "newEntry": "denseo, densi, densetum (2ª)",
+      "additionalPerfect": "densi",
+      "requiresConfirmation": true,
+      "authority": "Georges, denseo: Charisius 262.4; Gaffiot 2016 and Lewis & Short, denso/denseo",
+      "reference": "https://logeion.org/denseo",
+      "note": "Georges atribuye densi a Carisio, sin cita literaria; Gaffiot no da perfecto y Lewis & Short indica no perf. Se ofrece esa parte gramatical como propuesta, no una conjugación certificada; se distingue denso, densavi, densatum.",
+      "originalWitness": {
+        "sourceId": "6337",
+        "rawLemma": "dēnsĕo",
+        "sourceKey": "denseo",
+        "model": "moneo",
+        "partOfSpeech": "v",
+        "rawGrammar": "es, ere, - ,etum",
+        "homograph": null,
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "dēnsĕō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "dēns",
+                    "radicalNumber": 0,
+                    "ending": "ĕō̆",
+                    "rank": 10,
+                    "generator": "2,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "dēnsĕāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "dēnsĕāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "dēnsētŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "dēnsēt",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "sourceGloss": {
+          "lang": "es",
+          "text": "condensar, espesar",
+          "via": null
+        },
+        "rawGloss": "condensar, espesar",
+        "citation": "denseo, denseavi, densetum (2ª)"
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "6358",
+      "id": "LC-LA-0042",
+      "lemma": "depango",
+      "sourceKey": "depango",
+      "model": "lego",
+      "grammar": "is, ere, -, pactum",
+      "oldEntry": "depango, depangavi, depactum (3ª)",
+      "oldPerfect": "depangavi",
+      "oldStem": "depangav",
+      "ordinal": null,
+      "kind": "documented-perfect-absence",
+      "newEntry": "depango, –, depactum (3ª)",
+      "incomplete": true,
+      "requiresConfirmation": true,
+      "authority": "Gaffiot 2016, Lewis & Short, Georges, depango; OLD-attributed secondary index lists depegi",
+      "reference": "https://logeion.org/depango",
+      "note": "Gaffiot, Georges y Lewis & Short no recogen el perfecto. Un índice secundario atribuye depegi al OLD; requiere verificación en la entrada original. Se elimina depangavi del análisis efectivo, sin afirmar ausencia absoluta ni insertar depegi automáticamente.",
+      "originalWitness": {
+        "sourceId": "6358",
+        "rawLemma": "dēpāngo",
+        "sourceKey": "depango",
+        "model": "lego",
+        "partOfSpeech": "v",
+        "rawGrammar": "is, ere, -, pactum",
+        "homograph": null,
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "dēpāngō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "dēpāng",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "dēpāngāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "dēpāngāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "dēpāctŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "dēpāct",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "clavar, hincar, plantar; fijar, determinar",
+          "via": null
+        },
+        "rawGloss": "clavar, hincar, plantar; fijar, determinar",
+        "citation": "depango, depangavi, depactum (3ª)"
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "6522",
+      "id": "LC-LA-0043",
+      "lemma": "detendo",
+      "sourceKey": "detendo",
+      "model": "lego",
+      "grammar": "is, ere, -, tensum",
+      "oldEntry": "detendo, detendavi, detensum (3ª)",
+      "oldPerfect": "detendavi",
+      "oldStem": "detendav",
+      "ordinal": null,
+      "kind": "source-conflict-parts",
+      "newEntry": "detendo, detendi, detensum (3ª)",
+      "additionalPerfect": "detendi",
+      "requiresConfirmation": true,
+      "authority": "Kirsch, Cornucopiae, detendo; Gaffiot 1934, detendo (tensum; no printed perfect)",
+      "reference": "https://mateo.uni-mannheim.de/camenaref/kirsch/kirsch1/p1/Kirsch_cornucopiae_p1_220_despvo.html",
+      "note": "El diccionario histórico de Kirsch da detendi; Gaffiot no enuncia el perfecto. Se mantiene la forma únicamente como propuesta lexicográfica, sin generar su paradigma.",
+      "originalWitness": {
+        "sourceId": "6522",
+        "rawLemma": "dētēndo",
+        "sourceKey": "detendo",
+        "model": "lego",
+        "partOfSpeech": "v",
+        "rawGrammar": "is, ere, -, tensum",
+        "homograph": null,
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "dētēndō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "dētēnd",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "dētēndāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "dētēndāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "dētēnsŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "dētēns",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "destensar, aflojar; desmontar (las tiendas)",
+          "via": null
+        },
+        "rawGloss": "destensar, aflojar; desmontar (las tiendas)",
+        "citation": "detendo, detendavi, detensum (3ª)"
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "6964",
+      "id": "LC-LA-0044",
+      "lemma": "divendo",
+      "sourceKey": "diuendo",
+      "model": "lego",
+      "grammar": "is, ere, -, uenditum",
+      "oldEntry": "divendo, divendavi, divenditum (3ª)",
+      "oldPerfect": "divendavi",
+      "oldStem": "divendav",
+      "ordinal": null,
+      "kind": "source-conflict-parts",
+      "newEntry": "divendo, divendidi, divenditum (3ª)",
+      "additionalPerfect": "divendidi",
+      "requiresConfirmation": true,
+      "authority": "Georges, divendo (vendidi); Gaffiot 2016 and Lewis & Short, divendo",
+      "reference": "https://logeion.org/divendo",
+      "note": "Georges da el perfecto entre paréntesis; Gaffiot lo omite y Lewis & Short indica no perf. Se ofrece la variante como candidato y se conserva el supino nativo.",
+      "originalWitness": {
+        "sourceId": "6964",
+        "rawLemma": "dīvēndo",
+        "sourceKey": "diuendo",
+        "model": "lego",
+        "partOfSpeech": "v",
+        "rawGrammar": "is, ere, -, uenditum",
+        "homograph": null,
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "dīvēndō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "dīvēnd",
+                    "radicalNumber": 0,
+                    "ending": "ō̆",
+                    "rank": 10,
+                    "generator": "1,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "dīvēndāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "dīvēndāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [
+              {
+                "surface": "dīvēndĭtŭm",
+                "proofs": [
+                  {
+                    "kind": "explicit-lexical-radical",
+                    "radical": "dīvēndĭt",
+                    "radicalNumber": 2,
+                    "ending": "ŭm",
+                    "rank": 10
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          }
+        },
+        "sourceGloss": {
+          "lang": "es",
+          "text": "vender al por menor, a muchos",
+          "via": null
+        },
+        "rawGloss": "vender al por menor, a muchos",
+        "citation": "divendo, divendavi, divenditum (3ª)"
+      },
+      "selected": null,
+      "certified": false
+    },
+    {
+      "sourceId": "65585",
+      "id": "LC-LA-0045",
+      "lemma": "nigrefacio",
+      "sourceKey": "nigrefacio",
+      "model": "facio",
+      "grammar": "is, ere, feci, factum",
+      "oldEntry": "nigrefacio, nigrefaciavi (mx.)",
+      "oldPerfect": "nigrefaciavi",
+      "oldStem": "nigrefaciav",
+      "ordinal": null,
+      "kind": "historical-lexicon-parts",
+      "newEntry": "nigrefacio, nigrefeci, nigrefactum (mx.)",
+      "additionalPerfect": "nigrefeci",
+      "supine": "nigrefactum",
+      "requiresConfirmation": true,
+      "authority": "Estienne/Gesner, Thesaurus, nigrefacio (feci, factum); original Collatinus notation",
+      "reference": "https://mateo.uni-mannheim.de/camenaref/gesner/gesner1/v3/Estienne-Gesner_thesaurus_3-n-o.html",
+      "note": "La tradición lexicográfica documenta las partes, pero no se ha verificado un paradigma literario antiguo completo. Se añaden las partes aisladas y se conserva la identidad exacta.",
+      "originalWitness": {
+        "sourceId": "65585",
+        "rawLemma": "nī̆grefacĭo",
+        "sourceKey": "nigrefacio",
+        "model": "facio",
+        "partOfSpeech": "v",
+        "rawGrammar": "is, ere, feci, factum",
+        "homograph": null,
+        "slots": {
+          "121": {
+            "sourceTagId": 121,
+            "sourceTag": "present indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "nī̆grē̆fā̆cĭō̆",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "nī̆grē̆fā̆c",
+                    "radicalNumber": 3,
+                    "ending": "ĭō̆",
+                    "rank": 10,
+                    "generator": "2,0"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "139": {
+            "sourceTagId": 139,
+            "sourceTag": "perfect indicative active 1st singular",
+            "readings": [
+              {
+                "surface": "nī̆grē̆fā̆cĭāvī",
+                "proofs": [
+                  {
+                    "kind": "model-generated-radical",
+                    "radical": "nī̆grē̆fā̆cĭāv",
+                    "radicalNumber": 1,
+                    "ending": "ī",
+                    "rank": 10,
+                    "generator": "1,āv"
+                  }
+                ]
+              }
+            ],
+            "matchesOriginal": true
+          },
+          "265": {
+            "sourceTagId": 265,
+            "sourceTag": "supine in -um",
+            "readings": [],
+            "matchesOriginal": true
+          }
+        },
+        "sourceGloss": {
+          "lang": "ia",
+          "text": "ennegrecer",
+          "via": null
+        },
+        "rawGloss": "ennegrecer",
+        "citation": "nigrefacio, nigrefaciavi (mx.)"
+      },
+      "selected": null,
+      "certified": false
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "4327",
+      "head": "cludo",
+      "decision": "preserve-native-variant",
+      "note": "No sustituir clusi/clusum por clausi/clausum; Georges registra la grafía monoptongada.",
+      "reference": "https://logeion.org/claudo"
+    },
+    {
+      "id": "6254",
+      "head": "delino",
+      "decision": "review-source-conflict",
+      "note": "Lewis & Short declara no perf.; PONS remite delevi y un índice atribuido al OLD da delivi. No elegir una variante todavía.",
+      "references": [
+        "https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Alat.ls.perseus-eng2-n12929/",
+        "https://es.pons.com/traducci%C3%B3n/lat%C3%ADn-alem%C3%A1n/delevi"
+      ]
+    },
+    {
+      "id": "4933",
+      "head": "confluo",
+      "decision": "review-supine-variants",
+      "note": "Collatinus imprime fluctum, pero el motor carece de supino. OLD-attributed secondary index gives confluxus; L&S gives fluctum as archaic for the simple fluo, not independent compound evidence. Do not copy the simple verb parts."
+    },
+    {
+      "id": "16355",
+      "head": "permadefacio",
+      "decision": "review-missing-supine",
+      "note": "Native exact printed factum but no supine slot. Need independent lexical evidence before supplementation."
+    },
+    {
+      "id": "4135",
+      "head": "circumsto",
+      "decision": "review-generated-supine",
+      "note": "Elementary Latin prints a dash; secondary OLD-attributed entry has circumstatus. Retain native evidence pending original dictionary witness."
+    },
+    {
+      "id": "4139",
+      "head": "circumtono",
+      "decision": "review-generated-supine",
+      "note": "Printed tonutum vs generated circumtonatum; Olivetti does not give a supine. Neither is automatically certified."
+    },
+    {
+      "id": "11270",
+      "head": "insono",
+      "decision": "review-generated-supine",
+      "note": "Source dash vs generated insonatum; Olivetti lists insonitum. No substitution without direct evidence."
+    }
+  ],
+  "selected": 0,
+  "certified": 0,
+  "status": "implemented-awaiting-qualification"
+}
