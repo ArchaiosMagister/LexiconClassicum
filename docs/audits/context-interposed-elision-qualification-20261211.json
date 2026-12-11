@@ -1,0 +1,5485 @@
+{
+  "schema": "lexicon-context-qualification-archive/1",
+  "date": "2026-12-11",
+  "commit": "7fe6842abad9b0b30d4c411521e27d2933fa1f24",
+  "runId": 48878592797,
+  "jobId": 150313812308,
+  "qualification": "success",
+  "scope": "Frozen strict target evaluation, with legacy elision alternative evidence reported separately; no automated interpretation.",
+  "totals": {
+    "positive": 509,
+    "extendedMatched": 502,
+    "uncovered": 5,
+    "unavailable": 2,
+    "controls": 139,
+    "controlAbstained": 128,
+    "controlHint": 10,
+    "controlUnavailable": 1,
+    "automaticConfirmations": 0
+  },
+  "corpora": [
+    {
+      "corpus": "context-corpus",
+      "fixtures": 88,
+      "positive": 91,
+      "controls": 4,
+      "baselineMatched": 28,
+      "extendedMatched": 91,
+      "uncovered": 0,
+      "unavailable": 0,
+      "controlAbstained": 4,
+      "controlHint": 0,
+      "controlUnavailable": 0,
+      "distinctForms": 118,
+      "automaticConfirmations": 0,
+      "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+    },
+    {
+      "corpus": "context-challenge-corpus",
+      "fixtures": 30,
+      "positive": 107,
+      "controls": 8,
+      "baselineMatched": 17,
+      "extendedMatched": 103,
+      "uncovered": 2,
+      "unavailable": 2,
+      "controlAbstained": 5,
+      "controlHint": 3,
+      "controlUnavailable": 0,
+      "distinctForms": 545,
+      "automaticConfirmations": 0,
+      "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+    },
+    {
+      "corpus": "context-third-corpus",
+      "fixtures": 18,
+      "positive": 26,
+      "controls": 5,
+      "baselineMatched": 3,
+      "extendedMatched": 24,
+      "uncovered": 2,
+      "unavailable": 0,
+      "controlAbstained": 4,
+      "controlHint": 0,
+      "controlUnavailable": 1,
+      "distinctForms": 660,
+      "automaticConfirmations": 0,
+      "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+    },
+    {
+      "corpus": "context-contrast-corpus",
+      "fixtures": 30,
+      "positive": 21,
+      "controls": 11,
+      "baselineMatched": 0,
+      "extendedMatched": 21,
+      "uncovered": 0,
+      "unavailable": 0,
+      "controlAbstained": 11,
+      "controlHint": 0,
+      "controlUnavailable": 0,
+      "distinctForms": 682,
+      "automaticConfirmations": 0,
+      "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+    },
+    {
+      "corpus": "context-ambiguity-corpus",
+      "fixtures": 18,
+      "positive": 14,
+      "controls": 10,
+      "baselineMatched": 3,
+      "extendedMatched": 14,
+      "uncovered": 0,
+      "unavailable": 0,
+      "controlAbstained": 5,
+      "controlHint": 5,
+      "controlUnavailable": 0,
+      "distinctForms": 697,
+      "automaticConfirmations": 0,
+      "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+    },
+    {
+      "corpus": "context-cum-corpus",
+      "fixtures": 8,
+      "positive": 10,
+      "controls": 2,
+      "baselineMatched": 0,
+      "extendedMatched": 10,
+      "uncovered": 0,
+      "unavailable": 0,
+      "controlAbstained": 2,
+      "controlHint": 0,
+      "controlUnavailable": 0,
+      "distinctForms": 707,
+      "automaticConfirmations": 0,
+      "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+    },
+    {
+      "corpus": "context-classical-fourth-corpus",
+      "fixtures": 30,
+      "positive": 71,
+      "controls": 5,
+      "baselineMatched": 7,
+      "extendedMatched": 71,
+      "uncovered": 0,
+      "unavailable": 0,
+      "controlAbstained": 4,
+      "controlHint": 1,
+      "controlUnavailable": 0,
+      "distinctForms": 856,
+      "automaticConfirmations": 0,
+      "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+    },
+    {
+      "corpus": "context-embedded-corpus",
+      "fixtures": 19,
+      "positive": 11,
+      "controls": 8,
+      "baselineMatched": 0,
+      "extendedMatched": 11,
+      "uncovered": 0,
+      "unavailable": 0,
+      "controlAbstained": 8,
+      "controlHint": 0,
+      "controlUnavailable": 0,
+      "distinctForms": 877,
+      "automaticConfirmations": 0,
+      "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+    },
+    {
+      "corpus": "context-classical-fifth-corpus",
+      "fixtures": 24,
+      "positive": 42,
+      "controls": 1,
+      "baselineMatched": 2,
+      "extendedMatched": 41,
+      "uncovered": 1,
+      "unavailable": 0,
+      "controlAbstained": 1,
+      "controlHint": 0,
+      "controlUnavailable": 0,
+      "distinctForms": 983,
+      "automaticConfirmations": 0,
+      "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+    },
+    {
+      "corpus": "context-personal-pronoun-corpus",
+      "fixtures": 13,
+      "positive": 6,
+      "controls": 7,
+      "baselineMatched": 0,
+      "extendedMatched": 6,
+      "uncovered": 0,
+      "unavailable": 0,
+      "controlAbstained": 7,
+      "controlHint": 0,
+      "controlUnavailable": 0,
+      "distinctForms": 994,
+      "automaticConfirmations": 0,
+      "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "fixtures": 40,
+      "positive": 23,
+      "controls": 17,
+      "baselineMatched": 0,
+      "extendedMatched": 23,
+      "uncovered": 0,
+      "unavailable": 0,
+      "controlAbstained": 16,
+      "controlHint": 1,
+      "controlUnavailable": 0,
+      "distinctForms": 1041,
+      "automaticConfirmations": 0,
+      "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+    },
+    {
+      "corpus": "context-errata-genitive-corpus",
+      "fixtures": 15,
+      "positive": 9,
+      "controls": 6,
+      "baselineMatched": 0,
+      "extendedMatched": 9,
+      "uncovered": 0,
+      "unavailable": 0,
+      "controlAbstained": 6,
+      "controlHint": 0,
+      "controlUnavailable": 0,
+      "distinctForms": 1059,
+      "automaticConfirmations": 0,
+      "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+    },
+    {
+      "corpus": "context-source-orthography-corpus",
+      "fixtures": 11,
+      "positive": 6,
+      "controls": 5,
+      "baselineMatched": 1,
+      "extendedMatched": 6,
+      "uncovered": 0,
+      "unavailable": 0,
+      "controlAbstained": 5,
+      "controlHint": 0,
+      "controlUnavailable": 0,
+      "distinctForms": 1065,
+      "automaticConfirmations": 0,
+      "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+    },
+    {
+      "corpus": "context-dative-bridge-corpus",
+      "fixtures": 18,
+      "positive": 11,
+      "controls": 7,
+      "baselineMatched": 0,
+      "extendedMatched": 11,
+      "uncovered": 0,
+      "unavailable": 0,
+      "controlAbstained": 7,
+      "controlHint": 0,
+      "controlUnavailable": 0,
+      "distinctForms": 1087,
+      "automaticConfirmations": 0,
+      "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+    },
+    {
+      "corpus": "context-genitive-disjoint-corpus",
+      "fixtures": 16,
+      "positive": 11,
+      "controls": 5,
+      "baselineMatched": 0,
+      "extendedMatched": 11,
+      "uncovered": 0,
+      "unavailable": 0,
+      "controlAbstained": 5,
+      "controlHint": 0,
+      "controlUnavailable": 0,
+      "distinctForms": 1099,
+      "automaticConfirmations": 0,
+      "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+    },
+    {
+      "corpus": "context-elided-embedded-corpus",
+      "fixtures": 20,
+      "positive": 12,
+      "controls": 8,
+      "baselineMatched": 0,
+      "extendedMatched": 12,
+      "uncovered": 0,
+      "unavailable": 0,
+      "controlAbstained": 8,
+      "controlHint": 0,
+      "controlUnavailable": 0,
+      "distinctForms": 1111,
+      "automaticConfirmations": 0,
+      "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+    },
+    {
+      "corpus": "context-latin-genitive-homograph-corpus",
+      "fixtures": 18,
+      "positive": 10,
+      "controls": 8,
+      "baselineMatched": 0,
+      "extendedMatched": 10,
+      "uncovered": 0,
+      "unavailable": 0,
+      "controlAbstained": 8,
+      "controlHint": 0,
+      "controlUnavailable": 0,
+      "distinctForms": 1123,
+      "automaticConfirmations": 0,
+      "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+    },
+    {
+      "corpus": "context-participial-bridge-corpus",
+      "fixtures": 10,
+      "positive": 6,
+      "controls": 4,
+      "baselineMatched": 0,
+      "extendedMatched": 6,
+      "uncovered": 0,
+      "unavailable": 0,
+      "controlAbstained": 4,
+      "controlHint": 0,
+      "controlUnavailable": 0,
+      "distinctForms": 1130,
+      "automaticConfirmations": 0,
+      "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+    },
+    {
+      "corpus": "context-participial-homograph-corpus",
+      "fixtures": 11,
+      "positive": 6,
+      "controls": 5,
+      "baselineMatched": 0,
+      "extendedMatched": 6,
+      "uncovered": 0,
+      "unavailable": 0,
+      "controlAbstained": 5,
+      "controlHint": 0,
+      "controlUnavailable": 0,
+      "distinctForms": 1133,
+      "automaticConfirmations": 0,
+      "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+    },
+    {
+      "corpus": "context-coordinated-gerundive-corpus",
+      "fixtures": 11,
+      "positive": 5,
+      "controls": 6,
+      "baselineMatched": 0,
+      "extendedMatched": 5,
+      "uncovered": 0,
+      "unavailable": 0,
+      "controlAbstained": 6,
+      "controlHint": 0,
+      "controlUnavailable": 0,
+      "distinctForms": 1146,
+      "automaticConfirmations": 0,
+      "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+    },
+    {
+      "corpus": "context-interposed-elision-corpus",
+      "fixtures": 18,
+      "positive": 11,
+      "controls": 7,
+      "baselineMatched": 0,
+      "extendedMatched": 11,
+      "uncovered": 0,
+      "unavailable": 0,
+      "controlAbstained": 7,
+      "controlHint": 0,
+      "controlUnavailable": 0,
+      "distinctForms": 1150,
+      "automaticConfirmations": 0,
+      "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+    }
+  ],
+  "legacyElisionHypotheses": [
+    {
+      "corpus": "context-challenge-corpus",
+      "id": "lys:2:16",
+      "language": "grc",
+      "source": "lys",
+      "ref": "2",
+      "text": "καὶ ταῦτα οὐκ ἂν εἴη μόνον παρʼ ὑμῖν οὕτως ἐγνωσμένα, ἀλλʼ ἐν ἁπάσῃ τῇ Ἑλλάδι·",
+      "target": {
+        "rule": "adjacent-preposition-case",
+        "case": "dative",
+        "leftIndex": 6,
+        "rightIndex": 7,
+        "leftExact": "παρʼ",
+        "rightExact": "ὑμῖν"
+      },
+      "outcome": "unavailable",
+      "baselineMatched": false,
+      "legacyElisionHypothesis": true,
+      "risks": [],
+      "alternatives": [],
+      "editorialCorrections": [],
+      "evidence": [
+        {
+          "exact": "παρʼ",
+          "status": "unsupported"
+        },
+        {
+          "exact": "ὑμῖν",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "86276",
+              "lemma": "σύ",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "ὑμῖν",
+                  "sourceTag": "dat 2nd pl",
+                  "sourceTagId": 10004,
+                  "exact": true
+                },
+                {
+                  "surface": "ὑμίν",
+                  "sourceTag": "dat 2nd pl",
+                  "sourceTagId": 10004,
+                  "exact": false
+                },
+                {
+                  "surface": "ὗμιν",
+                  "sourceTag": "dat 2nd pl (doric)",
+                  "sourceTagId": 10005,
+                  "exact": false
+                },
+                {
+                  "surface": "ὕμιν",
+                  "sourceTag": "dat 2nd pl (epic)",
+                  "sourceTagId": 10006,
+                  "exact": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "corpus": "context-challenge-corpus",
+      "id": "thuc:1.2.6:29",
+      "language": "grc",
+      "source": "thuc",
+      "ref": "1.2.6",
+      "text": "ἐκ γὰρ τῆς ἄλλης Ἑλλάδος οἱ πολέμῳ ἢ στάσει ἐκπίπτοντες παρ᾽ Ἀθηναίους οἱ δυνατώτατοι ὡς βέβαιον ὂν ἀνεχώρουν,",
+      "target": {
+        "rule": "adjacent-preposition-case",
+        "case": "accusative",
+        "leftIndex": 10,
+        "rightIndex": 11,
+        "leftExact": "παρ᾽",
+        "rightExact": "Ἀθηναίους"
+      },
+      "outcome": "uncovered",
+      "baselineMatched": false,
+      "legacyElisionHypothesis": true,
+      "risks": [],
+      "alternatives": [],
+      "editorialCorrections": [],
+      "evidence": [
+        {
+          "exact": "παρ᾽",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "70003",
+              "lemma": "παρά",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "παρ’",
+                  "sourceTag": "indeclform (prep)",
+                  "sourceTagId": 112,
+                  "exact": true
+                },
+                {
+                  "surface": "παρ’",
+                  "sourceTag": "epic (poetic indeclform prep)",
+                  "sourceTagId": 9304,
+                  "exact": true
+                },
+                {
+                  "surface": "πᾶρ’",
+                  "sourceTag": "indeclform (prep)",
+                  "sourceTagId": 112,
+                  "exact": true
+                },
+                {
+                  "surface": "πᾶρ’",
+                  "sourceTag": "epic (poetic indeclform prep)",
+                  "sourceTagId": 9304,
+                  "exact": true
+                },
+                {
+                  "surface": "πάρ’",
+                  "sourceTag": "indeclform (prep)",
+                  "sourceTagId": 112,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "73830",
+              "lemma": "πηρός",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "παρ’",
+                  "sourceTag": "neut nom/voc/acc pl (doric)",
+                  "sourceTagId": 2334,
+                  "exact": true
+                },
+                {
+                  "surface": "παρ’",
+                  "sourceTag": "fem nom/voc/acc dual (doric)",
+                  "sourceTagId": 1139,
+                  "exact": true
+                },
+                {
+                  "surface": "παρ’",
+                  "sourceTag": "fem nom/voc sg (attic doric aeolic)",
+                  "sourceTagId": 18,
+                  "exact": true
+                },
+                {
+                  "surface": "παρ’",
+                  "sourceTag": "masc voc sg (doric)",
+                  "sourceTagId": 1184,
+                  "exact": true
+                },
+                {
+                  "surface": "παρ’",
+                  "sourceTag": "fem nom/voc pl (doric)",
+                  "sourceTagId": 973,
+                  "exact": true
+                },
+                {
+                  "surface": "πᾶρ’",
+                  "sourceTag": "neut nom/voc/acc pl (doric)",
+                  "sourceTagId": 2334,
+                  "exact": true
+                },
+                {
+                  "surface": "πᾶρ’",
+                  "sourceTag": "fem nom/voc/acc dual (doric)",
+                  "sourceTagId": 1139,
+                  "exact": true
+                },
+                {
+                  "surface": "πᾶρ’",
+                  "sourceTag": "fem nom/voc sg (attic doric aeolic)",
+                  "sourceTagId": 18,
+                  "exact": true
+                },
+                {
+                  "surface": "πᾶρ’",
+                  "sourceTag": "masc voc sg (doric)",
+                  "sourceTagId": 1184,
+                  "exact": true
+                },
+                {
+                  "surface": "πᾶρ’",
+                  "sourceTag": "fem nom/voc pl (doric)",
+                  "sourceTagId": 973,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "7643",
+              "lemma": "Πάρις",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Πάρ’",
+                  "sourceTag": "masc voc sg",
+                  "sourceTagId": 143,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "7647",
+              "lemma": "Πάρος",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Πάρ’",
+                  "sourceTag": "fem voc sg",
+                  "sourceTagId": 247,
+                  "exact": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "Ἀθηναίους",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "1755",
+              "lemma": "Ἀθήναιος",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Ἀθηναίους",
+                  "sourceTag": "masc acc pl",
+                  "sourceTagId": 184,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "1767",
+              "lemma": "Ἀθηναῖος",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Ἀθηναίους",
+                  "sourceTag": "masc acc pl",
+                  "sourceTagId": 184,
+                  "exact": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "remaining": [
+    {
+      "corpus": "context-challenge-corpus",
+      "id": "liv:1.pr.3:12",
+      "language": "la",
+      "source": "liv",
+      "ref": "1.pr.3",
+      "text": "iuvabit tamen rerum gestarum memoriae principis terrarum populi pro virili parte et ipsum consuluisse; et si in tanta scriptorum turba mea fama in obscuro sit, nobilitate ac magnitudine eorum me, qui nomini officient meo, consoler.",
+      "target": {
+        "rule": "adjacent-latin-nominal-agreement",
+        "case": "ablative",
+        "gender": "feminine",
+        "number": "singular",
+        "absent": true,
+        "reason": "mea modifies fama, not turba",
+        "leftIndex": 19,
+        "rightIndex": 20,
+        "leftExact": "turba",
+        "rightExact": "mea"
+      },
+      "outcome": "control-hint",
+      "baselineMatched": false,
+      "risks": [
+        "competing-nominal-neighbour"
+      ],
+      "alternatives": [
+        [
+          {
+            "gender": "feminine",
+            "number": "singular",
+            "cases": [
+              "ablative"
+            ],
+            "leftGenderEvidence": {
+              "type": "native-noun-grammar",
+              "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"22827\"]",
+              "sourceId": "22827",
+              "sourceKey": "turba",
+              "rawGrammar": "ae, f."
+            },
+            "leftRole": "noun",
+            "rightRole": "adjective"
+          },
+          {
+            "gender": "feminine",
+            "number": "singular",
+            "cases": [
+              "vocative"
+            ],
+            "leftGenderEvidence": {
+              "type": "native-noun-grammar",
+              "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"22827\"]",
+              "sourceId": "22827",
+              "sourceKey": "turba",
+              "rawGrammar": "ae, f."
+            },
+            "leftRole": "noun",
+            "rightRole": "adjective"
+          },
+          {
+            "gender": "feminine",
+            "number": "singular",
+            "cases": [
+              "nominative"
+            ],
+            "leftGenderEvidence": {
+              "type": "native-noun-grammar",
+              "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"22827\"]",
+              "sourceId": "22827",
+              "sourceKey": "turba",
+              "rawGrammar": "ae, f."
+            },
+            "leftRole": "noun",
+            "rightRole": "adjective"
+          }
+        ]
+      ],
+      "editorialCorrections": [],
+      "evidence": [
+        {
+          "exact": "turba",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "22827",
+              "lemma": "turba",
+              "posRaw": "n",
+              "model": "uita",
+              "genderEvidence": {
+                "genders": [
+                  "feminine"
+                ],
+                "provenance": {
+                  "type": "native-noun-grammar",
+                  "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"22827\"]",
+                  "sourceId": "22827",
+                  "sourceKey": "turba",
+                  "rawGrammar": "ae, f."
+                }
+              },
+              "readings": [
+                {
+                  "surface": "tūrbā",
+                  "sourceTag": "ablative singular",
+                  "sourceTagId": 6,
+                  "exact": null
+                },
+                {
+                  "surface": "tūrbă",
+                  "sourceTag": "vocative singular",
+                  "sourceTagId": 2,
+                  "exact": null
+                },
+                {
+                  "surface": "tūrbă",
+                  "sourceTag": "nominative singular",
+                  "sourceTagId": 1,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "22836",
+              "lemma": "turbo",
+              "posRaw": "v",
+              "model": "amo",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "tūrbā",
+                  "sourceTag": "present imperative active 2nd singular",
+                  "sourceTagId": 181,
+                  "exact": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "mea",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "13670",
+              "lemma": "meus",
+              "posRaw": "a",
+              "model": "meus",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "mĕă",
+                  "sourceTag": "neuter accusative plural",
+                  "sourceTagId": 45,
+                  "exact": null
+                },
+                {
+                  "surface": "mĕă",
+                  "sourceTag": "neuter vocative plural",
+                  "sourceTagId": 44,
+                  "exact": null
+                },
+                {
+                  "surface": "mĕă",
+                  "sourceTag": "neuter nominative plural",
+                  "sourceTagId": 43,
+                  "exact": null
+                },
+                {
+                  "surface": "mĕā",
+                  "sourceTag": "feminine ablative singular",
+                  "sourceTagId": 30,
+                  "exact": null
+                },
+                {
+                  "surface": "mĕă",
+                  "sourceTag": "feminine vocative singular",
+                  "sourceTagId": 26,
+                  "exact": null
+                },
+                {
+                  "surface": "mĕă",
+                  "sourceTag": "feminine nominative singular",
+                  "sourceTagId": 25,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "13574",
+              "lemma": "meo",
+              "posRaw": "v",
+              "model": "amo",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "mĕā",
+                  "sourceTag": "present imperative active 2nd singular",
+                  "sourceTagId": 181,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "13669",
+              "lemma": "meum",
+              "posRaw": "n",
+              "model": "templum",
+              "genderEvidence": {
+                "genders": [
+                  "neuter"
+                ],
+                "provenance": {
+                  "type": "native-noun-grammar",
+                  "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"13669\"]",
+                  "sourceId": "13669",
+                  "sourceKey": "meum",
+                  "rawGrammar": "i, n."
+                }
+              },
+              "readings": [
+                {
+                  "surface": "mĕă",
+                  "sourceTag": "accusative plural",
+                  "sourceTagId": 9,
+                  "exact": null
+                },
+                {
+                  "surface": "mĕă",
+                  "sourceTag": "vocative plural",
+                  "sourceTagId": 8,
+                  "exact": null
+                },
+                {
+                  "surface": "mĕă",
+                  "sourceTag": "nominative plural",
+                  "sourceTagId": 7,
+                  "exact": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "corpus": "context-challenge-corpus",
+      "id": "liv:1.pr.5:14",
+      "language": "la",
+      "source": "liv",
+      "ref": "1.pr.5",
+      "text": "ego contra hoc quoque laboris praemium petam, ut me a conspectu malorum, quae nostra tot per annos vidit aetas, tantisper certe, dum prisca illa tota mente repeto, avertam,",
+      "target": {
+        "rule": "adjacent-preposition-case",
+        "case": "accusative",
+        "absent": true,
+        "reason": "contra is adverbial, hoc modifies praemium",
+        "leftIndex": 1,
+        "rightIndex": 2,
+        "leftExact": "contra",
+        "rightExact": "hoc"
+      },
+      "outcome": "control-hint",
+      "baselineMatched": true,
+      "risks": [
+        "governor-category-ambiguous"
+      ],
+      "alternatives": [
+        "accusative"
+      ],
+      "editorialCorrections": [],
+      "evidence": [
+        {
+          "exact": "contra",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "5242",
+              "lemma": "contra",
+              "posRaw": "r",
+              "model": "inv",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "cōntrā",
+                  "sourceTag": "inv.",
+                  "sourceTagId": 416,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "5243",
+              "lemma": "contra",
+              "posRaw": "d",
+              "model": "inv",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "cōntrā",
+                  "sourceTag": "inv.",
+                  "sourceTagId": 416,
+                  "exact": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "hoc",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "9901",
+              "lemma": "hic",
+              "posRaw": "ap",
+              "model": "hic",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "hōc",
+                  "sourceTag": "neuter ablative singular",
+                  "sourceTagId": 42,
+                  "exact": null
+                },
+                {
+                  "surface": "hōc",
+                  "sourceTag": "neuter accusative singular",
+                  "sourceTagId": 39,
+                  "exact": null
+                },
+                {
+                  "surface": "hōc",
+                  "sourceTag": "neuter nominative singular",
+                  "sourceTagId": 37,
+                  "exact": null
+                },
+                {
+                  "surface": "hōc",
+                  "sourceTag": "masculine ablative singular",
+                  "sourceTagId": 18,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "9990",
+              "lemma": "hoc",
+              "posRaw": "d",
+              "model": "inv",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "hōc",
+                  "sourceTag": "inv.",
+                  "sourceTagId": 416,
+                  "exact": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "corpus": "context-challenge-corpus",
+      "id": "liv:1.pr.6:15",
+      "language": "la",
+      "source": "liv",
+      "ref": "1.pr.6",
+      "text": "quae ante conditam condendamve urbem poeticis magis decora fabulis quam incorruptis rerum gestarum monumentis traduntur, ea nec adfirmare nec refellere in animo est.",
+      "target": {
+        "rule": "gapped-latin-nominal-agreement",
+        "case": "ablative",
+        "gender": "feminine",
+        "number": "plural",
+        "leftIndex": 5,
+        "rightIndex": 8,
+        "leftExact": "poeticis",
+        "rightExact": "fabulis"
+      },
+      "outcome": "uncovered",
+      "baselineMatched": false,
+      "risks": [],
+      "alternatives": [],
+      "editorialCorrections": [],
+      "evidence": [
+        {
+          "exact": "poeticis",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "17113",
+              "lemma": "poeticus",
+              "posRaw": "a",
+              "model": "doctus",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "pŏētĭcīs",
+                  "sourceTag": "neuter ablative plural",
+                  "sourceTagId": 48,
+                  "exact": null
+                },
+                {
+                  "surface": "pŏētĭcīs",
+                  "sourceTag": "neuter dative plural",
+                  "sourceTagId": 47,
+                  "exact": null
+                },
+                {
+                  "surface": "pŏētĭcīs",
+                  "sourceTag": "feminine ablative plural",
+                  "sourceTagId": 36,
+                  "exact": null
+                },
+                {
+                  "surface": "pŏētĭcīs",
+                  "sourceTag": "feminine dative plural",
+                  "sourceTagId": 35,
+                  "exact": null
+                },
+                {
+                  "surface": "pŏētĭcīs",
+                  "sourceTag": "masculine ablative plural",
+                  "sourceTagId": 24,
+                  "exact": null
+                },
+                {
+                  "surface": "pŏētĭcīs",
+                  "sourceTag": "masculine dative plural",
+                  "sourceTagId": 23,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "17112",
+              "lemma": "poetice",
+              "posRaw": "n",
+              "model": "cybele",
+              "genderEvidence": {
+                "genders": [
+                  "feminine"
+                ],
+                "provenance": {
+                  "type": "native-noun-grammar",
+                  "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"17112\"]",
+                  "sourceId": "17112",
+                  "sourceKey": "poetice",
+                  "rawGrammar": "es, f."
+                }
+              },
+              "readings": [
+                {
+                  "surface": "pŏētĭcīs",
+                  "sourceTag": "ablative plural",
+                  "sourceTagId": 12,
+                  "exact": null
+                },
+                {
+                  "surface": "pŏētĭcīs",
+                  "sourceTag": "dative plural",
+                  "sourceTagId": 11,
+                  "exact": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "magis",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "13037",
+              "lemma": "magis",
+              "posRaw": "d",
+              "model": "inv",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "măgĭs",
+                  "sourceTag": "inv.",
+                  "sourceTagId": 416,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "13066",
+              "lemma": "magus",
+              "posRaw": "n",
+              "model": "lupus",
+              "genderEvidence": {
+                "genders": [
+                  "masculine"
+                ],
+                "provenance": {
+                  "type": "native-noun-grammar",
+                  "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"13066\"]",
+                  "sourceId": "13066",
+                  "sourceKey": "magus",
+                  "rawGrammar": "i, m."
+                }
+              },
+              "readings": [
+                {
+                  "surface": "măgīs",
+                  "sourceTag": "ablative plural",
+                  "sourceTagId": 12,
+                  "exact": null
+                },
+                {
+                  "surface": "măgīs",
+                  "sourceTag": "dative plural",
+                  "sourceTagId": 11,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "13064",
+              "lemma": "magus",
+              "posRaw": "a",
+              "model": "doctus",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "măgīs",
+                  "sourceTag": "neuter ablative plural",
+                  "sourceTagId": 48,
+                  "exact": null
+                },
+                {
+                  "surface": "măgīs",
+                  "sourceTag": "neuter dative plural",
+                  "sourceTagId": 47,
+                  "exact": null
+                },
+                {
+                  "surface": "măgīs",
+                  "sourceTag": "feminine ablative plural",
+                  "sourceTagId": 36,
+                  "exact": null
+                },
+                {
+                  "surface": "măgīs",
+                  "sourceTag": "feminine dative plural",
+                  "sourceTagId": 35,
+                  "exact": null
+                },
+                {
+                  "surface": "măgīs",
+                  "sourceTag": "masculine ablative plural",
+                  "sourceTagId": 24,
+                  "exact": null
+                },
+                {
+                  "surface": "măgīs",
+                  "sourceTag": "masculine dative plural",
+                  "sourceTagId": 23,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "13033",
+              "lemma": "maga",
+              "posRaw": "n",
+              "model": "uita",
+              "genderEvidence": {
+                "genders": [
+                  "feminine"
+                ],
+                "provenance": {
+                  "type": "native-noun-grammar",
+                  "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"13033\"]",
+                  "sourceId": "13033",
+                  "sourceKey": "maga",
+                  "rawGrammar": "ae, f."
+                }
+              },
+              "readings": [
+                {
+                  "surface": "măgīs",
+                  "sourceTag": "ablative plural",
+                  "sourceTagId": 12,
+                  "exact": null
+                },
+                {
+                  "surface": "măgīs",
+                  "sourceTag": "dative plural",
+                  "sourceTagId": 11,
+                  "exact": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "decora",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "6109",
+              "lemma": "decus",
+              "posRaw": "n",
+              "model": "corpus",
+              "genderEvidence": {
+                "genders": [
+                  "neuter"
+                ],
+                "provenance": {
+                  "type": "native-noun-grammar",
+                  "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"6109\"]",
+                  "sourceId": "6109",
+                  "sourceKey": "decus",
+                  "rawGrammar": "oris, n."
+                }
+              },
+              "readings": [
+                {
+                  "surface": "dĕcŏră",
+                  "sourceTag": "accusative plural",
+                  "sourceTagId": 9,
+                  "exact": null
+                },
+                {
+                  "surface": "dĕcŏră",
+                  "sourceTag": "vocative plural",
+                  "sourceTagId": 8,
+                  "exact": null
+                },
+                {
+                  "surface": "dĕcŏră",
+                  "sourceTag": "nominative plural",
+                  "sourceTagId": 7,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "6088",
+              "lemma": "decorus",
+              "posRaw": "a",
+              "model": "doctus",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "dĕcōră",
+                  "sourceTag": "neuter accusative plural",
+                  "sourceTagId": 45,
+                  "exact": null
+                },
+                {
+                  "surface": "dĕcōră",
+                  "sourceTag": "neuter vocative plural",
+                  "sourceTagId": 44,
+                  "exact": null
+                },
+                {
+                  "surface": "dĕcōră",
+                  "sourceTag": "neuter nominative plural",
+                  "sourceTagId": 43,
+                  "exact": null
+                },
+                {
+                  "surface": "dĕcōrā",
+                  "sourceTag": "feminine ablative singular",
+                  "sourceTagId": 30,
+                  "exact": null
+                },
+                {
+                  "surface": "dĕcōră",
+                  "sourceTag": "feminine vocative singular",
+                  "sourceTagId": 26,
+                  "exact": null
+                },
+                {
+                  "surface": "dĕcōră",
+                  "sourceTag": "feminine nominative singular",
+                  "sourceTagId": 25,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "6086",
+              "lemma": "decoro",
+              "posRaw": "v",
+              "model": "amo",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "dĕcŏrā",
+                  "sourceTag": "present imperative active 2nd singular",
+                  "sourceTagId": 181,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "6087",
+              "lemma": "decorum",
+              "posRaw": "n",
+              "model": "templum",
+              "genderEvidence": {
+                "genders": [
+                  "neuter"
+                ],
+                "provenance": {
+                  "type": "native-noun-grammar",
+                  "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"6087\"]",
+                  "sourceId": "6087",
+                  "sourceKey": "decorum",
+                  "rawGrammar": "i, n."
+                }
+              },
+              "readings": [
+                {
+                  "surface": "dĕcōră",
+                  "sourceTag": "accusative plural",
+                  "sourceTagId": 9,
+                  "exact": null
+                },
+                {
+                  "surface": "dĕcōră",
+                  "sourceTag": "vocative plural",
+                  "sourceTagId": 8,
+                  "exact": null
+                },
+                {
+                  "surface": "dĕcōră",
+                  "sourceTag": "nominative plural",
+                  "sourceTagId": 7,
+                  "exact": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "fabulis",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "8315",
+              "lemma": "fabulus",
+              "posRaw": "n",
+              "model": "lupus",
+              "genderEvidence": {
+                "genders": [
+                  "masculine"
+                ],
+                "provenance": {
+                  "type": "native-noun-grammar",
+                  "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"8315\"]",
+                  "sourceId": "8315",
+                  "sourceKey": "fabulus",
+                  "rawGrammar": "i, m."
+                }
+              },
+              "readings": [
+                {
+                  "surface": "făbŭlīs",
+                  "sourceTag": "ablative plural",
+                  "sourceTagId": 12,
+                  "exact": null
+                },
+                {
+                  "surface": "făbŭlīs",
+                  "sourceTag": "dative plural",
+                  "sourceTagId": 11,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "8310",
+              "lemma": "fabula",
+              "posRaw": "n",
+              "model": "uita",
+              "genderEvidence": {
+                "genders": [
+                  "feminine"
+                ],
+                "provenance": {
+                  "type": "native-noun-grammar",
+                  "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"8310\"]",
+                  "sourceId": "8310",
+                  "sourceKey": "fabula",
+                  "rawGrammar": "ae, f."
+                }
+              },
+              "readings": [
+                {
+                  "surface": "fābŭlīs",
+                  "sourceTag": "ablative plural",
+                  "sourceTagId": 12,
+                  "exact": null
+                },
+                {
+                  "surface": "fābŭlīs",
+                  "sourceTag": "dative plural",
+                  "sourceTagId": 11,
+                  "exact": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "corpus": "context-challenge-corpus",
+      "id": "lys:2:16",
+      "language": "grc",
+      "source": "lys",
+      "ref": "2",
+      "text": "καὶ ταῦτα οὐκ ἂν εἴη μόνον παρʼ ὑμῖν οὕτως ἐγνωσμένα, ἀλλʼ ἐν ἁπάσῃ τῇ Ἑλλάδι·",
+      "target": {
+        "rule": "adjacent-preposition-case",
+        "case": "dative",
+        "leftIndex": 6,
+        "rightIndex": 7,
+        "leftExact": "παρʼ",
+        "rightExact": "ὑμῖν"
+      },
+      "outcome": "unavailable",
+      "baselineMatched": false,
+      "legacyElisionHypothesis": true,
+      "risks": [],
+      "alternatives": [],
+      "editorialCorrections": [],
+      "evidence": [
+        {
+          "exact": "παρʼ",
+          "status": "unsupported"
+        },
+        {
+          "exact": "ὑμῖν",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "86276",
+              "lemma": "σύ",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "ὑμῖν",
+                  "sourceTag": "dat 2nd pl",
+                  "sourceTagId": 10004,
+                  "exact": true
+                },
+                {
+                  "surface": "ὑμίν",
+                  "sourceTag": "dat 2nd pl",
+                  "sourceTagId": 10004,
+                  "exact": false
+                },
+                {
+                  "surface": "ὗμιν",
+                  "sourceTag": "dat 2nd pl (doric)",
+                  "sourceTagId": 10005,
+                  "exact": false
+                },
+                {
+                  "surface": "ὕμιν",
+                  "sourceTag": "dat 2nd pl (epic)",
+                  "sourceTagId": 10006,
+                  "exact": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "corpus": "context-challenge-corpus",
+      "id": "her:1.7.3:23",
+      "language": "grc",
+      "source": "her",
+      "ref": "1.7.3",
+      "text": "οἱ δὲ πρότερον Ἄγρωνος βασιλεύσαντες ταύτης τῆς χώρης ἦσαν ἀπόγονοὶ Λυδοῦ τοῦ Ἄτυος, ἀπʼ ὅτευ ὁ δῆμος Λύδιος ἐκλήθη ὁ πᾶς οὗτος, πρότερον Μηίων καλεόμενος.",
+      "target": {
+        "rule": "adjacent-preposition-case",
+        "case": "genitive",
+        "leftIndex": 13,
+        "rightIndex": 14,
+        "leftExact": "ἀπʼ",
+        "rightExact": "ὅτευ"
+      },
+      "outcome": "unavailable",
+      "baselineMatched": false,
+      "risks": [],
+      "alternatives": [],
+      "editorialCorrections": [],
+      "evidence": [
+        {
+          "exact": "ἀπʼ",
+          "status": "unsupported"
+        },
+        {
+          "exact": "ὅτευ",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "65430",
+              "lemma": "ὅστις",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "ὅτευ",
+                  "sourceTag": "masc/neut gen sg (epic ionic)",
+                  "sourceTagId": 1260,
+                  "exact": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "corpus": "context-challenge-corpus",
+      "id": "thuc:1.1.3:26",
+      "language": "grc",
+      "source": "thuc",
+      "ref": "1.1.3",
+      "text": "τὰ γὰρ πρὸ αὐτῶν καὶ τὰ ἔτι παλαίτερα σαφῶς μὲν εὑρεῖν διὰ χρόνου πλῆθος ἀδύνατα ἦν, ἐκ δὲ τεκμηρίων ὧν ἐπὶ μακρότατον σκοποῦντί μοι πιστεῦσαι ξυμβαίνει οὐ μεγάλα νομίζω γενέσθαι οὔτε κατὰ τοὺς πολέμους οὔτε ἐς τὰ ἄλλα.",
+      "target": {
+        "rule": "adjacent-preposition-case",
+        "case": "genitive",
+        "absent": true,
+        "reason": "χρόνου depends on πλῆθος, not διά",
+        "leftIndex": 11,
+        "rightIndex": 12,
+        "leftExact": "διὰ",
+        "rightExact": "χρόνου"
+      },
+      "outcome": "control-hint",
+      "baselineMatched": false,
+      "risks": [
+        "multiple-regimes",
+        "competing-governed-head"
+      ],
+      "alternatives": [
+        "genitive"
+      ],
+      "editorialCorrections": [],
+      "evidence": [
+        {
+          "exact": "διὰ",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "28270",
+              "lemma": "διά",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "διά",
+                  "sourceTag": "indeclform (prep)",
+                  "sourceTagId": 112,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "10369",
+              "lemma": "Ζεύς",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Διά",
+                  "sourceTag": "masc acc sg",
+                  "sourceTagId": 183,
+                  "exact": true
+                },
+                {
+                  "surface": "Διᾶ",
+                  "sourceTag": "masc acc sg",
+                  "sourceTagId": 183,
+                  "exact": false
+                },
+                {
+                  "surface": "Δῖα",
+                  "sourceTag": "masc acc sg",
+                  "sourceTagId": 183,
+                  "exact": false
+                },
+                {
+                  "surface": "Δία",
+                  "sourceTag": "masc acc sg",
+                  "sourceTagId": 183,
+                  "exact": false
+                }
+              ]
+            },
+            {
+              "sourceId": "28269",
+              "lemma": "δῖος",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "δῖα",
+                  "sourceTag": "fem nom/voc sg (epic)",
+                  "sourceTagId": 2817,
+                  "exact": false
+                },
+                {
+                  "surface": "δῖα",
+                  "sourceTag": "neut nom/voc/acc pl",
+                  "sourceTagId": 87,
+                  "exact": false
+                },
+                {
+                  "surface": "δίᾳ",
+                  "sourceTag": "fem dat sg (attic doric aeolic)",
+                  "sourceTagId": 343,
+                  "exact": false
+                },
+                {
+                  "surface": "δία",
+                  "sourceTag": "fem nom/voc/acc dual",
+                  "sourceTagId": 17,
+                  "exact": false
+                },
+                {
+                  "surface": "δία",
+                  "sourceTag": "fem nom/voc sg (attic doric aeolic)",
+                  "sourceTagId": 18,
+                  "exact": false
+                }
+              ]
+            },
+            {
+              "sourceId": "3949",
+              "lemma": "Δῖα",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Δῖα",
+                  "sourceTag": "neut nom/voc/acc pl",
+                  "sourceTagId": 87,
+                  "exact": false
+                }
+              ]
+            },
+            {
+              "sourceId": "3950",
+              "lemma": "Δῖον",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Δῖα",
+                  "sourceTag": "neut nom/voc/acc pl",
+                  "sourceTagId": 87,
+                  "exact": false
+                }
+              ]
+            },
+            {
+              "sourceId": "3931",
+              "lemma": "Δίη",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Δίᾳ",
+                  "sourceTag": "fem nom/voc pl",
+                  "sourceTagId": 144,
+                  "exact": false
+                },
+                {
+                  "surface": "Δίᾳ",
+                  "sourceTag": "fem dat sg (attic doric aeolic)",
+                  "sourceTagId": 343,
+                  "exact": false
+                },
+                {
+                  "surface": "Δία",
+                  "sourceTag": "fem nom/voc/acc dual",
+                  "sourceTagId": 17,
+                  "exact": false
+                },
+                {
+                  "surface": "Δία",
+                  "sourceTag": "fem nom/voc sg (attic doric aeolic)",
+                  "sourceTagId": 18,
+                  "exact": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "χρόνου",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "97125",
+              "lemma": "χρονόω",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "χρόνου",
+                  "sourceTag": "pres imperat act 2nd sg",
+                  "sourceTagId": 44,
+                  "exact": true
+                },
+                {
+                  "surface": "χρόνου",
+                  "sourceTag": "imperf ind act 3rd sg (homeric ionic)",
+                  "sourceTagId": 45,
+                  "exact": true
+                },
+                {
+                  "surface": "χρονοῦ",
+                  "sourceTag": "pres imperat mp 2nd sg",
+                  "sourceTagId": 62,
+                  "exact": false
+                },
+                {
+                  "surface": "χρονοῦ",
+                  "sourceTag": "imperf ind mp 2nd sg (homeric ionic)",
+                  "sourceTagId": 67,
+                  "exact": false
+                }
+              ]
+            },
+            {
+              "sourceId": "97111",
+              "lemma": "χρόνος",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "χρόνου",
+                  "sourceTag": "masc gen sg",
+                  "sourceTagId": 96,
+                  "exact": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "corpus": "context-challenge-corpus",
+      "id": "thuc:1.2.6:29",
+      "language": "grc",
+      "source": "thuc",
+      "ref": "1.2.6",
+      "text": "ἐκ γὰρ τῆς ἄλλης Ἑλλάδος οἱ πολέμῳ ἢ στάσει ἐκπίπτοντες παρ᾽ Ἀθηναίους οἱ δυνατώτατοι ὡς βέβαιον ὂν ἀνεχώρουν,",
+      "target": {
+        "rule": "adjacent-preposition-case",
+        "case": "accusative",
+        "leftIndex": 10,
+        "rightIndex": 11,
+        "leftExact": "παρ᾽",
+        "rightExact": "Ἀθηναίους"
+      },
+      "outcome": "uncovered",
+      "baselineMatched": false,
+      "legacyElisionHypothesis": true,
+      "risks": [],
+      "alternatives": [],
+      "editorialCorrections": [],
+      "evidence": [
+        {
+          "exact": "παρ᾽",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "70003",
+              "lemma": "παρά",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "παρ’",
+                  "sourceTag": "indeclform (prep)",
+                  "sourceTagId": 112,
+                  "exact": true
+                },
+                {
+                  "surface": "παρ’",
+                  "sourceTag": "epic (poetic indeclform prep)",
+                  "sourceTagId": 9304,
+                  "exact": true
+                },
+                {
+                  "surface": "πᾶρ’",
+                  "sourceTag": "indeclform (prep)",
+                  "sourceTagId": 112,
+                  "exact": true
+                },
+                {
+                  "surface": "πᾶρ’",
+                  "sourceTag": "epic (poetic indeclform prep)",
+                  "sourceTagId": 9304,
+                  "exact": true
+                },
+                {
+                  "surface": "πάρ’",
+                  "sourceTag": "indeclform (prep)",
+                  "sourceTagId": 112,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "73830",
+              "lemma": "πηρός",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "παρ’",
+                  "sourceTag": "neut nom/voc/acc pl (doric)",
+                  "sourceTagId": 2334,
+                  "exact": true
+                },
+                {
+                  "surface": "παρ’",
+                  "sourceTag": "fem nom/voc/acc dual (doric)",
+                  "sourceTagId": 1139,
+                  "exact": true
+                },
+                {
+                  "surface": "παρ’",
+                  "sourceTag": "fem nom/voc sg (attic doric aeolic)",
+                  "sourceTagId": 18,
+                  "exact": true
+                },
+                {
+                  "surface": "παρ’",
+                  "sourceTag": "masc voc sg (doric)",
+                  "sourceTagId": 1184,
+                  "exact": true
+                },
+                {
+                  "surface": "παρ’",
+                  "sourceTag": "fem nom/voc pl (doric)",
+                  "sourceTagId": 973,
+                  "exact": true
+                },
+                {
+                  "surface": "πᾶρ’",
+                  "sourceTag": "neut nom/voc/acc pl (doric)",
+                  "sourceTagId": 2334,
+                  "exact": true
+                },
+                {
+                  "surface": "πᾶρ’",
+                  "sourceTag": "fem nom/voc/acc dual (doric)",
+                  "sourceTagId": 1139,
+                  "exact": true
+                },
+                {
+                  "surface": "πᾶρ’",
+                  "sourceTag": "fem nom/voc sg (attic doric aeolic)",
+                  "sourceTagId": 18,
+                  "exact": true
+                },
+                {
+                  "surface": "πᾶρ’",
+                  "sourceTag": "masc voc sg (doric)",
+                  "sourceTagId": 1184,
+                  "exact": true
+                },
+                {
+                  "surface": "πᾶρ’",
+                  "sourceTag": "fem nom/voc pl (doric)",
+                  "sourceTagId": 973,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "7643",
+              "lemma": "Πάρις",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Πάρ’",
+                  "sourceTag": "masc voc sg",
+                  "sourceTagId": 143,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "7647",
+              "lemma": "Πάρος",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Πάρ’",
+                  "sourceTag": "fem voc sg",
+                  "sourceTagId": 247,
+                  "exact": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "Ἀθηναίους",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "1755",
+              "lemma": "Ἀθήναιος",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Ἀθηναίους",
+                  "sourceTag": "masc acc pl",
+                  "sourceTagId": 184,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "1767",
+              "lemma": "Ἀθηναῖος",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Ἀθηναίους",
+                  "sourceTag": "masc acc pl",
+                  "sourceTagId": 184,
+                  "exact": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "corpus": "context-third-corpus",
+      "id": "tac:1.2:9",
+      "language": "la",
+      "source": "tac",
+      "ref": "1.2",
+      "text": "suspecto senatus populique imperio ob certamina potentium et avaritiam magistratuum",
+      "target": {
+        "rule": "gapped-latin-nominal-agreement",
+        "leftExact": "suspecto",
+        "rightExact": "imperio",
+        "case": "ablative",
+        "gender": "neuter",
+        "number": "singular",
+        "leftIndex": 0,
+        "rightIndex": 3
+      },
+      "outcome": "uncovered",
+      "baselineMatched": false,
+      "risks": [],
+      "alternatives": [],
+      "editorialCorrections": [],
+      "evidence": [
+        {
+          "exact": "suspecto",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "21620",
+              "lemma": "suspectus",
+              "posRaw": "a",
+              "model": "doctus",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "sūspēctō",
+                  "sourceTag": "neuter ablative singular",
+                  "sourceTagId": 42,
+                  "exact": null
+                },
+                {
+                  "surface": "sūspēctō",
+                  "sourceTag": "neuter dative singular",
+                  "sourceTagId": 41,
+                  "exact": null
+                },
+                {
+                  "surface": "sūspēctō",
+                  "sourceTag": "masculine ablative singular",
+                  "sourceTagId": 18,
+                  "exact": null
+                },
+                {
+                  "surface": "sūspēctō",
+                  "sourceTag": "masculine dative singular",
+                  "sourceTagId": 17,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "21628",
+              "lemma": "suspicio",
+              "posRaw": "v",
+              "model": "capio",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "sūspēctō",
+                  "sourceTag": "participle perfect passive neuter ablative singular",
+                  "sourceTagId": 332,
+                  "exact": null
+                },
+                {
+                  "surface": "sūspēctō",
+                  "sourceTag": "participle perfect passive neuter dative singular",
+                  "sourceTagId": 331,
+                  "exact": null
+                },
+                {
+                  "surface": "sūspēctō",
+                  "sourceTag": "participle perfect passive masculine ablative singular",
+                  "sourceTagId": 308,
+                  "exact": null
+                },
+                {
+                  "surface": "sūspēctō",
+                  "sourceTag": "participle perfect passive masculine dative singular",
+                  "sourceTagId": 307,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "21618",
+              "lemma": "suspecto",
+              "posRaw": "v",
+              "model": "amo",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "sūspēctō̆",
+                  "sourceTag": "present indicative active 1st singular",
+                  "sourceTagId": 121,
+                  "exact": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "senatus",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "20174",
+              "lemma": "senatus",
+              "posRaw": "n",
+              "model": "manus",
+              "genderEvidence": {
+                "genders": [
+                  "masculine"
+                ],
+                "provenance": {
+                  "type": "native-noun-grammar",
+                  "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"20174\"]",
+                  "sourceId": "20174",
+                  "sourceKey": "senatus",
+                  "rawGrammar": "us, m."
+                }
+              },
+              "readings": [
+                {
+                  "surface": "sĕnātūs",
+                  "sourceTag": "accusative plural",
+                  "sourceTagId": 9,
+                  "exact": null
+                },
+                {
+                  "surface": "sĕnātūs",
+                  "sourceTag": "vocative plural",
+                  "sourceTagId": 8,
+                  "exact": null
+                },
+                {
+                  "surface": "sĕnātūs",
+                  "sourceTag": "nominative plural",
+                  "sourceTagId": 7,
+                  "exact": null
+                },
+                {
+                  "surface": "sĕnātūs",
+                  "sourceTag": "genitive singular",
+                  "sourceTagId": 4,
+                  "exact": null
+                },
+                {
+                  "surface": "sĕnātŭs",
+                  "sourceTag": "vocative singular",
+                  "sourceTagId": 2,
+                  "exact": null
+                },
+                {
+                  "surface": "sĕnātŭs",
+                  "sourceTag": "nominative singular",
+                  "sourceTagId": 1,
+                  "exact": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "populique",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "17247",
+              "lemma": "populus",
+              "posRaw": "n",
+              "model": "lupus",
+              "genderEvidence": {
+                "genders": [
+                  "masculine"
+                ],
+                "provenance": {
+                  "type": "native-noun-grammar",
+                  "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"17247\"]",
+                  "sourceId": "17247",
+                  "sourceKey": "populus",
+                  "rawGrammar": "i, m."
+                }
+              },
+              "readings": [
+                {
+                  "surface": "pŏpŭlī·quĕ",
+                  "sourceTag": "vocative plural",
+                  "sourceTagId": 8,
+                  "exact": null
+                },
+                {
+                  "surface": "pŏpŭlī·quĕ",
+                  "sourceTag": "nominative plural",
+                  "sourceTagId": 7,
+                  "exact": null
+                },
+                {
+                  "surface": "pŏpŭlī·quĕ",
+                  "sourceTag": "genitive singular",
+                  "sourceTagId": 4,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "17246",
+              "lemma": "populus",
+              "posRaw": "n",
+              "model": "lupus",
+              "genderEvidence": {
+                "genders": [
+                  "feminine"
+                ],
+                "provenance": {
+                  "type": "native-noun-grammar",
+                  "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"17246\"]",
+                  "sourceId": "17246",
+                  "sourceKey": "populus2",
+                  "rawGrammar": "i, f."
+                }
+              },
+              "readings": [
+                {
+                  "surface": "pōpŭlī·quĕ",
+                  "sourceTag": "vocative plural",
+                  "sourceTagId": 8,
+                  "exact": null
+                },
+                {
+                  "surface": "pōpŭlī·quĕ",
+                  "sourceTag": "nominative plural",
+                  "sourceTagId": 7,
+                  "exact": null
+                },
+                {
+                  "surface": "pōpŭlī·quĕ",
+                  "sourceTag": "genitive singular",
+                  "sourceTagId": 4,
+                  "exact": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "imperio",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "10446",
+              "lemma": "imperium",
+              "posRaw": "n",
+              "model": "templum",
+              "genderEvidence": {
+                "genders": [
+                  "neuter"
+                ],
+                "provenance": {
+                  "type": "native-noun-grammar",
+                  "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"10446\"]",
+                  "sourceId": "10446",
+                  "sourceKey": "imperium",
+                  "rawGrammar": "ii, n."
+                }
+              },
+              "readings": [
+                {
+                  "surface": "īmpĕrĭō",
+                  "sourceTag": "ablative singular",
+                  "sourceTagId": 6,
+                  "exact": null
+                },
+                {
+                  "surface": "īmpĕrĭō",
+                  "sourceTag": "dative singular",
+                  "sourceTagId": 5,
+                  "exact": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "corpus": "context-third-corpus",
+      "id": "dem:13:14",
+      "language": "grc",
+      "source": "dem",
+      "ref": "13",
+      "text": "τὰς δʼ ἐπʼ Ἰλλυριοὺς καὶ Παίονας αὐτοῦ καὶ πρὸς Ἀρύββαν καὶ ὅποι τις ἂν εἴποι παραλείπω στρατείας.",
+      "target": {
+        "rule": "elided-preposition-case",
+        "leftExact": "δʼ",
+        "rightExact": "ἐπʼ",
+        "case": "genitive",
+        "absent": true,
+        "reason": "elided δέ is not a preposition",
+        "leftIndex": 1,
+        "rightIndex": 2
+      },
+      "outcome": "control-unavailable",
+      "baselineMatched": false,
+      "risks": [],
+      "alternatives": [],
+      "editorialCorrections": [],
+      "elisionStatus": "ok"
+    },
+    {
+      "corpus": "context-third-corpus",
+      "id": "dem:13:14",
+      "language": "grc",
+      "source": "dem",
+      "ref": "13",
+      "text": "τὰς δʼ ἐπʼ Ἰλλυριοὺς καὶ Παίονας αὐτοῦ καὶ πρὸς Ἀρύββαν καὶ ὅποι τις ἂν εἴποι παραλείπω στρατείας.",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftExact": "τὰς",
+        "rightExact": "στρατείας",
+        "case": "accusative",
+        "gender": "feminine",
+        "number": "plural",
+        "leftIndex": 0,
+        "rightIndex": 16
+      },
+      "outcome": "uncovered",
+      "baselineMatched": false,
+      "risks": [],
+      "alternatives": [],
+      "editorialCorrections": [],
+      "evidence": [
+        {
+          "exact": "τὰς",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "65371",
+              "lemma": "ὁ",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "τάς",
+                  "sourceTag": "fem acc pl",
+                  "sourceTagId": 176,
+                  "exact": true
+                },
+                {
+                  "surface": "τᾶς",
+                  "sourceTag": "fem gen sg (doric aeolic)",
+                  "sourceTagId": 177,
+                  "exact": false
+                }
+              ]
+            },
+            {
+              "sourceId": "42191",
+              "lemma": "εἰς",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "τἀς",
+                  "sourceTag": "proclitic indeclform (prep)",
+                  "sourceTagId": 9,
+                  "exact": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "δʼ",
+          "status": "unsupported"
+        },
+        {
+          "exact": "ἐπʼ",
+          "status": "unsupported"
+        },
+        {
+          "exact": "Ἰλλυριοὺς",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "2702",
+              "lemma": "Ἰλλυριός",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Ἰλλυριούς",
+                  "sourceTag": "masc acc pl",
+                  "sourceTagId": 184,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "2703",
+              "lemma": "Ἰλλυριοί",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Ἰλλυριούς",
+                  "sourceTag": "masc acc pl",
+                  "sourceTagId": 184,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "2696",
+              "lemma": "Ἰλλύριος",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Ἰλλυρίους",
+                  "sourceTag": "masc acc pl",
+                  "sourceTagId": 184,
+                  "exact": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "καὶ",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "50463",
+              "lemma": "καί",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "καί",
+                  "sourceTag": "indeclform (conj)",
+                  "sourceTagId": 321,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "23964",
+              "lemma": "αἴ",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "καἴ",
+                  "sourceTag": "epic doric (indeclform exclam)",
+                  "sourceTagId": 3059,
+                  "exact": false
+                }
+              ]
+            },
+            {
+              "sourceId": "41904",
+              "lemma": "εἰ",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "καἴ",
+                  "sourceTag": "epic doric (proclitic indeclform conj)",
+                  "sourceTagId": 8631,
+                  "exact": false
+                },
+                {
+                  "surface": "καἰ",
+                  "sourceTag": "epic doric (proclitic indeclform conj)",
+                  "sourceTagId": 8631,
+                  "exact": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "Παίονας",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "7669",
+              "lemma": "Παίων",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Παίονας",
+                  "sourceTag": "masc acc pl",
+                  "sourceTagId": 184,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "7668",
+              "lemma": "Παίονες",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "παίονας",
+                  "sourceTag": "masc acc pl",
+                  "sourceTagId": 184,
+                  "exact": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "αὐτοῦ",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "24704",
+              "lemma": "αὐτός",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "αὐτοῦ",
+                  "sourceTag": "neut gen sg",
+                  "sourceTagId": 3,
+                  "exact": true
+                },
+                {
+                  "surface": "αὐτοῦ",
+                  "sourceTag": "masc gen sg",
+                  "sourceTagId": 96,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "24954",
+              "lemma": "αὐτοῦ",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "αὐτοῦ",
+                  "sourceTag": "indeclform (adverb)",
+                  "sourceTagId": 11,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "32376",
+              "lemma": "ἑαυτοῦ",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "αὑτοῦ",
+                  "sourceTag": "neut gen sg",
+                  "sourceTagId": 3,
+                  "exact": false
+                },
+                {
+                  "surface": "αὑτοῦ",
+                  "sourceTag": "masc gen sg",
+                  "sourceTagId": 96,
+                  "exact": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "καὶ",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "50463",
+              "lemma": "καί",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "καί",
+                  "sourceTag": "indeclform (conj)",
+                  "sourceTagId": 321,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "23964",
+              "lemma": "αἴ",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "καἴ",
+                  "sourceTag": "epic doric (indeclform exclam)",
+                  "sourceTagId": 3059,
+                  "exact": false
+                }
+              ]
+            },
+            {
+              "sourceId": "41904",
+              "lemma": "εἰ",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "καἴ",
+                  "sourceTag": "epic doric (proclitic indeclform conj)",
+                  "sourceTagId": 8631,
+                  "exact": false
+                },
+                {
+                  "surface": "καἰ",
+                  "sourceTag": "epic doric (proclitic indeclform conj)",
+                  "sourceTagId": 8631,
+                  "exact": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "πρὸς",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "76688",
+              "lemma": "πρός",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "πρός",
+                  "sourceTag": "indeclform (prep)",
+                  "sourceTagId": 112,
+                  "exact": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "Ἀρύββαν",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "2039",
+              "lemma": "Ἀρύββης",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Ἀρύββαν",
+                  "sourceTag": "masc acc sg (epic doric aeolic)",
+                  "sourceTagId": 449,
+                  "exact": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "καὶ",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "50463",
+              "lemma": "καί",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "καί",
+                  "sourceTag": "indeclform (conj)",
+                  "sourceTagId": 321,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "23964",
+              "lemma": "αἴ",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "καἴ",
+                  "sourceTag": "epic doric (indeclform exclam)",
+                  "sourceTagId": 3059,
+                  "exact": false
+                }
+              ]
+            },
+            {
+              "sourceId": "41904",
+              "lemma": "εἰ",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "καἴ",
+                  "sourceTag": "epic doric (proclitic indeclform conj)",
+                  "sourceTagId": 8631,
+                  "exact": false
+                },
+                {
+                  "surface": "καἰ",
+                  "sourceTag": "epic doric (proclitic indeclform conj)",
+                  "sourceTagId": 8631,
+                  "exact": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "ὅποι",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "65399",
+              "lemma": "ὅποι",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "ὅποι",
+                  "sourceTag": "indeclform (adverb)",
+                  "sourceTagId": 11,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "67365",
+              "lemma": "ὀπός",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "ὀποί",
+                  "sourceTag": "masc nom/voc pl",
+                  "sourceTagId": 146,
+                  "exact": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "τις",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "90978",
+              "lemma": "τις",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "τις",
+                  "sourceTag": "masc/fem nom sg",
+                  "sourceTagId": 84,
+                  "exact": true
+                },
+                {
+                  "surface": "τῖς",
+                  "sourceTag": "masc/fem nom sg",
+                  "sourceTagId": 84,
+                  "exact": true
+                },
+                {
+                  "surface": "τίς",
+                  "sourceTag": "masc/fem nom sg",
+                  "sourceTagId": 84,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "90874",
+              "lemma": "τίς",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "τίς",
+                  "sourceTag": "masc/fem nom sg",
+                  "sourceTagId": 84,
+                  "exact": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "ἂν",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "15802",
+              "lemma": "ἀνά",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "ἄν",
+                  "sourceTag": "poetic indeclform (prep)",
+                  "sourceTagId": 113,
+                  "exact": true
+                },
+                {
+                  "surface": "ἆν",
+                  "sourceTag": "poetic indeclform (prep)",
+                  "sourceTagId": 113,
+                  "exact": false
+                }
+              ]
+            },
+            {
+              "sourceId": "11444",
+              "lemma": "ἄν",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "ἄν",
+                  "sourceTag": "indeclform (particle)",
+                  "sourceTagId": 3976,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "11445",
+              "lemma": "ἄν",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "ἄν",
+                  "sourceTag": "attic (indeclform conj)",
+                  "sourceTagId": 3977,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "33992",
+              "lemma": "ἐάν",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "ἄν",
+                  "sourceTag": "contr indeclform (conj)",
+                  "sourceTagId": 3978,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "65424",
+              "lemma": "ὅς",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "ἇν",
+                  "sourceTag": "masc/fem gen pl (doric)",
+                  "sourceTagId": 659,
+                  "exact": false
+                },
+                {
+                  "surface": "ἅν",
+                  "sourceTag": "fem acc sg (doric aeolic)",
+                  "sourceTagId": 563,
+                  "exact": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "εἴποι",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "41963",
+              "lemma": "εἶπον",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "εἴποι",
+                  "sourceTag": "aor opt act 3rd sg",
+                  "sourceTagId": 43,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "41964",
+              "lemma": "εἶπος",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "εἶποι",
+                  "sourceTag": "masc nom/voc pl",
+                  "sourceTagId": 146,
+                  "exact": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "παραλείπω",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "70563",
+              "lemma": "παραλείπω",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "παραλείπω",
+                  "sourceTag": "pres subj act 1st sg",
+                  "sourceTagId": 125,
+                  "exact": true
+                },
+                {
+                  "surface": "παραλείπω",
+                  "sourceTag": "pres ind act 1st sg",
+                  "sourceTagId": 126,
+                  "exact": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "στρατείας",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "86009",
+              "lemma": "στρατεία",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "στρατείας",
+                  "sourceTag": "fem acc pl",
+                  "sourceTagId": 176,
+                  "exact": true
+                },
+                {
+                  "surface": "στρατείας",
+                  "sourceTag": "fem gen sg (attic doric aeolic)",
+                  "sourceTagId": 598,
+                  "exact": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "corpus": "context-ambiguity-corpus",
+      "id": "ambiguity:1",
+      "language": "grc",
+      "source": "constructed-ambiguity",
+      "ref": "case-1",
+      "text": "διὰ φόβου μέγεθος ἔφυγον.",
+      "target": {
+        "rule": "adjacent-preposition-case",
+        "leftExact": "διὰ",
+        "rightExact": "φόβου",
+        "case": "genitive",
+        "absent": true,
+        "reason": "intended reading: because of magnitude of fear; not a unique parse",
+        "leftIndex": 0,
+        "rightIndex": 1
+      },
+      "outcome": "control-hint",
+      "baselineMatched": false,
+      "risks": [
+        "multiple-regimes",
+        "competing-governed-head"
+      ],
+      "alternatives": [
+        "genitive"
+      ],
+      "editorialCorrections": [],
+      "evidence": [
+        {
+          "exact": "διὰ",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "28270",
+              "lemma": "διά",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "διά",
+                  "sourceTag": "indeclform (prep)",
+                  "sourceTagId": 112,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "10369",
+              "lemma": "Ζεύς",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Διά",
+                  "sourceTag": "masc acc sg",
+                  "sourceTagId": 183,
+                  "exact": true
+                },
+                {
+                  "surface": "Διᾶ",
+                  "sourceTag": "masc acc sg",
+                  "sourceTagId": 183,
+                  "exact": false
+                },
+                {
+                  "surface": "Δῖα",
+                  "sourceTag": "masc acc sg",
+                  "sourceTagId": 183,
+                  "exact": false
+                },
+                {
+                  "surface": "Δία",
+                  "sourceTag": "masc acc sg",
+                  "sourceTagId": 183,
+                  "exact": false
+                }
+              ]
+            },
+            {
+              "sourceId": "28269",
+              "lemma": "δῖος",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "δῖα",
+                  "sourceTag": "fem nom/voc sg (epic)",
+                  "sourceTagId": 2817,
+                  "exact": false
+                },
+                {
+                  "surface": "δῖα",
+                  "sourceTag": "neut nom/voc/acc pl",
+                  "sourceTagId": 87,
+                  "exact": false
+                },
+                {
+                  "surface": "δίᾳ",
+                  "sourceTag": "fem dat sg (attic doric aeolic)",
+                  "sourceTagId": 343,
+                  "exact": false
+                },
+                {
+                  "surface": "δία",
+                  "sourceTag": "fem nom/voc/acc dual",
+                  "sourceTagId": 17,
+                  "exact": false
+                },
+                {
+                  "surface": "δία",
+                  "sourceTag": "fem nom/voc sg (attic doric aeolic)",
+                  "sourceTagId": 18,
+                  "exact": false
+                }
+              ]
+            },
+            {
+              "sourceId": "3949",
+              "lemma": "Δῖα",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Δῖα",
+                  "sourceTag": "neut nom/voc/acc pl",
+                  "sourceTagId": 87,
+                  "exact": false
+                }
+              ]
+            },
+            {
+              "sourceId": "3950",
+              "lemma": "Δῖον",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Δῖα",
+                  "sourceTag": "neut nom/voc/acc pl",
+                  "sourceTagId": 87,
+                  "exact": false
+                }
+              ]
+            },
+            {
+              "sourceId": "3931",
+              "lemma": "Δίη",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Δίᾳ",
+                  "sourceTag": "fem nom/voc pl",
+                  "sourceTagId": 144,
+                  "exact": false
+                },
+                {
+                  "surface": "Δίᾳ",
+                  "sourceTag": "fem dat sg (attic doric aeolic)",
+                  "sourceTagId": 343,
+                  "exact": false
+                },
+                {
+                  "surface": "Δία",
+                  "sourceTag": "fem nom/voc/acc dual",
+                  "sourceTagId": 17,
+                  "exact": false
+                },
+                {
+                  "surface": "Δία",
+                  "sourceTag": "fem nom/voc sg (attic doric aeolic)",
+                  "sourceTagId": 18,
+                  "exact": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "φόβου",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "45716",
+              "lemma": "φόβος",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "φόβου",
+                  "sourceTag": "masc gen sg",
+                  "sourceTagId": 96,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "4727",
+              "lemma": "Φόβος",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Φόβου",
+                  "sourceTag": "masc gen sg",
+                  "sourceTagId": 96,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "45739",
+              "lemma": "φοβέω",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "φοβοῦ",
+                  "sourceTag": "pres imperat mp 2nd sg (attic)",
+                  "sourceTagId": 280,
+                  "exact": false
+                },
+                {
+                  "surface": "φοβοῦ",
+                  "sourceTag": "imperf ind mp 2nd sg (attic)",
+                  "sourceTagId": 281,
+                  "exact": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "corpus": "context-ambiguity-corpus",
+      "id": "ambiguity:2",
+      "language": "grc",
+      "source": "constructed-ambiguity",
+      "ref": "case-2",
+      "text": "μετὰ πολέμου τέλος ἀπῆλθεν.",
+      "target": {
+        "rule": "adjacent-preposition-case",
+        "leftExact": "μετὰ",
+        "rightExact": "πολέμου",
+        "case": "genitive",
+        "absent": true,
+        "reason": "intended reading: after end of war",
+        "leftIndex": 0,
+        "rightIndex": 1
+      },
+      "outcome": "control-hint",
+      "baselineMatched": false,
+      "risks": [
+        "multiple-regimes",
+        "competing-governed-head"
+      ],
+      "alternatives": [
+        "genitive"
+      ],
+      "editorialCorrections": [],
+      "evidence": [
+        {
+          "exact": "μετὰ",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "61601",
+              "lemma": "μετά",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "μετά",
+                  "sourceTag": "indeclform (prep)",
+                  "sourceTagId": 112,
+                  "exact": true
+                },
+                {
+                  "surface": "μέτα",
+                  "sourceTag": "indeclform (prep)",
+                  "sourceTagId": 112,
+                  "exact": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "πολέμου",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "75024",
+              "lemma": "πολεμόω",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "πολέμου",
+                  "sourceTag": "pres imperat act 2nd sg",
+                  "sourceTagId": 44,
+                  "exact": true
+                },
+                {
+                  "surface": "πολέμου",
+                  "sourceTag": "imperf ind act 3rd sg (homeric ionic)",
+                  "sourceTagId": 45,
+                  "exact": true
+                },
+                {
+                  "surface": "πολεμοῦ",
+                  "sourceTag": "pres imperat mp 2nd sg",
+                  "sourceTagId": 62,
+                  "exact": false
+                },
+                {
+                  "surface": "πολεμοῦ",
+                  "sourceTag": "imperf ind mp 2nd sg (homeric ionic)",
+                  "sourceTagId": 67,
+                  "exact": false
+                }
+              ]
+            },
+            {
+              "sourceId": "74709",
+              "lemma": "πόλεμος",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "πολέμου",
+                  "sourceTag": "masc gen sg",
+                  "sourceTagId": 96,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "75008",
+              "lemma": "πολεμέω",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "πολεμοῦ",
+                  "sourceTag": "pres imperat mp 2nd sg (attic)",
+                  "sourceTagId": 280,
+                  "exact": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "corpus": "context-ambiguity-corpus",
+      "id": "ambiguity:4",
+      "language": "grc",
+      "source": "constructed-ambiguity",
+      "ref": "case-4",
+      "text": "διὰ φόβου πόλεμον ἔφυγεν.",
+      "target": {
+        "rule": "gapped-preposition-case",
+        "leftExact": "διὰ",
+        "rightExact": "πόλεμον",
+        "case": "accusative",
+        "absent": true,
+        "reason": "intended reading: avoided war through fear; competing attachment",
+        "leftIndex": 0,
+        "rightIndex": 2
+      },
+      "outcome": "control-hint",
+      "baselineMatched": false,
+      "risks": [
+        "multiple-regimes",
+        "competing-governed-head"
+      ],
+      "alternatives": [
+        "accusative"
+      ],
+      "editorialCorrections": [],
+      "evidence": [
+        {
+          "exact": "διὰ",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "28270",
+              "lemma": "διά",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "διά",
+                  "sourceTag": "indeclform (prep)",
+                  "sourceTagId": 112,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "10369",
+              "lemma": "Ζεύς",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Διά",
+                  "sourceTag": "masc acc sg",
+                  "sourceTagId": 183,
+                  "exact": true
+                },
+                {
+                  "surface": "Διᾶ",
+                  "sourceTag": "masc acc sg",
+                  "sourceTagId": 183,
+                  "exact": false
+                },
+                {
+                  "surface": "Δῖα",
+                  "sourceTag": "masc acc sg",
+                  "sourceTagId": 183,
+                  "exact": false
+                },
+                {
+                  "surface": "Δία",
+                  "sourceTag": "masc acc sg",
+                  "sourceTagId": 183,
+                  "exact": false
+                }
+              ]
+            },
+            {
+              "sourceId": "28269",
+              "lemma": "δῖος",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "δῖα",
+                  "sourceTag": "fem nom/voc sg (epic)",
+                  "sourceTagId": 2817,
+                  "exact": false
+                },
+                {
+                  "surface": "δῖα",
+                  "sourceTag": "neut nom/voc/acc pl",
+                  "sourceTagId": 87,
+                  "exact": false
+                },
+                {
+                  "surface": "δίᾳ",
+                  "sourceTag": "fem dat sg (attic doric aeolic)",
+                  "sourceTagId": 343,
+                  "exact": false
+                },
+                {
+                  "surface": "δία",
+                  "sourceTag": "fem nom/voc/acc dual",
+                  "sourceTagId": 17,
+                  "exact": false
+                },
+                {
+                  "surface": "δία",
+                  "sourceTag": "fem nom/voc sg (attic doric aeolic)",
+                  "sourceTagId": 18,
+                  "exact": false
+                }
+              ]
+            },
+            {
+              "sourceId": "3949",
+              "lemma": "Δῖα",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Δῖα",
+                  "sourceTag": "neut nom/voc/acc pl",
+                  "sourceTagId": 87,
+                  "exact": false
+                }
+              ]
+            },
+            {
+              "sourceId": "3950",
+              "lemma": "Δῖον",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Δῖα",
+                  "sourceTag": "neut nom/voc/acc pl",
+                  "sourceTagId": 87,
+                  "exact": false
+                }
+              ]
+            },
+            {
+              "sourceId": "3931",
+              "lemma": "Δίη",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Δίᾳ",
+                  "sourceTag": "fem nom/voc pl",
+                  "sourceTagId": 144,
+                  "exact": false
+                },
+                {
+                  "surface": "Δίᾳ",
+                  "sourceTag": "fem dat sg (attic doric aeolic)",
+                  "sourceTagId": 343,
+                  "exact": false
+                },
+                {
+                  "surface": "Δία",
+                  "sourceTag": "fem nom/voc/acc dual",
+                  "sourceTagId": 17,
+                  "exact": false
+                },
+                {
+                  "surface": "Δία",
+                  "sourceTag": "fem nom/voc sg (attic doric aeolic)",
+                  "sourceTagId": 18,
+                  "exact": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "φόβου",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "45716",
+              "lemma": "φόβος",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "φόβου",
+                  "sourceTag": "masc gen sg",
+                  "sourceTagId": 96,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "4727",
+              "lemma": "Φόβος",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Φόβου",
+                  "sourceTag": "masc gen sg",
+                  "sourceTagId": 96,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "45739",
+              "lemma": "φοβέω",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "φοβοῦ",
+                  "sourceTag": "pres imperat mp 2nd sg (attic)",
+                  "sourceTagId": 280,
+                  "exact": false
+                },
+                {
+                  "surface": "φοβοῦ",
+                  "sourceTag": "imperf ind mp 2nd sg (attic)",
+                  "sourceTagId": 281,
+                  "exact": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "πόλεμον",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "74709",
+              "lemma": "πόλεμος",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "πόλεμον",
+                  "sourceTag": "masc acc sg",
+                  "sourceTagId": 183,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "8223",
+              "lemma": "Πολέμων",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Πόλεμον",
+                  "sourceTag": "masc voc sg",
+                  "sourceTagId": 143,
+                  "exact": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "corpus": "context-ambiguity-corpus",
+      "id": "ambiguity:12",
+      "language": "la",
+      "source": "constructed-ambiguity",
+      "ref": "case-12",
+      "text": "puella mea cura laborat.",
+      "target": {
+        "rule": "adjacent-latin-nominal-agreement",
+        "leftExact": "mea",
+        "rightExact": "cura",
+        "case": "ablative",
+        "gender": "feminine",
+        "number": "singular",
+        "absent": true,
+        "reason": "intended reading: my girl works with care; alternative valid morphology",
+        "leftIndex": 1,
+        "rightIndex": 2
+      },
+      "outcome": "control-hint",
+      "baselineMatched": false,
+      "risks": [
+        "competing-nominal-neighbour"
+      ],
+      "alternatives": [
+        [
+          {
+            "gender": "feminine",
+            "number": "singular",
+            "cases": [
+              "ablative"
+            ],
+            "rightGenderEvidence": {
+              "type": "native-noun-grammar",
+              "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"5805\"]",
+              "sourceId": "5805",
+              "sourceKey": "cura",
+              "rawGrammar": "ae, f."
+            },
+            "leftRole": "adjective",
+            "rightRole": "noun"
+          },
+          {
+            "gender": "feminine",
+            "number": "singular",
+            "cases": [
+              "vocative"
+            ],
+            "rightGenderEvidence": {
+              "type": "native-noun-grammar",
+              "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"5805\"]",
+              "sourceId": "5805",
+              "sourceKey": "cura",
+              "rawGrammar": "ae, f."
+            },
+            "leftRole": "adjective",
+            "rightRole": "noun"
+          },
+          {
+            "gender": "feminine",
+            "number": "singular",
+            "cases": [
+              "nominative"
+            ],
+            "rightGenderEvidence": {
+              "type": "native-noun-grammar",
+              "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"5805\"]",
+              "sourceId": "5805",
+              "sourceKey": "cura",
+              "rawGrammar": "ae, f."
+            },
+            "leftRole": "adjective",
+            "rightRole": "noun"
+          }
+        ]
+      ],
+      "editorialCorrections": [],
+      "evidence": [
+        {
+          "exact": "mea",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "13670",
+              "lemma": "meus",
+              "posRaw": "a",
+              "model": "meus",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "mĕă",
+                  "sourceTag": "neuter accusative plural",
+                  "sourceTagId": 45,
+                  "exact": null
+                },
+                {
+                  "surface": "mĕă",
+                  "sourceTag": "neuter vocative plural",
+                  "sourceTagId": 44,
+                  "exact": null
+                },
+                {
+                  "surface": "mĕă",
+                  "sourceTag": "neuter nominative plural",
+                  "sourceTagId": 43,
+                  "exact": null
+                },
+                {
+                  "surface": "mĕā",
+                  "sourceTag": "feminine ablative singular",
+                  "sourceTagId": 30,
+                  "exact": null
+                },
+                {
+                  "surface": "mĕă",
+                  "sourceTag": "feminine vocative singular",
+                  "sourceTagId": 26,
+                  "exact": null
+                },
+                {
+                  "surface": "mĕă",
+                  "sourceTag": "feminine nominative singular",
+                  "sourceTagId": 25,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "13574",
+              "lemma": "meo",
+              "posRaw": "v",
+              "model": "amo",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "mĕā",
+                  "sourceTag": "present imperative active 2nd singular",
+                  "sourceTagId": 181,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "13669",
+              "lemma": "meum",
+              "posRaw": "n",
+              "model": "templum",
+              "genderEvidence": {
+                "genders": [
+                  "neuter"
+                ],
+                "provenance": {
+                  "type": "native-noun-grammar",
+                  "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"13669\"]",
+                  "sourceId": "13669",
+                  "sourceKey": "meum",
+                  "rawGrammar": "i, n."
+                }
+              },
+              "readings": [
+                {
+                  "surface": "mĕă",
+                  "sourceTag": "accusative plural",
+                  "sourceTagId": 9,
+                  "exact": null
+                },
+                {
+                  "surface": "mĕă",
+                  "sourceTag": "vocative plural",
+                  "sourceTagId": 8,
+                  "exact": null
+                },
+                {
+                  "surface": "mĕă",
+                  "sourceTag": "nominative plural",
+                  "sourceTagId": 7,
+                  "exact": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "cura",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "5805",
+              "lemma": "cura",
+              "posRaw": "n",
+              "model": "uita",
+              "genderEvidence": {
+                "genders": [
+                  "feminine"
+                ],
+                "provenance": {
+                  "type": "native-noun-grammar",
+                  "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"5805\"]",
+                  "sourceId": "5805",
+                  "sourceKey": "cura",
+                  "rawGrammar": "ae, f."
+                }
+              },
+              "readings": [
+                {
+                  "surface": "cūrā",
+                  "sourceTag": "ablative singular",
+                  "sourceTagId": 6,
+                  "exact": null
+                },
+                {
+                  "surface": "cūră",
+                  "sourceTag": "vocative singular",
+                  "sourceTagId": 2,
+                  "exact": null
+                },
+                {
+                  "surface": "cūră",
+                  "sourceTag": "nominative singular",
+                  "sourceTagId": 1,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "5825",
+              "lemma": "curo",
+              "posRaw": "v",
+              "model": "amo",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "cūrā",
+                  "sourceTag": "present imperative active 2nd singular",
+                  "sourceTagId": 181,
+                  "exact": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "corpus": "context-ambiguity-corpus",
+      "id": "ambiguity:16",
+      "language": "la",
+      "source": "constructed-ambiguity",
+      "ref": "case-16",
+      "text": "contra hoc consilium laudo.",
+      "target": {
+        "rule": "adjacent-preposition-case",
+        "leftExact": "contra",
+        "rightExact": "hoc",
+        "case": "accusative",
+        "absent": true,
+        "reason": "intended reading: on the contrary I praise this plan",
+        "leftIndex": 0,
+        "rightIndex": 1
+      },
+      "outcome": "control-hint",
+      "baselineMatched": true,
+      "risks": [
+        "governor-category-ambiguous"
+      ],
+      "alternatives": [
+        "accusative"
+      ],
+      "editorialCorrections": [],
+      "evidence": [
+        {
+          "exact": "contra",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "5242",
+              "lemma": "contra",
+              "posRaw": "r",
+              "model": "inv",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "cōntrā",
+                  "sourceTag": "inv.",
+                  "sourceTagId": 416,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "5243",
+              "lemma": "contra",
+              "posRaw": "d",
+              "model": "inv",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "cōntrā",
+                  "sourceTag": "inv.",
+                  "sourceTagId": 416,
+                  "exact": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "hoc",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "9901",
+              "lemma": "hic",
+              "posRaw": "ap",
+              "model": "hic",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "hōc",
+                  "sourceTag": "neuter ablative singular",
+                  "sourceTagId": 42,
+                  "exact": null
+                },
+                {
+                  "surface": "hōc",
+                  "sourceTag": "neuter accusative singular",
+                  "sourceTagId": 39,
+                  "exact": null
+                },
+                {
+                  "surface": "hōc",
+                  "sourceTag": "neuter nominative singular",
+                  "sourceTagId": 37,
+                  "exact": null
+                },
+                {
+                  "surface": "hōc",
+                  "sourceTag": "masculine ablative singular",
+                  "sourceTagId": 18,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "9990",
+              "lemma": "hoc",
+              "posRaw": "d",
+              "model": "inv",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "hōc",
+                  "sourceTag": "inv.",
+                  "sourceTagId": 416,
+                  "exact": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "corpus": "context-classical-fourth-corpus",
+      "id": "independent:xen:1.1.13:14",
+      "language": "grc",
+      "source": "xen",
+      "ref": "1.1.13",
+      "text": "τῇ ἄλλῃ ἡμέρᾳ περὶ ἀρίστου ὥραν ἧκον εἰς Προκόννησον.",
+      "target": {
+        "rule": "adjacent-preposition-case",
+        "leftExact": "περὶ",
+        "rightExact": "ἀρίστου",
+        "case": "genitive",
+        "absent": true,
+        "reason": "The intended head is ὥραν; the genitive is adnominal",
+        "leftIndex": 3,
+        "rightIndex": 4
+      },
+      "outcome": "control-hint",
+      "baselineMatched": false,
+      "risks": [
+        "multiple-regimes",
+        "competing-governed-head"
+      ],
+      "alternatives": [
+        "genitive"
+      ],
+      "editorialCorrections": [],
+      "evidence": [
+        {
+          "exact": "περὶ",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "72342",
+              "lemma": "περί",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "περί",
+                  "sourceTag": "indeclform (prep)",
+                  "sourceTagId": 112,
+                  "exact": true
+                },
+                {
+                  "surface": "πέρι",
+                  "sourceTag": "indeclform (prep)",
+                  "sourceTagId": 112,
+                  "exact": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "ἀρίστου",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "11782",
+              "lemma": "ἄριστον",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "ἀρίστου",
+                  "sourceTag": "neut gen sg (epic)",
+                  "sourceTagId": 564,
+                  "exact": true
+                },
+                {
+                  "surface": "ἀρίστου",
+                  "sourceTag": "neut gen sg (attic)",
+                  "sourceTagId": 6073,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "11783",
+              "lemma": "ἄριστος",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "ἀρίστου",
+                  "sourceTag": "masc/neut gen sg",
+                  "sourceTagId": 256,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "766",
+              "lemma": "Ἄριστος",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Ἀρίστου",
+                  "sourceTag": "masc gen sg",
+                  "sourceTagId": 96,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "1878",
+              "lemma": "Ἀρίστης",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "Ἀρίστου",
+                  "sourceTag": "masc gen sg (doric)",
+                  "sourceTagId": 540,
+                  "exact": true
+                }
+              ]
+            },
+            {
+              "sourceId": "22290",
+              "lemma": "ἀριστάω",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "ἀριστοῦ",
+                  "sourceTag": "imperf ind mp 2nd sg (attic epic doric ionic aeolic)",
+                  "sourceTagId": 2245,
+                  "exact": false
+                },
+                {
+                  "surface": "ἀριστοῦ",
+                  "sourceTag": "pres imperat mp 2nd sg (attic epic ionic)",
+                  "sourceTagId": 2624,
+                  "exact": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "corpus": "context-classical-fifth-corpus",
+      "id": "fifth:cic:1.11:0",
+      "language": "la",
+      "source": "cic",
+      "ref": "1.11",
+      "text": "non publico me praesidio, sed privata diligentia defendi.",
+      "target": {
+        "rule": "gapped-latin-nominal-agreement",
+        "leftExact": "publico",
+        "rightExact": "praesidio",
+        "case": "ablative",
+        "gender": "neuter",
+        "number": "singular",
+        "leftIndex": 1,
+        "rightIndex": 3
+      },
+      "outcome": "uncovered",
+      "baselineMatched": false,
+      "risks": [],
+      "alternatives": [],
+      "editorialCorrections": [],
+      "evidence": [
+        {
+          "exact": "publico",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "18214",
+              "lemma": "publicus",
+              "posRaw": "a",
+              "model": "doctus",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "pūblĭcō",
+                  "sourceTag": "neuter ablative singular",
+                  "sourceTagId": 42,
+                  "exact": null
+                },
+                {
+                  "surface": "pūblĭcō",
+                  "sourceTag": "neuter dative singular",
+                  "sourceTagId": 41,
+                  "exact": null
+                },
+                {
+                  "surface": "pūblĭcō",
+                  "sourceTag": "masculine ablative singular",
+                  "sourceTagId": 18,
+                  "exact": null
+                },
+                {
+                  "surface": "pūblĭcō",
+                  "sourceTag": "masculine dative singular",
+                  "sourceTagId": 17,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "18212",
+              "lemma": "publicum",
+              "posRaw": "n",
+              "model": "templum",
+              "genderEvidence": {
+                "genders": [
+                  "neuter"
+                ],
+                "provenance": {
+                  "type": "native-noun-grammar",
+                  "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"18212\"]",
+                  "sourceId": "18212",
+                  "sourceKey": "publicum",
+                  "rawGrammar": "i, n."
+                }
+              },
+              "readings": [
+                {
+                  "surface": "pū̆blĭcō",
+                  "sourceTag": "ablative singular",
+                  "sourceTagId": 6,
+                  "exact": null
+                },
+                {
+                  "surface": "pū̆blĭcō",
+                  "sourceTag": "dative singular",
+                  "sourceTagId": 5,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "18210",
+              "lemma": "publico",
+              "posRaw": "v",
+              "model": "amo",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "pūblĭcō̆",
+                  "sourceTag": "present indicative active 1st singular",
+                  "sourceTagId": 121,
+                  "exact": null
+                }
+              ]
+            },
+            {
+              "sourceId": "18213",
+              "lemma": "publicus",
+              "posRaw": "n",
+              "model": "lupus",
+              "genderEvidence": {
+                "genders": [
+                  "masculine"
+                ],
+                "provenance": {
+                  "type": "native-noun-grammar",
+                  "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"18213\"]",
+                  "sourceId": "18213",
+                  "sourceKey": "publicus2",
+                  "rawGrammar": "i, m."
+                }
+              },
+              "readings": [
+                {
+                  "surface": "pūblĭcō",
+                  "sourceTag": "ablative singular",
+                  "sourceTagId": 6,
+                  "exact": null
+                },
+                {
+                  "surface": "pūblĭcō",
+                  "sourceTag": "dative singular",
+                  "sourceTagId": 5,
+                  "exact": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "me",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "7362",
+              "lemma": "ego",
+              "posRaw": "p",
+              "model": "ego",
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "mē",
+                  "sourceTag": "feminine ablative singular",
+                  "sourceTagId": 30,
+                  "exact": null
+                },
+                {
+                  "surface": "mē",
+                  "sourceTag": "feminine accusative singular",
+                  "sourceTagId": 27,
+                  "exact": null
+                },
+                {
+                  "surface": "mē",
+                  "sourceTag": "masculine ablative singular",
+                  "sourceTagId": 18,
+                  "exact": null
+                },
+                {
+                  "surface": "mē",
+                  "sourceTag": "masculine accusative singular",
+                  "sourceTagId": 15,
+                  "exact": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "praesidio",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "17611",
+              "lemma": "praesidium",
+              "posRaw": "n",
+              "model": "templum",
+              "genderEvidence": {
+                "genders": [
+                  "neuter"
+                ],
+                "provenance": {
+                  "type": "native-noun-grammar",
+                  "identity": "[\"lexicon-identity/1\",\"candidate\",\"Collatinus\",\"git:377828e406db28d3defd9a578a74aaec49c5c0dc:911518ebdc1a3a236bdb6a548d497e5a9a4048c7:7985143ca8cc5480ebac752db6ab1df9aa1e85ea\",\"17611\"]",
+                  "sourceId": "17611",
+                  "sourceKey": "praesidium",
+                  "rawGrammar": "ii, n."
+                }
+              },
+              "readings": [
+                {
+                  "surface": "prāesĭdĭō",
+                  "sourceTag": "ablative singular",
+                  "sourceTagId": 6,
+                  "exact": null
+                },
+                {
+                  "surface": "prāesĭdĭō",
+                  "sourceTag": "dative singular",
+                  "sourceTagId": 5,
+                  "exact": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "corpus": "context-attributive-corpus",
+      "id": "greek-particle:10",
+      "language": "grc",
+      "source": "greek-particle",
+      "ref": "case-10",
+      "text": "ὁ δὲ φίλος ἀνήρ",
+      "target": {
+        "rule": "gapped-greek-article-agreement",
+        "leftIndex": 0,
+        "rightIndex": 3,
+        "leftExact": "ὁ",
+        "rightExact": "ἀνήρ",
+        "case": "nominative",
+        "gender": "masculine",
+        "number": "singular",
+        "absent": true,
+        "reason": "possible competing nominal head; restricted bridge should abstain if noun reading exists"
+      },
+      "outcome": "control-hint",
+      "baselineMatched": false,
+      "risks": [
+        "postpositive-nominal-head-unresolved"
+      ],
+      "alternatives": [
+        [
+          {
+            "gender": "masculine",
+            "number": "singular",
+            "cases": [
+              "nominative"
+            ],
+            "gap": [
+              {
+                "start": 2,
+                "end": 4,
+                "exact": "δὲ",
+                "readings": [
+                  {
+                    "candidateIndex": 0,
+                    "readingIndex": 0,
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Eulexis\",\"sha256:df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9\",\"27403\"]",
+                    "source": "Eulexis",
+                    "sourceId": "27403",
+                    "lemma": "δέ",
+                    "sourceTagId": 3976,
+                    "sourceTag": "indeclform (particle)"
+                  }
+                ]
+              },
+              {
+                "start": 5,
+                "end": 10,
+                "exact": "φίλος",
+                "readings": [
+                  {
+                    "candidateIndex": 0,
+                    "readingIndex": 0,
+                    "identity": "[\"lexicon-identity/1\",\"candidate\",\"Eulexis\",\"sha256:df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9\",\"44814\"]",
+                    "source": "Eulexis",
+                    "sourceId": "44814",
+                    "lemma": "φίλος",
+                    "sourceTagId": 95,
+                    "sourceTag": "masc nom sg"
+                  }
+                ]
+              }
+            ],
+            "gapKind": "particle-nominal-chain"
+          }
+        ]
+      ],
+      "editorialCorrections": [],
+      "evidence": [
+        {
+          "exact": "ὁ",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "65371",
+              "lemma": "ὁ",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "ὁ",
+                  "sourceTag": "masc nom sg",
+                  "sourceTagId": 95,
+                  "exact": true
+                },
+                {
+                  "surface": "ὁ͂",
+                  "sourceTag": "masc nom sg",
+                  "sourceTagId": 95,
+                  "exact": false
+                },
+                {
+                  "surface": "ὅ",
+                  "sourceTag": "masc nom sg",
+                  "sourceTagId": 95,
+                  "exact": false
+                }
+              ]
+            },
+            {
+              "sourceId": "65424",
+              "lemma": "ὅς",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "ὅ",
+                  "sourceTag": "neut nom/voc/acc sg",
+                  "sourceTagId": 2,
+                  "exact": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "δὲ",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "27403",
+              "lemma": "δέ",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "δέ",
+                  "sourceTag": "indeclform (particle)",
+                  "sourceTagId": 3976,
+                  "exact": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "φίλος",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "44814",
+              "lemma": "φίλος",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "φίλος",
+                  "sourceTag": "masc nom sg",
+                  "sourceTagId": 95,
+                  "exact": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "exact": "ἀνήρ",
+          "status": "ok",
+          "candidates": [
+            {
+              "sourceId": "17627",
+              "lemma": "ἀνήρ",
+              "posRaw": "",
+              "model": null,
+              "genderEvidence": null,
+              "readings": [
+                {
+                  "surface": "ἀνήρ",
+                  "sourceTag": "masc nom sg",
+                  "sourceTagId": 95,
+                  "exact": true
+                },
+                {
+                  "surface": "ἁνήρ",
+                  "sourceTag": "masc nom sg",
+                  "sourceTagId": 95,
+                  "exact": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "citation": {
+    "latin": {
+      "identities": 81981,
+      "status": {
+        "candidate": 79512,
+        "incomplete": 2469
+      },
+      "reasons": {
+        "format-candidate": 79512,
+        "genitive-format-incomplete": 4,
+        "full-format-incomplete": 2207,
+        "third-declension-incomplete": 111,
+        "gender-format-incomplete": 145,
+        "short-format-incomplete": 2
+      },
+      "byPOS": {
+        "r": {
+          "candidate": 37
+        },
+        "i": {
+          "candidate": 101
+        },
+        "n": {
+          "candidate": 46570,
+          "incomplete": 114
+        },
+        "v": {
+          "candidate": 7475,
+          "incomplete": 2207
+        },
+        "a": {
+          "candidate": 20268,
+          "incomplete": 127
+        },
+        "d": {
+          "candidate": 4170
+        },
+        "c": {
+          "candidate": 79
+        },
+        "unknown": {
+          "candidate": 706,
+          "incomplete": 2
+        },
+        "rd": {
+          "candidate": 15
+        },
+        "p": {
+          "incomplete": 13,
+          "candidate": 22
+        },
+        "ci": {
+          "candidate": 1
+        },
+        "m": {
+          "candidate": 26
+        },
+        "am": {
+          "incomplete": 4
+        },
+        "id": {
+          "candidate": 2
+        },
+        "cd": {
+          "candidate": 30
+        },
+        "ap": {
+          "candidate": 6
+        },
+        "e": {
+          "candidate": 1
+        },
+        "cr": {
+          "candidate": 1
+        },
+        "cp": {
+          "incomplete": 1,
+          "candidate": 2
+        },
+        "an": {
+          "incomplete": 1
+        }
+      },
+      "incompleteByModel": {
+        "inv": 20,
+        "moneo": 419,
+        "lego": 1350,
+        "audio": 300,
+        "miles": 77,
+        "ciuis": 31,
+        "animal": 2,
+        "eo": 15,
+        "capio": 108,
+        "deni": 88,
+        "deterior": 24,
+        "uita": 2,
+        "mare": 4,
+        "corpus": 2,
+        "malo": 1,
+        "nemo": 1,
+        "nihil": 1,
+        "nolo": 1,
+        "facio": 10,
+        "fero": 2,
+        "prcum": 4,
+        "quisquis": 1,
+        "uis": 1,
+        "doctus": 1,
+        "aer": 3,
+        "dico": 1
+      },
+      "examples": {
+        "genitive-format-incomplete": [
+          {
+            "sourceId": "6",
+            "head": "Ăbarĭm",
+            "model": "inv",
+            "pos": "n",
+            "entry": "Abarim",
+            "short": null
+          },
+          {
+            "sourceId": "7252",
+            "head": "Ēchō",
+            "model": "inv",
+            "pos": "n",
+            "entry": "Echo",
+            "short": null
+          },
+          {
+            "sourceId": "8994",
+            "head": "Frūgi",
+            "model": "inv",
+            "pos": "n",
+            "entry": "Frugi",
+            "short": null
+          },
+          {
+            "sourceId": "23931",
+            "head": "Vōlscus",
+            "model": "doctus",
+            "pos": "an",
+            "entry": "Volscus",
+            "short": null
+          }
+        ],
+        "full-format-incomplete": [
+          {
+            "sourceId": "28",
+            "head": "ăbhōrrĕo",
+            "model": "moneo",
+            "pos": "v",
+            "entry": "abhorreo, abhorrui (2ª)",
+            "short": "abhorreo (2ª)"
+          },
+          {
+            "sourceId": "34",
+            "head": "ābīto",
+            "model": "lego",
+            "pos": "v",
+            "entry": "abito, abitavi (3ª)",
+            "short": "abito (3ª)"
+          },
+          {
+            "sourceId": "52",
+            "head": "ābnŭo",
+            "model": "lego",
+            "pos": "v",
+            "entry": "abnuo, abnui (3ª)",
+            "short": "abnuo (3ª)"
+          },
+          {
+            "sourceId": "55",
+            "head": "ăbŏlēsco",
+            "model": "lego",
+            "pos": "v",
+            "entry": "abolesco, abolevi (3ª)",
+            "short": "abolesco (3ª)"
+          }
+        ],
+        "third-declension-incomplete": [
+          {
+            "sourceId": "87",
+            "head": "ābsĭs",
+            "model": "miles",
+            "pos": "n",
+            "entry": "absis, absidis",
+            "short": null
+          },
+          {
+            "sourceId": "345",
+            "head": "ădēps",
+            "model": "ciuis",
+            "pos": "n",
+            "entry": "adeps, adipis",
+            "short": null
+          },
+          {
+            "sourceId": "1120",
+            "head": "āltăr",
+            "model": "animal",
+            "pos": "n",
+            "entry": "altar, altaris",
+            "short": null
+          },
+          {
+            "sourceId": "1764",
+            "head": "Ărăr",
+            "model": "miles",
+            "pos": "n",
+            "entry": "Arar, Araris",
+            "short": null
+          }
+        ],
+        "gender-format-incomplete": [
+          {
+            "sourceId": "1042",
+            "head": "ălĭd",
+            "model": "inv",
+            "pos": "p",
+            "entry": "alid (pron.)",
+            "short": null
+          },
+          {
+            "sourceId": "2783",
+            "head": "bīni",
+            "model": "deni",
+            "pos": "a",
+            "entry": "bini, binae",
+            "short": null
+          },
+          {
+            "sourceId": "3865",
+            "head": "cētĕri",
+            "model": "deni",
+            "pos": "a",
+            "entry": "ceteri, ceterae",
+            "short": null
+          },
+          {
+            "sourceId": "4003",
+            "head": "Cĭlīx",
+            "model": "miles",
+            "pos": "a",
+            "entry": "Cilix",
+            "short": null
+          }
+        ],
+        "short-format-incomplete": [
+          {
+            "sourceId": "11176",
+            "head": "īnquĭēs",
+            "model": "inv",
+            "pos": "",
+            "entry": "inquies",
+            "short": "inquies"
+          },
+          {
+            "sourceId": "18461",
+            "head": "quāesō̆",
+            "model": "inv",
+            "pos": "",
+            "entry": "quaeso",
+            "short": "quaeso"
+          }
+        ]
+      }
+    },
+    "diagnostics": {
+      "examined": 2469,
+      "byDiagnostic": {
+        "no-matching-nom-gen-number": 4,
+        "present-perfect-without-supine-evidence": 2207,
+        "nom-gen-present-gender-not-parsed": 110,
+        "restricted-or-missing-gender-evidence": 145,
+        "no-present-in-queried-slots": 1,
+        "no-perfect-in-queried-slots": 1,
+        "nom-gen-present-format-review": 1
+      },
+      "examples": {
+        "no-matching-nom-gen-number": [
+          {
+            "sourceId": "6",
+            "head": "Ăbarĭm",
+            "rawGrammar": "m. n. pr.",
+            "model": "inv",
+            "entry": "Abarim",
+            "slots": {
+              "presentFirstActive": 0,
+              "presentThirdActive": 0,
+              "presentFirstPassive": 0,
+              "perfectFirstActive": 0,
+              "perfectThirdActive": 0,
+              "perfectParticipleNomMasc": 0,
+              "supineInUm": 0,
+              "nomSingular": 0,
+              "nomPlural": 0,
+              "genSingular": 0,
+              "genPlural": 0,
+              "adjectiveNomMasc": 0,
+              "adjectiveNomFem": 0,
+              "adjectiveNomNeut": 0
+            }
+          },
+          {
+            "sourceId": "7252",
+            "head": "Ēchō",
+            "rawGrammar": "n. pr.",
+            "model": "inv",
+            "entry": "Echo",
+            "slots": {
+              "presentFirstActive": 0,
+              "presentThirdActive": 0,
+              "presentFirstPassive": 0,
+              "perfectFirstActive": 0,
+              "perfectThirdActive": 0,
+              "perfectParticipleNomMasc": 0,
+              "supineInUm": 0,
+              "nomSingular": 0,
+              "nomPlural": 0,
+              "genSingular": 0,
+              "genPlural": 0,
+              "adjectiveNomMasc": 0,
+              "adjectiveNomFem": 0,
+              "adjectiveNomNeut": 0
+            }
+          },
+          {
+            "sourceId": "8994",
+            "head": "Frūgi",
+            "rawGrammar": "n. pr. indecl.",
+            "model": "inv",
+            "entry": "Frugi",
+            "slots": {
+              "presentFirstActive": 0,
+              "presentThirdActive": 0,
+              "presentFirstPassive": 0,
+              "perfectFirstActive": 0,
+              "perfectThirdActive": 0,
+              "perfectParticipleNomMasc": 0,
+              "supineInUm": 0,
+              "nomSingular": 0,
+              "nomPlural": 0,
+              "genSingular": 0,
+              "genPlural": 0,
+              "adjectiveNomMasc": 0,
+              "adjectiveNomFem": 0,
+              "adjectiveNomNeut": 0
+            }
+          },
+          {
+            "sourceId": "23931",
+            "head": "Vōlscus",
+            "rawGrammar": "a, um, nombre y adj.",
+            "model": "doctus",
+            "entry": "Volscus",
+            "slots": {
+              "presentFirstActive": 0,
+              "presentThirdActive": 0,
+              "presentFirstPassive": 0,
+              "perfectFirstActive": 0,
+              "perfectThirdActive": 0,
+              "perfectParticipleNomMasc": 0,
+              "supineInUm": 0,
+              "nomSingular": 0,
+              "nomPlural": 0,
+              "genSingular": 0,
+              "genPlural": 0,
+              "adjectiveNomMasc": 2,
+              "adjectiveNomFem": 2,
+              "adjectiveNomNeut": 2
+            }
+          }
+        ],
+        "present-perfect-without-supine-evidence": [
+          {
+            "sourceId": "28",
+            "head": "ăbhōrrĕo",
+            "rawGrammar": "es, ere, horrui, -",
+            "model": "moneo",
+            "entry": "abhorreo, abhorrui (2ª)",
+            "slots": {
+              "presentFirstActive": 1,
+              "presentThirdActive": 1,
+              "presentFirstPassive": 1,
+              "perfectFirstActive": 1,
+              "perfectThirdActive": 1,
+              "perfectParticipleNomMasc": 0,
+              "supineInUm": 0,
+              "nomSingular": 0,
+              "nomPlural": 0,
+              "genSingular": 0,
+              "genPlural": 0,
+              "adjectiveNomMasc": 0,
+              "adjectiveNomFem": 0,
+              "adjectiveNomNeut": 0
+            }
+          },
+          {
+            "sourceId": "34",
+            "head": "ābīto",
+            "rawGrammar": "ĕre, 3, intr.",
+            "model": "lego",
+            "entry": "abito, abitavi (3ª)",
+            "slots": {
+              "presentFirstActive": 1,
+              "presentThirdActive": 1,
+              "presentFirstPassive": 1,
+              "perfectFirstActive": 1,
+              "perfectThirdActive": 1,
+              "perfectParticipleNomMasc": 0,
+              "supineInUm": 0,
+              "nomSingular": 0,
+              "nomPlural": 0,
+              "genSingular": 0,
+              "genPlural": 0,
+              "adjectiveNomMasc": 0,
+              "adjectiveNomFem": 0,
+              "adjectiveNomNeut": 0
+            }
+          },
+          {
+            "sourceId": "52",
+            "head": "ābnŭo",
+            "rawGrammar": "is, ere, abnui",
+            "model": "lego",
+            "entry": "abnuo, abnui (3ª)",
+            "slots": {
+              "presentFirstActive": 1,
+              "presentThirdActive": 1,
+              "presentFirstPassive": 1,
+              "perfectFirstActive": 1,
+              "perfectThirdActive": 1,
+              "perfectParticipleNomMasc": 0,
+              "supineInUm": 0,
+              "nomSingular": 0,
+              "nomPlural": 0,
+              "genSingular": 0,
+              "genPlural": 0,
+              "adjectiveNomMasc": 0,
+              "adjectiveNomFem": 0,
+              "adjectiveNomNeut": 0
+            }
+          },
+          {
+            "sourceId": "55",
+            "head": "ăbŏlēsco",
+            "rawGrammar": "ēvi, intr.",
+            "model": "lego",
+            "entry": "abolesco, abolevi (3ª)",
+            "slots": {
+              "presentFirstActive": 1,
+              "presentThirdActive": 1,
+              "presentFirstPassive": 1,
+              "perfectFirstActive": 1,
+              "perfectThirdActive": 1,
+              "perfectParticipleNomMasc": 0,
+              "supineInUm": 0,
+              "nomSingular": 0,
+              "nomPlural": 0,
+              "genSingular": 0,
+              "genPlural": 0,
+              "adjectiveNomMasc": 0,
+              "adjectiveNomFem": 0,
+              "adjectiveNomNeut": 0
+            }
+          }
+        ],
+        "nom-gen-present-gender-not-parsed": [
+          {
+            "sourceId": "87",
+            "head": "ābsĭs",
+            "rawGrammar": "absis (apsis), idis, f.",
+            "model": "miles",
+            "entry": "absis, absidis",
+            "slots": {
+              "presentFirstActive": 0,
+              "presentThirdActive": 0,
+              "presentFirstPassive": 0,
+              "perfectFirstActive": 0,
+              "perfectThirdActive": 0,
+              "perfectParticipleNomMasc": 0,
+              "supineInUm": 0,
+              "nomSingular": 1,
+              "nomPlural": 1,
+              "genSingular": 1,
+              "genPlural": 1,
+              "adjectiveNomMasc": 0,
+              "adjectiveNomFem": 0,
+              "adjectiveNomNeut": 0
+            }
+          },
+          {
+            "sourceId": "345",
+            "head": "ădēps",
+            "rawGrammar": "m. o f.",
+            "model": "ciuis",
+            "entry": "adeps, adipis",
+            "slots": {
+              "presentFirstActive": 0,
+              "presentThirdActive": 0,
+              "presentFirstPassive": 0,
+              "perfectFirstActive": 0,
+              "perfectThirdActive": 0,
+              "perfectParticipleNomMasc": 0,
+              "supineInUm": 0,
+              "nomSingular": 1,
+              "nomPlural": 1,
+              "genSingular": 1,
+              "genPlural": 1,
+              "adjectiveNomMasc": 0,
+              "adjectiveNomFem": 0,
+              "adjectiveNomNeut": 0
+            }
+          },
+          {
+            "sourceId": "1120",
+            "head": "āltăr",
+            "rawGrammar": "cf. altare",
+            "model": "animal",
+            "entry": "altar, altaris",
+            "slots": {
+              "presentFirstActive": 0,
+              "presentThirdActive": 0,
+              "presentFirstPassive": 0,
+              "perfectFirstActive": 0,
+              "perfectThirdActive": 0,
+              "perfectParticipleNomMasc": 0,
+              "supineInUm": 0,
+              "nomSingular": 1,
+              "nomPlural": 1,
+              "genSingular": 1,
+              "genPlural": 1,
+              "adjectiveNomMasc": 0,
+              "adjectiveNomFem": 0,
+              "adjectiveNomNeut": 0
+            }
+          },
+          {
+            "sourceId": "1764",
+            "head": "Ărăr",
+            "rawGrammar": "ris, , m.",
+            "model": "miles",
+            "entry": "Arar, Araris",
+            "slots": {
+              "presentFirstActive": 0,
+              "presentThirdActive": 0,
+              "presentFirstPassive": 0,
+              "perfectFirstActive": 0,
+              "perfectThirdActive": 0,
+              "perfectParticipleNomMasc": 0,
+              "supineInUm": 0,
+              "nomSingular": 1,
+              "nomPlural": 1,
+              "genSingular": 1,
+              "genPlural": 1,
+              "adjectiveNomMasc": 0,
+              "adjectiveNomFem": 0,
+              "adjectiveNomNeut": 0
+            }
+          }
+        ],
+        "restricted-or-missing-gender-evidence": [
+          {
+            "sourceId": "1042",
+            "head": "ălĭd",
+            "rawGrammar": "pron.",
+            "model": "inv",
+            "entry": "alid (pron.)",
+            "slots": {
+              "presentFirstActive": 0,
+              "presentThirdActive": 0,
+              "presentFirstPassive": 0,
+              "perfectFirstActive": 0,
+              "perfectThirdActive": 0,
+              "perfectParticipleNomMasc": 0,
+              "supineInUm": 0,
+              "nomSingular": 0,
+              "nomPlural": 0,
+              "genSingular": 0,
+              "genPlural": 0,
+              "adjectiveNomMasc": 0,
+              "adjectiveNomFem": 0,
+              "adjectiveNomNeut": 0
+            }
+          },
+          {
+            "sourceId": "2783",
+            "head": "bīni",
+            "rawGrammar": "ae, a, pl.",
+            "model": "deni",
+            "entry": "bini, binae",
+            "slots": {
+              "presentFirstActive": 0,
+              "presentThirdActive": 0,
+              "presentFirstPassive": 0,
+              "perfectFirstActive": 0,
+              "perfectThirdActive": 0,
+              "perfectParticipleNomMasc": 0,
+              "supineInUm": 0,
+              "nomSingular": 0,
+              "nomPlural": 0,
+              "genSingular": 0,
+              "genPlural": 0,
+              "adjectiveNomMasc": 1,
+              "adjectiveNomFem": 1,
+              "adjectiveNomNeut": 0
+            }
+          },
+          {
+            "sourceId": "3865",
+            "head": "cētĕri",
+            "rawGrammar": "ae, a pl.",
+            "model": "deni",
+            "entry": "ceteri, ceterae",
+            "slots": {
+              "presentFirstActive": 0,
+              "presentThirdActive": 0,
+              "presentFirstPassive": 0,
+              "perfectFirstActive": 0,
+              "perfectThirdActive": 0,
+              "perfectParticipleNomMasc": 0,
+              "supineInUm": 0,
+              "nomSingular": 0,
+              "nomPlural": 0,
+              "genSingular": 0,
+              "genPlural": 0,
+              "adjectiveNomMasc": 1,
+              "adjectiveNomFem": 1,
+              "adjectiveNomNeut": 0
+            }
+          },
+          {
+            "sourceId": "4003",
+            "head": "Cĭlīx",
+            "rawGrammar": "ĭcis, adj. m.",
+            "model": "miles",
+            "entry": "Cilix",
+            "slots": {
+              "presentFirstActive": 0,
+              "presentThirdActive": 0,
+              "presentFirstPassive": 0,
+              "perfectFirstActive": 0,
+              "perfectThirdActive": 0,
+              "perfectParticipleNomMasc": 0,
+              "supineInUm": 0,
+              "nomSingular": 1,
+              "nomPlural": 1,
+              "genSingular": 1,
+              "genPlural": 1,
+              "adjectiveNomMasc": 0,
+              "adjectiveNomFem": 0,
+              "adjectiveNomNeut": 0
+            }
+          }
+        ],
+        "no-present-in-queried-slots": [
+          {
+            "sourceId": "11176",
+            "head": "īnquĭēs",
+            "rawGrammar": "v.",
+            "model": "inv",
+            "entry": "inquies",
+            "slots": {
+              "presentFirstActive": 0,
+              "presentThirdActive": 0,
+              "presentFirstPassive": 0,
+              "perfectFirstActive": 0,
+              "perfectThirdActive": 0,
+              "perfectParticipleNomMasc": 0,
+              "supineInUm": 0,
+              "nomSingular": 0,
+              "nomPlural": 0,
+              "genSingular": 0,
+              "genPlural": 0,
+              "adjectiveNomMasc": 0,
+              "adjectiveNomFem": 0,
+              "adjectiveNomNeut": 0
+            }
+          }
+        ],
+        "no-perfect-in-queried-slots": [
+          {
+            "sourceId": "18461",
+            "head": "quāesō̆",
+            "rawGrammar": "v.",
+            "model": "inv",
+            "entry": "quaeso",
+            "slots": {
+              "presentFirstActive": 0,
+              "presentThirdActive": 2,
+              "presentFirstPassive": 0,
+              "perfectFirstActive": 0,
+              "perfectThirdActive": 0,
+              "perfectParticipleNomMasc": 0,
+              "supineInUm": 0,
+              "nomSingular": 0,
+              "nomPlural": 0,
+              "genSingular": 0,
+              "genPlural": 0,
+              "adjectiveNomMasc": 0,
+              "adjectiveNomFem": 0,
+              "adjectiveNomNeut": 0
+            }
+          }
+        ],
+        "nom-gen-present-format-review": [
+          {
+            "sourceId": "23837",
+            "head": "vīs",
+            "rawGrammar": "-, f.",
+            "model": "uis",
+            "entry": "vis (f.)",
+            "slots": {
+              "presentFirstActive": 0,
+              "presentThirdActive": 0,
+              "presentFirstPassive": 0,
+              "perfectFirstActive": 0,
+              "perfectThirdActive": 0,
+              "perfectParticipleNomMasc": 0,
+              "supineInUm": 0,
+              "nomSingular": 1,
+              "nomPlural": 1,
+              "genSingular": 0,
+              "genPlural": 1,
+              "adjectiveNomMasc": 0,
+              "adjectiveNomFem": 0,
+              "adjectiveNomNeut": 0
+            }
+          }
+        ]
+      },
+      "supplements": {
+        "count": 85,
+        "firstTierCount": 83,
+        "extendedCount": 2,
+        "byKind": {
+          "explicit-source-supine-omission": 73,
+          "explicit-source-noun-gender": 10,
+          "explicit-source-indeclinable-proper-name": 1,
+          "native-irregular-plural-citation-review": 1
+        },
+        "examples": {
+          "explicit-source-supine-omission": [
+            {
+              "sourceId": "28",
+              "original": "abhorreo, abhorrui (2ª)",
+              "proposal": "abhorreo, abhorrui – (2ª)",
+              "rawGrammar": "es, ere, horrui, -"
+            },
+            {
+              "sourceId": "88",
+              "original": "absisto, abstiti (3ª)",
+              "proposal": "absisto, abstiti – (3ª)",
+              "rawGrammar": "is, ere, stiti, -"
+            },
+            {
+              "sourceId": "391",
+              "original": "adhaeresco, adhaesi (3ª)",
+              "proposal": "adhaeresco, adhaesi – (3ª)",
+              "rawGrammar": "is, ere, haesi, -"
+            },
+            {
+              "sourceId": "411",
+              "original": "adjaceo, adjacui (2ª)",
+              "proposal": "adjaceo, adjacui – (2ª)",
+              "rawGrammar": "as, ere, cui, -"
+            }
+          ],
+          "explicit-source-noun-gender": [
+            {
+              "sourceId": "87",
+              "original": "absis, absidis",
+              "proposal": "absis, absidis (f.)",
+              "rawGrammar": "absis (apsis), idis, f."
+            },
+            {
+              "sourceId": "345",
+              "original": "adeps, adipis",
+              "proposal": "adeps, adipis (m. / f.)",
+              "rawGrammar": "m. o f."
+            },
+            {
+              "sourceId": "1764",
+              "original": "Arar, Araris",
+              "proposal": "Arar, Araris (m.)",
+              "rawGrammar": "ris, , m."
+            },
+            {
+              "sourceId": "10456",
+              "original": "impes, impetis",
+              "proposal": "impes, impetis (m.)",
+              "rawGrammar": "impĕs (= impetus), impetis, m."
+            }
+          ],
+          "explicit-source-indeclinable-proper-name": [
+            {
+              "sourceId": "8994",
+              "original": "Frugi",
+              "proposal": "Frugi (nombre propio indecl.)",
+              "rawGrammar": "n. pr. indecl."
+            }
+          ],
+          "native-irregular-plural-citation-review": [
+            {
+              "sourceId": "23837",
+              "original": "vis (f.)",
+              "proposal": "vis (f.); pl. vires, virium",
+              "rawGrammar": "-, f."
+            }
+          ]
+        }
+      }
+    },
+    "pluralAdjectives": {
+      "examined": 88,
+      "proposed": 82,
+      "byGrammar": {
+        "ae, a, pl.": 2,
+        "ae, a pl.": 5,
+        "ae, a": 75,
+        "a, um pl.": 1,
+        "orum": 3,
+        "orum pl.": 1,
+        "a, ae": 1
+      },
+      "examples": [
+        {
+          "sourceId": "2783",
+          "original": "bini, binae",
+          "proposal": "bini, binae, bina",
+          "rawGrammar": "ae, a, pl."
+        },
+        {
+          "sourceId": "3865",
+          "original": "ceteri, ceterae",
+          "proposal": "ceteri, ceterae, cetera",
+          "rawGrammar": "ae, a pl."
+        },
+        {
+          "sourceId": "5769",
+          "original": "cuncti, cunctae",
+          "proposal": "cuncti, cunctae, cuncta",
+          "rawGrammar": "ae, a"
+        },
+        {
+          "sourceId": "6330",
+          "original": "deni, denae",
+          "proposal": "deni, denae, dena",
+          "rawGrammar": "ae, a, pl."
+        },
+        {
+          "sourceId": "7128",
+          "original": "duceni, ducenae",
+          "proposal": "duceni, ducenae, ducena",
+          "rawGrammar": "ae, a"
+        },
+        {
+          "sourceId": "7131",
+          "original": "ducenti, ducentae",
+          "proposal": "ducenti, ducentae, ducenta",
+          "rawGrammar": "ae, a pl."
+        },
+        {
+          "sourceId": "7167",
+          "original": "duodeni, duodenae",
+          "proposal": "duodeni, duodenae, duodena",
+          "rawGrammar": "ae, a"
+        },
+        {
+          "sourceId": "14622",
+          "original": "nonageni, nonagenae",
+          "proposal": "nonageni, nonagenae, nonagena",
+          "rawGrammar": "ae, a"
+        }
+      ],
+      "selected": 0
+    },
+    "policy": {
+      "selected": 0,
+      "certified": 0,
+      "correctionWrites": 0,
+      "sourceDataWrites": 0
+    }
+  }
+}
