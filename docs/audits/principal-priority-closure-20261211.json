@@ -1435,5 +1435,42 @@
     "77381",
     "77776"
   ],
-  "status": "implemented-awaiting-qualification"
+  "status": "native-and-real-query-qualified",
+  "qualification": {
+    "commit": "5d440f3f341f02666863f7e8d4f3f825af302cd8",
+    "runId": 48876295882,
+    "jobId": 150305800838,
+    "tests": 621,
+    "closure": {
+      "individual": 8,
+      "advisories": 6,
+      "upgraded": 5,
+      "excluded": 256,
+      "supplements": 3,
+      "queries": 16,
+      "retained": 328,
+      "missing": 2,
+      "selected": 0,
+      "certified": 0
+    },
+    "pending": {
+      "identities": 155,
+      "marked": 4960,
+      "queryMatched": 155,
+      "unavailable": [],
+      "excluded": 0,
+      "selected": 0,
+      "certified": 0
+    },
+    "bilingual": {
+      "runId": 48876295762,
+      "chromium": "success",
+      "webkit": "success"
+    },
+    "contextBrowser": {
+      "runId": 48876295741,
+      "chromium": "success",
+      "webkit": "success"
+    }
+  }
 }

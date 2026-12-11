@@ -2,17 +2,18 @@
   "schema": "lexicon-principal-effective-review-status/1",
   "date": "2026-12-11",
   "baseAudit": "docs/audits/principal-notation-expanded-20261211.json",
-  "qualifiedEditorialCommit": "b85b7761524e6d943b121f9bc44178dae63c1c3b",
+  "qualifiedEditorialCommit": "5d440f3f341f02666863f7e8d4f3f825af302cd8",
   "scope": "An editorial overlay is not a certification or proof that all discrepancies on an identity are resolved.",
   "summary": {
     "rawDiscrepancies": 332,
     "rawPriority": 211,
-    "withOverlay": 52,
-    "priorityWithOverlay": 42,
-    "withoutOverlay": 280,
-    "priorityWithoutOverlay": 169,
-    "priorityPendingWarning": 160,
-    "priorityWithoutOverlayOrWarning": 9
+    "withOverlay": 60,
+    "priorityWithOverlay": 50,
+    "withoutOverlay": 272,
+    "priorityWithoutOverlay": 161,
+    "priorityPendingWarning": 155,
+    "priorityOtherSpecificWarning": 6,
+    "priorityWithoutOverlayOrWarning": 0
   },
   "rows": [
     {
@@ -192,7 +193,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-matched|generated-despite-dash|explicit|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "generated-supine-conflicts-with-source-dash",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-closure-20261211.json"
     },
     {
       "id": "4139",
@@ -203,7 +207,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-matched|printed-not-matched|explicit|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "generated-supine-conflicts-with-printed-part",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-closure-20261211.json"
     },
     {
       "id": "4256",
@@ -302,7 +309,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-matched|printed-but-empty|explicit|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "printed-supine-missing-from-engine",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-closure-20261211.json"
     },
     {
       "id": "4945",
@@ -379,10 +389,13 @@
       "sourceKey": "delino",
       "rawGrammar": "is, ere, -, itum",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0060",
+      "reviewKind": "documented-perfect-absence",
+      "requiresConfirmation": true
     },
     {
       "id": "6337",
@@ -860,7 +873,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-matched|generated-despite-dash|explicit|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "generated-supine-conflicts-with-source-dash",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-closure-20261211.json"
     },
     {
       "id": "11307",
@@ -1049,7 +1065,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-matched|printed-but-empty|explicit|empty",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "printed-supine-missing-from-engine",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-closure-20261211.json"
     },
     {
       "id": "16596",
@@ -1152,10 +1171,13 @@
       "sourceKey": "praeterago",
       "rawGrammar": "is, ere, -, actum",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0058",
+      "reviewKind": "documented-perfect-absence",
+      "requiresConfirmation": true
     },
     {
       "id": "17648",
@@ -1300,10 +1322,13 @@
       "sourceKey": "retero",
       "rawGrammar": "is, ere, -, trītum",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewId": "LC-LA-0059",
+      "reviewKind": "documented-perfect-absence",
+      "requiresConfirmation": true
     },
     {
       "id": "19204",
@@ -2405,13 +2430,13 @@
       "sourceKey": "depolio",
       "rawGrammar": "no perf., ītum, 4",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
       "certified": false,
-      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
       "requiresConfirmation": true,
-      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
+      "reviewId": "LC-LA-0061",
+      "reviewKind": "documented-perfect-absence"
     },
     {
       "id": "51665",
@@ -3227,13 +3252,13 @@
       "sourceKey": "praecognosco",
       "rawGrammar": "no perf., gnĭtum, 3",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
       "certified": false,
-      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
       "requiresConfirmation": true,
-      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
+      "reviewId": "LC-LA-0062",
+      "reviewKind": "source-conflict-parts"
     },
     {
       "id": "70273",
@@ -3241,13 +3266,13 @@
       "sourceKey": "praeconsumo",
       "rawGrammar": "no perf., sumptum, 3",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
       "certified": false,
-      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
       "requiresConfirmation": true,
-      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
+      "reviewId": "LC-LA-0063",
+      "reviewKind": "documented-perfect-absence"
     },
     {
       "id": "70280",
@@ -3852,7 +3877,10 @@
       "status": "no-identity-specific-editorial-overlay",
       "signature": "printed-not-matched|unclassified-notation|generated-only|generated-only",
       "selected": null,
-      "certified": false
+      "certified": false,
+      "reviewState": "disputed-lexical-identity-and-generated-parts",
+      "requiresConfirmation": true,
+      "reviewEvidence": "docs/audits/principal-priority-closure-20261211.json"
     },
     {
       "id": "75866",
@@ -4027,13 +4055,13 @@
       "sourceKey": "suburo",
       "rawGrammar": "no perf., ustum",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
       "certified": false,
-      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
       "requiresConfirmation": true,
-      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
+      "reviewId": "LC-LA-0064",
+      "reviewKind": "source-conflict-parts"
     },
     {
       "id": "77760",
@@ -4066,13 +4094,13 @@
       "sourceKey": "superimpono",
       "rawGrammar": "no perf., pŏsitum, 3",
       "priority": true,
-      "status": "no-identity-specific-editorial-overlay",
+      "status": "has-identity-specific-editorial-overlay",
       "signature": "generated-despite-explicit-absence|printed-matched|generated-only|explicit",
       "selected": null,
       "certified": false,
-      "reviewState": "pending-generated-perfect-conflicts-with-source-absence",
       "requiresConfirmation": true,
-      "reviewEvidence": "docs/audits/principal-priority-native-review-20261211.json"
+      "reviewId": "LC-LA-0065",
+      "reviewKind": "source-conflict-parts"
     },
     {
       "id": "77799",

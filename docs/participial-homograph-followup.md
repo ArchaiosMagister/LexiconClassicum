@@ -9,3 +9,7 @@ Qualification pending real 19-corpus evaluation and both browsers.
 ## Qualification
 
 Frozen baseline 48873453082: 473/493, 115/126 controls. First implementation 48873924362: 480/493, 115/126, no automatic confirmations. The two versatus examples initially failed because the native Latin fold maps v to u while the profile key used v. Fixed in b85b7761524e6d943b121f9bc44178dae63c1c3b; regression tests verify both spellings and exact confirmation evidence. Core Check [48874372341](https://github.com/ArchaiosMagister/LexiconClassicum/actions/runs/48874372341) 620/620, context browser [48874372445](https://github.com/ArchaiosMagister/LexiconClassicum/actions/runs/48874372445) Chromium and WebKit pass. Final real-context step passed; full workflow still executing separate citation coverage, so exact final metrics are not yet accessible. See [structured comparison](audits/participial-homograph-20261211.json).
+
+## Final completed evaluation
+
+[48874372446](https://github.com/ArchaiosMagister/LexiconClassicum/actions/runs/48874372446) completed successfully: 483/493 across 19 corpora; 115/126 negative controls abstained; zero automatic confirmations. Both participial corpora reached 6/6 positive targets, 4/4 and 5/5 negative controls. Previous 480/493 was an intermediate measurement. Historical gold targets remain unchanged.
