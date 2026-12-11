@@ -70,7 +70,7 @@ export async function openPinnedGeneradorCatalogue(bytes){
  assert(buffer&&buffer.byteLength===GENERADOR_CATALOGUE_PIN.bytes&&await gitHash(buffer)===GENERADOR_CATALOGUE_PIN.gitBlob,'Generador catalogue pin mismatch');
  const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(buffer));
  const index=indexCollatinusFingerprints(data);
- return Object.freeze({pin:GENERADOR_CATALOGUE_PIN,lookup:index.lookup,size:index.size});
+ return Object.freeze({pin:GENERADOR_CATALOGUE_PIN,lookup:index.lookup,size:index.size,rows:()=>copy(data.rows)});
 }
 export function describeGeneradorLegacyId(id){
  const a=parse(id,2000);if(!a)return null;

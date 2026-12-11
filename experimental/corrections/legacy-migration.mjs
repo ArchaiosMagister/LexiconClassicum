@@ -1,6 +1,6 @@
 // Read-only legacy snapshot + explicit, transactional, idempotent import.
 // No browser storage is read unless the host explicitly supplies it.
-import {emptyJournal,appendCorrection,mergeJournals,listCorrections,readCorrection} from './journal.mjs';
+import {emptyJournal,appendCorrection,mergeJournals,listCorrections,correctionKey} from './journal.mjs';
 import {makeEnvelope} from './envelope.mjs';
 import {pinnedCandidateIdentity,describeGeneradorLegacyId,openPinnedGeneradorCatalogue,pinnedGlossIdentity,makeSenseReference} from './migration-identities.mjs';
 const assert=(ok,msg)=>{if(!ok)throw Error(msg);};
@@ -105,13 +105,14 @@ export async function createLegacyMigration({store,snapshot,generadorCatalogueBy
  // All root events use deterministic UUIDv5 and an explicit unknown-date
  // sentinel, so repeat import on another device is byte-identical.
  const events=new Map(),baseJournal=current.state.envelope.journal;
+ const byId=new Map(baseJournal.events.map(e=>[e.id,e])),projections=new Map(listCorrections(baseJournal).map(p=>[p.key,p]));
  for(const r of rows.filter(r=>r.record)){
   const id=await stableUuid(canonical(['legacy-migration/1',r.source,r.key,r.field,r.record,r.value]),cryptoImpl);
   const deviceId=await stableUuid(canonical(['legacy-source/1',r.source]),cryptoImpl);
   const event=appendCorrection(emptyJournal(),{id,record:r.record,operation:'set',value:r.value,origin:{app:'migration',deviceId},at:UNKNOWN_DATE,expectedHeads:[]}).events[0];
-  const present=baseJournal.events.find(e=>e.id===id);
+  const present=byId.get(id);
   if(present){assert(canonical(present)===canonical(event),'Legacy event identity collision');r.status='already-imported';}
-  else {const projection=readCorrection(baseJournal,r.record);r.existingState=projection.state;r.existingValue=projection.value??null;events.set(r.rowId,event);}
+  else {const projection=projections.get(correctionKey(r.record));r.existingState=projection?.state??'absent';r.existingValue=projection?.value??null;events.set(r.rowId,event);}
   r.eventId=id;
  }
  const planHash=hex(await digest(canonical([sourceHash,current.version,current.state.envelope.hash,rows,issues]),'SHA-256',cryptoImpl));
@@ -119,8 +120,7 @@ export async function createLegacyMigration({store,snapshot,generadorCatalogueBy
  function preview(){return copy({schema:'lexicon-legacy-migration-preview/1',sourceHash,planHash,baseVersion:current.version,baseHash:current.state.envelope.hash,summary,rows,issues});}
  function selected(ids){
   assert(Array.isArray(ids)&&ids.length>0&&new Set(ids).size===ids.length&&ids.every(id=>events.has(id)),'Select only explicit proposed legacy fields');
-  let imported=emptyJournal();
-  for(const id of ids)imported=mergeJournals(imported,{schema:imported.schema,events:[events.get(id)]});
+  const imported={schema:emptyJournal().schema,events:ids.map(id=>events.get(id))};
   return mergeJournals(baseJournal,imported);
  }
  function simulate(ids){return copy(listCorrections(selected(ids)));}
