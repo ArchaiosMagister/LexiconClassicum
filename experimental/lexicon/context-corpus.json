@@ -1,0 +1,1533 @@
+{
+  "schema": "lexicon-context-corpus/1",
+  "date": "2026-12-11",
+  "annotationStatus": "editorial-provisional-not-teacher-confirmed",
+  "attribution": "Perseus Digital Library, Tufts University. Source editions, revisions and blob hashes below. Short verbatim excerpts only, CC BY-SA 4.0.",
+  "sources": [
+    {
+      "id": "caes-bg",
+      "author": "César / Aulo Hircio",
+      "work": "De bello Gallico",
+      "edition": "T. Rice Holmes, Oxford, 1914",
+      "urn": "urn:cts:latinLit:phi0448.phi001.perseus-lat2",
+      "path": "data/phi0448/phi001/phi0448.phi001.perseus-lat2.xml",
+      "layout": "book-chapter-section",
+      "sha": "8313007609bcfe2e37ddc1296ff958fc8e1f779f",
+      "repository": "PerseusDL/canonical-latinLit",
+      "revision": "ec4cd4eacc2fb15239e769bb45e8cc4770ee2412",
+      "passages": 2072,
+      "skippedUnits": 78,
+      "license": "CC BY-SA 4.0 (Perseus repository; see individual headers)"
+    },
+    {
+      "id": "sall-cat",
+      "author": "Salustio",
+      "work": "Bellum Catilinae",
+      "edition": "Axel W. Ahlberg, Leipzig, 1919",
+      "urn": "urn:cts:latinLit:phi0631.phi001.perseus-lat3",
+      "path": "data/phi0631/phi001/phi0631.phi001.perseus-lat3.xml",
+      "layout": "chapter-milestone",
+      "sha": "24f549cff472edfc16ec452aa49766de53429f3c",
+      "repository": "PerseusDL/canonical-latinLit",
+      "revision": "ec4cd4eacc2fb15239e769bb45e8cc4770ee2412",
+      "passages": 356,
+      "skippedUnits": 15,
+      "license": "CC BY-SA 4.0 (Perseus repository; see individual headers)"
+    },
+    {
+      "id": "xen-an",
+      "author": "Jenofonte",
+      "work": "Anábasis",
+      "edition": "E. C. Marchant, Opera omnia III, Oxford, 1904 (reimp. 1961)",
+      "urn": "urn:cts:greekLit:tlg0032.tlg006.perseus-grc2",
+      "path": "data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml",
+      "sha": "8b86dd210ded03419a8f42c69af1457eb98ad05e",
+      "layout": "book-chapter-section",
+      "repository": "PerseusDL/canonical-greekLit",
+      "revision": "8eaad8b8140c96ff6dbbb3aa750af81b88e46807",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Perseus Digital Library, Tufts University",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/8eaad8b8140c96ff6dbbb3aa750af81b88e46807/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml"
+    },
+    {
+      "id": "plat-apol",
+      "author": "Platón",
+      "work": "Apología de Sócrates",
+      "edition": "J. Burnet, Platonis Opera I, Oxford, 1905",
+      "urn": "urn:cts:greekLit:tlg0059.tlg002.perseus-grc2",
+      "path": "data/tlg0059/tlg002/tlg0059.tlg002.perseus-grc2.xml",
+      "sha": "c5fc7fec11a261e5d7900ef241b323da089693d1",
+      "layout": "stephanus",
+      "repository": "PerseusDL/canonical-greekLit",
+      "revision": "8eaad8b8140c96ff6dbbb3aa750af81b88e46807",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Perseus Digital Library, Tufts University",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/8eaad8b8140c96ff6dbbb3aa750af81b88e46807/data/tlg0059/tlg002/tlg0059.tlg002.perseus-grc2.xml"
+    },
+    {
+      "id": "xen-hell",
+      "author": "Jenofonte",
+      "work": "Helénicas",
+      "edition": "E. C. Marchant, Xenophontis opera omnia I, Oxford, 1900 (reimp. 1968)",
+      "urn": "urn:cts:greekLit:tlg0032.tlg001.perseus-grc2",
+      "path": "data/tlg0032/tlg001/tlg0032.tlg001.perseus-grc2.xml",
+      "sha": "0d1132570738b11e55796baba67a32da82030450",
+      "layout": "book-chapter-section",
+      "repository": "PerseusDL/canonical-greekLit",
+      "revision": "8eaad8b8140c96ff6dbbb3aa750af81b88e46807",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Perseus Digital Library, Tufts University",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/8eaad8b8140c96ff6dbbb3aa750af81b88e46807/data/tlg0032/tlg001/tlg0032.tlg001.perseus-grc2.xml"
+    },
+    {
+      "id": "xen-mem",
+      "author": "Jenofonte",
+      "work": "Recuerdos de Sócrates",
+      "edition": "E. C. Marchant, Xenophontis opera omnia, editio altera, Oxford, 1921",
+      "urn": "urn:cts:greekLit:tlg0032.tlg002.perseus-grc2",
+      "path": "data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml",
+      "sha": "210dda313ecda6a734a4a5d2c0480f384ce31df1",
+      "layout": "book-chapter-section",
+      "repository": "PerseusDL/canonical-greekLit",
+      "revision": "8eaad8b8140c96ff6dbbb3aa750af81b88e46807",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Perseus Digital Library, Tufts University",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/8eaad8b8140c96ff6dbbb3aa750af81b88e46807/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml"
+    },
+    {
+      "id": "apol-bibl",
+      "author": "Pseudo-Apolodoro",
+      "work": "Biblioteca",
+      "edition": "J. G. Frazer, The Library, I–II, Loeb Classical Library, 1921",
+      "urn": "urn:cts:greekLit:tlg0548.tlg001.perseus-grc2",
+      "path": "data/tlg0548/tlg001/tlg0548.tlg001.perseus-grc2.xml",
+      "sha": "7edefadf103b07e12853aa6560dc16f730886488",
+      "layout": "book-chapter-section",
+      "repository": "PerseusDL/canonical-greekLit",
+      "revision": "8eaad8b8140c96ff6dbbb3aa750af81b88e46807",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Perseus Digital Library, Tufts University",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/8eaad8b8140c96ff6dbbb3aa750af81b88e46807/data/tlg0548/tlg001/tlg0548.tlg001.perseus-grc2.xml"
+    },
+    {
+      "id": "apol-epit",
+      "author": "Pseudo-Apolodoro",
+      "work": "Epítome",
+      "edition": "J. G. Frazer, The Library, II, Loeb Classical Library, 1921",
+      "urn": "urn:cts:greekLit:tlg0548.tlg002.perseus-grc2",
+      "path": "data/tlg0548/tlg002/tlg0548.tlg002.perseus-grc2.xml",
+      "sha": "f9fdce3cd05647601997348663f92fef7be287f9",
+      "layout": "chapter-section",
+      "repository": "PerseusDL/canonical-greekLit",
+      "revision": "8eaad8b8140c96ff6dbbb3aa750af81b88e46807",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Perseus Digital Library, Tufts University",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/8eaad8b8140c96ff6dbbb3aa750af81b88e46807/data/tlg0548/tlg002/tlg0548.tlg002.perseus-grc2.xml"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "la:ante-lucem:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "6.7.9",
+      "text": "ante lucem",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "la:sub-uesperum:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "2.33.1",
+      "text": "Sub vesperum",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "la:ad-uesperum:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "1.26.2",
+      "text": "ad vesperum",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "la:in-dies:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "3.23.7",
+      "text": "in dies",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "la:in-perpetuum:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "4.34.5",
+      "text": "in perpetuum",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "la:in-posterum:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "7.11.5",
+      "text": "in posterum",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "la:ad-extremum:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "3.5.1",
+      "text": "ad extremum",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "la:ad-tempus:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "4.23.5",
+      "text": "ad tempus",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "la:ex-parte:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "1.2.3",
+      "text": "ex parte",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "ablative"
+        }
+      ]
+    },
+    {
+      "id": "la:inter-se:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "1.1.2",
+      "text": "inter se",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "la:per-se:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "1.20.2",
+      "text": "per se",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "la:per-uim:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "1.14.3",
+      "text": "per vim",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "la:per-dolum:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "4.13.1",
+      "text": "per dolum",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "la:in-primis:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "3.10.2",
+      "text": "in primis",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "ablative"
+        }
+      ]
+    },
+    {
+      "id": "la:in-summa:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "5.2.2",
+      "text": "in summa",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "ablative"
+        }
+      ]
+    },
+    {
+      "id": "la:ad-summam:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "6.43.5",
+      "text": "ad summam",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "la:post-tergum:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "4.15.1",
+      "text": "post tergum",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "la:in-conspectu:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "1.51.1",
+      "text": "in conspectu",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "ablative"
+        }
+      ]
+    },
+    {
+      "id": "la:in-fugam:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "1.52.6",
+      "text": "in fugam",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "la:in-acie:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "2.8.5",
+      "text": "in acie",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "ablative"
+        }
+      ]
+    },
+    {
+      "id": "la:ad-arma:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "2.20.1",
+      "text": "ad arma",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "la:pro-castris:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "1.48.3",
+      "text": "pro castris",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "ablative"
+        }
+      ]
+    },
+    {
+      "id": "la:ex-itinere:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "2.6.1",
+      "text": "ex itinere",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "ablative"
+        }
+      ]
+    },
+    {
+      "id": "la:in-potestatem:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "4.38.2",
+      "text": "in potestatem",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "la:in-fidem:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "2.3.2",
+      "text": "in fidem",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "la:in-hiberna:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "1.54.2",
+      "text": "in hiberna",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "la:sine-mora:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "2.15.2",
+      "text": "sine mora",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "ablative"
+        }
+      ]
+    },
+    {
+      "id": "la:pro-certo:sall-cat",
+      "language": "la",
+      "source": "sall-cat",
+      "ref": "15.2",
+      "text": "pro certo",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "ablative"
+        }
+      ]
+    },
+    {
+      "id": "la:ex-uoluntate:sall-cat",
+      "language": "la",
+      "source": "sall-cat",
+      "ref": "26.1",
+      "text": "ex voluntate",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "ablative"
+        }
+      ]
+    },
+    {
+      "id": "la:per-insidias:sall-cat",
+      "language": "la",
+      "source": "sall-cat",
+      "ref": "45.1",
+      "text": "per insidias",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "la:prima-luce:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "2.11.3",
+      "text": "Prima luce",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftIndex": 0,
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "la:magnis-itineribus:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "1.10.3",
+      "text": "magnis itineribus",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftIndex": 0,
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "la:magnis-itineribus:sall-cat",
+      "language": "la",
+      "source": "sall-cat",
+      "ref": "57.1",
+      "text": "magnis itineribus",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftIndex": 0,
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "la:magno-itinere:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "2.6.1",
+      "text": "itinere magno",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftIndex": 0,
+          "case": "ablative",
+          "gender": "neuter",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "la:postero-die:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "1.15.1",
+      "text": "Postero die",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftIndex": 0,
+          "case": "ablative",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "la:proximo-die:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "1.50.1",
+      "text": "Proximo die",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftIndex": 0,
+          "case": "ablative",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "la:media-nocte:caes-bg",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "2.7.1",
+      "text": "media nocte",
+      "origin": "latin-attestations-20261211",
+      "expect": [
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftIndex": 0,
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "la:perfect:1.7.1",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "1.7.1",
+      "text": "nuntiatum esset",
+      "origin": "exact-pinned-TEI-excerpt",
+      "expect": [
+        {
+          "rule": "adjacent-latin-perfect-construction",
+          "leftIndex": 0,
+          "tense": "pluperfect"
+        }
+      ]
+    },
+    {
+      "id": "la:perfect:1.12.4",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "1.12.4",
+      "text": "divisa est",
+      "origin": "exact-pinned-TEI-excerpt",
+      "expect": [
+        {
+          "rule": "adjacent-latin-perfect-construction",
+          "leftIndex": 0,
+          "tense": "perfect"
+        }
+      ]
+    },
+    {
+      "id": "la:perfect:1.26.4",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "1.26.4",
+      "text": "captus est",
+      "origin": "exact-pinned-TEI-excerpt",
+      "expect": [
+        {
+          "rule": "adjacent-latin-perfect-construction",
+          "leftIndex": 0,
+          "tense": "perfect"
+        }
+      ]
+    },
+    {
+      "id": "la:perfect:1.31.3",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "1.31.3",
+      "text": "Locutus est",
+      "origin": "exact-pinned-TEI-excerpt",
+      "expect": [
+        {
+          "rule": "adjacent-latin-perfect-construction",
+          "leftIndex": 0,
+          "tense": "perfect"
+        }
+      ]
+    },
+    {
+      "id": "la:perfect:1.41.4",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "1.41.4",
+      "text": "profectus est",
+      "origin": "exact-pinned-TEI-excerpt",
+      "expect": [
+        {
+          "rule": "adjacent-latin-perfect-construction",
+          "leftIndex": 0,
+          "tense": "perfect"
+        }
+      ]
+    },
+    {
+      "id": "la:perfect:2.9.4",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "2.9.4",
+      "text": "conati sunt",
+      "origin": "exact-pinned-TEI-excerpt",
+      "expect": [
+        {
+          "rule": "adjacent-latin-perfect-construction",
+          "leftIndex": 0,
+          "tense": "perfect"
+        }
+      ]
+    },
+    {
+      "id": "la:perfect:3.16.1",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "3.16.1",
+      "text": "confectum est",
+      "origin": "exact-pinned-TEI-excerpt",
+      "expect": [
+        {
+          "rule": "adjacent-latin-perfect-construction",
+          "leftIndex": 0,
+          "tense": "perfect"
+        }
+      ]
+    },
+    {
+      "id": "la:perfect:4.12.6",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "4.12.6",
+      "text": "interfectus est",
+      "origin": "exact-pinned-TEI-excerpt",
+      "expect": [
+        {
+          "rule": "adjacent-latin-perfect-construction",
+          "leftIndex": 0,
+          "tense": "perfect"
+        }
+      ]
+    },
+    {
+      "id": "la:perfect:7.38.2",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "7.38.2",
+      "text": "interfecti sunt",
+      "origin": "exact-pinned-TEI-excerpt",
+      "expect": [
+        {
+          "rule": "adjacent-latin-perfect-construction",
+          "leftIndex": 0,
+          "tense": "perfect"
+        }
+      ]
+    },
+    {
+      "id": "la:perfect:7.62.9",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "7.62.9",
+      "text": "sunt interfecti",
+      "origin": "exact-pinned-TEI-excerpt",
+      "expect": [
+        {
+          "rule": "adjacent-latin-perfect-construction",
+          "leftIndex": 0,
+          "tense": "perfect"
+        }
+      ]
+    },
+    {
+      "id": "la:perfect:8.46.1",
+      "language": "la",
+      "source": "caes-bg",
+      "ref": "8.46.1",
+      "text": "est profectus",
+      "origin": "exact-pinned-TEI-excerpt",
+      "expect": [
+        {
+          "rule": "adjacent-latin-perfect-construction",
+          "leftIndex": 0,
+          "tense": "perfect"
+        }
+      ]
+    },
+    {
+      "id": "grc:ek-toutou:xen-an:1.6.8",
+      "language": "grc",
+      "source": "xen-an",
+      "ref": "1.6.8",
+      "text": "ἐκ τούτου",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "genitive"
+        }
+      ]
+    },
+    {
+      "id": "grc:meta-tauta:apol-bibl:3.13.7",
+      "language": "grc",
+      "source": "apol-bibl",
+      "ref": "3.13.7",
+      "paragraph": 1,
+      "text": "μετὰ ταῦτα",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "grc:dia-touto:xen-an:1.7.3",
+      "language": "grc",
+      "source": "xen-an",
+      "ref": "1.7.3",
+      "text": "διὰ τοῦτο",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "grc:epi-toutois:xen-an:2.5.40",
+      "language": "grc",
+      "source": "xen-an",
+      "ref": "2.5.40",
+      "text": "ἐπὶ τούτοις",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "dative"
+        }
+      ]
+    },
+    {
+      "id": "grc:en-toutoi:xen-an:1.5.15",
+      "language": "grc",
+      "source": "xen-an",
+      "ref": "1.5.15",
+      "text": "ἐν τούτῳ",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "dative"
+        }
+      ]
+    },
+    {
+      "id": "grc:en-hoi:xen-an:1.10.10",
+      "language": "grc",
+      "source": "xen-an",
+      "ref": "1.10.10",
+      "text": "ἐν ᾧ",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "dative"
+        }
+      ]
+    },
+    {
+      "id": "grc:ex-arches:plat-apol:19a",
+      "language": "grc",
+      "source": "plat-apol",
+      "ref": "19a",
+      "text": "ἐξ ἀρχῆς",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "genitive"
+        }
+      ]
+    },
+    {
+      "id": "grc:kata-gen:xen-an:1.1.7",
+      "language": "grc",
+      "source": "xen-an",
+      "ref": "1.1.7",
+      "text": "κατὰ γῆν",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "grc:kata-thalattan:xen-an:1.1.7",
+      "language": "grc",
+      "source": "xen-an",
+      "ref": "1.1.7",
+      "text": "κατὰ θάλατταν",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "grc:kata-meson:xen-an:1.8.12",
+      "language": "grc",
+      "source": "xen-an",
+      "ref": "1.8.12",
+      "text": "κατὰ μέσον",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "grc:ex-aristeras:xen-an:4.8.2",
+      "language": "grc",
+      "source": "xen-an",
+      "ref": "4.8.2",
+      "text": "ἐξ ἀριστερᾶς",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "genitive"
+        }
+      ]
+    },
+    {
+      "id": "grc:en-taxei:xen-an:1.8.19",
+      "language": "grc",
+      "source": "xen-an",
+      "ref": "1.8.19",
+      "text": "ἐν τάξει",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "dative"
+        }
+      ]
+    },
+    {
+      "id": "grc:dia-telous:xen-an:6.6.11",
+      "language": "grc",
+      "source": "xen-an",
+      "ref": "6.6.11",
+      "text": "διὰ τέλους",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "genitive"
+        }
+      ]
+    },
+    {
+      "id": "grc:pro-hemeras:xen-an:7.3.1",
+      "language": "grc",
+      "source": "xen-an",
+      "ref": "7.3.1",
+      "text": "πρὸ ἡμέρας",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "genitive"
+        }
+      ]
+    },
+    {
+      "id": "grc:kata-kratos:xen-an:1.8.19",
+      "language": "grc",
+      "source": "xen-an",
+      "ref": "1.8.19",
+      "text": "κατὰ κράτος",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "grc:apo-koinou:xen-an:4.7.27",
+      "language": "grc",
+      "source": "xen-an",
+      "ref": "4.7.27",
+      "text": "ἀπὸ κοινοῦ",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "genitive"
+        }
+      ]
+    },
+    {
+      "id": "grc:kata-dunamin:xen-an:3.2.9",
+      "language": "grc",
+      "source": "xen-an",
+      "ref": "3.2.9",
+      "text": "κατὰ δύναμιν",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "grc:kata-chresmon:apol-bibl:3.12.3",
+      "language": "grc",
+      "source": "apol-bibl",
+      "ref": "3.12.3",
+      "paragraph": 1,
+      "text": "κατὰ χρησμὸν",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "grc:ek-paidon:xen-an:4.6.14",
+      "language": "grc",
+      "source": "xen-an",
+      "ref": "4.6.14",
+      "paragraph": 1,
+      "text": "ἐκ παίδων",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "genitive"
+        }
+      ]
+    },
+    {
+      "id": "grc:meta-touto:xen-an:4.6.4",
+      "language": "grc",
+      "source": "xen-an",
+      "ref": "4.6.4",
+      "paragraph": 1,
+      "text": "μετὰ τοῦτο",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "grc:dia-nyktos:apol-bibl:1.7.1",
+      "language": "grc",
+      "source": "apol-bibl",
+      "ref": "1.7.1",
+      "paragraph": 1,
+      "text": "διὰ νυκτός",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "genitive"
+        }
+      ]
+    },
+    {
+      "id": "grc:en-nykti:xen-hell:3.5.21",
+      "language": "grc",
+      "source": "xen-hell",
+      "ref": "3.5.21",
+      "paragraph": 1,
+      "text": "ἐν νυκτὶ",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "dative"
+        }
+      ]
+    },
+    {
+      "id": "grc:para-doxan:xen-hell:4.3.7",
+      "language": "grc",
+      "source": "xen-hell",
+      "ref": "4.3.7",
+      "paragraph": 1,
+      "text": "παρὰ δόξαν",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "grc:para-prosdokian:apol-bibl:1.9.26",
+      "language": "grc",
+      "source": "apol-bibl",
+      "ref": "1.9.26",
+      "paragraph": 1,
+      "text": "παρὰ προσδοκίαν",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "grc:kata-tychen:xen-hell:4.4.8",
+      "language": "grc",
+      "source": "xen-hell",
+      "ref": "4.4.8",
+      "paragraph": 1,
+      "text": "κατὰ τύχην",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "grc:kata-physin:xen-mem:3.11.11",
+      "language": "grc",
+      "source": "xen-mem",
+      "ref": "3.11.11",
+      "paragraph": 1,
+      "text": "κατὰ φύσιν",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "grc:pros-charin:xen-hell:6.3.7",
+      "language": "grc",
+      "source": "xen-hell",
+      "ref": "6.3.7",
+      "paragraph": 1,
+      "text": "πρὸς χάριν",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        }
+      ]
+    },
+    {
+      "id": "grc:en-aporiai:apol-epit:3.19",
+      "language": "grc",
+      "source": "apol-epit",
+      "ref": "3.19",
+      "paragraph": 1,
+      "text": "ἐν ἀπορίᾳ",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "dative"
+        }
+      ]
+    },
+    {
+      "id": "grc:aneu-maches:xen-hell:6.4.5",
+      "language": "grc",
+      "source": "xen-hell",
+      "ref": "6.4.5",
+      "paragraph": 1,
+      "text": "ἄνευ μάχης",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "genitive"
+        }
+      ]
+    },
+    {
+      "id": "grc:epi-to-dexion:xen-an:4.8.17",
+      "language": "grc",
+      "source": "xen-an",
+      "ref": "4.8.17",
+      "text": "ἐπὶ τὸ δεξιὸν",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftIndex": 1,
+          "case": "accusative",
+          "gender": "neuter",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "grc:en-toi-mesoi:xen-an:4.8.17",
+      "language": "grc",
+      "source": "xen-an",
+      "ref": "4.8.17",
+      "text": "ἐν τῷ μέσῳ",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "dative"
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftIndex": 1,
+          "case": "dative",
+          "gender": "neuter",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "grc:apo-tou-automatou:xen-an:1.2.17",
+      "language": "grc",
+      "source": "xen-an",
+      "ref": "1.2.17",
+      "text": "ἀπὸ τοῦ αὐτομάτου",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "genitive"
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftIndex": 1,
+          "case": "genitive",
+          "gender": "neuter",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "grc:en-toi-paronti:xen-an:2.5.8",
+      "language": "grc",
+      "source": "xen-an",
+      "ref": "2.5.8",
+      "text": "ἐν τῷ παρόντι",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "dative"
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftIndex": 1,
+          "case": "dative",
+          "gender": "neuter",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "grc:para-tous-horkous:xen-an:2.5.41",
+      "language": "grc",
+      "source": "xen-an",
+      "ref": "2.5.41",
+      "paragraph": 1,
+      "text": "παρὰ τοὺς ὅρκους",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftIndex": 1,
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "grc:epi-ta-hopla:xen-an:2.5.34",
+      "language": "grc",
+      "source": "xen-an",
+      "ref": "2.5.34",
+      "paragraph": 1,
+      "text": "ἐπὶ τὰ ὅπλα",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftIndex": 1,
+          "case": "accusative",
+          "gender": "neuter",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "grc:para-ton-nomon:xen-hell:1.7.14",
+      "language": "grc",
+      "source": "xen-hell",
+      "ref": "1.7.14",
+      "paragraph": 1,
+      "text": "παρὰ τὸν νόμον",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "case": "accusative"
+        },
+        {
+          "rule": "adjacent-greek-article-agreement",
+          "leftIndex": 1,
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "grc:eis-haidou:apol-bibl:1.3.2",
+      "language": "grc",
+      "source": "apol-bibl",
+      "ref": "1.3.2",
+      "paragraph": 1,
+      "text": "εἰς Ἅιδου",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "absent": true
+        }
+      ]
+    },
+    {
+      "id": "grc:en-haidou:apol-bibl:1.1.2",
+      "language": "grc",
+      "source": "apol-bibl",
+      "ref": "1.1.2",
+      "paragraph": 1,
+      "text": "ἐν Ἅιδου",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "absent": true
+        }
+      ]
+    },
+    {
+      "id": "grc:meta-touto:xen-hell:7.4.12",
+      "language": "grc",
+      "source": "xen-hell",
+      "ref": "7.4.12",
+      "paragraph": 1,
+      "text": "μετὰ δὲ τοῦτο",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "absent": true
+        }
+      ]
+    },
+    {
+      "id": "grc:pros-toutois:xen-hell:4.1.24",
+      "language": "grc",
+      "source": "xen-hell",
+      "ref": "4.1.24",
+      "paragraph": 1,
+      "text": "πρὸς δὲ τούτοις",
+      "origin": "greek-phrases",
+      "expect": [
+        {
+          "rule": "adjacent-preposition-case",
+          "leftIndex": 0,
+          "absent": true
+        }
+      ]
+    }
+  ]
+}

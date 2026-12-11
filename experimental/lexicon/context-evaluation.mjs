@@ -1,0 +1,50 @@
+// Compare positive evidence coverage against independently annotated targets.
+// No automatic confirmation and no accuracy claim from unannotated alternatives.
+import {collectPhraseologyEvidence} from '../phraseology/lexicon-phraseology.mjs';
+import {tokenize} from '../phraseology/recognizer.mjs';
+import {tokenizeGreek} from '../phraseology/greek-phraseology.mjs';
+import {reviewGrammaticalContext} from './contextual-evidence.mjs';
+function compatible(h,e){
+ if(h.rule!==e.rule)return false;
+ if(e.absent)return true;
+ if(h.rule==='adjacent-preposition-case')return h.expectedCase===e.case;
+ return h.pairs?.some(p=>e.tense?p.traits.possibleTense===e.tense:
+  p.traits.cases?.includes(e.case)&&p.traits.gender===e.gender&&p.traits.number===e.number);
+}
+function span(h){return [h.governor??h.left,h.dependent??h.right];}
+export async function evaluateContextCorpus({corpus,core}={}){
+ if(corpus?.schema!=='lexicon-context-corpus/1'||!Array.isArray(corpus.fixtures)||typeof core?.analyzeMany!=='function')throw TypeError('Expected corpus and local engine');
+ const ids=new Set(),details=[],counts={fixtures:0,positive:0,controls:0,baselineMatched:0,extendedMatched:0,uncovered:0,unavailable:0,controlAbstained:0,controlHint:0,controlUnavailable:0};
+ for(const f of corpus.fixtures){
+  if(!f?.id||ids.has(f.id)||!['la','grc'].includes(f.language)||typeof f.text!=='string'||!f.ref||!corpus.sources?.some(s=>s.id===f.source)||!Array.isArray(f.expect)||!f.expect.length)
+   throw TypeError('Invalid corpus fixture');
+  ids.add(f.id);counts.fixtures++;
+  const tokens=(f.language==='la'?tokenize:tokenizeGreek)(f.text),wordPattern=f.language==='la'?/^\p{Script=Latin}[\p{Script=Latin}\p{M}]*$/u:/^\p{Script=Greek}[\p{Script=Greek}\p{M}]*$/u;
+  const {evidence}=await collectPhraseologyEvidence(core,tokens,[],{language:f.language,wordPattern});
+  const args={language:f.language,text:f.text,evidence},before=structuredClone(evidence);
+  const base=reviewGrammaticalContext(args),extended=reviewGrammaticalContext({...args,extended:true});
+  if(base.selected!==null||extended.selected!==null||[...base.hints,...extended.hints].some(h=>h.selected!==null||!h.requiresConfirmation)||JSON.stringify(evidence)!==JSON.stringify(before))
+   throw Error('Review policy violation '+f.id);
+  for(const e of f.expect){
+   if(!Number.isInteger(e.leftIndex)||e.leftIndex<0||!tokens[e.leftIndex+1]||!e.rule)throw TypeError('Invalid gold target '+f.id);
+   const a=tokens[e.leftIndex],b=tokens[e.leftIndex+1];
+   const aligned=h=>{const [l,r]=span(h);return l?.start===a.start&&l?.end===a.end&&r?.start===b.start&&r?.end===b.end&&h.rule===e.rule;};
+   const actual=extended.hints.filter(aligned),old=base.hints.filter(aligned);
+   const eligible=[a,b].every(t=>evidence.some(v=>v.start===t.start&&v.end===t.end&&v.status==='ok'));
+   let outcome;
+   if(e.absent){
+    counts.controls++;outcome=!eligible?'control-unavailable':actual.length?'control-hint':'control-abstained';
+    counts[!eligible?'controlUnavailable':actual.length?'controlHint':'controlAbstained']++;
+   }else{
+    counts.positive++;if(old.some(h=>compatible(h,e)))counts.baselineMatched++;
+    outcome=actual.some(h=>compatible(h,e))?'matched':eligible?'uncovered':'unavailable';
+    counts[outcome==='matched'?'extendedMatched':outcome]++;
+   }
+   details.push({id:f.id,language:f.language,source:f.source,ref:f.ref,text:f.text,target:e,outcome,
+    baselineMatched:old.some(h=>compatible(h,e)),alternatives:actual.map(h=>h.expectedCase??h.pairs?.map(p=>p.traits)),
+    ...(outcome==='uncovered'||outcome==='unavailable'||outcome==='control-hint'?{evidence:evidence.filter(v=>[a.start,b.start].includes(v.start)).map(v=>({exact:v.exact,status:v.status,candidates:v.analysis?.candidates.map(c=>({sourceId:c.sourceId,lemma:c.lemma,posRaw:c.posRaw,readings:c.readings.map(r=>({surface:r.surface,sourceTag:r.sourceTag,sourceTagId:r.sourceTagId,exact:r.exact}))}))}))}:{})});
+  }
+ }
+ return {schema:'lexicon-context-evaluation/1',annotationStatus:corpus.annotationStatus,counts,details,automaticConfirmations:0,
+  caveat:'Coverage of annotated positive targets and explicit controls, not syntactic precision or semantic disambiguation. Unannotated alternatives retained.'};
+}

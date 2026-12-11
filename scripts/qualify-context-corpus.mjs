@@ -1,0 +1,56 @@
+// Real, verified local source assets; no network calls by the engines.
+// Uses the same tagged vendor adaptation as morph-worker.js, but a Node VM
+// instead of the browser cache/worker. Does not publish the morphology pack.
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
+import {verifyCollatinus} from './collatinus-assets.mjs';
+import {recoverPackage} from './recover-eulexis-from-generador.mjs';
+import {prepareEulexisData} from '../eulexis-data.mjs';
+import {normalizeEngineCandidates,makeAnalysis} from '../lexicon-contract.mjs';
+import {evaluateContextCorpus} from '../experimental/lexicon/context-evaluation.mjs';
+import '../vendor/eulexis/greek-tagged.js';
+if(!process.argv[2])throw Error('Provide pinned local read-only host fixture');
+const root=fileURLToPath(new URL('../',import.meta.url));
+const dir=await verifyCollatinus(root),ctx=vm.createContext({console:{log(){},warn(){},error(){}},setTimeout,clearTimeout,TextEncoder,TextDecoder,URL,AbortController,atob,btoa});
+ctx.window=ctx;ctx.self=ctx;
+vm.runInContext(await readFile(join(root,'collatinus-gloss.js'),'utf8'),ctx,{filename:'collatinus-gloss.js'});
+for(const f of ['datos.js','incluidos.js','shim.js','motor.js']){
+ let code=await readFile(join(dir,f),'utf8');
+ if(f==='motor.js'){
+  const tagNeedle='morphos, proper:',lemmaNeedle='trad: tr.text, lang: tr.lang, via: tr.via,';
+  assert.equal(code.split(tagNeedle).length,2);assert.equal(code.split(lemmaNeedle).length,2);
+  code=code.replace(tagNeedle,()=> "morphos, gloss: globalThis.lexiconCollatinusGloss(c,a.originalLemma,X.shortGloss), readings: a.formes.map(f=>({morpho:f.morpho,forme:f.forme,enclitic:f.enclitique,tagId:f.m,tag:c.morphosEn[f.m-1]||''})), proper:").replace(lemmaNeedle,()=>lemmaNeedle+" originalLemma:l,");
+ }
+ vm.runInContext(code,ctx,{filename:f});
+}
+await ctx.api.call('warm');
+const recovered=await recoverPackage(process.argv[2]);
+const prepared=await prepareEulexisData(recovered.bytes),files=new Map(prepared.files.map(f=>[f.path,f.text]));
+const gr=await new globalThis.GreekCore(async path=>{if(!files.has(path))throw Error('Missing local resource '+path);return files.get(path);}).init();
+const cache=new Map();
+async function analyze(word,language){
+ const k=language+'\0'+word;if(cache.has(k))return cache.get(k);
+ let raw;
+ if(language==='la'){
+  const text=word.replaceAll('æ','ae').replaceAll('œ','oe').replaceAll('Æ','Ae').replaceAll('Œ','Oe');
+  const tokens=await ctx.api.call('analyze',{text,noModel:true});
+  raw=tokens.length===1?JSON.parse(JSON.stringify(tokens[0].cands??[])).filter(c=>typeof c.lemma==='string').map(c=>({lemma:c.lemma,sourceId:c.lid??null,gloss:c.gloss??null,morphos:c.morphos??[],readings:c.readings??[],pos:c.pos??'',categories:c.cats??[]})):[];
+ }else{
+  const c=await gr.analyse(word.replaceAll('ϐ','β').replaceAll('ϲ','σ'));
+  raw=c.map(c=>({lemma:c.lemme,base:c.base,sourceId:c.lid,homograph:c.homonyme,exact:c.exact,caseMatch:c.cm,prefixes:c.preverbes,readings:c.formes}));
+ }
+ const a=makeAnalysis({language,word,candidates:normalizeEngineCandidates(language,raw)});cache.set(k,a);return a;
+}
+const core={async analyzeMany(words,{language}){const out=[];for(const word of words)out.push(await analyze(word,language));return out;}};
+for(const [word,language] of [['amavi','la'],['λόγου','grc']]){
+ const a=await analyze(word,language);assert.ok(a.candidates.some(c=>c.readings.some(r=>Number.isInteger(r.sourceTagId)&&r.sourceTag)),word+' tagged source reading');
+}
+const corpus=JSON.parse(await readFile(join(root,'experimental/lexicon/context-corpus.json'),'utf8'));
+const report=await evaluateContextCorpus({corpus,core});
+assert.equal(report.counts.unavailable+report.counts.controlUnavailable,0,'Missing engine evidence: inspect qualification report');
+// Abstention and uncovered cases are measurements, not passing syntax claims.
+console.log('CONTEXT_SUMMARY '+JSON.stringify({...report.counts,distinctForms:cache.size,automaticConfirmations:report.automaticConfirmations,packageSha256:prepared.revision}));
+for(const d of report.details)console.log('CONTEXT_CASE '+JSON.stringify(d));
