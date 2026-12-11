@@ -1,0 +1,213 @@
+{
+  "schema": "lexicon-context-corpus/1",
+  "annotationStatus": "pinned-historical-excerpt-and-constructed-structural-contrasts-frozen-before-rules",
+  "frozenAgainst": "2477129917f8daf3c10314a2d02c9b4a2e6d8a14",
+  "scope": "One bounded long attributive pattern: elided postpositive particle, two coordinated prepositional groups, possessive genitive, indefinite relative optative clause and finite verb. Constructed controls are not claims of universal grammatical invalidity.",
+  "sources": [
+    {
+      "id": "dem",
+      "language": "grc",
+      "author": "Demosthenes",
+      "work": "First Olynthiac",
+      "editor": "Samuel Henry Butcher",
+      "repository": "PerseusDL/canonical-greekLit",
+      "revision": "8eaad8b8140c96ff6dbbb3aa750af81b88e46807",
+      "path": "data/tlg0014/tlg001/tlg0014.tlg001.perseus-grc2.xml",
+      "sha": "b794ffda2a17a673a6cd66a842f02ecb992d278d",
+      "attribution": "Perseus Digital Library, Tufts University (https://www.perseus.tufts.edu/)",
+      "license": "CC BY-SA 4.0",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/8eaad8b8140c96ff6dbbb3aa750af81b88e46807/data/tlg0014/tlg001/tlg0014.tlg001.perseus-grc2.xml"
+    },
+    {
+      "id": "constructed",
+      "author": "Lexicon Classicum contributors",
+      "work": "Long attributive structure boundary contrasts",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "long-attributive:1",
+      "language": "grc",
+      "text": "τὰς δʼ ἐπʼ Ἰλλυριοὺς καὶ Παίονας αὐτοῦ καὶ πρὸς Ἀρύββαν καὶ ὅποι τις ἂν εἴποι παραλείπω στρατείας.",
+      "source": "dem",
+      "ref": "13",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 16,
+          "leftExact": "τὰς",
+          "rightExact": "στρατείας",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "long-attributive:2",
+      "language": "grc",
+      "text": "τὰς δʼ ἐπʼ Ἀθηναίους καὶ Κορινθίους αὐτοῦ καὶ πρὸς Κῦρον καὶ ὅποι τις ἂν εἴποι παραλείπω πορείας.",
+      "source": "constructed",
+      "ref": "case-2",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 16,
+          "leftExact": "τὰς",
+          "rightExact": "πορείας",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "long-attributive:3",
+      "language": "grc",
+      "text": "τὰς δʼ ἐπʼ Ἀθηναίους καὶ πολεμίους αὐτοῦ καὶ πρὸς Κῦρον καὶ ὅποι τις ἂν εἴποι παραλείπω πορείας.",
+      "source": "constructed",
+      "ref": "case-3",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 16,
+          "leftExact": "τὰς",
+          "rightExact": "πορείας",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "long-attributive:4",
+      "language": "grc",
+      "text": "τὰς δʼ ἐπʼ Ἰλλυριοὺς καὶ Παίωνες αὐτοῦ καὶ πρὸς Ἀρύββαν καὶ ὅποι τις ἂν εἴποι παραλείπω στρατείας.",
+      "source": "constructed",
+      "ref": "case-4",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 16,
+          "leftExact": "τὰς",
+          "rightExact": "στρατείας",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "plural",
+          "absent": true,
+          "reason": "Second coordinated object lacks accusative"
+        }
+      ]
+    },
+    {
+      "id": "long-attributive:5",
+      "language": "grc",
+      "text": "τὰς δʼ ἐπʼ Ἰλλυριοὺς καὶ γυναῖκας αὐτοῦ καὶ πρὸς Ἀρύββαν καὶ ὅποι τις ἂν εἴποι παραλείπω στρατείας.",
+      "source": "constructed",
+      "ref": "case-5",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 16,
+          "leftExact": "τὰς",
+          "rightExact": "στρατείας",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "plural",
+          "absent": true,
+          "reason": "Inner object can share exterior article morphology; no long bounded hint"
+        }
+      ]
+    },
+    {
+      "id": "long-attributive:6",
+      "language": "grc",
+      "text": "τὰς δʼ ἐπʼ Ἰλλυριοὺς καὶ Παίονας, αὐτοῦ καὶ πρὸς Ἀρύββαν καὶ ὅποι τις ἂν εἴποι παραλείπω στρατείας.",
+      "source": "constructed",
+      "ref": "case-6",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 16,
+          "leftExact": "τὰς",
+          "rightExact": "στρατείας",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "plural",
+          "absent": true,
+          "reason": "Punctuation interrupts bounded structure"
+        }
+      ]
+    },
+    {
+      "id": "long-attributive:7",
+      "language": "grc",
+      "text": "τὰς δʼ ἐπʼ Ἰλλυριοὺς καὶ Παίονας αὐτοῦ καὶ πρὸς Ἀρύββαν καὶ ὅποι τις ἂν εἶπε παραλείπω στρατείας.",
+      "source": "constructed",
+      "ref": "case-7",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 16,
+          "leftExact": "τὰς",
+          "rightExact": "στρατείας",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "plural",
+          "absent": true,
+          "reason": "Relative clause no longer has the optative witness"
+        }
+      ]
+    },
+    {
+      "id": "long-attributive:8",
+      "language": "grc",
+      "text": "τὰς ἀλλʼ ἐπʼ Ἰλλυριοὺς καὶ Παίονας αὐτοῦ καὶ πρὸς Ἀρύββαν καὶ ὅποι τις ἂν εἴποι παραλείπω στρατείας.",
+      "source": "constructed",
+      "ref": "case-8",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 16,
+          "leftExact": "τὰς",
+          "rightExact": "στρατείας",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "plural",
+          "absent": true,
+          "reason": "Not the independently verified postpositive particle"
+        }
+      ]
+    },
+    {
+      "id": "long-attributive:9",
+      "language": "grc",
+      "text": "τὰς δʼ ἐπʼ Ἰλλυριοὺς καὶ Παίονας αὐτοῦ καὶ πρὸς Ἀρύββαν καὶ ὅποι τις ἂν εἴποι παραλείπω στρατείαν.",
+      "source": "constructed",
+      "ref": "case-9",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftIndex": 0,
+          "rightIndex": 16,
+          "leftExact": "τὰς",
+          "rightExact": "στρατείαν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "plural",
+          "absent": true,
+          "reason": "Exterior nominal does not agree"
+        }
+      ]
+    }
+  ]
+}
