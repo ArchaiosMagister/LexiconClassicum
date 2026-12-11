@@ -1,0 +1,28 @@
+{
+  "schema": "lexicon-context-challenge-audit/1",
+  "frozenCorpusCommit": "f822f9936ff9591633b283dd18936b740e164c28",
+  "initialRun": 48825830173,
+  "development": {
+    "fixtures": 88,
+    "positive": 91,
+    "matched": 91,
+    "controls": 4,
+    "abstained": 4
+  },
+  "challenge": {
+    "fixtures": 30,
+    "positive": 107,
+    "matched": 83,
+    "uncovered": 22,
+    "unavailable": 2,
+    "controls": 8,
+    "abstained": 5,
+    "controlHints": 3
+  },
+  "notes": [
+    "These are targeted compatibility and explicit-control measurements, not general syntax precision.",
+    "No automatic confirmations.",
+    "One proposed passage excluded before freezing because an endpoint was ambiguous.",
+    "Observed controls remain cautionary, not silently deleted."
+  ]
+}

@@ -1,11 +1,13 @@
 // Optional compact native DOM panel; a host injects an open document review.
 // It does not initialize engines, call external services or write corrections.
 const labels={'adjacent-preposition-case':'Régimen preposicional','adjacent-latin-nominal-agreement':'Concordancia nominal',
- 'adjacent-greek-article-agreement':'Concordancia del artículo','adjacent-latin-perfect-construction':'Perfecto perifrástico'};
+ 'adjacent-greek-article-agreement':'Concordancia del artículo','adjacent-latin-perfect-construction':'Perfecto perifrástico',
+ 'gapped-preposition-case':'Régimen discontinuo','gapped-greek-article-agreement':'Concordancia discontinua del artículo','gapped-latin-perfect-construction':'Perfecto perifrástico discontinuo'};
 const es={nominative:'nominativo',genitive:'genitivo',dative:'dativo',accusative:'acusativo',ablative:'ablativo',vocative:'vocativo',
  masculine:'masculino',feminine:'femenino',neuter:'neutro',singular:'singular',plural:'plural',dual:'dual',perfect:'perfecto',pluperfect:'pluscuamperfecto',
  'future-perfect':'futuro perfecto',indicative:'indicativo',subjunctive:'subjuntivo'};
 const translate=v=>es[v]??v;
+const riskLabels={'governor-category-ambiguous':'Hay otra categoría posible para la preposición.','multiple-regimes':'Varios regímenes posibles.','competing-nominal-neighbour':'El modificador también puede concordar con otro término próximo.'};
 function traits(t){
  if(t.case)return translate(t.case);
  if(t.possibleTense)return [t.possibleTense,t.mood,t.number].map(translate).join(' · ');
@@ -57,7 +59,8 @@ export function mountContextReviewPanel({root,review,text,onChange=()=>{},onOpen
   for(const p of r.contextProposals){if(!groups.has(p.scope))groups.set(p.scope,[]);groups.get(p.scope).push(p);}
   for(const options of groups.values()){
    const p=options[0],current=options.find(v=>v.confirmed),card=el('section',undefined,'lc-context-relation');
-   card.append(el('h4',labels[p.rule]??p.rule),latinSpan(p.left.exact+' '+p.right.exact),el('p',p.note,'lc-context-note'));
+   card.append(el('h4',labels[p.rule]??p.rule),latinSpan(text.slice(p.left.start,p.right.end)),el('p',p.note,'lc-context-note'));
+   if(p.risks?.length)card.append(el('p',p.risks.map(v=>riskLabels[v]??v).join(' '),'lc-context-note'));
    const select=el('select');select.setAttribute('aria-label','Lectura de '+(labels[p.rule]??p.rule));
    const empty=el('option','Elegir lectura…');empty.value='';select.append(empty);
    for(const [i,v] of options.entries()){const o=el('option',(i+1)+' · '+traits(v.traits));o.value=String(i);select.append(o);}
@@ -68,7 +71,7 @@ export function mountContextReviewPanel({root,review,text,onChange=()=>{},onOpen
     const v=chosen();if(!v)return;
     action(()=>review.confirmContext({proposalId:v.proposalId,confirmed:true,replace:Boolean(current&&v.proposalId!==current.proposalId)}),'Confirmación local guardada.');
    },'confirm-context');
-   function state(){const v=chosen();reading.hidden=!v;reading.textContent=v?optionLabel(v):'';confirm.disabled=!v||v.confirmed;confirm.textContent=current&&v&&!v.confirmed?'Sustituir confirmación':'Confirmar relación';}
+   function state(){const v=chosen();reading.hidden=!v;reading.textContent=v?optionLabel(v)+(v.traits.gap?' · Entre ambas: '+v.traits.gap.map(t=>t.exact+' ['+t.readings.map(r=>r.sourceId+':'+r.sourceTagId).join(', ')+']').join(' '):''):'';confirm.disabled=!v||v.confirmed;confirm.textContent=current&&v&&!v.confirmed?'Sustituir confirmación':'Confirmar relación';}
    select.addEventListener('change',state);state();card.append(select,reading,confirm);
    if(current)card.append(el('p','Confirmada en esta aparición.','lc-context-note'));
    body.append(card);
@@ -99,7 +102,7 @@ export function mountContextReviewPanel({root,review,text,onChange=()=>{},onOpen
   const values=review.contextChoices();
   if(!values.length)body.append(el('p','No hay relaciones contextuales confirmadas.'));
   for(const p of values){
-   const c=el('section',undefined,'lc-context-relation');c.append(el('h4',labels[p.rule]??p.rule),latinSpan(p.left.exact+' '+p.right.exact),el('p',optionLabel(p)),
+   const c=el('section',undefined,'lc-context-relation');c.append(el('h4',labels[p.rule]??p.rule),latinSpan(text.slice(p.left.start,p.right.end)),el('p',optionLabel(p)),
     button('Retirar confirmación',()=>action(()=>review.revokeContext({proposalId:p.proposalId,confirmed:true}),'Confirmación retirada.'),'revoke-context'));body.append(c);
   }
   body.append(el('p','El anfitrión puede guardar el estado exacto del documento. No se sincroniza como corrección global.','lc-context-note'));

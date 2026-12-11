@@ -13,19 +13,22 @@ export function createContextDecisionSession({language,documentId,revision,text,
  function add(h,l,r,a,b,traits){
   if(!valid(l)||!valid(r)||l.end>r.start||!nonempty(a?.identity)||!nonempty(b?.identity)||
    !Number.isInteger(a.sourceTagId)||!Number.isInteger(b.sourceTagId))throw Error('Invalid contextual reading anchor');
+  if(traits.gap!==undefined){
+   if(!Array.isArray(traits.gap)||traits.gap.length<1||traits.gap.length>2||traits.gap.some((t,i)=>!valid(t)||t.start<(i?traits.gap[i-1].end:l.end)||t.end>r.start||!Array.isArray(t.readings)||!t.readings.length||t.readings.some(v=>!nonempty(v.identity)||!Number.isInteger(v.sourceTagId))))throw Error('Invalid contextual gap evidence');
+  }
   const scope=JSON.stringify([h.rule,l.start,l.end,r.start,r.end]);
   // The full original reading refs and traits are part of the key, so a
   // changed tag, order, native identity or provenance cannot silently rebind.
   const proposalId=JSON.stringify([scope,a,b,traits]);
   const p={proposalId,scope,rule:h.rule,left:anchor(l),right:anchor(r),leftReading:copy(a),rightReading:copy(b),traits:copy(traits),
-   note:h.note,requiresConfirmation:true,scopeType:'document-occurrence'};
+   note:h.note,...(h.risks?{risks:copy(h.risks)}:{}),requiresConfirmation:true,scopeType:'document-occurrence'};
   proposals.set(proposalId,p);
   if(!scopes.has(scope))scopes.set(scope,new Set());scopes.get(scope).add(proposalId);
  }
  for(const h of review.hints){
   if(h.selected!==null||h.requiresConfirmation!==true)throw Error('Unconfirmed review required');
-  if(h.rule==='adjacent-preposition-case'){
-   for(const a of h.governor.readings)for(const b of h.dependent.readings)add(h,h.governor,h.dependent,a,b,{case:h.expectedCase,allowedCases:h.allowedCases??[h.expectedCase]});
+  if(h.rule.endsWith('-preposition-case')){
+   for(const a of h.governor.readings)for(const b of h.dependent.readings)add(h,h.governor,h.dependent,a,b,{case:h.expectedCase,allowedCases:h.allowedCases??[h.expectedCase],...(h.gap?{gap:h.gap}:{})});
   }else if(Array.isArray(h.pairs)){
    for(const p of h.pairs)add(h,h.left,h.right,p.left,p.right,p.traits);
   }

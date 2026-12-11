@@ -12,8 +12,8 @@ export function createExperimentalDocumentReview({latin,greek}={}){
  }
  return Object.freeze({schema:REVIEW_SCHEMA,
   lookup(language,query){return engine(language).lookup(query);},
-  async openDocument({language,text,documentId,revision,core,protectedRanges=[],extended=true,latinGrammar=null,...options}={}){
-   if(typeof extended!=='boolean'||typeof text!=='string')throw TypeError('Exact document and context policy required');
+  async openDocument({language,text,documentId,revision,core,protectedRanges=[],extended=true,discontinuous=false,latinGrammar=null,...options}={}){
+   if(typeof extended!=='boolean'||typeof discontinuous!=='boolean'||typeof text!=='string')throw TypeError('Exact document and context policy required');
    const ranges=structuredClone(protectedRanges),base=await engine(language).openDocument({
     ...options,text,documentId,revision,core,protectedRanges:ranges});
    let closed=false;
@@ -22,7 +22,7 @@ export function createExperimentalDocumentReview({latin,greek}={}){
     // Both pilots keep their occurrence evidence fixed for a document revision.
     // Reuse it instead of rerunning morphology when a word is tapped.
     if(base.language!==language||base.documentId!==documentId||base.revision!==revision)throw Error('Document pilot returned a different revision');
-    const evidence=base.evidence(),grammar=reviewGrammaticalContext({language,text,evidence,protectedRanges:ranges,extended,latinGrammar});
+    const evidence=base.evidence(),grammar=reviewGrammaticalContext({language,text,evidence,protectedRanges:ranges,extended,discontinuous,latinGrammar});
     const decisions=createContextDecisionSession({language,documentId,revision,text,review:grammar});
     function grammaticalContext(){alive();return structuredClone(grammar);}
     function reviewAt(offset){
