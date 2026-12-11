@@ -4,6 +4,7 @@ import {collectPhraseologyEvidence} from '../phraseology/lexicon-phraseology.mjs
 import {tokenize} from '../phraseology/recognizer.mjs';
 import {tokenizeGreek} from '../phraseology/greek-phraseology.mjs';
 import {reviewGrammaticalContext} from './contextual-evidence.mjs';
+import {collectGreekElisionEvidence} from './greek-elision-context.mjs';
 function compatible(h,e){
  if(h.rule!==e.rule)return false;
  if(e.absent&&!e.case&&!e.tense&&!e.gender)return true;
@@ -21,9 +22,10 @@ export async function evaluateContextCorpus({corpus,core,latinGrammar=null}={}){
   ids.add(f.id);counts.fixtures++;
   const tokens=(f.language==='la'?tokenize:tokenizeGreek)(f.text),wordPattern=f.language==='la'?/^\p{Script=Latin}[\p{Script=Latin}\p{M}]*$/u:/^\p{Script=Greek}[\p{Script=Greek}\p{M}]*$/u;
   const {evidence}=await collectPhraseologyEvidence(core,tokens,[],{language:f.language,wordPattern});
-  const args={language:f.language,text:f.text,evidence,latinGrammar},before=structuredClone(evidence);
-  const base=reviewGrammaticalContext(args),extended=reviewGrammaticalContext({...args,extended:true,discontinuous:true});
-  if(base.selected!==null||extended.selected!==null||[...base.hints,...extended.hints].some(h=>h.selected!==null||!h.requiresConfirmation)||JSON.stringify(evidence)!==JSON.stringify(before))
+  const elisionEvidence=f.language==='grc'?await collectGreekElisionEvidence({core,text:f.text}):[];
+  const args={language:f.language,text:f.text,evidence,latinGrammar},before=structuredClone(evidence),beforeElision=structuredClone(elisionEvidence);
+  const base=reviewGrammaticalContext(args),extended=reviewGrammaticalContext({...args,extended:true,discontinuous:true,elisionEvidence});
+  if(base.selected!==null||extended.selected!==null||[...base.hints,...extended.hints].some(h=>h.selected!==null||!h.requiresConfirmation)||JSON.stringify(evidence)!==JSON.stringify(before)||JSON.stringify(elisionEvidence)!==JSON.stringify(beforeElision))
    throw Error('Review policy violation '+f.id);
   for(const e of f.expect){
    if(!Number.isInteger(e.leftIndex)||e.leftIndex<0||!tokens[e.leftIndex+1]||!e.rule)throw TypeError('Invalid gold target '+f.id);
@@ -33,7 +35,7 @@ export async function evaluateContextCorpus({corpus,core,latinGrammar=null}={}){
    if(e.leftExact!==undefined&&e.leftExact!==a.word||e.rightExact!==undefined&&e.rightExact!==b.word)throw Error('Gold anchor mismatch '+f.id);
    const aligned=h=>{const [l,r]=span(h);return l?.start===a.start&&l?.end===a.end&&r?.start===b.start&&r?.end===b.end&&h.rule===e.rule;};
    const actual=extended.hints.filter(aligned),old=base.hints.filter(aligned);
-   const eligible=[a,b].every(t=>evidence.some(v=>v.start===t.start&&v.end===t.end&&v.status==='ok'));
+   const eligible=[a,b].every((t,i)=>((e.rule==='elided-preposition-case'&&i===0)?elisionEvidence:evidence).some(v=>v.start===t.start&&v.end===t.end&&v.status==='ok'));
    let outcome;
    if(e.absent){
     counts.controls++;const found=actual.some(h=>compatible(h,e));
@@ -46,6 +48,7 @@ export async function evaluateContextCorpus({corpus,core,latinGrammar=null}={}){
    }
    details.push({id:f.id,language:f.language,source:f.source,ref:f.ref,text:f.text,target:e,outcome,
     baselineMatched:old.some(h=>compatible(h,e)),risks:[...new Set(actual.flatMap(h=>h.risks??[]))],alternatives:actual.map(h=>h.expectedCase??h.pairs?.map(p=>p.traits)),
+    ...(e.rule==='elided-preposition-case'?{elisionStatus:elisionEvidence.find(v=>v.start===a.start)?.status??'unsupported'}:{}),
     ...(outcome==='uncovered'||outcome==='unavailable'||outcome==='control-hint'?{evidence:evidence.filter(v=>v.start>=a.start&&v.end<=b.end).map(v=>({exact:v.exact,status:v.status,candidates:v.analysis?.candidates.map(c=>({sourceId:c.sourceId,lemma:c.lemma,posRaw:c.posRaw,model:c.gloss?.model??null,genderEvidence:latinGrammar?.genderFor(c)??null,readings:c.readings.map(r=>({surface:r.surface,sourceTag:r.sourceTag,sourceTagId:r.sourceTagId,exact:r.exact}))}))}))}:{})});
   }
  }
