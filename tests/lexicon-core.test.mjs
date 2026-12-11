@@ -100,17 +100,17 @@ test('Latin engine source form, enclitic and numeric morphology ID remain availa
  assert.deepEqual(r.tenses,['imperfect']);assert.deepEqual(r.moods,['subjunctive']);assert.deepEqual(r.voices,['passive']);assert.deepEqual(r.persons,[3]);
 });
 
-test('core single and batch missing Latin forms use one local native lemma anchor and preserve failed queries',async()=>{
- const seen=[],source={lemma:'quidam',sourceId:'18556',pos:'p',readings:[{forme:'quīdăm',morpho:'nominativo masculino singular',tag:'masculine nominative singular',tagId:13,enclitic:''}]};
- const native=q=>q==='quidam'?[source]:[];
+test('core single and batch missing Latin forms query exact native variants and preserve failed queries',async()=>{
+ const seen=[],source=(forme,morpho,tag,tagId)=>({lemma:'quidam',sourceId:'18556',pos:'p',readings:[{forme,morpho,tag,tagId,enclitic:''}]});
+ const native=q=>q==='quemdam'?[source('quēmdăm','acusativo masculino singular','masculine accusative singular',15)]:q==='quorumdam'?[{...source('quōrūmdăm','genitivo masculino plural','masculine genitive plural',22),readings:[...source('quōrūmdăm','genitivo masculino plural','masculine genitive plural',22).readings,...source('quōrūmdăm','genitivo neutro plural','neuter genitive plural',46).readings]}]:[];
  const core=createLexiconCore({workerFactory:mockFactory((file,method,args)=>{
   seen.push([method,args]);
   if(method==='analyze')return native(args.query);
   if(method==='analyzeMany')return args.queries.map(q=>q==='quarundam'?{error:'source unavailable'}:{result:native(q)});
   throw Error('Unexpected');
  },[])});
- const single=await core.analyze('quendam');assert.equal(single.status,'ok');assert.equal(single.selected,null);assert.equal(single.candidates[0].readings[0].editorialCorrection.id,'LC-LA-0002');
- const batch=await core.analyzeMany(['quorundam','quidam','quarundam','quorundam']);assert.deepEqual(batch.map(a=>a.status),['ok','ok','unavailable','ok']);assert.equal(batch[0].readingCount,2);assert.equal(batch[1].candidates[0].readings[0].editorialCorrection,undefined);
- assert.equal(seen.filter(x=>x[0]==='analyze'&&x[1].query==='quidam').length,1);assert.deepEqual(await core.analyzeRaw('quendam'),[]);
+ const single=await core.analyze('quendam');assert.equal(single.status,'ok');assert.equal(single.selected,null);assert.equal(single.candidates[0].readings[0].editorialCorrection.id,'LC-LA-0002');assert.equal(single.candidates[0].readings[0].sourceTagId,15);
+ const batch=await core.analyzeMany(['quorundam','quorumdam','quarundam','quorundam']);assert.deepEqual(batch.map(a=>a.status),['ok','ok','unavailable','ok']);assert.equal(batch[0].readingCount,2);assert.equal(batch[1].candidates[0].readings[0].editorialCorrection,undefined);
+ assert.equal(seen.filter(x=>x[0]==='analyze'&&x[1].query==='quemdam').length,1);assert.equal(seen.filter(x=>x[0]==='analyze'&&x[1].query==='quorumdam').length,0);assert.deepEqual(await core.analyzeRaw('quendam'),[]);
  core.close();
 });

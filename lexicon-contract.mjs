@@ -83,12 +83,13 @@ export function normalizeEngineCandidates(language,rows){
     return {id:source+':'+(sourceId??'unidentified')+':'+i,source,sourceId,homograph,...(language==='la'?{gloss:r.gloss??null}:{}),rawLemma,lemma:decomposed?null:base,baseLemma:base,prefixes,lemmaStatus:decomposed?'decomposed':'engine-attested',posRaw:string(r.pos),categoriesRaw:Array.isArray(r.categories)?[...r.categories]:[],exact:typeof r.exact==='boolean'?r.exact:null,caseMatch:typeof r.caseMatch==='boolean'?r.caseMatch:null,readings:correctedReadings(language,sourceId,base,string(r.pos),readings,decomposed),dictionaryMatches:[],dictionaryStatus:'not-requested'};
   });
 }
-// Exact missing Latin forms documented by A&G §151.c. A live, verified
-// source lemma anchor is required; never fabricate a native reading or ID.
+// Exact missing Latin forms documented by A&G §151.c. Each spelling
+// supplement must have an independently queried native variant of the SAME
+// case, gender, number and identity; no fabricated native reading or tag.
 const missingQuidam=Object.freeze({
- quendam:{id:'LC-LA-0002',case:'accusative',number:'singular',genders:['masculine']},
- quorundam:{id:'LC-LA-0003',case:'genitive',number:'plural',genders:['masculine','neuter']},
- quarundam:{id:'LC-LA-0004',case:'genitive',number:'plural',genders:['feminine']}
+ quendam:{id:'LC-LA-0002',variant:'quemdam',case:'accusative',number:'singular',genders:['masculine'],tags:{masculine:15}},
+ quorundam:{id:'LC-LA-0003',variant:'quorumdam',case:'genitive',number:'plural',genders:['masculine','neuter'],tags:{masculine:22,neuter:46}},
+ quarundam:{id:'LC-LA-0004',variant:'quarumdam',case:'genitive',number:'plural',genders:['feminine'],tags:{feminine:34}}
 });
 const latinForm=s=>stripQuantity(s).toLowerCase();
 const quidamCandidate=c=>c?.source==='Collatinus'&&c.sourceId==='18556'&&c.lemma==='quidam'&&c.lemmaStatus==='engine-attested'&&c.posRaw==='p';
@@ -99,12 +100,20 @@ export function needsDocumentedLatinSupplement(language,query,candidates){
  if(language!=='la'||!Array.isArray(candidates)||!Object.hasOwn(missingQuidam,latinForm(query)))return false;
  return missingGenders(query,candidates,missingQuidam[latinForm(query)]).length>0;
 }
-export function supplementDocumentedLatinForms(query,candidates,anchorCandidates){
+export function documentedLatinVariantQuery(query){
+ return Object.hasOwn(missingQuidam,latinForm(query))?missingQuidam[latinForm(query)].variant:null;
+}
+export function supplementDocumentedLatinForms(query,candidates,variantCandidates){
  if(!needsDocumentedLatinSupplement('la',query,candidates))return candidates;
- const spec=missingQuidam[latinForm(query)],anchor=anchorCandidates?.find(quidamCandidate);
- const witness=anchor?.readings.find(r=>latinForm(r.surface)==='quidam'&&!r.enclitic&&r.sourceTagId===13&&r.sourceTag==='masculine nominative singular'&&same(r.grammaticalCases,['nominative'])&&same(r.genders,['masculine'])&&same(r.numbers,['singular'])&&!r.moods.length&&!r.persons.length&&!r.editorialCorrection);
- if(!witness)return candidates;
- const forms=missingGenders(query,candidates,spec).map(g=>({...structuredClone(witness),surface:latinForm(query),grammaticalCases:[spec.case],genders:[g],numbers:[spec.number],effectiveMorphology:tables.grammaticalCases[spec.case]+' '+tables.genders[g]+' '+tables.numbers[spec.number],editorialCorrection:{id:spec.id,kind:'supplement-missing-form',originalSurface:witness.surface,originalCases:[...witness.grammaticalCases],originalGenders:[...witness.genders],originalNumbers:[...witness.numbers],effectiveCases:[spec.case],effectiveGenders:[g],effectiveNumbers:[spec.number],authority:'Allen & Greenough, New Latin Grammar §151.c',reference:'https://grammars.alpheios.net/allen-greenough/pronouns.htm',originalSourceTagId:witness.sourceTagId,originalSourceTag:witness.sourceTag,nativeReading:false}}));
+ const spec=missingQuidam[latinForm(query)],anchor=variantCandidates?.find(quidamCandidate);
+ if(!anchor)return candidates;
+ const forms=[];
+ for(const g of missingGenders(query,candidates,spec)){
+  const witness=anchor.readings.find(r=>latinForm(r.surface)===spec.variant&&!r.enclitic&&r.sourceTagId===spec.tags[g]&&r.sourceTag===g+' '+spec.case+' '+spec.number&&same(r.grammaticalCases,[spec.case])&&same(r.genders,[g])&&same(r.numbers,[spec.number])&&!r.moods.length&&!r.persons.length&&!r.editorialCorrection);
+  if(!witness)continue;
+  forms.push({...structuredClone(witness),surface:latinForm(query),effectiveMorphology:tables.grammaticalCases[spec.case]+' '+tables.genders[g]+' '+tables.numbers[spec.number],editorialCorrection:{id:spec.id,kind:'supplement-missing-form',originalSurface:witness.surface,originalCases:[...witness.grammaticalCases],originalGenders:[...witness.genders],originalNumbers:[...witness.numbers],effectiveCases:[spec.case],effectiveGenders:[g],effectiveNumbers:[spec.number],authority:'Allen & Greenough, New Latin Grammar §151.c',reference:'https://grammars.alpheios.net/allen-greenough/pronouns.htm',originalSourceTagId:witness.sourceTagId,originalSourceTag:witness.sourceTag,nativeReading:false}});
+ }
+ if(!forms.length)return candidates;
  const i=candidates.findIndex(quidamCandidate);
  if(i>=0)return candidates.map((c,j)=>j===i?{...c,readings:[...c.readings,...forms]}:c);
  return [...candidates,{...structuredClone(anchor),id:'Collatinus:18556:'+candidates.length,readings:forms}];
