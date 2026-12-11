@@ -3,6 +3,8 @@
 import {checkGreekElision} from './greek-elision-context.mjs';
 import {parseNativeNounGenders} from './latin-context-grammar.mjs';
 import {fold} from '../phraseology/recognizer.mjs';
+import {foldGreek} from '../phraseology/greek-phraseology.mjs';
+import {decodeGreekTag} from '../../lexicon-greek-tags.mjs';
 export const CONTEXT_DECISION_SCHEMA='lexicon-context-decisions/1';
 const copy=structuredClone;
 const nonempty=v=>typeof v==='string'&&v.trim().length>0;
@@ -17,6 +19,7 @@ function endpoints(p){
  // pair. Unlike a generic multiple-reading bridge, their case/gender/number
  // are explicit parts of this review proposal.
  if(t.gapKind==='embedded-genitive-np'&&t.embedded)for(const g of t.gap)result.push({anchor:g,reading:g.readings[0],cases:['genitive'],gender:t.embedded.gender,number:t.embedded.number});
+ if(t.gapKind==='greek-long-coordinated-attributive')for(const [i,g] of t.gap.entries())result.push({anchor:g,reading:g.readings[0],...([2,4,8].includes(i)?{cases:['accusative']}:i===5?{cases:['genitive'],number:'singular'}:i===11?{cases:['nominative'],number:'singular'}:{})});
  if(t.gapKind==='coordinated-genitive-nouns')for(const g of t.gap)result.push({anchor:g,reading:g.readings[0],cases:['genitive'],number:'singular'});
  if(t.gapKind==='interposed-comparative-adverb')for(const g of t.gap)result.push({anchor:g,reading:g.readings[0]});
  if(t.contextWitness?.contrast){const x=t.contextWitness.contrast;result.push({anchor:x.negative,reading:x.negative.readings[0]},{anchor:x.conjunction,reading:x.conjunction.readings[0]});for(const g of x.nominal)result.push({anchor:g,reading:g.readings[0],cases:['ablative'],gender:x.gender,number:x.number});}
@@ -63,12 +66,25 @@ export function createContextDecisionSession({language,documentId,revision,text,
   if(!valid(l)||!valid(r)||l.end>r.start||!nonempty(a?.identity)||!nonempty(b?.identity)||
    !Number.isInteger(a.sourceTagId)||!Number.isInteger(b.sourceTagId))throw Error('Invalid contextual reading anchor');
   if(traits.gap!==undefined){
-   if(!Array.isArray(traits.gap)||traits.gap.length<1||traits.gap.length>(['embedded-preposition-np','embedded-genitive-dative','latin-interposed-cum-np'].includes(traits.gapKind)?3:2)||traits.gap.some((t,i)=>!valid(t)||t.start<(i?traits.gap[i-1].end:l.end)||t.end>r.start||!Array.isArray(t.readings)||!t.readings.length||t.readings.some(v=>!nonempty(v.identity)||!Number.isInteger(v.sourceTagId))))throw Error('Invalid contextual gap evidence');
+   if(!Array.isArray(traits.gap)||traits.gap.length<1||traits.gap.length>(traits.gapKind==='greek-long-coordinated-attributive'?15:['embedded-preposition-np','embedded-genitive-dative','latin-interposed-cum-np'].includes(traits.gapKind)?3:2)||traits.gap.some((t,i)=>!valid(t)||t.start<(i?traits.gap[i-1].end:l.end)||t.end>r.start||!Array.isArray(t.readings)||!t.readings.length||t.readings.some(v=>!nonempty(v.identity)||!Number.isInteger(v.sourceTagId))))throw Error('Invalid contextual gap evidence');
   }
   if(traits.gapKind==='embedded-genitive-np'&&(!traits.embedded||traits.embedded.case!=='genitive'||!['masculine','feminine','neuter'].includes(traits.embedded.gender)||!['singular','plural','dual'].includes(traits.embedded.number)||traits.gap?.length!==2||traits.gap.some(g=>g.readings.length!==1)))throw Error('Invalid embedded genitive proof');
   if(traits.gapKind==='personal-pronoun'&&(h.rule!=='gapped-latin-nominal-agreement'||!['accusative','dative'].includes(traits.gapCase)||!traits.contextWitness||traits.gap?.length!==1||traits.gap[0].readings.length!==1||!Array.isArray(traits.cases)||traits.cases.includes(traits.gapCase)||!['adjective','demonstrative'].includes(traits.leftRole)||traits.rightRole!=='noun'))throw Error('Invalid personal pronoun proof');
   const exactGap=n=>traits.gap?.length===n&&traits.gap.every(g=>g.readings.length===1);
   const nominalTraits=t=>t&&['masculine','feminine','neuter'].includes(t.gender)&&['singular','plural','dual'].includes(t.number);
+  if(traits.gapKind==='greek-long-coordinated-attributive'){
+   const gs=traits.gap??[],rs=gs.map(x=>x.readings?.[0]),o=traits.longElision;
+   const fail=()=>{throw Error('Invalid long Greek attributive proof');};
+   if(language!=='grc'||h.rule!=='gapped-greek-article-agreement'||!exactGap(15)||!nominalTraits(traits)||traits.cases?.length!==1||traits.cases[0]!=='accusative'||rs.some(x=>x.source!=='Eulexis')||[l,...gs].some((v,i)=>!/^\s+$/u.test(text.slice(v.end,[...gs,r][i].start))))fail();
+   if(![[0,'δʼ'],[1,'ἐπʼ'],[3,'καί'],[5,'αὐτοῦ'],[6,'καί'],[7,'πρός'],[9,'καί'],[10,'ὅποι'],[11,'τις'],[12,'ἄν'],[14,'παραλείπω']].every(([i,w])=>foldGreek(gs[i].exact)===foldGreek(w)))fail();
+   const is=(i,id,tag,raw)=>rs[i].sourceId===id&&rs[i].sourceTagId===tag&&rs[i].sourceTag===raw;
+   if(!is(0,'27403',3976,'indeclform (particle)')||rs[0].query!=='δέ'||foldGreek(rs[0].sourceSurface)!==foldGreek('δέ')||![3,6,9].every(i=>is(i,'50463',321,'indeclform (conj)'))||!is(7,'76688',112,'indeclform (prep)')||!is(10,'65399',11,'indeclform (adverb)')||!is(11,'90978',84,'masc/fem nom sg')||!is(12,'11444',3976,'indeclform (particle)')||!is(14,'70563',126,'pres ind act 1st sg'))fail();
+   const v=checkGreekElision({...gs[1],word:gs[1].exact},{...gs[2],word:gs[2].exact},text);
+   if(!v||v.kind!=='bounded-attic-elision'||['kind','original','query','following','breathing'].some(k=>o?.[k]!==v[k])||rs[1].query!==v.query||foldGreek(rs[1].sourceSurface)!==foldGreek(v.query)||rs[1].sourceTag!=='indeclform (prep)')fail();
+   for(const i of [2,4,8]){const m=decodeGreekTag(rs[i].sourceTag);if(m.moods.length||!m.grammaticalCases.includes('accusative')||!m.genders.length||!m.numbers.length||m.genders.includes(traits.gender)&&m.numbers.includes(traits.number))fail();}
+   const poss=decodeGreekTag(rs[5].sourceTag),opt=decodeGreekTag(rs[13].sourceTag);
+   if(rs[5].sourceId!=='24704'||![3,96].includes(rs[5].sourceTagId)||!poss.grammaticalCases.includes('genitive')||!poss.numbers.includes('singular')||!opt.moods.includes('optative')||!opt.voices.includes('active')||!opt.persons.includes(3)||!opt.numbers.includes('singular'))fail();
+  }
   if(traits.orthography?.kind==='bounded-ionic-elision'){
    const v=checkGreekElision({...l,word:l.exact},{...r,word:r.exact},text),o=traits.orthography;
    if(language!=='grc'||h.rule!=='elided-preposition-case'||traits.case!=='genitive'||!v||['kind','original','query','following','breathing','dialect'].some(k=>o[k]!==v[k])||a.source!=='Eulexis'||a.query!==v.query||typeof a.sourceSurface!=='string'||b.source!=='Eulexis'||b.sourceId!=='65430'||b.sourceTagId!==1260||b.sourceTag!=='masc/neut gen sg (epic ionic)')throw Error('Invalid Ionic elision witness');

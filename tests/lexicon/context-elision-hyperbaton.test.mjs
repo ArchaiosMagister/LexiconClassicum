@@ -84,3 +84,29 @@ test('Ionic ἀπʼ ὅτευ retains separate full-form query and exact dialect
  const broken=structuredClone(review);broken.hints[0].dependent.readings[0].sourceTagId=1259;assert.throws(()=>createContextDecisionSession({language:f.language,text:f.text,documentId:'D',revision:'1',review:broken}),/Invalid Ionic elision witness/);
  const falseWitness=fixture('grc',f.text,{'ὅτευ':[gr('ὅστις',65430,'ὅτευ','masc/neut gen sg',1259)]});assert.equal(reviewGrammaticalContext({...falseWitness,elisionEvidence:ev}).hints.length,0);
 });
+
+test('fully witnessed long Greek attributive structure is a bounded advisory, not a clause parser',async()=>{
+ const text='τὰς δʼ ἐπʼ Ἰλλυριοὺς καὶ Παίονας αὐτοῦ καὶ πρὸς Ἀρύββαν καὶ ὅποι τις ἂν εἴποι παραλείπω στρατείας.';
+ const rows={
+ 'τὰς':[gr('ὁ',65371,'τάς','fem acc pl',176)],
+ 'Ἰλλυριοὺς':[gr('Ἰλλυριός',2702,'Ἰλλυριούς','masc acc pl',184)],
+ 'καὶ':[gr('καί',50463,'καί','indeclform (conj)',321)],
+ 'Παίονας':[gr('Παίων',7669,'Παίονας','masc acc pl',184)],
+ 'αὐτοῦ':[gr('αὐτός',24704,'αὐτοῦ','masc gen sg',96)],
+ 'πρὸς':[gr('πρός',76688,'πρός','indeclform (prep)',112)],
+ 'Ἀρύββαν':[gr('Ἀρύββης',2039,'Ἀρύββαν','masc acc sg (epic doric aeolic)',449)],
+ 'ὅποι':[gr('ὅποι',65399,'ὅποι','indeclform (adverb)',11)],
+ 'τις':[gr('τις',90978,'τις','masc/fem nom sg',84)],
+ 'ἂν':[gr('ἄν',11444,'ἄν','indeclform (particle)',3976)],
+ 'εἴποι':[gr('εἶπον',41963,'εἴποι','aor opt act 3rd sg',43)],
+ 'παραλείπω':[gr('παραλείπω',70563,'παραλείπω','pres ind act 1st sg',126)],
+ 'στρατείας':[gr('στρατεία',86009,'στρατείας','fem acc pl',176)]};
+ const source={async analyzeMany(q){return q.map(w=>analyze('grc',w,w==='δέ'?[gr('δέ',27403,'δέ','indeclform (particle)',3976)]:w==='ἐπί'?[gr('ἐπί',111,'ἐπί','indeclform (prep)',112)]:[]));}};
+ const f=fixture('grc',text,rows),ev=await collectGreekElisionEvidence({core:source,text}),review=reviewGrammaticalContext({...f,elisionEvidence:ev});
+ const pick=r=>r.hints.find(h=>h.pairs?.some(p=>p.traits.gapKind==='greek-long-coordinated-attributive'));
+ assert.ok(pick(review));assert.equal(pick(review).selected,null);
+ const s=createContextDecisionSession({language:f.language,text,documentId:'D',revision:'1',review}),p=s.list().find(p=>p.traits.gapKind==='greek-long-coordinated-attributive');assert.ok(p);assert.equal(p.traits.gap.length,15);assert.equal(p.confirmed,false);s.confirm({proposalId:p.proposalId,confirmed:true});
+ const wrong=structuredClone(review);pick(wrong).pairs[0].traits.gap[12].readings[0].sourceTagId=3977;assert.throws(()=>createContextDecisionSession({language:f.language,text,documentId:'D',revision:'1',review:wrong}),/Invalid long Greek attributive proof/);
+ const protectedSpan={start:text.indexOf('Παίονας'),end:text.indexOf('Παίονας')+'Παίονας'.length};assert.equal(pick(reviewGrammaticalContext({...f,elisionEvidence:ev,protectedRanges:[protectedSpan]})),undefined);
+ const bad=structuredClone(f);bad.evidence.find(e=>e.exact==='Παίονας').analysis.candidates[0].readings[0].genders=['feminine'];assert.equal(pick(reviewGrammaticalContext({...bad,elisionEvidence:ev})),undefined);
+});

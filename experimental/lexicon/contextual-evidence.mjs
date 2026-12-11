@@ -130,6 +130,9 @@ function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRow
       if(greekBridge.kind==='embedded-preposition-np'){
        const cases=traits.cases.filter(c=>!greekBridge.blocked.some(b=>b.case===c&&(!b.gender||b.gender===traits.gender&&b.number===traits.number)));
        if(cases.length)add('gapped-greek-article-agreement',l,r,{...traits,cases,gap:greekBridge.gap,gapKind:greekBridge.kind,embedded:greekBridge.embedded,...(greekBridge.orthography?{embeddedElision:greekBridge.orthography}:{})},'Posible concordancia externa con sintagma preposicional interpuesto, acreditado por las lecturas originales; no se determina la dependencia ni el valor del sintagma.');
+      }else if(greekBridge.kind==='greek-long-coordinated-attributive'){
+       const cases=traits.cases.filter(c=>c==='accusative'&&!greekBridge.blocked.some(b=>b.case===c&&(!b.gender||b.gender===traits.gender&&b.number===traits.number)));
+       if(cases.length)add('gapped-greek-article-agreement',l,r,{...traits,cases,gap:greekBridge.gap,gapKind:greekBridge.kind,longElision:greekBridge.orthography},'Posible concordancia externa a través de dos grupos preposicionales coordinados, una relativa indefinida y un verbo finito; cada testigo es independiente. No constituye un análisis de dependencias ni determina el valor de los sintagmas.');
       }else if(greekBridge.kind==='particle-nominal-chain'){
        for(const c of traits.cases){
         const supporting=greekBridge.modifiers.filter(m=>includes(m.r,'grammaticalCases',c)&&includes(m.r,'genders',traits.gender)&&includes(m.r,'numbers',traits.number));
@@ -245,6 +248,7 @@ function appendContextRisks(hints,rows,language){
   if(h.pairs?.some(p=>p.traits.gapKind==='embedded-genitive-dative'))risks.push('embedded-genitive-dative-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.embeddedElision))risks.push('embedded-elision-expansion');
   if(h.pairs?.some(p=>p.traits.gapKind==='particle-nominal-chain'))risks.push('postpositive-nominal-head-unresolved');
+  if(h.pairs?.some(p=>p.traits.gapKind==='greek-long-coordinated-attributive'))risks.push('long-coordinated-attributive-attachment-unresolved');
   if(h.rule.endsWith('-latin-nominal-agreement')){
    const modifier=h.pairs.flatMap(p=>p.traits.leftRole==='adjective'||p.traits.leftRole==='participle'||p.traits.leftRole==='demonstrative'?[h.left.start]:p.traits.rightRole==='adjective'||p.traits.rightRole==='participle'?[h.right.start]:[]);
    if(hints.some(o=>o!==h&&o.rule.endsWith('-latin-nominal-agreement')&&(o.left.start!==h.left.start||o.right.start!==h.right.start)&&[o.left.start,o.right.start].some(n=>modifier.includes(n))))risks.push('competing-nominal-neighbour');
@@ -784,6 +788,45 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
      const gap=[{...anchorOf(p),readings:[pr]},{...anchorOf(d),readings:[m.reference]}];
      for(const gender of m.r.genders)for(const number of m.r.numbers)
       hints.push(...pairRelations(g,end,ga,ea,key,language,latinGrammar,{greekBridge:{kind:'embedded-preposition-np',gap,embedded:{case:c,gender,number},blocked,orthography:h.orthography}}));
+    }
+   }
+  }
+ }
+ // A separate, deliberately bounded 17-token construction. The two
+ // prepositions must already have independently verified government.
+ // Every intervening token has an exact native reading or a separately
+ // queried elision witness. The exterior article may not also agree
+ // with an internal object. No open-ended search across clauses.
+ if(extended&&discontinuous&&language==='grc'){
+  for(let i=0;i+16<tokens.length;i++){
+   if(!safeSpan(i,i+16))continue;
+   const ts=tokens.slice(i,i+17),[g,particle,prep,obj1,and1,obj2,poss,and2,prep2,obj3,and3,relative,indef,modal,optative,finite,end]=ts;
+   if(![[particle,'δʼ'],[prep,'ἐπʼ'],[and1,'καί'],[poss,'αὐτοῦ'],[and2,'καί'],[prep2,'πρός'],[and3,'καί'],[relative,'ὅποι'],[indef,'τις'],[modal,'ἄν'],[finite,'παραλείπω']].every(([t,w])=>key(t.word)===key(w)))continue;
+   const ga=evidenceFor(g),ea=evidenceFor(end);
+   if(!ga||!ea||!(rows.get(g.start)??[]).some(m=>article(m,g)))continue;
+   const pa=elisions.get(particle.start),px=pa?.analysis;
+   if(pa?.exact!==particle.word||pa.end!==particle.end||pa.query!=='δέ'||pa.status!=='ok'||px?.input!=='δέ'||px.status!=='ok'||px.language!=='grc'||px.selected!==null||!Array.isArray(px.candidates))continue;
+   const ps=readingRows(px,{...particle,word:'δέ'},key,language).filter(m=>m.c.sourceId==='27403'&&m.r.sourceTagId===3976&&m.r.sourceTag==='indeclform (particle)').map(m=>({...m.reference,query:'δέ',sourceSurface:m.r.surface}));
+   const first=hints.filter(h=>h.rule==='elided-preposition-case'&&h.orthography?.kind==='bounded-attic-elision'&&h.expectedCase==='accusative'&&h.governor.start===prep.start&&h.governor.end===prep.end&&h.dependent.start===obj1.start&&h.dependent.end===obj1.end);
+   const second=hints.filter(h=>h.rule==='adjacent-preposition-case'&&h.expectedCase==='accusative'&&h.governor.start===prep2.start&&h.governor.end===prep2.end&&h.dependent.start===obj3.start&&h.dependent.end===obj3.end);
+   const at=(t,fn)=>{evidenceFor(t);return (rows.get(t.start)??[]).filter(fn);};
+   const acc=(m,t)=>nominal(m.r)&&!article(m,t)&&!m.r.moods?.length&&includes(m.r,'grammaticalCases','accusative')&&m.r.genders?.length&&m.r.numbers?.length;
+   const rs1=at(obj1,m=>acc(m,obj1)),rs2=at(obj2,m=>acc(m,obj2)),rs3=at(obj3,m=>acc(m,obj3));
+   const conjunction=t=>at(t,m=>m.c.sourceId==='50463'&&m.r.sourceTagId===321&&m.r.sourceTag==='indeclform (conj)').map(m=>m.reference);
+   const exact=(t,id,tag,raw)=>at(t,m=>m.c.sourceId===id&&m.r.sourceTagId===tag&&m.r.sourceTag===raw).map(m=>m.reference);
+   const pron=at(poss,m=>m.c.sourceId==='24704'&&[3,96].includes(m.r.sourceTagId)&&includes(m.r,'grammaticalCases','genitive')&&singleton(m.r,'numbers')==='singular').map(m=>m.reference);
+   const opt=at(optative,m=>singleton(m.r,'moods')==='optative'&&singleton(m.r,'voices')==='active'&&singleton(m.r,'persons')===3&&singleton(m.r,'numbers')==='singular').map(m=>m.reference);
+   const others=[conjunction(and1),rs2.map(m=>m.reference),pron,conjunction(and2),conjunction(and3),exact(relative,'65399',11,'indeclform (adverb)'),exact(indef,'90978',84,'masc/fem nom sg'),exact(modal,'11444',3976,'indeclform (particle)'),opt,exact(finite,'70563',126,'pres ind act 1st sg')];
+   if(!ps.length||!first.length||!second.length||others.some(a=>!a.length))continue;
+   const blocked=[obj1,obj2,obj3].flatMap(t=>(rows.get(t.start)??[]).filter(m=>nominal(m.r)&&m.r.grammaticalCases?.length).flatMap(m=>m.r.grammaticalCases.flatMap(c=>m.r.genders?.length&&m.r.numbers?.length?m.r.genders.flatMap(gender=>m.r.numbers.map(number=>({case:c,gender,number}))):[{case:c}])));
+   const same=(a,b)=>a.identity===b.identity&&a.readingIndex===b.readingIndex&&a.sourceTagId===b.sourceTagId;
+   for(const a of first)for(const b of second){
+    const choices=[ps,a.governor.readings,a.dependent.readings.filter(r=>rs1.some(m=>same(r,m.reference))),...others.slice(0,4),b.governor.readings,b.dependent.readings.filter(r=>rs3.some(m=>same(r,m.reference))),...others.slice(4)];
+    if(choices.some(x=>!x.length)||choices.reduce((n,x)=>n*x.length,1)>128)continue;
+    let combinations=[[]];for(const c of choices)combinations=combinations.flatMap(x=>c.map(r=>[...x,r]));
+    for(const c of combinations){
+     const gap=ts.slice(1,16).map((t,j)=>({...anchorOf(t),readings:[c[j]]}));
+     hints.push(...pairRelations(g,end,ga,ea,key,language,latinGrammar,{greekBridge:{kind:'greek-long-coordinated-attributive',gap,blocked,orthography:a.orthography}}));
     }
    }
   }
