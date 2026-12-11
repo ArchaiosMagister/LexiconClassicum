@@ -22,6 +22,6 @@
   "schola": {
     "revision": "3242df4fdb3f154838b1fc568f009c1f947d1104",
     "version": "0.1.0-rc.1",
-    "adaptation": "Motor, superficie, runtime y CSS compartidos sin modificaciones; controles y preferencias propios de Lexicon."
+    "adaptation": "Motor y fuentes MIT intactos. Superficie DOM adaptada con PULL óptico validado en Syntaxis 0336d738; el host conserva geometría nativa. Runtime y CSS comunes; controles y preferencias propios de Lexicon."
   }
 }

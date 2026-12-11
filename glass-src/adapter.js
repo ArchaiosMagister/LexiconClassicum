@@ -6,6 +6,8 @@ export const STYLE_KEY='lexicon-classicum:glass-style-v1';
 export const STYLES=new Set(['classic','glass','auto']);
 export const MAX_OPTICS=6,MAX_MOTIONS=6,MAX_RIMS=2;
 const COMMANDS='#library-open,#theme,#settings-toggle,#search,#search-gaffiot,#search-back,#grc-search,#grc-analyze,#setup';
+const ELASTIC_COMMANDS='#library-open,#theme,#settings-toggle';
+export const TOAST_ARRIVE=Object.freeze({omega:16,zeta:.6});
 const BUTTONS=COMMANDS+',.lex-language-switch>button,#copy-head,#copy-with-meaning,#copy-reference,#entry-prev,#entry-next,#favorite,#grc-favorite,#grc-copy-head,#grc-open-copy,#grc-open-translation,#find-toggle,#find-prev,#find-next,#zoom-in,#zoom-out,#library-close,#grc-library-close,#copy-close';
 const PANELS='#settings,#grc-settings,#reading,#grc-entry,#results-panel,#grc-results,#translation-panel,.utility-dialog';
 const DETAILS='.settings-group,#grc-settings,.entry-more,#latin-paradigms,#grc-paradigm-details,#grc-copy-tools,#grc-senses-panel,#sources';
@@ -115,7 +117,7 @@ export function mountLexiconGlass(){
   const nodes=kind==='filters'?[...host.querySelectorAll('button[aria-pressed]')]:[host];
   return Math.min(...nodes.map(n=>opticalAlpha(rgb(getComputedStyle(n).color),solidBackground(n))));
  }
- function release(host){const item=records.get(host);if(!item)return;item.stop();restore(host,item.vars);records.delete(host);}
+ function release(host){const item=records.get(host);if(!item)return;item.stop();delete host.dataset.lexiconOpticalTheme;delete host.dataset.lexiconOpticalLanguage;restore(host,item.vars);records.delete(host);}
  function stopOptics(){if(enabled||records.size)session.setEnabled(false);enabled=false;for(const host of [...records.keys()])release(host);}
  function palette(){return language()==='grc'?{lightNeutral:'#f4f8fc',darkNeutral:'#152234',lightAccent:'#dce9f8',darkAccent:'#c8defb',lightBorder:'#6a91b6',darkBorder:'#b8d5f4'}:{lightNeutral:'#fafbf8',darkNeutral:'#202c24',lightAccent:'#d9eadc',darkAccent:'#c8e3cf',lightBorder:'#6a8c76',darkBorder:'#b8d5c0'};}
  function updateOptics(key){
@@ -142,7 +144,7 @@ export function mountLexiconGlass(){
    const saved=vars(host,['--lex-optical-alpha','--glass-selected']);
    host.style.setProperty('--lex-optical-alpha',String(opacity));
    host.style.setProperty('--glass-selected',kind==='filters'?'var(--soft)':'var(--soft)');
-   try{const stop=session.register(host,kind,{theme,palette:palette(),captureRoot:host});records.set(host,{stop,vars:saved,opacity});changed=true;}
+   try{const stop=session.register(host,kind,{theme,palette:palette(),captureRoot:host,opticalPull:kind==='button'&&host.matches(ELASTIC_COMMANDS)});host.dataset.lexiconOpticalTheme=theme();host.dataset.lexiconOpticalLanguage=language();records.set(host,{stop,vars:saved,opacity});changed=true;}
    catch{restore(host,saved);}
   }
   if(records.size){if(changed||!enabled){enabled=true;session.setEnabled(true);}}
@@ -180,7 +182,7 @@ export function mountLexiconGlass(){
  function animate(node,kind,translate=false){
   if(!moving()||!engine||!rect(node)||!node.animate||animations.size>=MAX_MOTIONS||node.closest('#pdf-dialog')||[...animations.keys()].some(n=>n===node||n.contains(node)||node.contains(n)))return;
   try{
-   const a=node.animate(arriveFrames(engine.stepSpring,engine.SPRINGS.press,{translate:translate&&!node.contains(doc.activeElement)}),{duration:420,easing:'linear',fill:'none'});
+   const a=node.animate(arriveFrames(engine.stepSpring,kind==='notice'?TOAST_ARRIVE:engine.SPRINGS.press,{translate:translate&&!node.contains(doc.activeElement)}),{duration:420,easing:'linear',fill:'none'});
    animations.set(node,a);node.dataset.lexiconMotion=kind;
    a.finished.catch(()=>{}).finally(()=>{if(animations.get(node)===a){animations.delete(node);delete node.dataset.lexiconMotion;}});
   }catch{}
@@ -222,6 +224,7 @@ export function mountLexiconGlass(){
   if(motion.matches){cancelAll();removeGleam();}
   else{loadEngine();springVariables();}
   const key=theme()+'|'+language();
+  if(lastKey&&lastKey!==key){cancelAll();removeGleam();}
   for(const node of doc.querySelectorAll(PANELS)){
    const shown=!node.hidden&&!(node.matches('dialog,details')&&!node.open)&&!!rect(node),before=visibility.get(node);
    visibility.set(node,shown);
@@ -256,6 +259,9 @@ export function mountLexiconGlass(){
  },{signal,capture:true});
  function interrupt(event){for(const node of [...animations.keys()])if(node.contains(event.target))cancel(node);}
  doc.addEventListener('focusin',interrupt,{signal,capture:true});doc.addEventListener('pointerdown',interrupt,{signal,capture:true,passive:true});
+ for(const type of ['transitionend','transitioncancel'])doc.addEventListener(type,event=>{
+  if(['background-color','color','border-color','border-top-color'].includes(event.propertyName)&&event.target?.matches?.(BUTTONS))schedule();
+ },{signal,capture:true,passive:true});
  for(const type of ['pointerover','pointermove','pointerdown'])doc.addEventListener(type,follow,{signal,capture:true,passive:true});
  for(const type of ['pointerout','pointerup','pointercancel'])doc.addEventListener(type,leave,{signal,capture:true,passive:true});
  window.addEventListener('resize',()=>{for(const node of rims.keys())delete node.dataset.lexiconRimSlide;schedule();},{signal,passive:true});

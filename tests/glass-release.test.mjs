@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {buildLexiconGlass} from '../scripts/build-lexicon-glass.mjs';
-import {readStyle,wantsGlass,STYLE_KEY,privateSnapshot,contrastRatio,parseComputedColor,opticalAlpha,springCurve,arriveFrames,MAX_OPTICS,MAX_MOTIONS,MAX_RIMS} from '../glass-src/adapter.js';
+import {readStyle,wantsGlass,STYLE_KEY,privateSnapshot,contrastRatio,parseComputedColor,opticalAlpha,springCurve,arriveFrames,TOAST_ARRIVE,MAX_OPTICS,MAX_MOTIONS,MAX_RIMS} from '../glass-src/adapter.js';
 const root=fileURLToPath(new URL('../',import.meta.url));
 test('optics defaults to classic and independent preferences',()=>{
  assert.equal(readStyle(),'classic');
@@ -91,4 +91,11 @@ test('CSSOM sRGB color-mix retains the original contrast gate',()=>{
  const a=opticalAlpha(ink,bg);assert.ok(a>0&&a<=.65);
  for(const extreme of [0,255])assert.ok(contrastRatio(ink,bg.slice(0,3).map(v=>v*(1-a)+extreme*a))>=4.5);
  assert.equal(opticalAlpha(ink,parseComputedColor('color(srgb .98 .98 .96 / .5)')),0);
+});
+
+
+test('notice arrival uses the original GlassToast spring',()=>{
+ assert.deepEqual(TOAST_ARRIVE,{omega:16,zeta:.6});
+ const surface=readFile(join(root,'glass-src/surface.js'),'utf8');
+ return surface.then(code=>{assert.match(code,/export function createOpticalPull/);assert.match(code,/pointerType/);assert.doesNotMatch(code,/\.style\.translate\s*=|\.style\.scale\s*=/);});
 });

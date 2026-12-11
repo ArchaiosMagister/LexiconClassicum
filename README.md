@@ -87,3 +87,8 @@ Se amplía la CI óptica a controles nativos, interruptor, diálogo real, límit
 ### Cristal: robustez de color y navegación
 
 La capa visual admite colores CSSOM `color(srgb ...)` y porcentajes sin alterar el contraste mínimo de 4,5:1. Un contorno decorativo eliminado por una reconstrucción nativa se vuelve a insertar; si desaparece su lienzo óptico, se vuelve a registrar la superficie a través de su sesión. El motor MIT, las funciones de la aplicación y sus datos no se modifican. Se añaden casos de regresión; pendiente CI de esta revisión.
+
+
+### Cristal: tercera fase de la edición compilada
+
+Elasticidad PULL del motor original en los botones fijos de biblioteca, tema y ajustes, reutilizando la superficie probada de Syntaxis 0336d738. Se comprobó previamente la igualdad byte a byte de la superficie de partida. Solo se estira la geometría del shader, dentro de su margen de lienzo; el botón, texto, foco y región de clic no cambian. Ratón/lápiz; el toque conserva su gesto nativo. Los avisos usan el resorte ARRIVE de GlassToast (omega 16, zeta .6). La lente queda asociada al tema y la lengua de su registro, ocultándose por CSS inmediatamente al cambiar de paleta, también cuando el tema sigue al sistema. Se reevalúa el contraste al finalizar transiciones nativas de color. Pruebas reales de la edición compilada offline, geometría elástica, cancelación, cambio de lengua/tema y preservación de consultas; sin tocar el motor léxico, sus diccionarios, HTML o worker fuente ni la versión 1.0.0. Pendiente nueva CI; no publicar todavía.

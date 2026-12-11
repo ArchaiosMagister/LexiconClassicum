@@ -18,7 +18,7 @@ try{
  for(const file of [...new Set([...paths,'sw.js'])]){
   await mkdir(dirname(join(work,file)),{recursive:true});await copyFile(join(root,file),join(work,file));
  }
- await buildLexiconGlass(work,root);
+ const built=await buildLexiconGlass(work,root);
  let offline=false,served=0;const offlineAttempts=[];
  server=createServer(async(req,res)=>{
   try{
@@ -53,6 +53,53 @@ try{
  if(optical){
   await page.waitForFunction(()=>document.querySelector('.lex-language-switch').dataset.scholaOpticsReady==='tabs');
   assert.ok(await page.locator('.lex-language-switch > canvas').evaluate(canvas=>canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.some((v,i)=>i%4===3&&v>12)));
+ }
+ // Exercise the compiled surface's native pointer integration, including
+ // cancellation, without clicking an academic command or moving its host.
+ const pullAudit=await page.evaluate(async path=>{
+  const {mountGlassSurface}=await import(path),api=await import(path.replace('surface.js','engine.js'));
+  const button=document.createElement('button');button.textContent='Óptica';button.type='button';
+  Object.assign(button.style,{position:'fixed',left:'60px',top:'60px',width:'44px',height:'44px',zIndex:'9999'});
+  document.body.append(button);let view;
+  const engine={resolveColor:()=>[245,245,245,1],add:v=>{view=v;},remove(){},wake(){},light(){}};
+  const painter={drawDom(){},drawAround(){}};
+  const session=mountGlassSurface(button,'button',engine,api,painter,{opticalPull:true,captureRoot:button,theme:()=> 'light'});
+  if(!session)throw Error('elastic button not mounted');
+  const event=(type,id,x,y,buttons,pointerType='mouse')=>new PointerEvent(type,{bubbles:true,pointerType,pointerId:id,isPrimary:true,clientX:x,clientY:y,button:0,buttons});
+  const run=()=>{for(let i=0;i<120;i++)view.step(1/60,false);};
+  try{
+   view.visible=true;
+   // Let initial ResizeObserver measure settle before simulating a press.
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   const rect=button.getBoundingClientRect(),initial=view.lens(true);
+   button.dispatchEvent(event('pointerdown',1,rect.left+22,rect.top+22,1));
+   window.dispatchEvent(event('pointermove',1,rect.right+50,rect.top+22,1));run();
+   const moved=view.lens(true),after=button.getBoundingClientRect();
+   const fixed=rect.left===after.left&&rect.top===after.top&&rect.width===after.width&&rect.height===after.height&&!button.style.translate&&!button.style.scale;
+   window.dispatchEvent(event('pointercancel',1,rect.right+50,rect.top+22,0));run();
+   const rest=view.lens(true);
+   button.dispatchEvent(event('pointerdown',2,rect.left+22,rect.top+22,1,'touch'));
+   window.dispatchEvent(event('pointermove',2,rect.right+50,rect.top+22,1,'touch'));run();
+   const touch=view.lens(true);window.dispatchEvent(event('pointerup',2,rect.right+50,rect.top+22,0,'touch'));
+   return {pulled:moved.cx>initial.cx+1,fixed,settled:Math.abs(rest.cx-initial.cx)<.01,touchFixed:Math.abs(touch.cx-initial.cx)<.01,native:button.textContent==='Óptica'};
+  }finally{session.dispose();button.remove();}
+ },url+built.dir+'/surface.js');
+ assert.deepEqual(pullAudit,{pulled:true,fixed:true,settled:true,touchFixed:true,native:true});
+
+ if(optical){
+  const guard=await page.locator('.lex-language-switch > canvas').evaluate(canvas=>{
+   const root=document.documentElement,body=document.body,theme=root.getAttribute('data-theme'),lang=body.getAttribute('data-language');
+   try{
+    root.dataset.theme=canvas.parentElement.dataset.lexiconOpticalTheme==='dark'?'light':'dark';
+    const oldTheme=getComputedStyle(canvas).visibility==='hidden';
+    if(theme===null)root.removeAttribute('data-theme');else root.dataset.theme=theme;
+    body.dataset.language=canvas.parentElement.dataset.lexiconOpticalLanguage==='grc'?'la':'grc';
+    return {oldTheme,oldLanguage:getComputedStyle(canvas).visibility==='hidden'};
+   }finally{
+    if(theme===null)root.removeAttribute('data-theme');else root.dataset.theme=theme;
+    if(lang===null)body.removeAttribute('data-language');else body.dataset.language=lang;
+   }
+  });assert.deepEqual(guard,{oldTheme:true,oldLanguage:true});
  }
  // Preserve each native query, not a reconstruction of its text.
  await page.locator('#query').fill('prœlium');
@@ -96,12 +143,13 @@ try{
  await page.locator('#library-close').tap();
  await page.waitForFunction(()=>!document.querySelector('#library-dialog').open&&['webgl','fallback'].includes(document.documentElement.dataset.lexiconOptics));
  await page.locator('#language-grc').tap();
- await page.waitForFunction(()=>document.body.dataset.language==='grc');
+ await page.waitForFunction(()=>document.body.dataset.language==='grc'&&[...document.querySelectorAll('[data-lexicon-optical-language]')].every(n=>n.dataset.lexiconOpticalLanguage==='grc'));
  await page.screenshot({path:'lexicon-glass-screenshots/'+engine+'-griego-ipad.png',animations:'disabled'});
  await page.locator('#language-la').tap();
  await page.setViewportSize({width:320,height:760});
  await page.locator('#theme').tap();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+ await page.waitForFunction(()=>[...document.querySelectorAll('[data-lexicon-optical-theme]')].every(n=>n.dataset.lexiconOpticalTheme==='dark'));
  await page.screenshot({path:'lexicon-glass-screenshots/'+engine+'-oscuro-movil.png',animations:'disabled'});
  const count=served;
  await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.lexiconStyleChoice==='glass'&&!document.documentElement.hasAttribute('data-lexicon-start'));

@@ -55,6 +55,14 @@
   position:absolute;z-index:-1;pointer-events:none;width:0;height:0;
   max-width:calc(100% + 28px);max-height:calc(100% + 48px);opacity:var(--lex-optical-alpha,0);
  }
+ /* Prevent obsolete green/blue or light/dark shader frames during a
+    native theme/language switch. Preserve the underlying native fill. */
+ html[data-theme="light"] [data-lexicon-optical-theme="dark"]>[data-schola-optics-canvas],
+ html[data-theme="dark"] [data-lexicon-optical-theme="light"]>[data-schola-optics-canvas],
+ body[data-language="grc"] [data-lexicon-optical-language="la"]>[data-schola-optics-canvas],
+ body:not([data-language="grc"]) [data-lexicon-optical-language="grc"]>[data-schola-optics-canvas]{visibility:hidden!important}
+ @media(prefers-color-scheme:dark){html:not([data-theme]) [data-lexicon-optical-theme="light"]>[data-schola-optics-canvas]{visibility:hidden!important}}
+ @media(prefers-color-scheme:light){html:not([data-theme]) [data-lexicon-optical-theme="dark"]>[data-schola-optics-canvas]{visibility:hidden!important}}
  html[data-lexicon-style="glass"] [data-lexicon-rim]{position:relative}
  html[data-lexicon-style="glass"] [data-lexicon-rim]>[data-lexicon-rim-clip]{
   display:block;position:absolute;inset:0;min-width:0;min-height:0;
