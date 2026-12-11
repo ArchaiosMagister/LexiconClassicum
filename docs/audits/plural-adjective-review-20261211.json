@@ -1,0 +1,77 @@
+{
+  "run": 48836974740,
+  "job": 150166270847,
+  "rows": [
+    {
+      "examined": 88,
+      "proposed": 82,
+      "byGrammar": {
+        "ae, a, pl.": 2,
+        "ae, a pl.": 5,
+        "ae, a": 75,
+        "a, um pl.": 1,
+        "orum": 3,
+        "orum pl.": 1,
+        "a, ae": 1
+      },
+      "examples": [
+        {
+          "sourceId": "2783",
+          "original": "bini, binae",
+          "proposal": "bini, binae, bina",
+          "rawGrammar": "ae, a, pl."
+        },
+        {
+          "sourceId": "3865",
+          "original": "ceteri, ceterae",
+          "proposal": "ceteri, ceterae, cetera",
+          "rawGrammar": "ae, a pl."
+        },
+        {
+          "sourceId": "5769",
+          "original": "cuncti, cunctae",
+          "proposal": "cuncti, cunctae, cuncta",
+          "rawGrammar": "ae, a"
+        },
+        {
+          "sourceId": "6330",
+          "original": "deni, denae",
+          "proposal": "deni, denae, dena",
+          "rawGrammar": "ae, a, pl."
+        },
+        {
+          "sourceId": "7128",
+          "original": "duceni, ducenae",
+          "proposal": "duceni, ducenae, ducena",
+          "rawGrammar": "ae, a"
+        },
+        {
+          "sourceId": "7131",
+          "original": "ducenti, ducentae",
+          "proposal": "ducenti, ducentae, ducenta",
+          "rawGrammar": "ae, a pl."
+        },
+        {
+          "sourceId": "7167",
+          "original": "duodeni, duodenae",
+          "proposal": "duodeni, duodenae, duodena",
+          "rawGrammar": "ae, a"
+        },
+        {
+          "sourceId": "14622",
+          "original": "nonageni, nonagenae",
+          "proposal": "nonageni, nonagenae, nonagena",
+          "rawGrammar": "ae, a"
+        }
+      ],
+      "selected": 0
+    }
+  ],
+  "commit": "81cc924e8d9b4f2238df6e3052787522bcc78c65",
+  "previousProposedIdentities": 116,
+  "additionalDisjointAdjectiveIdentities": 82,
+  "totalProposedIdentities": 198,
+  "initialIncompleteIdentities": 2469,
+  "remainingWithoutProposal": 2271,
+  "interpretation": "Explicit source notation expansion, not new native readings or confirmed citations."
+}
