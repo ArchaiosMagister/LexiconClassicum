@@ -1,0 +1,718 @@
+{
+  "schema": "lexicon-context-ambiguity-audit/1",
+  "date": "2026-12-11",
+  "start": "8e84f9ee0028df22301b85d1ed425a7286a959c0",
+  "reports": [
+    {
+      "stage": "before-ambiguity",
+      "run": 48829717028,
+      "job": 150140498340,
+      "commit": "bda67aeee7c78ec4bb5169b4c0b0a522541d76a6",
+      "summary": [
+        {
+          "corpus": "context-corpus",
+          "fixtures": 88,
+          "positive": 91,
+          "controls": 4,
+          "baselineMatched": 28,
+          "extendedMatched": 91,
+          "uncovered": 0,
+          "unavailable": 0,
+          "controlAbstained": 4,
+          "controlHint": 0,
+          "controlUnavailable": 0,
+          "distinctForms": 118,
+          "automaticConfirmations": 0,
+          "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+        },
+        {
+          "corpus": "context-challenge-corpus",
+          "fixtures": 30,
+          "positive": 107,
+          "controls": 8,
+          "baselineMatched": 16,
+          "extendedMatched": 96,
+          "uncovered": 9,
+          "unavailable": 2,
+          "controlAbstained": 5,
+          "controlHint": 3,
+          "controlUnavailable": 0,
+          "distinctForms": 545,
+          "automaticConfirmations": 0,
+          "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+        },
+        {
+          "corpus": "context-third-corpus",
+          "fixtures": 18,
+          "positive": 26,
+          "controls": 5,
+          "baselineMatched": 3,
+          "extendedMatched": 21,
+          "uncovered": 5,
+          "unavailable": 0,
+          "controlAbstained": 4,
+          "controlHint": 0,
+          "controlUnavailable": 1,
+          "distinctForms": 659,
+          "automaticConfirmations": 0,
+          "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+        },
+        {
+          "corpus": "context-contrast-corpus",
+          "fixtures": 30,
+          "positive": 21,
+          "controls": 11,
+          "baselineMatched": 0,
+          "extendedMatched": 20,
+          "uncovered": 1,
+          "unavailable": 0,
+          "controlAbstained": 11,
+          "controlHint": 0,
+          "controlUnavailable": 0,
+          "distinctForms": 681,
+          "automaticConfirmations": 0,
+          "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+        },
+        {
+          "corpus": "context-ambiguity-corpus",
+          "fixtures": 18,
+          "positive": 14,
+          "controls": 10,
+          "baselineMatched": 3,
+          "extendedMatched": 12,
+          "uncovered": 2,
+          "unavailable": 0,
+          "controlAbstained": 6,
+          "controlHint": 4,
+          "controlUnavailable": 0,
+          "distinctForms": 696,
+          "automaticConfirmations": 0,
+          "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+        }
+      ]
+    },
+    {
+      "stage": "before-cum-guard",
+      "run": 48830650991,
+      "job": 150143837237,
+      "commit": "ce235784e7cce5c203b3c0d8ae9bf3ddd4911636",
+      "summary": [
+        {
+          "corpus": "context-corpus",
+          "fixtures": 88,
+          "positive": 91,
+          "controls": 4,
+          "baselineMatched": 28,
+          "extendedMatched": 91,
+          "uncovered": 0,
+          "unavailable": 0,
+          "controlAbstained": 4,
+          "controlHint": 0,
+          "controlUnavailable": 0,
+          "distinctForms": 118,
+          "automaticConfirmations": 0,
+          "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+        },
+        {
+          "corpus": "context-challenge-corpus",
+          "fixtures": 30,
+          "positive": 107,
+          "controls": 8,
+          "baselineMatched": 16,
+          "extendedMatched": 97,
+          "uncovered": 8,
+          "unavailable": 2,
+          "controlAbstained": 4,
+          "controlHint": 4,
+          "controlUnavailable": 0,
+          "distinctForms": 545,
+          "automaticConfirmations": 0,
+          "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+        },
+        {
+          "corpus": "context-third-corpus",
+          "fixtures": 18,
+          "positive": 26,
+          "controls": 5,
+          "baselineMatched": 3,
+          "extendedMatched": 21,
+          "uncovered": 5,
+          "unavailable": 0,
+          "controlAbstained": 4,
+          "controlHint": 0,
+          "controlUnavailable": 1,
+          "distinctForms": 659,
+          "automaticConfirmations": 0,
+          "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+        },
+        {
+          "corpus": "context-contrast-corpus",
+          "fixtures": 30,
+          "positive": 21,
+          "controls": 11,
+          "baselineMatched": 0,
+          "extendedMatched": 21,
+          "uncovered": 0,
+          "unavailable": 0,
+          "controlAbstained": 11,
+          "controlHint": 0,
+          "controlUnavailable": 0,
+          "distinctForms": 681,
+          "automaticConfirmations": 0,
+          "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+        },
+        {
+          "corpus": "context-ambiguity-corpus",
+          "fixtures": 18,
+          "positive": 14,
+          "controls": 10,
+          "baselineMatched": 3,
+          "extendedMatched": 14,
+          "uncovered": 0,
+          "unavailable": 0,
+          "controlAbstained": 5,
+          "controlHint": 5,
+          "controlUnavailable": 0,
+          "distinctForms": 696,
+          "automaticConfirmations": 0,
+          "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+        },
+        {
+          "corpus": "context-cum-corpus",
+          "fixtures": 8,
+          "positive": 10,
+          "controls": 2,
+          "baselineMatched": 0,
+          "extendedMatched": 10,
+          "uncovered": 0,
+          "unavailable": 0,
+          "controlAbstained": 0,
+          "controlHint": 2,
+          "controlUnavailable": 0,
+          "distinctForms": 706,
+          "automaticConfirmations": 0,
+          "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+        }
+      ]
+    },
+    {
+      "stage": "after",
+      "run": 48830781665,
+      "job": 150144314906,
+      "commit": "ce9e986cee41ea823fdbb554ac9ab91b3d17d972",
+      "summary": [
+        {
+          "corpus": "context-corpus",
+          "fixtures": 88,
+          "positive": 91,
+          "controls": 4,
+          "baselineMatched": 28,
+          "extendedMatched": 91,
+          "uncovered": 0,
+          "unavailable": 0,
+          "controlAbstained": 4,
+          "controlHint": 0,
+          "controlUnavailable": 0,
+          "distinctForms": 118,
+          "automaticConfirmations": 0,
+          "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+        },
+        {
+          "corpus": "context-challenge-corpus",
+          "fixtures": 30,
+          "positive": 107,
+          "controls": 8,
+          "baselineMatched": 16,
+          "extendedMatched": 97,
+          "uncovered": 8,
+          "unavailable": 2,
+          "controlAbstained": 5,
+          "controlHint": 3,
+          "controlUnavailable": 0,
+          "distinctForms": 545,
+          "automaticConfirmations": 0,
+          "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+        },
+        {
+          "corpus": "context-third-corpus",
+          "fixtures": 18,
+          "positive": 26,
+          "controls": 5,
+          "baselineMatched": 3,
+          "extendedMatched": 21,
+          "uncovered": 5,
+          "unavailable": 0,
+          "controlAbstained": 4,
+          "controlHint": 0,
+          "controlUnavailable": 1,
+          "distinctForms": 659,
+          "automaticConfirmations": 0,
+          "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+        },
+        {
+          "corpus": "context-contrast-corpus",
+          "fixtures": 30,
+          "positive": 21,
+          "controls": 11,
+          "baselineMatched": 0,
+          "extendedMatched": 21,
+          "uncovered": 0,
+          "unavailable": 0,
+          "controlAbstained": 11,
+          "controlHint": 0,
+          "controlUnavailable": 0,
+          "distinctForms": 681,
+          "automaticConfirmations": 0,
+          "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+        },
+        {
+          "corpus": "context-ambiguity-corpus",
+          "fixtures": 18,
+          "positive": 14,
+          "controls": 10,
+          "baselineMatched": 3,
+          "extendedMatched": 14,
+          "uncovered": 0,
+          "unavailable": 0,
+          "controlAbstained": 5,
+          "controlHint": 5,
+          "controlUnavailable": 0,
+          "distinctForms": 696,
+          "automaticConfirmations": 0,
+          "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+        },
+        {
+          "corpus": "context-cum-corpus",
+          "fixtures": 8,
+          "positive": 10,
+          "controls": 2,
+          "baselineMatched": 0,
+          "extendedMatched": 10,
+          "uncovered": 0,
+          "unavailable": 0,
+          "controlAbstained": 2,
+          "controlHint": 0,
+          "controlUnavailable": 0,
+          "distinctForms": 706,
+          "automaticConfirmations": 0,
+          "packageSha256": "df91d6022de006f005babf6ca25411fbd3feb3dc9f9e71492206d3d4dc7178b9"
+        }
+      ],
+      "remaining": [
+        {
+          "corpus": "context-challenge-corpus",
+          "id": "nep:2.1:0",
+          "target": {
+            "rule": "gapped-latin-nominal-agreement",
+            "case": "accusative",
+            "gender": "neuter",
+            "number": "plural",
+            "leftIndex": 11,
+            "rightIndex": 13,
+            "leftExact": "loca",
+            "rightExact": "idonea"
+          },
+          "outcome": "uncovered",
+          "risks": []
+        },
+        {
+          "corpus": "context-challenge-corpus",
+          "id": "nep:3.3:6",
+          "target": {
+            "rule": "adjacent-preposition-case",
+            "case": "ablative",
+            "leftIndex": 10,
+            "rightIndex": 11,
+            "leftExact": "a",
+            "rightExact": "Scythis"
+          },
+          "outcome": "uncovered",
+          "risks": []
+        },
+        {
+          "corpus": "context-challenge-corpus",
+          "id": "liv:1.pr.3:12",
+          "target": {
+            "rule": "adjacent-latin-nominal-agreement",
+            "case": "ablative",
+            "gender": "feminine",
+            "number": "singular",
+            "absent": true,
+            "reason": "mea modifies fama, not turba",
+            "leftIndex": 19,
+            "rightIndex": 20,
+            "leftExact": "turba",
+            "rightExact": "mea"
+          },
+          "outcome": "control-hint",
+          "risks": [
+            "competing-nominal-neighbour"
+          ]
+        },
+        {
+          "corpus": "context-challenge-corpus",
+          "id": "liv:1.pr.4:13",
+          "target": {
+            "rule": "gapped-latin-nominal-agreement",
+            "case": "ablative",
+            "gender": "neuter",
+            "number": "plural",
+            "leftIndex": 15,
+            "rightIndex": 17,
+            "leftExact": "exiguis",
+            "rightExact": "initiis"
+          },
+          "outcome": "uncovered",
+          "risks": []
+        },
+        {
+          "corpus": "context-challenge-corpus",
+          "id": "liv:1.pr.5:14",
+          "target": {
+            "rule": "adjacent-preposition-case",
+            "case": "accusative",
+            "absent": true,
+            "reason": "contra is adverbial, hoc modifies praemium",
+            "leftIndex": 1,
+            "rightIndex": 2,
+            "leftExact": "contra",
+            "rightExact": "hoc"
+          },
+          "outcome": "control-hint",
+          "risks": [
+            "governor-category-ambiguous"
+          ]
+        },
+        {
+          "corpus": "context-challenge-corpus",
+          "id": "liv:1.pr.6:15",
+          "target": {
+            "rule": "gapped-latin-nominal-agreement",
+            "case": "accusative",
+            "gender": "feminine",
+            "number": "singular",
+            "leftIndex": 2,
+            "rightIndex": 4,
+            "leftExact": "conditam",
+            "rightExact": "urbem"
+          },
+          "outcome": "uncovered",
+          "risks": []
+        },
+        {
+          "corpus": "context-challenge-corpus",
+          "id": "liv:1.pr.6:15",
+          "target": {
+            "rule": "gapped-latin-nominal-agreement",
+            "case": "ablative",
+            "gender": "feminine",
+            "number": "plural",
+            "leftIndex": 5,
+            "rightIndex": 8,
+            "leftExact": "poeticis",
+            "rightExact": "fabulis"
+          },
+          "outcome": "uncovered",
+          "risks": []
+        },
+        {
+          "corpus": "context-challenge-corpus",
+          "id": "lys:2:16",
+          "target": {
+            "rule": "adjacent-preposition-case",
+            "case": "dative",
+            "leftIndex": 6,
+            "rightIndex": 7,
+            "leftExact": "παρʼ",
+            "rightExact": "ὑμῖν"
+          },
+          "outcome": "unavailable",
+          "risks": []
+        },
+        {
+          "corpus": "context-challenge-corpus",
+          "id": "her:1.6.3:22",
+          "target": {
+            "rule": "gapped-greek-article-agreement",
+            "case": "genitive",
+            "gender": "feminine",
+            "number": "singular",
+            "leftIndex": 2,
+            "rightIndex": 4,
+            "leftExact": "τῆς",
+            "rightExact": "ἀρχῆς"
+          },
+          "outcome": "uncovered",
+          "risks": []
+        },
+        {
+          "corpus": "context-challenge-corpus",
+          "id": "her:1.7.3:23",
+          "target": {
+            "rule": "adjacent-preposition-case",
+            "case": "genitive",
+            "leftIndex": 13,
+            "rightIndex": 14,
+            "leftExact": "ἀπʼ",
+            "rightExact": "ὅτευ"
+          },
+          "outcome": "unavailable",
+          "risks": []
+        },
+        {
+          "corpus": "context-challenge-corpus",
+          "id": "thuc:1.1.3:26",
+          "target": {
+            "rule": "adjacent-preposition-case",
+            "case": "genitive",
+            "absent": true,
+            "reason": "χρόνου depends on πλῆθος, not διά",
+            "leftIndex": 11,
+            "rightIndex": 12,
+            "leftExact": "διὰ",
+            "rightExact": "χρόνου"
+          },
+          "outcome": "control-hint",
+          "risks": [
+            "multiple-regimes",
+            "competing-governed-head"
+          ]
+        },
+        {
+          "corpus": "context-challenge-corpus",
+          "id": "thuc:1.2.4:27",
+          "target": {
+            "rule": "gapped-greek-article-agreement",
+            "case": "nominative",
+            "gender": "feminine",
+            "number": "plural",
+            "leftIndex": 4,
+            "rightIndex": 6,
+            "leftExact": "αἵ",
+            "rightExact": "δυνάμεις"
+          },
+          "outcome": "uncovered",
+          "risks": []
+        },
+        {
+          "corpus": "context-challenge-corpus",
+          "id": "thuc:1.2.6:29",
+          "target": {
+            "rule": "adjacent-preposition-case",
+            "case": "accusative",
+            "leftIndex": 10,
+            "rightIndex": 11,
+            "leftExact": "παρ᾽",
+            "rightExact": "Ἀθηναίους"
+          },
+          "outcome": "uncovered",
+          "risks": []
+        },
+        {
+          "corpus": "context-third-corpus",
+          "id": "tac:1.3:3",
+          "target": {
+            "rule": "gapped-latin-nominal-agreement",
+            "leftExact": "amissum",
+            "rightExact": "exercitum",
+            "case": "accusative",
+            "gender": "masculine",
+            "number": "singular",
+            "leftIndex": 1,
+            "rightIndex": 5
+          },
+          "outcome": "uncovered",
+          "risks": []
+        },
+        {
+          "corpus": "context-third-corpus",
+          "id": "tac:1.2:9",
+          "target": {
+            "rule": "gapped-latin-nominal-agreement",
+            "leftExact": "suspecto",
+            "rightExact": "imperio",
+            "case": "ablative",
+            "gender": "neuter",
+            "number": "singular",
+            "leftIndex": 0,
+            "rightIndex": 3
+          },
+          "outcome": "uncovered",
+          "risks": []
+        },
+        {
+          "corpus": "context-third-corpus",
+          "id": "dem:10:12",
+          "target": {
+            "rule": "gapped-greek-article-agreement",
+            "leftExact": "τῆς",
+            "rightExact": "εὐνοίας",
+            "case": "genitive",
+            "gender": "feminine",
+            "number": "singular",
+            "leftIndex": 0,
+            "rightIndex": 3
+          },
+          "outcome": "uncovered",
+          "risks": []
+        },
+        {
+          "corpus": "context-third-corpus",
+          "id": "dem:13:14",
+          "target": {
+            "rule": "elided-preposition-case",
+            "leftExact": "δʼ",
+            "rightExact": "ἐπʼ",
+            "case": "genitive",
+            "absent": true,
+            "reason": "elided δέ is not a preposition",
+            "leftIndex": 1,
+            "rightIndex": 2
+          },
+          "outcome": "control-unavailable",
+          "risks": []
+        },
+        {
+          "corpus": "context-third-corpus",
+          "id": "dem:13:14",
+          "target": {
+            "rule": "gapped-greek-article-agreement",
+            "leftExact": "τὰς",
+            "rightExact": "στρατείας",
+            "case": "accusative",
+            "gender": "feminine",
+            "number": "plural",
+            "leftIndex": 0,
+            "rightIndex": 16
+          },
+          "outcome": "uncovered",
+          "risks": []
+        },
+        {
+          "corpus": "context-third-corpus",
+          "id": "dem:1:15",
+          "target": {
+            "rule": "gapped-greek-article-agreement",
+            "leftExact": "τὴν",
+            "rightExact": "αἵρεσιν",
+            "case": "accusative",
+            "gender": "feminine",
+            "number": "singular",
+            "leftIndex": 4,
+            "rightIndex": 8
+          },
+          "outcome": "uncovered",
+          "risks": []
+        },
+        {
+          "corpus": "context-ambiguity-corpus",
+          "id": "ambiguity:1",
+          "target": {
+            "rule": "adjacent-preposition-case",
+            "leftExact": "διὰ",
+            "rightExact": "φόβου",
+            "case": "genitive",
+            "absent": true,
+            "reason": "intended reading: because of magnitude of fear; not a unique parse",
+            "leftIndex": 0,
+            "rightIndex": 1
+          },
+          "outcome": "control-hint",
+          "risks": [
+            "multiple-regimes",
+            "competing-governed-head"
+          ]
+        },
+        {
+          "corpus": "context-ambiguity-corpus",
+          "id": "ambiguity:2",
+          "target": {
+            "rule": "adjacent-preposition-case",
+            "leftExact": "μετὰ",
+            "rightExact": "πολέμου",
+            "case": "genitive",
+            "absent": true,
+            "reason": "intended reading: after end of war",
+            "leftIndex": 0,
+            "rightIndex": 1
+          },
+          "outcome": "control-hint",
+          "risks": [
+            "multiple-regimes",
+            "competing-governed-head"
+          ]
+        },
+        {
+          "corpus": "context-ambiguity-corpus",
+          "id": "ambiguity:4",
+          "target": {
+            "rule": "gapped-preposition-case",
+            "leftExact": "διὰ",
+            "rightExact": "πόλεμον",
+            "case": "accusative",
+            "absent": true,
+            "reason": "intended reading: avoided war through fear; competing attachment",
+            "leftIndex": 0,
+            "rightIndex": 2
+          },
+          "outcome": "control-hint",
+          "risks": [
+            "multiple-regimes",
+            "competing-governed-head"
+          ]
+        },
+        {
+          "corpus": "context-ambiguity-corpus",
+          "id": "ambiguity:12",
+          "target": {
+            "rule": "adjacent-latin-nominal-agreement",
+            "leftExact": "mea",
+            "rightExact": "cura",
+            "case": "ablative",
+            "gender": "feminine",
+            "number": "singular",
+            "absent": true,
+            "reason": "intended reading: my girl works with care; alternative valid morphology",
+            "leftIndex": 1,
+            "rightIndex": 2
+          },
+          "outcome": "control-hint",
+          "risks": [
+            "competing-nominal-neighbour"
+          ]
+        },
+        {
+          "corpus": "context-ambiguity-corpus",
+          "id": "ambiguity:16",
+          "target": {
+            "rule": "adjacent-preposition-case",
+            "leftExact": "contra",
+            "rightExact": "hoc",
+            "case": "accusative",
+            "absent": true,
+            "reason": "intended reading: on the contrary I praise this plan",
+            "leftIndex": 0,
+            "rightIndex": 1
+          },
+          "outcome": "control-hint",
+          "risks": [
+            "governor-category-ambiguous"
+          ]
+        }
+      ]
+    }
+  ],
+  "browser": {
+    "run": 48830781881,
+    "chromium": 150144316797,
+    "webkit": 150144317362,
+    "conclusion": "success"
+  },
+  "limits": [
+    "Constructed contrast intended readings are not a complete or uniquely determined gold parse.",
+    "All frozen target labels remain unchanged. Formal compatibility is not a dependency decision.",
+    "Genitive bridge adds one marked competing alternative on a negative control; it is not counted as abstention.",
+    "Mixed-category cum may be deferred near a finite subjunctive without proving a subordinate-clause interpretation; bounded by punctuation and protection.",
+    "Existing incompatible local snapshots are rejected atomically, not silently rewritten. No original data or global corrections modified."
+  ]
+}
