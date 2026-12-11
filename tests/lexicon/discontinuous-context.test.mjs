@@ -58,3 +58,34 @@ test('competing neighbouring agreement and governor categories stay advisory',()
  const f=fixture('la','turba mea fama',[['turba',[la('turba',15,'n','turba','ablativo femenino singular',15)]],['mea',[la('meus',16,'a','mea','ablativo femenino singular',16)]],['fama',[la('fama',17,'n','fama','ablativo femenino singular',17)]]]);
  const h=reviewGrammaticalContext(f).hints;assert.equal(h.length,2);assert.ok(h.every(v=>v.risks.includes('competing-nominal-neighbour')&&v.selected===null));
 });
+
+test('nested Greek genitives require exact compatible inner readings and preserve their identities',()=>{
+ const f=fixture('grc','τῷ τοῦ φίλου παιδί',[['τῷ',[gr('ὁ',20,'τῷ','masc/neut dat sg',20)]],['τοῦ',[gr('ὁ',20,'τοῦ','masc/neut gen sg',21)]],['φίλου',[gr('φίλος',21,'φίλου','masc gen sg',22)]],['παιδί',[gr('παῖς',22,'παιδί','masc/fem dat sg',23)]]]);
+ const review=reviewGrammaticalContext(f);
+ const h=review.hints.find(h=>h.rule==='gapped-greek-article-agreement'&&h.left.exact==='τῷ'&&h.right.exact==='παιδί');
+ assert.ok(h);const p=h.pairs.find(p=>p.traits.gapKind==='embedded-genitive-np');assert.ok(p);
+ assert.equal(p.traits.embedded.case,'genitive');assert.equal(p.traits.embedded.gender,'masculine');assert.equal(p.traits.embedded.number,'singular');
+ assert.deepEqual(p.traits.gap.map(x=>[x.exact,x.readings[0].sourceTagId]),[['τοῦ',21],['φίλου',22]]);
+ assert.ok(p.traits.gap.every(x=>x.readings.length===1));
+ const s=createContextDecisionSession({language:f.language,text:f.text,documentId:'D',revision:'1',review});
+ const outer=s.list().find(p=>p.traits.gapKind==='embedded-genitive-np'),inner=s.list().find(p=>p.rule==='adjacent-greek-article-agreement'&&p.left.exact==='τοῦ'&&p.right.exact==='φίλου');
+ assert.ok(outer&&inner);s.confirm({proposalId:outer.proposalId,confirmed:true});s.confirm({proposalId:inner.proposalId,confirmed:true});assert.equal(s.confirmed().length,2);
+ const bad=structuredClone(f);bad.evidence[2].analysis.candidates[0].readings[0].exact=false;
+ assert.equal(reviewGrammaticalContext(bad).hints.some(h=>h.pairs?.some(p=>p.traits.gapKind==='embedded-genitive-np')),false);
+});
+test('postpositive article hypothesis needs a bounded exact verbal witness, which stays advisory',()=>{
+ const rows=[['τὴν',[gr('ὁ',30,'τὴν','fem acc sg',30)]],['δὲ',[gr('δέ',31,'δὲ','indeclform (particle)',31)]],['πόλιν',[gr('πόλις',32,'πόλιν','fem acc sg',32)]],['ἔσωσαν',[gr('σῴζω',33,'ἔσωσαν','aor ind act 3rd pl',33)]]];
+ const f=fixture('grc','τὴν δὲ πόλιν ἔσωσαν',rows),review=reviewGrammaticalContext(f);
+ const h=review.hints.find(h=>h.rule==='gapped-greek-article-agreement');assert.ok(h);
+ assert.equal(h.pairs[0].traits.contextWitness.exact,'ἔσωσαν');assert.equal(h.pairs[0].traits.contextWitness.readings[0].sourceTagId,33);assert.equal(h.selected,null);
+ assert.ok(h.risks.includes('postpositive-article-attachment-unresolved'));
+ for(const text of ['τὴν δὲ πόλιν, ἔσωσαν','τὴν δὲ πόλιν. ἔσωσαν'])assert.equal(reviewGrammaticalContext(fixture('grc',text,rows)).hints.some(h=>h.rule==='gapped-greek-article-agreement'),false);
+ const stale=structuredClone(review);stale.hints.find(h=>h.rule==='gapped-greek-article-agreement').pairs[0].traits.contextWitness.exact='stale';
+ assert.throws(()=>createContextDecisionSession({language:f.language,text:f.text,documentId:'D',revision:'1',review:stale}),/Invalid contextual clause witness/);
+});
+test('combined Latin adjective-pronoun tags are allowed for documented possessives only',()=>{
+ const rows=[['cura',[la('cura',40,'n','cura','ablativo femenino singular',40)]],['nostra',[la('noster',41,'ap','nostra','ablativo femenino singular',41)]]];
+ const f=fixture('la','cura nostra',rows);
+ assert.ok(reviewGrammaticalContext(f).hints.some(h=>h.rule==='adjacent-latin-nominal-agreement'));
+ f.evidence[1].analysis.candidates[0].lemma='alius';assert.equal(reviewGrammaticalContext(f).hints.some(h=>h.rule==='adjacent-latin-nominal-agreement'),false);
+});
