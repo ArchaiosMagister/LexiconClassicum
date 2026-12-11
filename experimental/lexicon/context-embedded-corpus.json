@@ -1,0 +1,385 @@
+{
+  "schema": "lexicon-context-corpus/1",
+  "annotationStatus": "constructed-boundary-contrasts-frozen-before-rules",
+  "frozenAgainst": "2a8f2ae52983cade620684346a78423922ccebef",
+  "scope": "Independent synthetic tests of bounded genitive and particle bridges and native possessive roles; not literary attestations. Explicit controls test boundaries and competing readings.",
+  "sources": [
+    {
+      "id": "constructed-embedded",
+      "author": "Lexicon Classicum contributors",
+      "work": "Embedded nominal contrasts",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "embedded:1",
+      "language": "grc",
+      "text": "ὁ δὲ φίλος ἐλθών",
+      "source": "constructed-embedded",
+      "ref": "case-1",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "ὁ",
+          "rightExact": "φίλος",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "embedded:2",
+      "language": "grc",
+      "text": "τὴν μὲν πόλιν ἔσωσαν",
+      "source": "constructed-embedded",
+      "ref": "case-2",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τὴν",
+          "rightExact": "πόλιν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "embedded:3",
+      "language": "grc",
+      "text": "ὁ δὲ, φίλος ὤν",
+      "source": "constructed-embedded",
+      "ref": "case-3",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "ὁ",
+          "rightExact": "φίλος",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "singular",
+          "absent": true,
+          "reason": "punctuation boundary",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "embedded:4",
+      "language": "grc",
+      "text": "ὁ δὲ ἔφυγεν",
+      "source": "constructed-embedded",
+      "ref": "case-4",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "ὁ",
+          "rightExact": "ἔφυγεν",
+          "case": "nominative",
+          "gender": "masculine",
+          "number": "singular",
+          "absent": true,
+          "reason": "finite verb is not a nominal head",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "embedded:5",
+      "language": "grc",
+      "text": "τὸν τοῦ φίλου παῖδα εἶδεν",
+      "source": "constructed-embedded",
+      "ref": "case-5",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τὸν",
+          "rightExact": "παῖδα",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "embedded:6",
+      "language": "grc",
+      "text": "τῇ τοῦ ἀνδρὸς οἰκίᾳ",
+      "source": "constructed-embedded",
+      "ref": "case-6",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τῇ",
+          "rightExact": "οἰκίᾳ",
+          "case": "dative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "embedded:7",
+      "language": "grc",
+      "text": "τοῦ τῆς πόλεως τείχους",
+      "source": "constructed-embedded",
+      "ref": "case-7",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τοῦ",
+          "rightExact": "τείχους",
+          "case": "genitive",
+          "gender": "neuter",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "embedded:8",
+      "language": "grc",
+      "text": "τὸν τοῦ φίλου, παῖδα εἶδεν",
+      "source": "constructed-embedded",
+      "ref": "case-8",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τὸν",
+          "rightExact": "παῖδα",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular",
+          "absent": true,
+          "reason": "punctuation boundary",
+          "leftIndex": 0,
+          "rightIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "embedded:9",
+      "language": "grc",
+      "text": "τὴν πατρὸς οἰκίαν",
+      "source": "constructed-embedded",
+      "ref": "case-9",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τὴν",
+          "rightExact": "οἰκίαν",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "embedded:10",
+      "language": "grc",
+      "text": "τὴν ἐκ τῆς πόλεως",
+      "source": "constructed-embedded",
+      "ref": "case-10",
+      "expect": [
+        {
+          "rule": "gapped-greek-article-agreement",
+          "leftExact": "τὴν",
+          "rightExact": "πόλεως",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "preposition/article phrase is not an allowed intervening genitive NP",
+          "leftIndex": 0,
+          "rightIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "embedded:11",
+      "language": "la",
+      "text": "cura nostra manet",
+      "source": "constructed-embedded",
+      "ref": "case-11",
+      "expect": [
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "cura",
+          "rightExact": "nostra",
+          "case": "nominative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "embedded:12",
+      "language": "la",
+      "text": "suam patriam defendit",
+      "source": "constructed-embedded",
+      "ref": "case-12",
+      "expect": [
+        {
+          "rule": "adjacent-latin-nominal-agreement",
+          "leftExact": "suam",
+          "rightExact": "patriam",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "embedded:13",
+      "language": "la",
+      "text": "in regis domo manet",
+      "source": "constructed-embedded",
+      "ref": "case-13",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftExact": "in",
+          "rightExact": "domo",
+          "case": "ablative",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "embedded:14",
+      "language": "la",
+      "text": "in urbe domum emit",
+      "source": "constructed-embedded",
+      "ref": "case-14",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftExact": "in",
+          "rightExact": "domum",
+          "case": "accusative",
+          "absent": true,
+          "reason": "urbe is already the governed ablative",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "embedded:15",
+      "language": "la",
+      "text": "in regis, domo manet",
+      "source": "constructed-embedded",
+      "ref": "case-15",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftExact": "in",
+          "rightExact": "domo",
+          "case": "ablative",
+          "absent": true,
+          "reason": "punctuation boundary",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "embedded:16",
+      "language": "la",
+      "text": "in hostium castra venit",
+      "source": "constructed-embedded",
+      "ref": "case-16",
+      "expect": [
+        {
+          "rule": "gapped-preposition-case",
+          "leftExact": "in",
+          "rightExact": "castra",
+          "case": "accusative",
+          "leftIndex": 0,
+          "rightIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "embedded:17",
+      "language": "la",
+      "text": "magna regis boni cura rem gessit",
+      "source": "constructed-embedded",
+      "ref": "case-17",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magna",
+          "rightExact": "cura",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "leftIndex": 0,
+          "rightIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "embedded:18",
+      "language": "la",
+      "text": "magna regis boni, cura rem gessit",
+      "source": "constructed-embedded",
+      "ref": "case-18",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magna",
+          "rightExact": "cura",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "punctuation boundary",
+          "leftIndex": 0,
+          "rightIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "embedded:19",
+      "language": "la",
+      "text": "magna regis bonus cura rem gessit",
+      "source": "constructed-embedded",
+      "ref": "case-19",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftExact": "magna",
+          "rightExact": "cura",
+          "case": "ablative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "intervening noun and adjective have no genitive agreement",
+          "leftIndex": 0,
+          "rightIndex": 3
+        }
+      ]
+    }
+  ]
+}
