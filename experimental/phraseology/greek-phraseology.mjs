@@ -54,7 +54,9 @@ export function createGreekPhraseology(data){
       if(!Array.isArray(pattern.parts)||![1,2].includes(pattern.parts.length)||!Array.isArray(pattern.evidence)||!pattern.evidence.length||pattern.evidence.some(x=>!sourceIds.has(x.source)||!nonempty(x.ref)))throw Error('Greek pattern lacks source evidence');
       const parts=pattern.parts.map(keysFor),n=parts.flat().length;
       if(n<2||n>12||parts.length===2&&(!Number.isInteger(pattern.maxGap)||pattern.maxGap<1||pattern.maxGap>12))throw Error('Invalid Greek pattern length');
-      add(index,parts[0][0],{e,parts,maxGap:pattern.maxGap??0});
+      const requiredGap=pattern.requiredGap===undefined?null:pattern.requiredGap;
+      if(requiredGap!==null&&(!Array.isArray(requiredGap)||parts.length!==2||requiredGap.length>pattern.maxGap||requiredGap.some(w=>typeof w!=='string'||!tokenWord.test(w))))throw Error('Invalid explicit Greek gap');
+      add(index,parts[0][0],{e,parts,maxGap:pattern.maxGap??0,requiredGap:requiredGap?.map(foldGreek)??null});
     }
     if(e.morphRule){
       const rule=e.morphRule;
@@ -79,14 +81,15 @@ export function createGreekPhraseology(data){
     const enabled=e=>e.kind==='name'?options.names!==false:options.phrases!==false;
     for(let i=0;i<tokens.length;i++){
       const token=tokens[i];if(token.key===null)continue;
-      for(const {e,parts,maxGap} of index.get(token.key)??[]){
+      for(const {e,parts,maxGap,requiredGap} of index.get(token.key)??[]){
         if(!enabled(e))continue;
         const first=contiguous(i,parts[0]);if(!first)continue;
         if(parts.length===1){addHit(e,first,'patrón griego documentado; comprobar contexto');continue;}
         const end=first.at(-1);
         for(let j=end+1;j<=end+1+maxGap&&j<tokens.length;j++){
           if(!adjacent(j-1,j)||tokens[j].key===null)break;
-          const second=contiguous(j,parts[1]);if(second)addHit(e,[...first,...second],'correlación discontinua; confirmar ambos miembros');
+          if(requiredGap!==null&&(j-end-1!==requiredGap.length||!requiredGap.every((k,n)=>tokens[end+1+n]?.key===k)))continue;
+          const second=contiguous(j,parts[1]);if(second)addHit(e,[...first,...second],requiredGap===null?'correlación discontinua; confirmar ambos miembros':'variante documentada con partícula intercalada; confirmar miembros');
         }
       }
       for(const {e,fixed,lemma} of morphIndex.get(token.key)??[]){

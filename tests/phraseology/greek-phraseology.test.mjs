@@ -7,7 +7,7 @@ const g=createGreekPhraseology(data);
 const id=s=>'grc:phrase:'+s,hit=(r,s)=>r.suggestions.find(h=>h.id===id(s));
 const open=(text,opts={})=>g.openDocument({documentId:'fixture',revision:'r1',text,...opts});
 test('every catalogue pattern has a precise source and no automatic grouping',()=>{
- assert.ok(g.stats.entries>=60);assert.equal(g.stats.names,6);
+ assert.ok(g.stats.entries>=60);assert.equal(g.stats.names,16);
  assert.ok(data.entries.every(e=>e.mode==='suggest'&&e.translations['ca-valencia']===null));
  for(const e of data.entries){assert.ok(g.lookup(e.lemma).matches.some(m=>m.entry.id===e.id));for(const p of e.patterns){
   assert.ok(p.evidence.length&&p.evidence.every(x=>data.sources.some(s=>s.id===x.source)&&x.ref));
