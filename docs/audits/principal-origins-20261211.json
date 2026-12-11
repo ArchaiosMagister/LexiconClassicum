@@ -1,0 +1,3875 @@
+{
+  "schema": "lexicon-principal-origin-audit/1",
+  "identities": 81981,
+  "verbs": 9682,
+  "printedProfiles": 1335,
+  "discrepancies": 102,
+  "byModel": {
+    "amo": 4512,
+    "lego": 2542,
+    "dico": 30,
+    "eo": 42,
+    "moneo": 657,
+    "capio": 242,
+    "imitor": 666,
+    "potior": 67,
+    "sequor": 142,
+    "audio": 521,
+    "absum": 2,
+    "fero": 26,
+    "patior": 42,
+    "sum": 12,
+    "aio": 1,
+    "edo": 4,
+    "facio": 72,
+    "fio": 45,
+    "uereor": 40,
+    "scio": 4,
+    "licet": 5,
+    "do": 2,
+    "malo": 1,
+    "morior": 1,
+    "nolo": 1,
+    "possum": 1,
+    "prosum": 1,
+    "uolo": 1
+  },
+  "perfectOutcomes": {
+    "unclassified-notation": 8347,
+    "printed-matched": 1254,
+    "generated-despite-dash": 25,
+    "printed-not-matched": 24,
+    "printed-partial-match": 32
+  },
+  "supineOutcomes": {
+    "unclassified-notation": 8347,
+    "printed-matched": 1214,
+    "dash-and-empty": 84,
+    "printed-not-matched": 17,
+    "printed-but-empty": 5,
+    "generated-despite-dash": 2,
+    "printed-partial-match": 13
+  },
+  "perfectOrigins": {
+    "generated-only": 6189,
+    "explicit": 2530,
+    "empty": 963
+  },
+  "supineOrigins": {
+    "generated-only": 5196,
+    "explicit": 2227,
+    "empty": 2259
+  },
+  "discrepancyOrigins": {
+    "printed-matched|printed-not-matched|explicit|explicit": 7,
+    "generated-despite-dash|printed-matched|generated-only|explicit": 16,
+    "printed-not-matched|printed-but-empty|generated-only|empty": 3,
+    "printed-partial-match|printed-matched|explicit|explicit": 25,
+    "generated-despite-dash|dash-and-empty|generated-only|empty": 4,
+    "printed-not-matched|printed-not-matched|explicit|explicit": 9,
+    "printed-partial-match|dash-and-empty|explicit|empty": 3,
+    "generated-despite-dash|printed-matched|explicit|explicit": 5,
+    "printed-matched|generated-despite-dash|explicit|generated-only": 2,
+    "printed-matched|printed-not-matched|explicit|generated-only": 1,
+    "printed-partial-match|printed-partial-match|explicit|explicit": 4,
+    "printed-not-matched|printed-matched|explicit|explicit": 12,
+    "printed-matched|printed-but-empty|explicit|empty": 2,
+    "printed-matched|printed-partial-match|explicit|explicit": 9
+  },
+  "dictionary": {
+    "matched": 83,
+    "corroborated": 11,
+    "multipleMatches": 5
+  },
+  "selected": 0,
+  "certified": 0,
+  "examples": [
+    {
+      "id": "471",
+      "head": "admordeo",
+      "model": "moneo",
+      "grammar": "es, ere, momordi, momorsum",
+      "citation": "admordeo, admomordi, admorsum (2ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "momordi"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "ādmō̆mōrdī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "ādmō̆mōrd",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "ādmō̆mōrdī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "momorsum"
+        },
+        "outcome": "printed-not-matched",
+        "readings": [
+          {
+            "surface": "ādmōrsŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "ādmōrs",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "signature": "printed-matched|printed-not-matched|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",1560]",
+          "ordinal": 1560,
+          "sourceHead": "admordeo",
+          "descriptorShape": "3",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "582",
+      "head": "adsugo",
+      "model": "lego",
+      "grammar": "is, ere, -, ctum",
+      "citation": "adsugo, adsugavi, adsuctum (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "dash",
+          "notation": "-"
+        },
+        "outcome": "generated-despite-dash",
+        "readings": [
+          {
+            "surface": "ādsūgāvī",
+            "proofs": [
+              {
+                "kind": "model-generated-radical",
+                "radical": "ādsūgāv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10,
+                "generator": "1,āv"
+              }
+            ]
+          }
+        ],
+        "explicit": 0,
+        "generatedOnly": 1,
+        "matched": []
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "ctum"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "ādsūctŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "ādsūct",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "ādsūctŭm"
+        ]
+      },
+      "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",1867]",
+          "ordinal": 1867,
+          "sourceHead": "adsugo",
+          "descriptorShape": "2",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "1204",
+      "head": "ambigo",
+      "model": "lego",
+      "grammar": "is, ere, igi, actum",
+      "citation": "ambigo, ambigavi (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "igi"
+        },
+        "outcome": "printed-not-matched",
+        "readings": [
+          {
+            "surface": "āmbĭgāvī",
+            "proofs": [
+              {
+                "kind": "model-generated-radical",
+                "radical": "āmbĭgāv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10,
+                "generator": "1,āv"
+              }
+            ]
+          }
+        ],
+        "explicit": 0,
+        "generatedOnly": 1,
+        "matched": []
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "actum"
+        },
+        "outcome": "printed-but-empty",
+        "readings": [],
+        "explicit": 0,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "signature": "printed-not-matched|printed-but-empty|generated-only|empty",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",3538]",
+          "ordinal": 3538,
+          "sourceHead": "ambigo",
+          "descriptorShape": "1",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "1210",
+      "head": "ambio",
+      "model": "audio",
+      "grammar": "is, ire, ii, itum",
+      "citation": "ambio, ambivi / ambii, ambitum (4ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "ii"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "āmbīvī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "āmbīv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "āmbĭī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "āmbĭ",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "āmbĭī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "itum"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "āmbītŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "āmbīt",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "āmbītŭm"
+        ]
+      },
+      "signature": "printed-partial-match|printed-matched|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",3549]",
+          "ordinal": 3549,
+          "sourceHead": "ambio",
+          "descriptorShape": "1+3",
+          "supported": [
+            {
+              "entry": "ambio, ambii, ambitum (4ª)",
+              "perfect": [
+                "ambii",
+                "ambivi"
+              ],
+              "supine": [
+                "ambitum"
+              ],
+              "rule": "explicit-regular-signature"
+            },
+            {
+              "entry": "ambio, ambivi, ambitum (4ª)",
+              "perfect": [
+                "ambii",
+                "ambivi"
+              ],
+              "supine": [
+                "ambitum"
+              ],
+              "rule": "explicit-regular-signature"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1415",
+      "head": "ango",
+      "model": "lego",
+      "grammar": "is, ere, -, -",
+      "citation": "ango, angavi (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "dash",
+          "notation": "-"
+        },
+        "outcome": "generated-despite-dash",
+        "readings": [
+          {
+            "surface": "āngāvī",
+            "proofs": [
+              {
+                "kind": "model-generated-radical",
+                "radical": "āngāv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10,
+                "generator": "1,āv"
+              }
+            ]
+          }
+        ],
+        "explicit": 0,
+        "generatedOnly": 1,
+        "matched": []
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "dash",
+          "notation": "-"
+        },
+        "outcome": "dash-and-empty",
+        "readings": [],
+        "explicit": 0,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "signature": "generated-despite-dash|dash-and-empty|generated-only|empty",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",4236]",
+          "ordinal": 4236,
+          "sourceHead": "ango",
+          "descriptorShape": "1",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "1686",
+      "head": "apprehendo,apprendo",
+      "model": "lego",
+      "grammar": "is, ere, prendi, prensum",
+      "citation": "apprehendo, apprehendi, apprehensum (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "prendi"
+        },
+        "outcome": "printed-not-matched",
+        "readings": [
+          {
+            "surface": "āpprĕhēndī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "āpprĕhēnd",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "prensum"
+        },
+        "outcome": "printed-not-matched",
+        "readings": [
+          {
+            "surface": "āpprĕhēnsŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "āpprĕhēns",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "signature": "printed-not-matched|printed-not-matched|explicit|explicit",
+      "dictionary": []
+    },
+    {
+      "id": "2056",
+      "head": "ascalpo",
+      "model": "lego",
+      "grammar": "is, ere, -, -",
+      "citation": "ascalpo, ascalpavi (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "dash",
+          "notation": "-"
+        },
+        "outcome": "generated-despite-dash",
+        "readings": [
+          {
+            "surface": "āscālpāvī",
+            "proofs": [
+              {
+                "kind": "model-generated-radical",
+                "radical": "āscālpāv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10,
+                "generator": "1,āv"
+              }
+            ]
+          }
+        ],
+        "explicit": 0,
+        "generatedOnly": 1,
+        "matched": []
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "dash",
+          "notation": "-"
+        },
+        "outcome": "dash-and-empty",
+        "readings": [],
+        "explicit": 0,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "signature": "generated-despite-dash|dash-and-empty|generated-only|empty",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",6292]",
+          "ordinal": 6292,
+          "sourceHead": "ascalpo",
+          "descriptorShape": "1",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "2107",
+      "head": "aspargo",
+      "model": "lego",
+      "grammar": "is, ere, persi, persum",
+      "citation": "aspargo, aspargavi (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "persi"
+        },
+        "outcome": "printed-not-matched",
+        "readings": [
+          {
+            "surface": "āspārgāvī",
+            "proofs": [
+              {
+                "kind": "model-generated-radical",
+                "radical": "āspārgāv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10,
+                "generator": "1,āv"
+              }
+            ]
+          }
+        ],
+        "explicit": 0,
+        "generatedOnly": 1,
+        "matched": []
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "persum"
+        },
+        "outcome": "printed-but-empty",
+        "readings": [],
+        "explicit": 0,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "signature": "printed-not-matched|printed-but-empty|generated-only|empty",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",6418]",
+          "ordinal": 6418,
+          "sourceHead": "1 aspargo",
+          "descriptorShape": "1",
+          "supported": []
+        },
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",6419]",
+          "ordinal": 6419,
+          "sourceHead": "2 aspargo",
+          "descriptorShape": "1",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "2139",
+      "head": "assilio",
+      "model": "audio",
+      "grammar": "is, ire, silui, -",
+      "citation": "assilio, assilui / assilivi (4ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "silui"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "āssĭlŭī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "āssĭlŭ",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "ā̆ssī̆līvī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "ā̆ssī̆līv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "āssĭlŭī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "dash",
+          "notation": "-"
+        },
+        "outcome": "dash-and-empty",
+        "readings": [],
+        "explicit": 0,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "signature": "printed-partial-match|dash-and-empty|explicit|empty",
+      "dictionary": []
+    },
+    {
+      "id": "2306",
+      "head": "audio",
+      "model": "audio",
+      "grammar": "is, ire, iui, itum",
+      "citation": "audio, audivi / audii, auditum (4ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "iui"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "āudīvī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "āudīv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "āudĭī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "āudĭ",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "āudīvī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "itum"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "āudītŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "āudīt",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "āudītŭm"
+        ]
+      },
+      "signature": "printed-partial-match|printed-matched|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",7007]",
+          "ordinal": 7007,
+          "sourceHead": "audio",
+          "descriptorShape": "1+3",
+          "supported": [
+            {
+              "entry": "audio, audivi, auditum (4ª)",
+              "perfect": [
+                "audivi",
+                "audii"
+              ],
+              "supine": [
+                "auditum"
+              ],
+              "rule": "explicit-regular-signature"
+            },
+            {
+              "entry": "audio, audii, auditum (4ª)",
+              "perfect": [
+                "audivi",
+                "audii"
+              ],
+              "supine": [
+                "auditum"
+              ],
+              "rule": "explicit-regular-signature"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3049",
+      "head": "caedo",
+      "model": "lego",
+      "grammar": "is, ere, cecidi, caesum",
+      "citation": "caedo, cecidi, caesum (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "cecidi"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "cĕcīdī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cĕcīd",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "cāecīdī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cāecīd",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "cĕcīdī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "caesum"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "cāesŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cāes",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "cāesŭm"
+        ]
+      },
+      "signature": "printed-partial-match|printed-matched|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",9407]",
+          "ordinal": 9407,
+          "sourceHead": "caedo",
+          "descriptorShape": "3",
+          "supported": [
+            {
+              "entry": "cædo, cecidi, cæsum (3ª)",
+              "perfect": [
+                "cecidi"
+              ],
+              "supine": [
+                "cæsum"
+              ],
+              "rule": "cædo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4088",
+      "head": "circumfodio",
+      "model": "capio",
+      "grammar": "is, ere,-, fossum",
+      "citation": "circumfodio, circumfodi, circumfossum (mx.)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "dash",
+          "notation": "-"
+        },
+        "outcome": "generated-despite-dash",
+        "readings": [
+          {
+            "surface": "cīrcūmfōdī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cīrcūmfōd",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "fossum"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "cīrcūmfōssŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cīrcūmfōss",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "cīrcūmfōssŭm"
+        ]
+      },
+      "signature": "generated-despite-dash|printed-matched|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",12658]",
+          "ordinal": 12658,
+          "sourceHead": "circumfodio",
+          "descriptorShape": "3",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "4100",
+      "head": "circumlino",
+      "model": "lego",
+      "grammar": "is, ere, lininisti, linistum",
+      "citation": "circumlino, circumlinisti, circumlitum (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "lininisti"
+        },
+        "outcome": "printed-not-matched",
+        "readings": [
+          {
+            "surface": "cīrcūmlĭnīstī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cīrcūmlĭnīst",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "linistum"
+        },
+        "outcome": "printed-not-matched",
+        "readings": [
+          {
+            "surface": "cīrcūmlĭtŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cīrcūmlĭt",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "signature": "printed-not-matched|printed-not-matched|explicit|explicit",
+      "dictionary": []
+    },
+    {
+      "id": "4135",
+      "head": "circumsto",
+      "model": "amo",
+      "grammar": "as, are, steti, -",
+      "citation": "circumsto, circumsteti, circumstatum (1ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "steti"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "cīrcūmstĕtī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cīrcūmstĕt",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "cīrcūmstĕtī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "dash",
+          "notation": "-"
+        },
+        "outcome": "generated-despite-dash",
+        "readings": [
+          {
+            "surface": "cīrcūmstātŭm",
+            "proofs": [
+              {
+                "kind": "model-generated-radical",
+                "radical": "cīrcūmstāt",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10,
+                "generator": "1,āt"
+              }
+            ]
+          }
+        ],
+        "explicit": 0,
+        "generatedOnly": 1,
+        "matched": []
+      },
+      "signature": "printed-matched|generated-despite-dash|explicit|generated-only",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",12836]",
+          "ordinal": 12836,
+          "sourceHead": "circumsto",
+          "descriptorShape": "2",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "4139",
+      "head": "circumtono",
+      "model": "amo",
+      "grammar": "as, are, tonui, tonutum",
+      "citation": "circumtono, circumtonui, circumtonatum (1ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "tonui"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "cīrcūmtŏnŭī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cīrcūmtŏnŭ",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "cīrcūmtŏnŭī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "tonutum"
+        },
+        "outcome": "printed-not-matched",
+        "readings": [
+          {
+            "surface": "cīrcūmtŏnātŭm",
+            "proofs": [
+              {
+                "kind": "model-generated-radical",
+                "radical": "cīrcūmtŏnāt",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10,
+                "generator": "1,āt"
+              }
+            ]
+          }
+        ],
+        "explicit": 0,
+        "generatedOnly": 1,
+        "matched": []
+      },
+      "signature": "printed-matched|printed-not-matched|explicit|generated-only",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",12860]",
+          "ordinal": 12860,
+          "sourceHead": "circumtono",
+          "descriptorShape": "2",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "4614",
+      "head": "comminuo",
+      "model": "lego",
+      "grammar": "is, ere, ui, itum",
+      "citation": "comminuo, comminui, comminutum (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "ui"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "cōmmĭnŭī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cōmmĭnŭ",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "cōmmĭnŭī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "itum"
+        },
+        "outcome": "printed-not-matched",
+        "readings": [
+          {
+            "surface": "cōmmĭnūtŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cōmmĭnūt",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "signature": "printed-matched|printed-not-matched|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",14357]",
+          "ordinal": 14357,
+          "sourceHead": "comminuo",
+          "descriptorShape": "3",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "4725",
+      "head": "comprehendo,comprendo",
+      "model": "lego",
+      "grammar": "is, ere, prehendi, prehensum",
+      "citation": "comprehendo, comprehendi / comprendi, comprehensum / comprensum (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "prehendi"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "cōmprĕhēndī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cōmprĕhēnd",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "cōmprēndī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cōmprēnd",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "cōmprĕhēndī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "prehensum"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "cōmprĕhēnsŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cōmprĕhēns",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "cōmprēnsŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cōmprēns",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "cōmprĕhēnsŭm"
+        ]
+      },
+      "signature": "printed-partial-match|printed-partial-match|explicit|explicit",
+      "dictionary": []
+    },
+    {
+      "id": "4766",
+      "head": "concerpo",
+      "model": "lego",
+      "grammar": "is, ere, cerpi, cerptum",
+      "citation": "concerpo, concerpsi, concerptum (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "cerpi"
+        },
+        "outcome": "printed-not-matched",
+        "readings": [
+          {
+            "surface": "cōncērpsī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cōncērps",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "cerptum"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "cōncērptŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cōncērpt",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "cōncērptŭm"
+        ]
+      },
+      "signature": "printed-not-matched|printed-matched|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",14896]",
+          "ordinal": 14896,
+          "sourceHead": "concerpo",
+          "descriptorShape": "3",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "4847",
+      "head": "concustodio",
+      "model": "audio",
+      "grammar": "is, ire, iui, itum",
+      "citation": "concustodio, concustodivi, concustodi(um (4ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "iui"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "cōncūstōdīvī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cōncūstōdīv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "cōncūstōdīvī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "itum"
+        },
+        "outcome": "printed-not-matched",
+        "readings": [
+          {
+            "surface": "cōncūstōdī(ŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cōncūstōdī(",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "signature": "printed-matched|printed-not-matched|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",15127]",
+          "ordinal": 15127,
+          "sourceHead": "concustodio",
+          "descriptorShape": "3",
+          "supported": [
+            {
+              "entry": "concustodio, concustodivi, concustoditum (4ª)",
+              "perfect": [
+                "concustodivi"
+              ],
+              "supine": [
+                "concustoditum"
+              ],
+              "rule": "explicit-regular-signature"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4933",
+      "head": "confluo",
+      "model": "lego",
+      "grammar": "is, ere, fluxi, fluctum",
+      "citation": "confluo, confluxi (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "fluxi"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "cōnflūxī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cōnflūx",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "cōnflūxī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "fluctum"
+        },
+        "outcome": "printed-but-empty",
+        "readings": [],
+        "explicit": 0,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "signature": "printed-matched|printed-but-empty|explicit|empty",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",15396]",
+          "ordinal": 15396,
+          "sourceHead": "confluo",
+          "descriptorShape": "2",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "4945",
+      "head": "confulcio",
+      "model": "audio",
+      "grammar": "is, ire, -, fultum",
+      "citation": "confulcio, confulciavi, confultum (4ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "dash",
+          "notation": "-"
+        },
+        "outcome": "generated-despite-dash",
+        "readings": [
+          {
+            "surface": "cōnfūlcĭāvī",
+            "proofs": [
+              {
+                "kind": "model-generated-radical",
+                "radical": "cōnfūlcĭāv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10,
+                "generator": "1,āv"
+              }
+            ]
+          }
+        ],
+        "explicit": 0,
+        "generatedOnly": 1,
+        "matched": []
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "fultum"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "cōnfūltŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cōnfūlt",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "cōnfūltŭm"
+        ]
+      },
+      "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",15465]",
+          "ordinal": 15465,
+          "sourceHead": "confulcio",
+          "descriptorShape": "2",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "5312",
+      "head": "converto",
+      "model": "lego",
+      "grammar": "is, ere, uerti, uersum",
+      "citation": "converto, converti, conversum / convorsum (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "uerti"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "cōnvērtī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cōnvērt",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "cōnvērtī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "uersum"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "cōnvērsŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cōnvērs",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "cōnvōrsŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cōnvōrs",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "cōnvērsŭm"
+        ]
+      },
+      "signature": "printed-matched|printed-partial-match|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",16501]",
+          "ordinal": 16501,
+          "sourceHead": "converto",
+          "descriptorShape": "",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "6254",
+      "head": "delino",
+      "model": "lego",
+      "grammar": "is, ere, -, itum",
+      "citation": "delino, delinavi, delitum (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "dash",
+          "notation": "-"
+        },
+        "outcome": "generated-despite-dash",
+        "readings": [
+          {
+            "surface": "dēlĭnāvī",
+            "proofs": [
+              {
+                "kind": "model-generated-radical",
+                "radical": "dēlĭnāv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10,
+                "generator": "1,āv"
+              }
+            ]
+          }
+        ],
+        "explicit": 0,
+        "generatedOnly": 1,
+        "matched": []
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "itum"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "dēlĭtŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "dēlĭt",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "dēlĭtŭm"
+        ]
+      },
+      "signature": "generated-despite-dash|printed-matched|generated-only|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",19414]",
+          "ordinal": 19414,
+          "sourceHead": "delino",
+          "descriptorShape": "2",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "6362",
+      "head": "depecto",
+      "model": "lego",
+      "grammar": "is, ere, -, xum",
+      "citation": "depecto, depexi, depexum (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "dash",
+          "notation": "-"
+        },
+        "outcome": "generated-despite-dash",
+        "readings": [
+          {
+            "surface": "dēpēxī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "dēpēx",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "xum"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "dēpēxŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "dēpēx",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "dēpēxŭm"
+        ]
+      },
+      "signature": "generated-despite-dash|printed-matched|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",19760]",
+          "ordinal": 19760,
+          "sourceHead": "depecto",
+          "descriptorShape": "2",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "6374",
+      "head": "deplango",
+      "model": "lego",
+      "grammar": "is, ere, plannxi, panctum",
+      "citation": "deplango, deplanxi, deplanctum (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "plannxi"
+        },
+        "outcome": "printed-not-matched",
+        "readings": [
+          {
+            "surface": "dēplānxī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "dēplānx",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "panctum"
+        },
+        "outcome": "printed-not-matched",
+        "readings": [
+          {
+            "surface": "dēplānctŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "dēplānct",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "signature": "printed-not-matched|printed-not-matched|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",19800]",
+          "ordinal": 19800,
+          "sourceHead": "deplango",
+          "descriptorShape": "3",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "6664",
+      "head": "diffringo",
+      "model": "lego",
+      "grammar": "is, ere, -, fractum",
+      "citation": "diffringo, diffregi, diffractum (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "dash",
+          "notation": "-"
+        },
+        "outcome": "generated-despite-dash",
+        "readings": [
+          {
+            "surface": "dīffrēgī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "dīffrēg",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "fractum"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "dīffrāctŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "dīffrāct",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "dīffrāctŭm"
+        ]
+      },
+      "signature": "generated-despite-dash|printed-matched|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",20810]",
+          "ordinal": 20810,
+          "sourceHead": "diffringo",
+          "descriptorShape": "3",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "6703",
+      "head": "diligo",
+      "model": "lego",
+      "grammar": "is, ere, legi, lectum",
+      "citation": "diligo, dilexi, dilectum (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "legi"
+        },
+        "outcome": "printed-not-matched",
+        "readings": [
+          {
+            "surface": "dīlēxī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "dīlēx",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "lectum"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "dīlēctŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "dīlēct",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "dīlēctŭm"
+        ]
+      },
+      "signature": "printed-not-matched|printed-matched|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",20936]",
+          "ordinal": 20936,
+          "sourceHead": "diligo",
+          "descriptorShape": "3",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "6883",
+      "head": "disrumpo,dirumpo",
+      "model": "lego",
+      "grammar": "is, ere, psi, ptum",
+      "citation": "disrumpo, disrupi / dirupi, disruptum / diruptum (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "psi"
+        },
+        "outcome": "printed-not-matched",
+        "readings": [
+          {
+            "surface": "dīsrūpī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "dīsrūp",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "dīrūpī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "dīrūp",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "ptum"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "dīsrūptŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "dīsrūpt",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "dīrūptŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "dīrūpt",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "dīsrūptŭm",
+          "dīrūptŭm"
+        ]
+      },
+      "signature": "printed-not-matched|printed-matched|explicit|explicit",
+      "dictionary": []
+    },
+    {
+      "id": "6963",
+      "head": "divello",
+      "model": "lego",
+      "grammar": "is, ere, uelli, uulsum",
+      "citation": "divello, divelli, divulsum / divolsum (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "uelli"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "dīvēllī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "dīvēll",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "dīvēllī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "uulsum"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "dīvūlsŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "dīvūls",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "dīvōlsŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "dīvōls",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "dīvūlsŭm"
+        ]
+      },
+      "signature": "printed-matched|printed-partial-match|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",21714]",
+          "ordinal": 21714,
+          "sourceHead": "divello",
+          "descriptorShape": "1+1",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "7880",
+      "head": "everto",
+      "model": "lego",
+      "grammar": "is, ere, uerti, uersum",
+      "citation": "everto, everti / evorti, eversum / evorsum (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "uerti"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "ēvērtī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "ēvērt",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "ēvōrtī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "ēvōrt",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "ēvērtī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "uersum"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "ēvērsŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "ēvērs",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "ēvōrsŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "ēvōrs",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "ēvērsŭm"
+        ]
+      },
+      "signature": "printed-partial-match|printed-partial-match|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",24748]",
+          "ordinal": 24748,
+          "sourceHead": "everto",
+          "descriptorShape": "3",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "11270",
+      "head": "insono",
+      "model": "amo",
+      "grammar": "as, are, sonui, -",
+      "citation": "insono, insonui, insonatum (1ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "sonui"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "īnsŏnŭī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "īnsŏnŭ",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "īnsŏnŭī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "dash",
+          "notation": "-"
+        },
+        "outcome": "generated-despite-dash",
+        "readings": [
+          {
+            "surface": "īnsŏnātŭm",
+            "proofs": [
+              {
+                "kind": "model-generated-radical",
+                "radical": "īnsŏnāt",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10,
+                "generator": "1,āt"
+              }
+            ]
+          }
+        ],
+        "explicit": 0,
+        "generatedOnly": 1,
+        "matched": []
+      },
+      "signature": "printed-matched|generated-despite-dash|explicit|generated-only",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",34490]",
+          "ordinal": 34490,
+          "sourceHead": "insono",
+          "descriptorShape": "2",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "11436",
+      "head": "interimo,interemo",
+      "model": "lego",
+      "grammar": "is, ere, emi, emptum",
+      "citation": "interimo, interemi, interemptum / interemtum (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "emi"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "īntĕrēmī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "īntĕrēm",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "īntĕrēmī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "emptum"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "īntĕrēmptŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "īntĕrēmpt",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "īntē̆rēmtŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "īntē̆rēmt",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "īntĕrēmptŭm"
+        ]
+      },
+      "signature": "printed-matched|printed-partial-match|explicit|explicit",
+      "dictionary": []
+    },
+    {
+      "id": "17648",
+      "head": "praeterfluo",
+      "model": "lego",
+      "grammar": "is, ere, -, -",
+      "citation": "praeterfluo, praeterfluavi (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "dash",
+          "notation": "-"
+        },
+        "outcome": "generated-despite-dash",
+        "readings": [
+          {
+            "surface": "prāetērflŭāvī",
+            "proofs": [
+              {
+                "kind": "model-generated-radical",
+                "radical": "prāetērflŭāv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10,
+                "generator": "1,āv"
+              }
+            ]
+          }
+        ],
+        "explicit": 0,
+        "generatedOnly": 1,
+        "matched": []
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "dash",
+          "notation": "-"
+        },
+        "outcome": "dash-and-empty",
+        "readings": [],
+        "explicit": 0,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "signature": "generated-despite-dash|dash-and-empty|generated-only|empty",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",52781]",
+          "ordinal": 52781,
+          "sourceHead": "praeterfluo",
+          "descriptorShape": "1",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "20615",
+      "head": "sitio",
+      "model": "audio",
+      "grammar": "is, ire, iui, -",
+      "citation": "sitio, sitii / sitivi (4ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "iui"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "sĭtĭī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "sĭtĭ",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "sĭtīvī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "sĭtīv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "sĭtīvī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "dash",
+          "notation": "-"
+        },
+        "outcome": "dash-and-empty",
+        "readings": [],
+        "explicit": 0,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "signature": "printed-partial-match|dash-and-empty|explicit|empty",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",61562]",
+          "ordinal": 61562,
+          "sourceHead": "sitio",
+          "descriptorShape": "1+3",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "21239",
+      "head": "subjicio",
+      "model": "capio",
+      "grammar": "is, ere, ieci, iectum",
+      "citation": "subjicio, subjiciavi (mx.)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "ieci"
+        },
+        "outcome": "printed-not-matched",
+        "readings": [
+          {
+            "surface": "sūbjĭcĭāvī",
+            "proofs": [
+              {
+                "kind": "model-generated-radical",
+                "radical": "sūbjĭcĭāv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10,
+                "generator": "1,āv"
+              }
+            ]
+          }
+        ],
+        "explicit": 0,
+        "generatedOnly": 1,
+        "matched": []
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "iectum"
+        },
+        "outcome": "printed-but-empty",
+        "readings": [],
+        "explicit": 0,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "signature": "printed-not-matched|printed-but-empty|generated-only|empty",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",63470]",
+          "ordinal": 63470,
+          "sourceHead": "subjicio",
+          "descriptorShape": "3",
+          "supported": [
+            {
+              "entry": "subjicio, subjeci, subjectum (mx.)",
+              "perfect": [
+                "subjeci"
+              ],
+              "supine": [
+                "subjectum"
+              ],
+              "rule": "jicio"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "21365",
+      "head": "subverto,subvorto",
+      "model": "lego",
+      "grammar": "is, ere, uerti, uersum",
+      "citation": "subverto, subverti / subvorti, subversum / subvorsum (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "uerti"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "sūbvērtī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "sūbvērt",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "sūbvōrtī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "sūbvōrt",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "sūbvērtī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "uersum"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "sūbvērsŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "sūbvērs",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "sūbvōrsŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "sūbvōrs",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "sūbvērsŭm"
+        ]
+      },
+      "signature": "printed-partial-match|printed-partial-match|explicit|explicit",
+      "dictionary": []
+    },
+    {
+      "id": "22519",
+      "head": "transilio",
+      "model": "audio",
+      "grammar": "is, ire, ilui, -",
+      "citation": "transilio, transilui / transilivi (4ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "ilui"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "trānsĭlŭī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "trānsĭlŭ",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "trā̆nsī̆līvī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "trā̆nsī̆līv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "trānsĭlŭī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "dash",
+          "notation": "-"
+        },
+        "outcome": "dash-and-empty",
+        "readings": [],
+        "explicit": 0,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "signature": "printed-partial-match|dash-and-empty|explicit|empty",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",67832]",
+          "ordinal": 67832,
+          "sourceHead": "transilio",
+          "descriptorShape": "",
+          "supported": []
+        }
+      ]
+    },
+    {
+      "id": "81890",
+      "head": "prendo",
+      "model": "lego",
+      "grammar": "is, ere, i, prensum",
+      "citation": "prendo, prendidi (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "i"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "prē̆ndīdī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "prē̆ndīd",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "prē̆ndīdī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "prensum"
+        },
+        "outcome": "printed-but-empty",
+        "readings": [],
+        "explicit": 0,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "signature": "printed-matched|printed-but-empty|explicit|empty",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",52992]",
+          "ordinal": 52992,
+          "sourceHead": "prendo",
+          "descriptorShape": "1",
+          "supported": []
+        }
+      ]
+    }
+  ],
+  "corroboratedExamples": [
+    {
+      "id": "1210",
+      "head": "ambio",
+      "model": "audio",
+      "grammar": "is, ire, ii, itum",
+      "citation": "ambio, ambivi / ambii, ambitum (4ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "ii"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "āmbīvī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "āmbīv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "āmbĭī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "āmbĭ",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "āmbĭī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "itum"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "āmbītŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "āmbīt",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "āmbītŭm"
+        ]
+      },
+      "signature": "printed-partial-match|printed-matched|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",3549]",
+          "ordinal": 3549,
+          "sourceHead": "ambio",
+          "descriptorShape": "1+3",
+          "supported": [
+            {
+              "entry": "ambio, ambii, ambitum (4ª)",
+              "perfect": [
+                "ambii",
+                "ambivi"
+              ],
+              "supine": [
+                "ambitum"
+              ],
+              "rule": "explicit-regular-signature"
+            },
+            {
+              "entry": "ambio, ambivi, ambitum (4ª)",
+              "perfect": [
+                "ambii",
+                "ambivi"
+              ],
+              "supine": [
+                "ambitum"
+              ],
+              "rule": "explicit-regular-signature"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2306",
+      "head": "audio",
+      "model": "audio",
+      "grammar": "is, ire, iui, itum",
+      "citation": "audio, audivi / audii, auditum (4ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "iui"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "āudīvī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "āudīv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "āudĭī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "āudĭ",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "āudīvī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "itum"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "āudītŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "āudīt",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "āudītŭm"
+        ]
+      },
+      "signature": "printed-partial-match|printed-matched|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",7007]",
+          "ordinal": 7007,
+          "sourceHead": "audio",
+          "descriptorShape": "1+3",
+          "supported": [
+            {
+              "entry": "audio, audivi, auditum (4ª)",
+              "perfect": [
+                "audivi",
+                "audii"
+              ],
+              "supine": [
+                "auditum"
+              ],
+              "rule": "explicit-regular-signature"
+            },
+            {
+              "entry": "audio, audii, auditum (4ª)",
+              "perfect": [
+                "audivi",
+                "audii"
+              ],
+              "supine": [
+                "auditum"
+              ],
+              "rule": "explicit-regular-signature"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3049",
+      "head": "caedo",
+      "model": "lego",
+      "grammar": "is, ere, cecidi, caesum",
+      "citation": "caedo, cecidi, caesum (3ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "cecidi"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "cĕcīdī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cĕcīd",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "cāecīdī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cāecīd",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "cĕcīdī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "caesum"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "cāesŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cāes",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "cāesŭm"
+        ]
+      },
+      "signature": "printed-partial-match|printed-matched|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",9407]",
+          "ordinal": 9407,
+          "sourceHead": "caedo",
+          "descriptorShape": "3",
+          "supported": [
+            {
+              "entry": "cædo, cecidi, cæsum (3ª)",
+              "perfect": [
+                "cecidi"
+              ],
+              "supine": [
+                "cæsum"
+              ],
+              "rule": "cædo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4847",
+      "head": "concustodio",
+      "model": "audio",
+      "grammar": "is, ire, iui, itum",
+      "citation": "concustodio, concustodivi, concustodi(um (4ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "iui"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "cōncūstōdīvī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cōncūstōdīv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "cōncūstōdīvī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "itum"
+        },
+        "outcome": "printed-not-matched",
+        "readings": [
+          {
+            "surface": "cōncūstōdī(ŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "cōncūstōdī(",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "signature": "printed-matched|printed-not-matched|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",15127]",
+          "ordinal": 15127,
+          "sourceHead": "concustodio",
+          "descriptorShape": "3",
+          "supported": [
+            {
+              "entry": "concustodio, concustodivi, concustoditum (4ª)",
+              "perfect": [
+                "concustodivi"
+              ],
+              "supine": [
+                "concustoditum"
+              ],
+              "rule": "explicit-regular-signature"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6157",
+      "head": "definio",
+      "model": "audio",
+      "grammar": "is, ire, iui, itum",
+      "citation": "definio, definivi / definii, definitum (4ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "iui"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "dēfīnīvī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "dēfīnīv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "dē̆fī̆nĭī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "dē̆fī̆nĭ",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "dēfīnīvī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "itum"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "dēfīnītŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "dēfīnīt",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "dēfīnītŭm"
+        ]
+      },
+      "signature": "printed-partial-match|printed-matched|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",19053]",
+          "ordinal": 19053,
+          "sourceHead": "definio",
+          "descriptorShape": "1+3",
+          "supported": [
+            {
+              "entry": "definio, definivi, definitum (4ª)",
+              "perfect": [
+                "definivi",
+                "definii"
+              ],
+              "supine": [
+                "definitum"
+              ],
+              "rule": "explicit-regular-signature"
+            },
+            {
+              "entry": "definio, definii, definitum (4ª)",
+              "perfect": [
+                "definivi",
+                "definii"
+              ],
+              "supine": [
+                "definitum"
+              ],
+              "rule": "explicit-regular-signature"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7079",
+      "head": "dormio",
+      "model": "audio",
+      "grammar": "is, ire, iui, itum",
+      "citation": "dormio, dormivi / dormii, dormitum (4ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "iui"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "dōrmīvī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "dōrmīv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "dōrmĭī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "dōrmĭ",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "dōrmīvī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "itum"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "dōrmītŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "dōrmīt",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "dōrmītŭm"
+        ]
+      },
+      "signature": "printed-partial-match|printed-matched|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",22066]",
+          "ordinal": 22066,
+          "sourceHead": "dormio",
+          "descriptorShape": "1+3",
+          "supported": [
+            {
+              "entry": "dormio, dormivi, dormitum (4ª)",
+              "perfect": [
+                "dormivi",
+                "dormii"
+              ],
+              "supine": [
+                "dormitum"
+              ],
+              "rule": "explicit-regular-signature"
+            },
+            {
+              "entry": "dormio, dormii, dormitum (4ª)",
+              "perfect": [
+                "dormivi",
+                "dormii"
+              ],
+              "supine": [
+                "dormitum"
+              ],
+              "rule": "explicit-regular-signature"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7929",
+      "head": "exaudio",
+      "model": "audio",
+      "grammar": "is, ire, iui, itum",
+      "citation": "exaudio, exaudivi / exaudii, exauditum (4ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "iui"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "ēxāudīvī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "ēxāudīv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "ēxāudĭī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "ēxāudĭ",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "ēxāudīvī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "itum"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "ēxāudītŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "ēxāudīt",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "ēxāudītŭm"
+        ]
+      },
+      "signature": "printed-partial-match|printed-matched|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",24947]",
+          "ordinal": 24947,
+          "sourceHead": "exaudio",
+          "descriptorShape": "3",
+          "supported": [
+            {
+              "entry": "exaudio, exaudivi, exauditum (4ª)",
+              "perfect": [
+                "exaudivi"
+              ],
+              "supine": [
+                "exauditum"
+              ],
+              "rule": "explicit-regular-signature"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8662",
+      "head": "finio",
+      "model": "audio",
+      "grammar": "is, ire, iui, itum",
+      "citation": "finio, finii / finivi, finitum (4ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "iui"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "fīnĭī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "fīnĭ",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "fīnīvī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "fīnīv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "fīnīvī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "itum"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "fīnītŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "fīnīt",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "fīnītŭm"
+        ]
+      },
+      "signature": "printed-partial-match|printed-matched|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",27038]",
+          "ordinal": 27038,
+          "sourceHead": "finio",
+          "descriptorShape": "3",
+          "supported": [
+            {
+              "entry": "finio, finivi, finitum (4ª)",
+              "perfect": [
+                "finivi"
+              ],
+              "supine": [
+                "finitum"
+              ],
+              "rule": "explicit-regular-signature"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "12196",
+      "head": "lascivio",
+      "model": "audio",
+      "grammar": "is, ire, ii, itum",
+      "citation": "lascivio, lascivi / lascii, lascitum (4ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "ii"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "lāscīvī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "lāscīv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "lāscĭī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "lāscĭ",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "lāscĭī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "itum"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "lāscītŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "lāscīt",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "lāscītŭm"
+        ]
+      },
+      "signature": "printed-partial-match|printed-matched|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",37020]",
+          "ordinal": 37020,
+          "sourceHead": "lascivio",
+          "descriptorShape": "3",
+          "supported": [
+            {
+              "entry": "lascivio, lascivii, lascivitum (4ª)",
+              "perfect": [
+                "lascivii"
+              ],
+              "supine": [
+                "lascivitum"
+              ],
+              "rule": "explicit-regular-signature"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "12360",
+      "head": "lenio",
+      "model": "audio",
+      "grammar": "is, ire, iui, itum",
+      "citation": "lenio, lenivi / lenii, lenitum (4ª)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "iui"
+        },
+        "outcome": "printed-partial-match",
+        "readings": [
+          {
+            "surface": "lēnīvī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "lēnīv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          },
+          {
+            "surface": "lēnĭī",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "lēnĭ",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 2,
+        "generatedOnly": 0,
+        "matched": [
+          "lēnīvī"
+        ]
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "itum"
+        },
+        "outcome": "printed-matched",
+        "readings": [
+          {
+            "surface": "lēnītŭm",
+            "proofs": [
+              {
+                "kind": "explicit-lexical-radical",
+                "radical": "lēnīt",
+                "radicalNumber": 2,
+                "ending": "ŭm",
+                "rank": 10
+              }
+            ]
+          }
+        ],
+        "explicit": 1,
+        "generatedOnly": 0,
+        "matched": [
+          "lēnītŭm"
+        ]
+      },
+      "signature": "printed-partial-match|printed-matched|explicit|explicit",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",37444]",
+          "ordinal": 37444,
+          "sourceHead": "lenio",
+          "descriptorShape": "1+3",
+          "supported": [
+            {
+              "entry": "lenio, lenivi, lenitum (4ª)",
+              "perfect": [
+                "lenivi",
+                "lenii"
+              ],
+              "supine": [
+                "lenitum"
+              ],
+              "rule": "explicit-regular-signature"
+            },
+            {
+              "entry": "lenio, lenii, lenitum (4ª)",
+              "perfect": [
+                "lenivi",
+                "lenii"
+              ],
+              "supine": [
+                "lenitum"
+              ],
+              "rule": "explicit-regular-signature"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "21239",
+      "head": "subjicio",
+      "model": "capio",
+      "grammar": "is, ere, ieci, iectum",
+      "citation": "subjicio, subjiciavi (mx.)",
+      "perfect": {
+        "kind": "perfect",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "ieci"
+        },
+        "outcome": "printed-not-matched",
+        "readings": [
+          {
+            "surface": "sūbjĭcĭāvī",
+            "proofs": [
+              {
+                "kind": "model-generated-radical",
+                "radical": "sūbjĭcĭāv",
+                "radicalNumber": 1,
+                "ending": "ī",
+                "rank": 10,
+                "generator": "1,āv"
+              }
+            ]
+          }
+        ],
+        "explicit": 0,
+        "generatedOnly": 1,
+        "matched": []
+      },
+      "supine": {
+        "kind": "supine",
+        "printed": {
+          "kind": "form-or-suffix",
+          "notation": "iectum"
+        },
+        "outcome": "printed-but-empty",
+        "readings": [],
+        "explicit": 0,
+        "generatedOnly": 0,
+        "matched": []
+      },
+      "signature": "printed-not-matched|printed-but-empty|generated-only|empty",
+      "dictionary": [
+        {
+          "dictionaryIdentity": "[\"lexicon-identity/1\",\"entry\",\"Gaffiot 2016\",\"git:3d83c5cb082d1d3ee64c32a939857f784461d336\",63470]",
+          "ordinal": 63470,
+          "sourceHead": "subjicio",
+          "descriptorShape": "3",
+          "supported": [
+            {
+              "entry": "subjicio, subjeci, subjectum (mx.)",
+              "perfect": [
+                "subjeci"
+              ],
+              "supine": [
+                "subjectum"
+              ],
+              "rule": "jicio"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "qualification": {
+    "commit": "aec44763bb156a6152fd3d18b6a035869edb885c",
+    "runId": 48855683590,
+    "jobId": 150232703536,
+    "date": "2026-12-11",
+    "scope": "Read-only comparison of native principal-part radical origins, explicit four-field grammar and pinned Gaffiot. Discrepancies are not certified errors."
+  }
+}
