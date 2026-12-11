@@ -12,7 +12,7 @@
 .lc-context-body{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem;min-width:0}
 .lc-context-review h3,.lc-context-review h4,.lc-context-review p{margin:0}
 .lc-context-relation{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);padding-top:.6rem;min-width:0}
-.lc-context-relation select{display:block;width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+.lc-context-relation select{display:block;width:100%;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;contain:inline-size;white-space:nowrap;appearance:none;padding-inline-end:1.75rem;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 9px) 50%;background-size:4px 4px;background-repeat:no-repeat}
 .lc-context-note,.lc-context-status{font-size:.87rem;opacity:.8}
 .lc-context-review details{border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent);padding:.35rem 0;overflow-wrap:anywhere}
 .lc-context-review summary{cursor:pointer}

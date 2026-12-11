@@ -60,15 +60,16 @@ export function mountContextReviewPanel({root,review,text,onChange=()=>{},onOpen
    card.append(el('h4',labels[p.rule]??p.rule),latinSpan(p.left.exact+' '+p.right.exact),el('p',p.note,'lc-context-note'));
    const select=el('select');select.setAttribute('aria-label','Lectura de '+(labels[p.rule]??p.rule));
    const empty=el('option','Elegir lectura…');empty.value='';select.append(empty);
-   for(const [i,v] of options.entries()){const o=el('option',optionLabel(v));o.value=String(i);select.append(o);}
+   for(const [i,v] of options.entries()){const o=el('option',(i+1)+' · '+traits(v.traits));o.value=String(i);select.append(o);}
    select.value=current?String(options.indexOf(current)):'';
    const chosen=()=>select.value===''?null:options[Number(select.value)];
+   const reading=el('p',undefined,'lc-context-note');reading.dataset.contextReading='true';
    const confirm=button('Confirmar relación',()=>{
     const v=chosen();if(!v)return;
     action(()=>review.confirmContext({proposalId:v.proposalId,confirmed:true,replace:Boolean(current&&v.proposalId!==current.proposalId)}),'Confirmación local guardada.');
    },'confirm-context');
-   function state(){const v=chosen();confirm.disabled=!v||v.confirmed;confirm.textContent=current&&v&&!v.confirmed?'Sustituir confirmación':'Confirmar relación';}
-   select.addEventListener('change',state);state();card.append(select,confirm);
+   function state(){const v=chosen();reading.hidden=!v;reading.textContent=v?optionLabel(v):'';confirm.disabled=!v||v.confirmed;confirm.textContent=current&&v&&!v.confirmed?'Sustituir confirmación':'Confirmar relación';}
+   select.addEventListener('change',state);state();card.append(select,reading,confirm);
    if(current)card.append(el('p','Confirmada en esta aparición.','lc-context-note'));
    body.append(card);
   }
