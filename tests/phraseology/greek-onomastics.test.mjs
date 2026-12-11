@@ -11,7 +11,7 @@ const g=createGreekLexicalPilot({phraseData:phrases,nameData:names}),id=x=>'grc:
 const find=(q,x)=>n.lookup(q).matches.find(m=>m.entry.id===id(x));
 const open=(text,opts={})=>g.openDocument({documentId:'fixture',revision:'r1',text,...opts});
 test('all simple-name identities and form evidence validated independently of pluriverbal catalogue',()=>{
- assert.equal(n.stats.entries,278);assert.equal(n.stats.forms,788);assert.equal(n.stats.collisions,1);
+ assert.equal(n.stats.entries,420);assert.equal(n.stats.forms,1159);assert.equal(n.stats.collisions,2);
  assert.equal(n.stats.entries,audit.totals.entries);assert.equal(g.stats.multiword.entries,163);
  for(const e of names.entries){
   const p=n.paradigm(e.id);assert.deepEqual(p.cases.map(c=>c.case),GREEK_CASES);
@@ -25,12 +25,12 @@ test('all simple-name identities and form evidence validated independently of pl
 test('irregular names preserve attested case evidence without inventing unattested forms',()=>{
  assert.ok(find('Διός','zeus'));assert.ok(find('Διὶ','zeus'));assert.ok(find('Δία','zeus'));
  assert.deepEqual(find('Δία','zeus').form.possibleCases,['accusative']);
- assert.equal(n.paradigm(id('zeus')).cases.find(c=>c.case==='vocative').forms.length,0);
+ assert.equal(n.paradigm(id('zeus')).cases.find(c=>c.case==='vocative').forms.length,names.entries.find(e=>e.id===id('zeus')).forms.filter(f=>f.possibleCases.includes('vocative')).length);
  assert.ok(find('Ἡρακλεῖ','herakles'));assert.ok(find('Ἡράκλεις','herakles'));
  assert.ok(find('Κύρῳ','kyros'));assert.ok(find('Κῦρε','kyros'));
  assert.ok(find('Σωκράτους','sokrates'));assert.ok(find('Ἀθηνῶν','athenai'));
  assert.equal(n.entry(id('athenai')).number,'plural');
- assert.equal(n.entry(id('athenai')).citation.lemmaAttested,false);
+ assert.equal(n.entry(id('athenai')).citation.lemmaAttested,names.entries.find(e=>e.id===id('athenai')).forms.some(f=>f.possibleCases.includes('nominative')));
  assert.equal(n.lookup('Δια').matches.length,0);
 });
 test('collision Ἕλλην retains two lexical identities and different case hypotheses',()=>{

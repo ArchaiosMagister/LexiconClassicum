@@ -3,42 +3,57 @@
   "sourceRevision": "8eaad8b8140c96ff6dbbb3aa750af81b88e46807",
   "phraseologyCommit": "f5658a00f3bdd26dd56843d2bd9835ca79fd02a8",
   "totals": {
-    "seeded": 291,
-    "entries": 278,
+    "seeded": 432,
+    "entries": 420,
     "category": {
-      "myth": 155,
+      "myth": 291,
       "person": 57,
-      "place": 66
+      "place": 72
     },
-    "forms": 788,
-    "evidence": 1118,
+    "forms": 1159,
+    "evidence": 1601,
     "possibleCompleteCaseCoverage": 9,
-    "observations": 4433,
-    "notAttested": 13,
-    "unattestedForms": 443,
-    "collisions": 1,
-    "paragraphs": 3285
+    "observations": 6085,
+    "notAttested": 12,
+    "unattestedForms": 652,
+    "collisions": 2,
+    "paragraphs": 3653,
+    "cleanParagraphs": 3285,
+    "recoveredParagraphs": 368,
+    "addedEntries": 142,
+    "addedForms": 371,
+    "priorUnattestedRecovered": 5
   },
   "sourceCoverage": [
     {
       "source": "xen-an",
-      "paragraphs": 1367
+      "clean": 1367,
+      "recovered": 90,
+      "stillSkipped": 12
     },
     {
       "source": "xen-hell",
-      "paragraphs": 1041
+      "clean": 1041,
+      "recovered": 105,
+      "stillSkipped": 0
     },
     {
       "source": "xen-mem",
-      "paragraphs": 554
+      "clean": 554,
+      "recovered": 54,
+      "stillSkipped": 0
     },
     {
       "source": "apol-bibl",
-      "paragraphs": 192
+      "clean": 192,
+      "recovered": 76,
+      "stillSkipped": 2
     },
     {
       "source": "apol-epit",
-      "paragraphs": 131
+      "clean": 131,
+      "recovered": 43,
+      "stillSkipped": 4
     }
   ],
   "collisions": [
@@ -48,19 +63,16 @@
         "grc:proper:helle",
         "grc:proper:hellen"
       ]
+    },
+    {
+      "key": "βίασ",
+      "ids": [
+        "grc:proper:bia",
+        "grc:proper:bias"
+      ]
     }
   ],
   "unattested": [
-    {
-      "id": "grc:proper:thaumas",
-      "lemma": "Θαύμας",
-      "meaning": "Taumante"
-    },
-    {
-      "id": "grc:proper:paris",
-      "lemma": "Πάρις",
-      "meaning": "Paris"
-    },
     {
       "id": "grc:proper:kassandra",
       "lemma": "Κασσάνδρα",
@@ -70,21 +82,6 @@
       "id": "grc:proper:oileus",
       "lemma": "Ὀϊλεύς",
       "meaning": "Oileo"
-    },
-    {
-      "id": "grc:proper:aktaion",
-      "lemma": "Ἀκταίων",
-      "meaning": "Acteón"
-    },
-    {
-      "id": "grc:proper:pentheus",
-      "lemma": "Πενθεύς",
-      "meaning": "Penteo"
-    },
-    {
-      "id": "grc:proper:pyrrha",
-      "lemma": "Πύρρα",
-      "meaning": "Pirra"
     },
     {
       "id": "grc:proper:solon",
@@ -115,6 +112,26 @@
       "id": "grc:proper:parrhasia",
       "lemma": "Παρρασία",
       "meaning": "Parrasia"
+    },
+    {
+      "id": "grc:proper:hymenaios",
+      "lemma": "Ὑμέναιος",
+      "meaning": "Himeneo"
+    },
+    {
+      "id": "grc:proper:geryon",
+      "lemma": "Γηρυών",
+      "meaning": "Gerión"
+    },
+    {
+      "id": "grc:proper:kerkyon",
+      "lemma": "Κερκύων",
+      "meaning": "Cerción"
+    },
+    {
+      "id": "grc:proper:akesanor",
+      "lemma": "Ἀκεσάνωρ",
+      "meaning": "Acesánor"
     }
   ],
   "unattestedForms": [
@@ -197,13 +214,6 @@
       ]
     },
     {
-      "id": "grc:proper:hestia",
-      "form": "Ἑστίαν",
-      "possibleCases": [
-        "accusative"
-      ]
-    },
-    {
       "id": "grc:proper:athena",
       "form": "Ἀθήνη",
       "possibleCases": [
@@ -243,13 +253,6 @@
       "form": "Ἄρτεμι",
       "possibleCases": [
         "vocative"
-      ]
-    },
-    {
-      "id": "grc:proper:ares",
-      "form": "Ἄρης",
-      "possibleCases": [
-        "nominative"
       ]
     },
     {
@@ -299,13 +302,6 @@
       "form": "Διονύσῳ",
       "possibleCases": [
         "dative"
-      ]
-    },
-    {
-      "id": "grc:proper:dionysos",
-      "form": "Διόνυσον",
-      "possibleCases": [
-        "accusative"
       ]
     },
     {
@@ -387,13 +383,6 @@
     },
     {
       "id": "grc:proper:hyperion",
-      "form": "Ὑπερίονος",
-      "possibleCases": [
-        "genitive"
-      ]
-    },
-    {
-      "id": "grc:proper:hyperion",
       "form": "Ὑπερίονι",
       "possibleCases": [
         "dative"
@@ -443,13 +432,6 @@
     },
     {
       "id": "grc:proper:kreios",
-      "form": "Κρείου",
-      "possibleCases": [
-        "genitive"
-      ]
-    },
-    {
-      "id": "grc:proper:kreios",
       "form": "Κρείῳ",
       "possibleCases": [
         "dative"
@@ -492,13 +474,6 @@
     },
     {
       "id": "grc:proper:phoibe",
-      "form": "Φοίβη",
-      "possibleCases": [
-        "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:phoibe",
       "form": "Φοίβῃ",
       "possibleCases": [
         "dative"
@@ -516,13 +491,6 @@
       "form": "Θεία",
       "possibleCases": [
         "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:theia",
-      "form": "Θείας",
-      "possibleCases": [
-        "genitive"
       ]
     },
     {
@@ -551,13 +519,6 @@
       "form": "Ἀστερίᾳ",
       "possibleCases": [
         "dative"
-      ]
-    },
-    {
-      "id": "grc:proper:asteria",
-      "form": "Ἀστερίαν",
-      "possibleCases": [
-        "accusative"
       ]
     },
     {
@@ -611,13 +572,6 @@
     },
     {
       "id": "grc:proper:styx",
-      "form": "Στύξ",
-      "possibleCases": [
-        "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:styx",
       "form": "Στυγί",
       "possibleCases": [
         "dative"
@@ -628,13 +582,6 @@
       "form": "Στύγα",
       "possibleCases": [
         "accusative"
-      ]
-    },
-    {
-      "id": "grc:proper:nike",
-      "form": "Νίκης",
-      "possibleCases": [
-        "genitive"
       ]
     },
     {
@@ -653,23 +600,9 @@
     },
     {
       "id": "grc:proper:metis",
-      "form": "Μῆτις",
-      "possibleCases": [
-        "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:metis",
       "form": "Μήτιδος",
       "possibleCases": [
         "genitive"
-      ]
-    },
-    {
-      "id": "grc:proper:metis",
-      "form": "Μήτιδι",
-      "possibleCases": [
-        "dative"
       ]
     },
     {
@@ -684,13 +617,6 @@
       "form": "Προμηθεῦ",
       "possibleCases": [
         "vocative"
-      ]
-    },
-    {
-      "id": "grc:proper:epimetheus",
-      "form": "Ἐπιμηθέως",
-      "possibleCases": [
-        "genitive"
       ]
     },
     {
@@ -722,38 +648,10 @@
       ]
     },
     {
-      "id": "grc:proper:chiron",
-      "form": "Χείρωνι",
-      "possibleCases": [
-        "dative"
-      ]
-    },
-    {
-      "id": "grc:proper:nereus",
-      "form": "Νηρεύς",
-      "possibleCases": [
-        "nominative"
-      ]
-    },
-    {
       "id": "grc:proper:nereus",
       "form": "Νηρεῖ",
       "possibleCases": [
         "dative"
-      ]
-    },
-    {
-      "id": "grc:proper:nereus",
-      "form": "Νηρέα",
-      "possibleCases": [
-        "accusative"
-      ]
-    },
-    {
-      "id": "grc:proper:phorkos",
-      "form": "Φόρκος",
-      "possibleCases": [
-        "nominative"
       ]
     },
     {
@@ -772,20 +670,6 @@
     },
     {
       "id": "grc:proper:thaumas",
-      "form": "Θαύμας",
-      "possibleCases": [
-        "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:thaumas",
-      "form": "Θαύμαντος",
-      "possibleCases": [
-        "genitive"
-      ]
-    },
-    {
-      "id": "grc:proper:thaumas",
       "form": "Θαύμαντι",
       "possibleCases": [
         "dative"
@@ -796,13 +680,6 @@
       "form": "Θαύμαντα",
       "possibleCases": [
         "accusative"
-      ]
-    },
-    {
-      "id": "grc:proper:keto",
-      "form": "Κητοῦς",
-      "possibleCases": [
-        "genitive"
       ]
     },
     {
@@ -821,30 +698,9 @@
     },
     {
       "id": "grc:proper:amphitrite",
-      "form": "Ἀμφιτρίτης",
-      "possibleCases": [
-        "genitive"
-      ]
-    },
-    {
-      "id": "grc:proper:amphitrite",
       "form": "Ἀμφιτρίτῃ",
       "possibleCases": [
         "dative"
-      ]
-    },
-    {
-      "id": "grc:proper:amphitrite",
-      "form": "Ἀμφιτρίτην",
-      "possibleCases": [
-        "accusative"
-      ]
-    },
-    {
-      "id": "grc:proper:iris",
-      "form": "Ἶρις",
-      "possibleCases": [
-        "nominative"
       ]
     },
     {
@@ -981,20 +837,6 @@
       ]
     },
     {
-      "id": "grc:proper:paris",
-      "form": "Πάριν",
-      "possibleCases": [
-        "accusative"
-      ]
-    },
-    {
-      "id": "grc:proper:hekabe",
-      "form": "Ἑκάβης",
-      "possibleCases": [
-        "genitive"
-      ]
-    },
-    {
       "id": "grc:proper:hekabe",
       "form": "Ἑκάβῃ",
       "possibleCases": [
@@ -1093,13 +935,6 @@
       ]
     },
     {
-      "id": "grc:proper:pelops",
-      "form": "Πέλοπι",
-      "possibleCases": [
-        "dative"
-      ]
-    },
-    {
       "id": "grc:proper:tantalos",
       "form": "Ταντάλῳ",
       "possibleCases": [
@@ -1122,20 +957,6 @@
     },
     {
       "id": "grc:proper:patroklos",
-      "form": "Πάτροκλος",
-      "possibleCases": [
-        "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:patroklos",
-      "form": "Πατρόκλου",
-      "possibleCases": [
-        "genitive"
-      ]
-    },
-    {
-      "id": "grc:proper:patroklos",
       "form": "Πατρόκλῳ",
       "possibleCases": [
         "dative"
@@ -1153,13 +974,6 @@
       "form": "Πηνελόπῃ",
       "possibleCases": [
         "dative"
-      ]
-    },
-    {
-      "id": "grc:proper:laertes",
-      "form": "Λαέρτου",
-      "possibleCases": [
-        "genitive"
       ]
     },
     {
@@ -1297,13 +1111,6 @@
     },
     {
       "id": "grc:proper:philoctetes",
-      "form": "Φιλοκτήτης",
-      "possibleCases": [
-        "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:philoctetes",
       "form": "Φιλοκτήτῃ",
       "possibleCases": [
         "dative"
@@ -1321,13 +1128,6 @@
       "form": "Τεῦκρον",
       "possibleCases": [
         "accusative"
-      ]
-    },
-    {
-      "id": "grc:proper:telamon",
-      "form": "Τελαμῶνος",
-      "possibleCases": [
-        "genitive"
       ]
     },
     {
@@ -1359,20 +1159,6 @@
       ]
     },
     {
-      "id": "grc:proper:kalchas",
-      "form": "Κάλχαντι",
-      "possibleCases": [
-        "dative"
-      ]
-    },
-    {
-      "id": "grc:proper:aineias",
-      "form": "Αἰνείου",
-      "possibleCases": [
-        "genitive"
-      ]
-    },
-    {
       "id": "grc:proper:anchises",
       "form": "Ἀγχίσῃ",
       "possibleCases": [
@@ -1401,24 +1187,10 @@
       ]
     },
     {
-      "id": "grc:proper:danaos",
-      "form": "Δαναῷ",
-      "possibleCases": [
-        "dative"
-      ]
-    },
-    {
       "id": "grc:proper:danae",
       "form": "Δανάῃ",
       "possibleCases": [
         "dative"
-      ]
-    },
-    {
-      "id": "grc:proper:akrisios",
-      "form": "Ἀκρισίου",
-      "possibleCases": [
-        "genitive"
       ]
     },
     {
@@ -1452,13 +1224,6 @@
     {
       "id": "grc:proper:andromeda",
       "form": "Ἀνδρομέδην",
-      "possibleCases": [
-        "accusative"
-      ]
-    },
-    {
-      "id": "grc:proper:kepheus",
-      "form": "Κηφέα",
       "possibleCases": [
         "accusative"
       ]
@@ -1506,29 +1271,8 @@
       ]
     },
     {
-      "id": "grc:proper:alkmene",
-      "form": "Ἀλκμήνην",
-      "possibleCases": [
-        "accusative"
-      ]
-    },
-    {
-      "id": "grc:proper:iphikles",
-      "form": "Ἰφικλεῖ",
-      "possibleCases": [
-        "dative"
-      ]
-    },
-    {
       "id": "grc:proper:iolaos",
       "form": "Ἰόλαος",
-      "possibleCases": [
-        "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:deianeira",
-      "form": "Δηιάνειρα",
       "possibleCases": [
         "nominative"
       ]
@@ -1538,13 +1282,6 @@
       "form": "Δηϊάνειρα",
       "possibleCases": [
         "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:deianeira",
-      "form": "Δηιανείρας",
-      "possibleCases": [
-        "genitive"
       ]
     },
     {
@@ -1576,31 +1313,10 @@
       ]
     },
     {
-      "id": "grc:proper:nessos",
-      "form": "Νέσσου",
-      "possibleCases": [
-        "genitive"
-      ]
-    },
-    {
-      "id": "grc:proper:aison",
-      "form": "Αἴσονος",
-      "possibleCases": [
-        "genitive"
-      ]
-    },
-    {
       "id": "grc:proper:aison",
       "form": "Αἴσονι",
       "possibleCases": [
         "dative"
-      ]
-    },
-    {
-      "id": "grc:proper:pelias",
-      "form": "Πελίαν",
-      "possibleCases": [
-        "accusative"
       ]
     },
     {
@@ -1633,13 +1349,6 @@
     },
     {
       "id": "grc:proper:eurydike",
-      "form": "Εὐρυδίκη",
-      "possibleCases": [
-        "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:eurydike",
       "form": "Εὐρυδίκῃ",
       "possibleCases": [
         "dative"
@@ -1661,30 +1370,9 @@
     },
     {
       "id": "grc:proper:pasiphae",
-      "form": "Πασιφάη",
-      "possibleCases": [
-        "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:pasiphae",
       "form": "Πασιφάῃ",
       "possibleCases": [
         "dative"
-      ]
-    },
-    {
-      "id": "grc:proper:ariadne",
-      "form": "Ἀριάδνην",
-      "possibleCases": [
-        "accusative"
-      ]
-    },
-    {
-      "id": "grc:proper:phaidra",
-      "form": "Φαίδρα",
-      "possibleCases": [
-        "nominative"
       ]
     },
     {
@@ -1692,13 +1380,6 @@
       "form": "Φαίδρᾳ",
       "possibleCases": [
         "dative"
-      ]
-    },
-    {
-      "id": "grc:proper:ikaros",
-      "form": "Ἴκαρος",
-      "possibleCases": [
-        "nominative"
       ]
     },
     {
@@ -1713,13 +1394,6 @@
       "form": "Ἴκαρον",
       "possibleCases": [
         "accusative"
-      ]
-    },
-    {
-      "id": "grc:proper:hippolytos",
-      "form": "Ἱππόλυτος",
-      "possibleCases": [
-        "nominative"
       ]
     },
     {
@@ -1814,13 +1488,6 @@
       ]
     },
     {
-      "id": "grc:proper:kadmos",
-      "form": "Κάδμου",
-      "possibleCases": [
-        "genitive"
-      ]
-    },
-    {
       "id": "grc:proper:europa",
       "form": "Εὐρώπη",
       "possibleCases": [
@@ -1829,37 +1496,9 @@
     },
     {
       "id": "grc:proper:semele",
-      "form": "Σεμέλης",
-      "possibleCases": [
-        "genitive"
-      ]
-    },
-    {
-      "id": "grc:proper:semele",
       "form": "Σεμέλῃ",
       "possibleCases": [
         "dative"
-      ]
-    },
-    {
-      "id": "grc:proper:semele",
-      "form": "Σεμέλην",
-      "possibleCases": [
-        "accusative"
-      ]
-    },
-    {
-      "id": "grc:proper:aktaion",
-      "form": "Ἀκταίων",
-      "possibleCases": [
-        "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:aktaion",
-      "form": "Ἀκταίωνος",
-      "possibleCases": [
-        "genitive"
       ]
     },
     {
@@ -1878,13 +1517,6 @@
     },
     {
       "id": "grc:proper:pentheus",
-      "form": "Πενθεύς",
-      "possibleCases": [
-        "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:pentheus",
       "form": "Πενθέως",
       "possibleCases": [
         "genitive"
@@ -1895,13 +1527,6 @@
       "form": "Πενθεῖ",
       "possibleCases": [
         "dative"
-      ]
-    },
-    {
-      "id": "grc:proper:pentheus",
-      "form": "Πενθέα",
-      "possibleCases": [
-        "accusative"
       ]
     },
     {
@@ -1940,38 +1565,10 @@
       ]
     },
     {
-      "id": "grc:proper:amphion",
-      "form": "Ἀμφίονα",
-      "possibleCases": [
-        "accusative"
-      ]
-    },
-    {
-      "id": "grc:proper:zethos",
-      "form": "Ζήθου",
-      "possibleCases": [
-        "genitive"
-      ]
-    },
-    {
       "id": "grc:proper:zethos",
       "form": "Ζήθῳ",
       "possibleCases": [
         "dative"
-      ]
-    },
-    {
-      "id": "grc:proper:zethos",
-      "form": "Ζῆθον",
-      "possibleCases": [
-        "accusative"
-      ]
-    },
-    {
-      "id": "grc:proper:atalante",
-      "form": "Ἀταλάντης",
-      "possibleCases": [
-        "genitive"
       ]
     },
     {
@@ -1982,52 +1579,10 @@
       ]
     },
     {
-      "id": "grc:proper:deukalion",
-      "form": "Δευκαλίων",
-      "possibleCases": [
-        "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:deukalion",
-      "form": "Δευκαλίωνα",
-      "possibleCases": [
-        "accusative"
-      ]
-    },
-    {
-      "id": "grc:proper:pyrrha",
-      "form": "Πύρρα",
-      "possibleCases": [
-        "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:pyrrha",
-      "form": "Πύρρας",
-      "possibleCases": [
-        "genitive"
-      ]
-    },
-    {
       "id": "grc:proper:pyrrha",
       "form": "Πύρρᾳ",
       "possibleCases": [
         "dative"
-      ]
-    },
-    {
-      "id": "grc:proper:pyrrha",
-      "form": "Πύρραν",
-      "possibleCases": [
-        "accusative"
-      ]
-    },
-    {
-      "id": "grc:proper:doros",
-      "form": "Δώρου",
-      "possibleCases": [
-        "genitive"
       ]
     },
     {
@@ -2206,13 +1761,6 @@
       ]
     },
     {
-      "id": "grc:proper:kallikratidas",
-      "form": "Καλλικρατίδαν",
-      "possibleCases": [
-        "accusative"
-      ]
-    },
-    {
       "id": "grc:proper:mindaros",
       "form": "Μινδάρῳ",
       "possibleCases": [
@@ -2250,13 +1798,6 @@
     {
       "id": "grc:proper:epameinondas",
       "form": "Ἐπαμεινώνδᾳ",
-      "possibleCases": [
-        "dative"
-      ]
-    },
-    {
-      "id": "grc:proper:iphikrates",
-      "form": "Ἰφικράτει",
       "possibleCases": [
         "dative"
       ]
@@ -2382,20 +1923,6 @@
     },
     {
       "id": "grc:proper:aristodemos",
-      "form": "Ἀριστόδημος",
-      "possibleCases": [
-        "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:aristodemos",
-      "form": "Ἀριστοδήμου",
-      "possibleCases": [
-        "genitive"
-      ]
-    },
-    {
-      "id": "grc:proper:aristodemos",
       "form": "Ἀριστοδήμῳ",
       "possibleCases": [
         "dative"
@@ -2459,13 +1986,6 @@
     },
     {
       "id": "grc:proper:hesiodos",
-      "form": "Ἡσιόδου",
-      "possibleCases": [
-        "genitive"
-      ]
-    },
-    {
-      "id": "grc:proper:hesiodos",
       "form": "Ἡσιόδῳ",
       "possibleCases": [
         "dative"
@@ -2507,29 +2027,8 @@
       ]
     },
     {
-      "id": "grc:proper:lykourgos",
-      "form": "Λυκούργῳ",
-      "possibleCases": [
-        "dative"
-      ]
-    },
-    {
       "id": "grc:proper:athenai",
       "form": "Ἀθῆναι",
-      "possibleCases": [
-        "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:sparte",
-      "form": "Σπάρτη",
-      "possibleCases": [
-        "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:lakedaimon",
-      "form": "Λακεδαίμων",
       "possibleCases": [
         "nominative"
       ]
@@ -2567,13 +2066,6 @@
       "form": "Ὀλυμπίας",
       "possibleCases": [
         "genitive"
-      ]
-    },
-    {
-      "id": "grc:proper:olympos",
-      "form": "Ὄλυμπος",
-      "possibleCases": [
-        "nominative"
       ]
     },
     {
@@ -2626,13 +2118,6 @@
       ]
     },
     {
-      "id": "grc:proper:delos",
-      "form": "Δήλῳ",
-      "possibleCases": [
-        "dative"
-      ]
-    },
-    {
       "id": "grc:proper:kypros",
       "form": "Κύπρος",
       "possibleCases": [
@@ -2644,13 +2129,6 @@
       "form": "Σάμος",
       "possibleCases": [
         "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:samos",
-      "form": "Σάμῳ",
-      "possibleCases": [
-        "dative"
       ]
     },
     {
@@ -2672,13 +2150,6 @@
       "form": "Ἰθάκη",
       "possibleCases": [
         "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:ithake",
-      "form": "Ἰθάκης",
-      "possibleCases": [
-        "genitive"
       ]
     },
     {
@@ -2721,13 +2192,6 @@
       "form": "Θεσσαλία",
       "possibleCases": [
         "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:thettalia",
-      "form": "Θεσσαλίᾳ",
-      "possibleCases": [
-        "dative"
       ]
     },
     {
@@ -2823,13 +2287,6 @@
       ]
     },
     {
-      "id": "grc:proper:miletos",
-      "form": "Μίλητος",
-      "possibleCases": [
-        "nominative"
-      ]
-    },
-    {
       "id": "grc:proper:ephesos",
       "form": "Ἔφεσος",
       "possibleCases": [
@@ -2841,13 +2298,6 @@
       "form": "Εὐφράτης",
       "possibleCases": [
         "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:euphrates",
-      "form": "Εὐφράτῃ",
-      "possibleCases": [
-        "dative"
       ]
     },
     {
@@ -2911,41 +2361,6 @@
       "form": "Συρία",
       "possibleCases": [
         "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:syria",
-      "form": "Συρίᾳ",
-      "possibleCases": [
-        "dative"
-      ]
-    },
-    {
-      "id": "grc:proper:syria",
-      "form": "Συρίαν",
-      "possibleCases": [
-        "accusative"
-      ]
-    },
-    {
-      "id": "grc:proper:aigyptos",
-      "form": "Αἴγυπτος",
-      "possibleCases": [
-        "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:aigyptos",
-      "form": "Αἰγύπτου",
-      "possibleCases": [
-        "genitive"
-      ]
-    },
-    {
-      "id": "grc:proper:aigyptos",
-      "form": "Αἰγύπτῳ",
-      "possibleCases": [
-        "dative"
       ]
     },
     {
@@ -3023,13 +2438,6 @@
       "form": "Χαλκηδόνα",
       "possibleCases": [
         "accusative"
-      ]
-    },
-    {
-      "id": "grc:proper:trapezous",
-      "form": "Τραπεζοῦς",
-      "possibleCases": [
-        "nominative"
       ]
     },
     {
@@ -3114,13 +2522,6 @@
       "form": "Στύμφαλος",
       "possibleCases": [
         "nominative"
-      ]
-    },
-    {
-      "id": "grc:proper:stymphalos",
-      "form": "Στυμφάλου",
-      "possibleCases": [
-        "genitive"
       ]
     },
     {
@@ -3220,6 +2621,2085 @@
       "possibleCases": [
         "nominative"
       ]
+    },
+    {
+      "id": "grc:proper:briareos",
+      "form": "Βριάρεως",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:briareos",
+      "form": "Βριάρεω",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:briareos",
+      "form": "Βριάρεῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:gyes",
+      "form": "Γύης",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:gyes",
+      "form": "Γύου",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:gyes",
+      "form": "Γύῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:kottos",
+      "form": "Κόττος",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:kottos",
+      "form": "Κόττου",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:kottos",
+      "form": "Κόττῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:arges",
+      "form": "Ἄργης",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:arges",
+      "form": "Ἄργῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:steropes",
+      "form": "Στερόπης",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:steropes",
+      "form": "Στερόπου",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:brontes",
+      "form": "Βρόντης",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:brontes",
+      "form": "Βρόντου",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:brontes",
+      "form": "Βρόντῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:alekto",
+      "form": "Ἀληκτοῦς",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:alekto",
+      "form": "Ἀληκτοῖ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:alekto",
+      "form": "Ἀληκτῶ",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:tisiphone",
+      "form": "Τισιφόνης",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:tisiphone",
+      "form": "Τισιφόνῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:megaira",
+      "form": "Μεγαίρας",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:megaira",
+      "form": "Μεγαίρᾳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:megaira",
+      "form": "Μέγαιραν",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:melisseus",
+      "form": "Μελισσεύς",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:melisseus",
+      "form": "Μελισσεῖ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:melisseus",
+      "form": "Μελισσέα",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:amaltheia",
+      "form": "Ἀμαλθείᾳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:amaltheia",
+      "form": "Ἀμάλθειαν",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:kampe",
+      "form": "Κάμπη",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:kampe",
+      "form": "Κάμπης",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:kampe",
+      "form": "Κάμπῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:eurynome",
+      "form": "Εὐρυνόμη",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:eurynome",
+      "form": "Εὐρυνόμῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:eurynome",
+      "form": "Εὐρυνόμην",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:eurybia",
+      "form": "Εὐρυβίᾳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:eurybia",
+      "form": "Εὐρυβίαν",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:astraios",
+      "form": "Ἀστραίῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:astraios",
+      "form": "Ἀστραῖον",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:pallas",
+      "form": "Πάλλαντι",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:menoitios",
+      "form": "Μενοιτίῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:menoitios",
+      "form": "Μενοίτιον",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:philyra",
+      "form": "Φιλύρα",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:philyra",
+      "form": "Φιλύρᾳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:kratos",
+      "form": "Κράτους",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:kratos",
+      "form": "Κράτει",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:zelos",
+      "form": "Ζήλου",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:zelos",
+      "form": "Ζήλῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:zelos",
+      "form": "Ζῆλον",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:bia",
+      "form": "Βίᾳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:bia",
+      "form": "Βίαν",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:aello",
+      "form": "Ἀελλοῦς",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:aello",
+      "form": "Ἀελλοῖ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:aello",
+      "form": "Ἀελλῶ",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:okypete",
+      "form": "Ὠκυπέτης",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:okypete",
+      "form": "Ὠκυπέτῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:doris",
+      "form": "Δωρίδι",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:doris",
+      "form": "Δωρίδα",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:galateia",
+      "form": "Γαλατείας",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:galateia",
+      "form": "Γαλατείᾳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:galateia",
+      "form": "Γαλάτειαν",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:psamathe",
+      "form": "Ψαμάθης",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:psamathe",
+      "form": "Ψαμάθην",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:speio",
+      "form": "Σπειοῦς",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:speio",
+      "form": "Σπειοῖ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:speio",
+      "form": "Σπειῶ",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:klotho",
+      "form": "Κλωθοῦς",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:klotho",
+      "form": "Κλωθοῖ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:klotho",
+      "form": "Κλωθῶ",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:lachesis",
+      "form": "Λάχεσις",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:lachesis",
+      "form": "Λαχέσεως",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:lachesis",
+      "form": "Λαχέσει",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:atropos",
+      "form": "Ἄτροπος",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:atropos",
+      "form": "Ἀτρόπου",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:atropos",
+      "form": "Ἀτρόπῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:eunomia",
+      "form": "Εὐνομία",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:eunomia",
+      "form": "Εὐνομίας",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:eunomia",
+      "form": "Εὐνομίᾳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:dike",
+      "form": "Δίκη",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:dike",
+      "form": "Δίκης",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:dike",
+      "form": "Δίκῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:eirene",
+      "form": "Εἰρήνη",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:eirene",
+      "form": "Εἰρήνης",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:eirene",
+      "form": "Εἰρήνῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:aglaia",
+      "form": "Ἀγλαΐα",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:aglaia",
+      "form": "Ἀγλαΐᾳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:aglaia",
+      "form": "Ἀγλαΐαν",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:euphrosyne",
+      "form": "Εὐφροσύνη",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:euphrosyne",
+      "form": "Εὐφροσύνης",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:euphrosyne",
+      "form": "Εὐφροσύνῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:thaleia",
+      "form": "Θάλεια",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:thaleia",
+      "form": "Θαλεία",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:thaleia",
+      "form": "Θαλείᾳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:thaleia",
+      "form": "Θαλείαν",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:kalliope",
+      "form": "Καλλιόπη",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:kalliope",
+      "form": "Καλλιόπῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:kleio",
+      "form": "Κλειοῦς",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:kleio",
+      "form": "Κλειοῖ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:kleio",
+      "form": "Κλειῶ",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:melpomene",
+      "form": "Μελπομένη",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:melpomene",
+      "form": "Μελπομένῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:euterpe",
+      "form": "Εὐτέρπη",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:euterpe",
+      "form": "Εὐτέρπῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:erato",
+      "form": "Ἐρατοῖ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:erato",
+      "form": "Ἐρατῶ",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:terpsichore",
+      "form": "Τερψιχόρη",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:terpsichore",
+      "form": "Τερψιχόρης",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:terpsichore",
+      "form": "Τερψιχόρῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:ourania",
+      "form": "Οὐρανία",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:ourania",
+      "form": "Οὐρανίας",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:ourania",
+      "form": "Οὐρανίᾳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:polyhymnia",
+      "form": "Πολύμνια",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:polyhymnia",
+      "form": "Πολυμνία",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:polyhymnia",
+      "form": "Πολυύμνια",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:polyhymnia",
+      "form": "Πολυμνίας",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:polyhymnia",
+      "form": "Πολυυμνίας",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:polyhymnia",
+      "form": "Πολυμνίᾳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:polyhymnia",
+      "form": "Πολύμνιαν",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:linos",
+      "form": "Λίνῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:hymenaios",
+      "form": "Ὑμέναιος",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:hymenaios",
+      "form": "Ὑμεναίου",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:hymenaios",
+      "form": "Ὑμεναίῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:hymenaios",
+      "form": "Ὑμέναιον",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:tityos",
+      "form": "Τιτυός",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:tityos",
+      "form": "Τιτυοῦ",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:tityos",
+      "form": "Τιτυῷ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:python",
+      "form": "Πύθωνος",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:python",
+      "form": "Πύθωνι",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:python",
+      "form": "Πύθωνα",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:orion",
+      "form": "Ὠρίωνι",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:asklepios",
+      "form": "Ἀσκληπιός",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:asklepios",
+      "form": "Ἀσκληπιῷ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:koronis",
+      "form": "Κορωνίς",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:koronis",
+      "form": "Κορωνίδι",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:koronis",
+      "form": "Κορωνίδα",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:alkyoneus",
+      "form": "Ἀλκυονέως",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:alkyoneus",
+      "form": "Ἀλκυονεῖ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:porphyrion",
+      "form": "Πορφυρίωνος",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:porphyrion",
+      "form": "Πορφυρίωνι",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:porphyrion",
+      "form": "Πορφυρίωνα",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:polybotes",
+      "form": "Πολυβώτου",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:polybotes",
+      "form": "Πολυβώτῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:polybotes",
+      "form": "Πολυβώτην",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:enkelados",
+      "form": "Ἐγκελάδου",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:enkelados",
+      "form": "Ἐγκέλαδον",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:mimas",
+      "form": "Μίμας",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:mimas",
+      "form": "Μίμαντος",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:mimas",
+      "form": "Μίμαντι",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:ephialtes",
+      "form": "Ἐφιάλτῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:otos",
+      "form": "Ὤτου",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:otos",
+      "form": "Ὤτῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:pandora",
+      "form": "Πανδώρα",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:pandora",
+      "form": "Πανδώρᾳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:pandora",
+      "form": "Πανδώραν",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:ino",
+      "form": "Ἰνοῖ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:ino",
+      "form": "Ἰνῶ",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:learchos",
+      "form": "Λεάρχου",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:learchos",
+      "form": "Λεάρχῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:melikertes",
+      "form": "Μελικέρτου",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:athamas",
+      "form": "Ἀθάμαντος",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:athamas",
+      "form": "Ἀθάμαντι",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:nephele",
+      "form": "Νεφέλῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:nephele",
+      "form": "Νεφέλην",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:salmoneus",
+      "form": "Σαλμωνεῖ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:tyro",
+      "form": "Τυροῦς",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:tyro",
+      "form": "Τυροῖ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:tyro",
+      "form": "Τυρῶ",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:melampous",
+      "form": "Μελάμποδα",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:anaxibia",
+      "form": "Ἀναξιβία",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:anaxibia",
+      "form": "Ἀναξιβίας",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:anaxibia",
+      "form": "Ἀναξιβίᾳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:alkestis",
+      "form": "Ἀλκήστιδος",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:alkestis",
+      "form": "Ἀλκήστιδι",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:bellerophontes",
+      "form": "Βελλεροφόντῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:pegasos",
+      "form": "Πηγάσου",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:pegasos",
+      "form": "Πηγάσῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:chimaira",
+      "form": "Χίμαιρα",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:chimaira",
+      "form": "Χιμαίρας",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:chimaira",
+      "form": "Χιμαίρᾳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:sisyphos",
+      "form": "Σισύφῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:autolykos",
+      "form": "Αὐτολύκῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:autolykos",
+      "form": "Αὐτόλυκον",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:antaios",
+      "form": "Ἀνταίου",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:antaios",
+      "form": "Ἀνταίῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:antaios",
+      "form": "Ἀνταῖον",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:bousiris",
+      "form": "Βουσίριδος",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:bousiris",
+      "form": "Βουσίριδι",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:geryon",
+      "form": "Γηρυών",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:geryon",
+      "form": "Γηρυόνος",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:geryon",
+      "form": "Γηρυόνι",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:geryon",
+      "form": "Γηρυόνα",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:orthos",
+      "form": "Ὄρθρος",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:orthos",
+      "form": "Ὄρθου",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:orthos",
+      "form": "Ὄρθρου",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:orthos",
+      "form": "Ὄρθῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:orthos",
+      "form": "Ὄρθρῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:orthos",
+      "form": "Ὄρθον",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:orthos",
+      "form": "Ὄρθρον",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:kerberos",
+      "form": "Κερβέρου",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:kerberos",
+      "form": "Κερβέρῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:augeias",
+      "form": "Αὐγείᾳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:phyleus",
+      "form": "Φυλεῖ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:hippolyte",
+      "form": "Ἱππολύτῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:omphale",
+      "form": "Ὀμφάλην",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:iole",
+      "form": "Ἰόλη",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:iole",
+      "form": "Ἰόλῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:hyllos",
+      "form": "Ὕλλου",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:hyllos",
+      "form": "Ὕλλον",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:lichas",
+      "form": "Λίχου",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:lichas",
+      "form": "Λίχᾳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:skeiron",
+      "form": "Σκείρωνι",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:kerkyon",
+      "form": "Κερκύων",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:kerkyon",
+      "form": "Κερκύονος",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:kerkyon",
+      "form": "Κερκύονι",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:kerkyon",
+      "form": "Κερκύονα",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:damastes",
+      "form": "Δαμάστης",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:damastes",
+      "form": "Δαμάστου",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:damastes",
+      "form": "Δαμάστῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:polypemon",
+      "form": "Πολυπήμων",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:polypemon",
+      "form": "Πολυπήμονι",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:sinis",
+      "form": "Σίνιδος",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:sinis",
+      "form": "Σίνιδι",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:phaia",
+      "form": "Φαιά",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:phaia",
+      "form": "Φαιᾶς",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:phaia",
+      "form": "Φαιᾷ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:prokris",
+      "form": "Πρόκριδι",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:kekrops",
+      "form": "Κέκροπι",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:erichthonios",
+      "form": "Ἐριχθονίῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:erichthonios",
+      "form": "Ἐριχθόνιον",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:procne",
+      "form": "Πρόκνης",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:philomela",
+      "form": "Φιλομήλᾳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:tereus",
+      "form": "Τηρέως",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:itys",
+      "form": "Ἴτυς",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:itys",
+      "form": "Ἴτυος",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:itys",
+      "form": "Ἴτυϊ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:boutes",
+      "form": "Βούτου",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:boutes",
+      "form": "Βούτῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:pandrosos",
+      "form": "Πάνδροσος",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:aglauros",
+      "form": "Ἄγλαυρος",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:aglauros",
+      "form": "Ἄγραυλος",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:aglauros",
+      "form": "Ἀγλαύρου",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:aglauros",
+      "form": "Ἀγλαύρῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:aglauros",
+      "form": "Ἀγραύλῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:aglauros",
+      "form": "Ἄγλαυρον",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:herse",
+      "form": "Ἕρση",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:herse",
+      "form": "Ἕρσῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:minotauros",
+      "form": "Μινώταυρος",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:androgeos",
+      "form": "Ἀνδρόγεῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:rhadamanthys",
+      "form": "Ῥαδαμάνθυϊ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:sarpedon",
+      "form": "Σαρπηδόνος",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:sarpedon",
+      "form": "Σαρπηδόνι",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:talos",
+      "form": "Τάλωος",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:talos",
+      "form": "Τάλῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:talos",
+      "form": "Τάλων",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:talos",
+      "form": "Τάλωα",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:palamedes",
+      "form": "Παλαμήδει",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:palamedes",
+      "form": "Παλαμήδη",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:astyanax",
+      "form": "Ἀστυάνακτος",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:astyanax",
+      "form": "Ἀστυάνακτι",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:polyxene",
+      "form": "Πολυξένη",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:polyxene",
+      "form": "Πολυξένης",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:polyxene",
+      "form": "Πολυξένῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:khryseis",
+      "form": "Χρυσηίς",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:khryseis",
+      "form": "Χρυσηίδι",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:khryseis",
+      "form": "Χρυσηίδα",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:briseis",
+      "form": "Βρισηίς",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:briseis",
+      "form": "Βρισηίδος",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:briseis",
+      "form": "Βρισηίδι",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:polydoros",
+      "form": "Πολυδώρου",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:polydeukes",
+      "form": "Πολυδεύκει",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:polydeukes",
+      "form": "Πολυδεύκη",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:kastor",
+      "form": "Κάστορι",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:tyndareos",
+      "form": "Τυνδάρεῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:echion",
+      "form": "Ἐχίονος",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:echion",
+      "form": "Ἐχίονα",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:aristaios",
+      "form": "Ἀρισταίῳ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:aristaios",
+      "form": "Ἀρισταῖον",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:akesanor",
+      "form": "Ἀκεσάνωρ",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:akesanor",
+      "form": "Ἀκεσάνορος",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:akesanor",
+      "form": "Ἀκεσάνορι",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:akesanor",
+      "form": "Ἀκεσάνορα",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:autonoe",
+      "form": "Αὐτονόῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:kadmeia",
+      "form": "Καδμείας",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:anaphe",
+      "form": "Ἀνάφη",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:anaphe",
+      "form": "Ἀνάφης",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:anaphe",
+      "form": "Ἀνάφῃ",
+      "possibleCases": [
+        "dative"
+      ]
+    },
+    {
+      "id": "grc:proper:pallene",
+      "form": "Παλλήνη",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:pallene",
+      "form": "Παλλήνην",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:phlegra",
+      "form": "Φλέγραι",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:phlegra",
+      "form": "Φλεγραίων",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:phlegra",
+      "form": "Φλεγραῶν",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:phlegra",
+      "form": "Φλέγρας",
+      "possibleCases": [
+        "accusative"
+      ]
+    },
+    {
+      "id": "grc:proper:krommyon",
+      "form": "Κρομμυών",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:krommyon",
+      "form": "Κρομμυῶνος",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:skeironides",
+      "form": "Σκειρωνίδες",
+      "possibleCases": [
+        "nominative"
+      ]
+    },
+    {
+      "id": "grc:proper:skeironides",
+      "form": "Σκειρωνίδων",
+      "possibleCases": [
+        "genitive"
+      ]
+    },
+    {
+      "id": "grc:proper:skeironides",
+      "form": "Σκειρωνίσι",
+      "possibleCases": [
+        "dative"
+      ]
     }
   ],
   "notes": [
@@ -3227,6 +4707,425 @@
     "Possible case labels derive from explicitly supplied morphological hypotheses and surface matching; syncretic cases remain unresolved.",
     "Unattested hypotheses are excluded from runtime catalogue. No automatically generated endings.",
     "The nominative citation, gender and Spanish name are editorial; lexical homographs and referents require confirmation.",
-    "No text corpus or private dictionary imported. Source and licence metadata in catalogue."
+    "No text corpus or private dictionary imported. Source and licence metadata in catalogue.",
+    "The original 3285 clean paragraphs remain first and unchanged; recovered paragraphs are appended so existing first-source references are preserved. Recovery discards bracketed paragraphs, unknown tags and all ignored editorial or quoted subtrees; possible fragments next to removed markup are discarded. Recovery is single-name only, not phraseology or contextual certification."
+  ],
+  "previousCommit": "bc1ecad9f4e89409e96e6f0d6f67006af82f3839",
+  "addedIds": [
+    "grc:proper:thaumas",
+    "grc:proper:paris",
+    "grc:proper:aktaion",
+    "grc:proper:pentheus",
+    "grc:proper:pyrrha",
+    "grc:proper:briareos",
+    "grc:proper:gyes",
+    "grc:proper:kottos",
+    "grc:proper:arges",
+    "grc:proper:steropes",
+    "grc:proper:brontes",
+    "grc:proper:alekto",
+    "grc:proper:tisiphone",
+    "grc:proper:megaira",
+    "grc:proper:melisseus",
+    "grc:proper:amaltheia",
+    "grc:proper:kampe",
+    "grc:proper:eurynome",
+    "grc:proper:eurybia",
+    "grc:proper:astraios",
+    "grc:proper:pallas",
+    "grc:proper:perses",
+    "grc:proper:menoitios",
+    "grc:proper:philyra",
+    "grc:proper:kratos",
+    "grc:proper:zelos",
+    "grc:proper:bia",
+    "grc:proper:aello",
+    "grc:proper:okypete",
+    "grc:proper:doris",
+    "grc:proper:galateia",
+    "grc:proper:psamathe",
+    "grc:proper:speio",
+    "grc:proper:klotho",
+    "grc:proper:lachesis",
+    "grc:proper:atropos",
+    "grc:proper:eunomia",
+    "grc:proper:dike",
+    "grc:proper:eirene",
+    "grc:proper:aglaia",
+    "grc:proper:euphrosyne",
+    "grc:proper:thaleia",
+    "grc:proper:kalliope",
+    "grc:proper:kleio",
+    "grc:proper:melpomene",
+    "grc:proper:euterpe",
+    "grc:proper:erato",
+    "grc:proper:terpsichore",
+    "grc:proper:ourania",
+    "grc:proper:polyhymnia",
+    "grc:proper:linos",
+    "grc:proper:tityos",
+    "grc:proper:python",
+    "grc:proper:orion",
+    "grc:proper:asklepios",
+    "grc:proper:koronis",
+    "grc:proper:alkyoneus",
+    "grc:proper:porphyrion",
+    "grc:proper:polybotes",
+    "grc:proper:enkelados",
+    "grc:proper:mimas",
+    "grc:proper:ephialtes",
+    "grc:proper:otos",
+    "grc:proper:pandora",
+    "grc:proper:ino",
+    "grc:proper:learchos",
+    "grc:proper:melikertes",
+    "grc:proper:athamas",
+    "grc:proper:nephele",
+    "grc:proper:salmoneus",
+    "grc:proper:tyro",
+    "grc:proper:neleus",
+    "grc:proper:kretheus",
+    "grc:proper:bias",
+    "grc:proper:melampous",
+    "grc:proper:anaxibia",
+    "grc:proper:admetos",
+    "grc:proper:alkestis",
+    "grc:proper:bellerophontes",
+    "grc:proper:pegasos",
+    "grc:proper:chimaira",
+    "grc:proper:sisyphos",
+    "grc:proper:glaukos",
+    "grc:proper:autolykos",
+    "grc:proper:antaios",
+    "grc:proper:bousiris",
+    "grc:proper:eurytion",
+    "grc:proper:orthos",
+    "grc:proper:kerberos",
+    "grc:proper:augeias",
+    "grc:proper:phyleus",
+    "grc:proper:pholos",
+    "grc:proper:hippolyte",
+    "grc:proper:omphale",
+    "grc:proper:eurytos",
+    "grc:proper:iole",
+    "grc:proper:hyllos",
+    "grc:proper:lichas",
+    "grc:proper:skeiron",
+    "grc:proper:damastes",
+    "grc:proper:polypemon",
+    "grc:proper:sinis",
+    "grc:proper:phaia",
+    "grc:proper:prokris",
+    "grc:proper:kephalos",
+    "grc:proper:erechtheus",
+    "grc:proper:kekrops",
+    "grc:proper:erichthonios",
+    "grc:proper:pandion",
+    "grc:proper:procne",
+    "grc:proper:philomela",
+    "grc:proper:tereus",
+    "grc:proper:itys",
+    "grc:proper:boutes",
+    "grc:proper:pandrosos",
+    "grc:proper:aglauros",
+    "grc:proper:herse",
+    "grc:proper:minotauros",
+    "grc:proper:androgeos",
+    "grc:proper:rhadamanthys",
+    "grc:proper:sarpedon",
+    "grc:proper:talos",
+    "grc:proper:protesilaos",
+    "grc:proper:palamedes",
+    "grc:proper:astyanax",
+    "grc:proper:polyxene",
+    "grc:proper:khryseis",
+    "grc:proper:briseis",
+    "grc:proper:polydoros",
+    "grc:proper:polydeukes",
+    "grc:proper:kastor",
+    "grc:proper:leda",
+    "grc:proper:tyndareos",
+    "grc:proper:echion",
+    "grc:proper:aristaios",
+    "grc:proper:autonoe",
+    "grc:proper:kadmeia",
+    "grc:proper:anaphe",
+    "grc:proper:pallene",
+    "grc:proper:phlegra",
+    "grc:proper:krommyon",
+    "grc:proper:skeironides"
+  ],
+  "recoveredPreviouslyUnattested": [
+    "grc:proper:thaumas",
+    "grc:proper:paris",
+    "grc:proper:aktaion",
+    "grc:proper:pentheus",
+    "grc:proper:pyrrha"
+  ],
+  "expandedExisting": [
+    {
+      "id": "grc:proper:hestia",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:ares",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:dionysos",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:hyperion",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:kreios",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:phoibe",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:theia",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:asteria",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:styx",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:nike",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:metis",
+      "addedForms": 2
+    },
+    {
+      "id": "grc:proper:epimetheus",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:chiron",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:nereus",
+      "addedForms": 2
+    },
+    {
+      "id": "grc:proper:phorkos",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:keto",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:amphitrite",
+      "addedForms": 2
+    },
+    {
+      "id": "grc:proper:iris",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:hekabe",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:pelops",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:patroklos",
+      "addedForms": 2
+    },
+    {
+      "id": "grc:proper:laertes",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:philoctetes",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:telamon",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:kalchas",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:aineias",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:danaos",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:akrisios",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:kepheus",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:alkmene",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:iphikles",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:deianeira",
+      "addedForms": 2
+    },
+    {
+      "id": "grc:proper:nessos",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:aison",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:pelias",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:eurydike",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:pasiphae",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:ariadne",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:phaidra",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:ikaros",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:hippolytos",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:kadmos",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:semele",
+      "addedForms": 2
+    },
+    {
+      "id": "grc:proper:amphion",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:zethos",
+      "addedForms": 2
+    },
+    {
+      "id": "grc:proper:atalante",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:deukalion",
+      "addedForms": 2
+    },
+    {
+      "id": "grc:proper:doros",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:kallikratidas",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:iphikrates",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:aristodemos",
+      "addedForms": 2
+    },
+    {
+      "id": "grc:proper:hesiodos",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:lykourgos",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:sparte",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:lakedaimon",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:olympos",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:delos",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:samos",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:ithake",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:thettalia",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:miletos",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:euphrates",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:syria",
+      "addedForms": 2
+    },
+    {
+      "id": "grc:proper:aigyptos",
+      "addedForms": 3
+    },
+    {
+      "id": "grc:proper:trapezous",
+      "addedForms": 1
+    },
+    {
+      "id": "grc:proper:stymphalos",
+      "addedForms": 1
+    }
   ]
 }
