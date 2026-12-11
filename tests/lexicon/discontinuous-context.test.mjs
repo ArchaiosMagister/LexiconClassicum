@@ -160,3 +160,19 @@ test('genitive/participle competition keeps exact witness and distinct outer cas
  const b=fixture('la','magna damnatorum, turba',rows);assert.ok(!reviewGrammaticalContext(b).hints.some(h=>h.pairs?.some(p=>p.traits.gapKind==='genitive-nominal-competition')));
  const only=structuredClone(f);only.evidence[1].analysis.candidates.shift();assert.ok(!reviewGrammaticalContext(only).hints.some(h=>h.pairs?.some(p=>p.traits.gapKind==='genitive-nominal-competition')));
 });
+
+test('Latin genitive homograph bridge records both native identities and abstains on competing governed case',()=>{
+ const native=(lemma,id,pos,surface,raw,tagId,tag)=>({lemma,sourceId:id,pos,readings:[{forme:surface,morpho:raw,tagId,tag,enclitic:''}]});
+ const prep=native('in','10','r','in','invariable',500,'preposition'),gen=native('rex','11','n','regis','genitivo singular',4,'genitive singular'),verb=native('rego','12','v','regis','presente de indicativo activo, 2ª pers. singular',122,'present indicative active 2nd singular'),head=native('domus','13','n','domo','ablativo singular',6,'ablative singular');
+ const make=(mid=[gen,verb],text='in regis domo')=>fixture('la',text,[['in',[prep]],['regis',mid],['domo',[head]]]);
+ const find=f=>reviewGrammaticalContext(f).hints.find(h=>h.gapKind==='latin-genitive-homograph-dependent');
+ const f=make(),before=structuredClone(f),h=find(f);assert.ok(h);assert.equal(h.expectedCase,'ablative');assert.equal(h.selected,null);assert.ok(h.risks.includes('interposed-category-ambiguous'));assert.ok(h.risks.includes('embedded-genitive-attachment-unresolved'));
+ assert.deepEqual(h.gap[0].readings.map(r=>r.sourceId),['11']);assert.deepEqual(h.gap[0].competingReadings.map(r=>r.sourceId),['12']);assert.deepEqual(f,before);
+ const review=reviewGrammaticalContext(f),session=createContextDecisionSession({language:'la',text:f.text,documentId:'D',revision:'1',review}),proposal=session.list().find(p=>p.traits.gapKind==='latin-genitive-homograph-dependent');
+ assert.ok(proposal);assert.equal(session.confirmed().length,0);session.confirm({proposalId:proposal.proposalId,confirmed:true});assert.equal(session.confirmed().length,1);
+ const broken=structuredClone(review);broken.hints.find(h=>h.gapKind==='latin-genitive-homograph-dependent').gap[0].competingReadings[0].sourceTagId=123;
+ assert.throws(()=>createContextDecisionSession({language:'la',text:f.text,documentId:'D',revision:'1',review:broken}),/Invalid Latin genitive homograph proof/);
+ const competing=native('regis','14','n','regis','ablativo singular',6,'ablative singular');
+ const otherVerb=native('rego','12','v','regis','presente de indicativo activo, 3ª pers. singular',123,'present indicative active 3rd singular');
+ for(const control of [make([gen,verb,competing]),make([gen,otherVerb]),make([verb]),make([gen,verb],'in regis, domo'),{...f,protectedRanges:[{start:3,end:8}]},{...f,discontinuous:false}])assert.equal(find(control),undefined);
+});

@@ -15,6 +15,7 @@ function endpoints(p){
  // pair. Unlike a generic multiple-reading bridge, their case/gender/number
  // are explicit parts of this review proposal.
  if(t.gapKind==='embedded-genitive-np'&&t.embedded)for(const g of t.gap)result.push({anchor:g,reading:g.readings[0],cases:['genitive'],gender:t.embedded.gender,number:t.embedded.number});
+ if(t.gapKind==='latin-genitive-homograph-dependent')result.push({anchor:t.gap[0],reading:t.gap[0].readings[0],cases:['genitive'],number:'singular'});
  if(t.gapKind==='personal-pronoun')result.push({anchor:t.gap[0],reading:t.gap[0].readings[0],cases:[t.gapCase]});
  if(t.gapKind==='embedded-preposition-np'){
   result.push({anchor:t.gap[0],reading:t.gap[0].readings[0]});
@@ -65,6 +66,10 @@ export function createContextDecisionSession({language,documentId,revision,text,
    const proof=traits.embeddedElision;
    if(!verified||['kind','original','query','following','breathing'].some(k=>proof?.[k]!==verified[k])||
     reading.query!==verified.query||typeof reading.sourceSurface!=='string'||reading.source!=='Eulexis')throw Error('Invalid embedded elision witness');
+  }
+  if(traits.gapKind==='latin-genitive-homograph-dependent'){
+   const witness=traits.gap?.[0],gen=witness?.readings?.[0],verbs=witness?.competingReadings;
+   if(language!=='la'||h.rule!=='gapped-preposition-case'||!exactGap(1)||gen?.source!=='Collatinus'||gen.sourceTagId!==4||gen.sourceTag!=='genitive singular'||!['accusative','ablative'].includes(traits.case)||!Array.isArray(verbs)||!verbs.length||verbs.some(v=>!nonempty(v.identity)||v.source!=='Collatinus'||v.sourceTagId!==122||v.sourceTag!=='present indicative active 2nd singular'||v.identity===gen.identity))throw Error('Invalid Latin genitive homograph proof');
   }
   if(traits.gapKind==='particle-nominal-chain'&&(language!=='grc'||h.rule!=='gapped-greek-article-agreement'||!exactGap(2)||!nominalTraits(traits)||!Array.isArray(traits.cases)||traits.cases.length!==1))throw Error('Invalid particle chain proof');
   if(traits.gapKind==='genitive-nominal-competition'&&(language!=='la'||h.rule!=='gapped-latin-nominal-agreement'||!exactGap(1)||traits.embedded?.case!=='genitive'||traits.embedded?.number!=='plural'||!['noun','participle'].includes(traits.embedded?.sourceRole)||!Array.isArray(traits.cases)||!traits.cases.length||traits.cases.some(c=>!['nominative','accusative','ablative','dative'].includes(c))||traits.leftRole!=='adjective'||traits.rightRole!=='noun'))throw Error('Invalid genitive competition proof');
