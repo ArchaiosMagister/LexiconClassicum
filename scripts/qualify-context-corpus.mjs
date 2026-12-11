@@ -56,7 +56,7 @@ const core={async analyzeMany(words,{language}){const out=[];for(const word of w
 for(const [word,language] of [['amavi','la'],['λόγου','grc']]){
  const a=await analyze(word,language);assert.ok(a.candidates.some(c=>c.readings.some(r=>Number.isInteger(r.sourceTagId)&&r.sourceTag)),word+' tagged source reading');
 }
-for(const name of ['context-corpus','context-challenge-corpus']){
+for(const name of ['context-corpus','context-challenge-corpus','context-third-corpus','context-contrast-corpus']){
 const corpus=JSON.parse(await readFile(join(root,'experimental/lexicon/'+name+'.json'),'utf8'));
 const report=await evaluateContextCorpus({corpus,core,latinGrammar});
 // Missing forms, if any, are reported as unavailable rather than successes.
