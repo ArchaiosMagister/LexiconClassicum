@@ -1,0 +1,2101 @@
+{
+  "schema": "lexicon-greek-phraseology/1",
+  "language": "grc",
+  "policy": "suggest-only",
+  "sources": [
+    {
+      "id": "xen-an",
+      "author": "Jenofonte",
+      "work": "Anábasis",
+      "edition": "E. C. Marchant, Opera omnia III, Oxford, 1904 (reimp. 1961)",
+      "urn": "urn:cts:greekLit:tlg0032.tlg006.perseus-grc2",
+      "path": "data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml",
+      "sha": "8b86dd210ded03419a8f42c69af1457eb98ad05e",
+      "layout": "book-chapter-section",
+      "repository": "PerseusDL/canonical-greekLit",
+      "revision": "8eaad8b8140c96ff6dbbb3aa750af81b88e46807",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Perseus Digital Library, Tufts University",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/8eaad8b8140c96ff6dbbb3aa750af81b88e46807/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml"
+    },
+    {
+      "id": "plat-apol",
+      "author": "Platón",
+      "work": "Apología de Sócrates",
+      "edition": "J. Burnet, Platonis Opera I, Oxford, 1905",
+      "urn": "urn:cts:greekLit:tlg0059.tlg002.perseus-grc2",
+      "path": "data/tlg0059/tlg002/tlg0059.tlg002.perseus-grc2.xml",
+      "sha": "c5fc7fec11a261e5d7900ef241b323da089693d1",
+      "layout": "stephanus",
+      "repository": "PerseusDL/canonical-greekLit",
+      "revision": "8eaad8b8140c96ff6dbbb3aa750af81b88e46807",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Perseus Digital Library, Tufts University",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/8eaad8b8140c96ff6dbbb3aa750af81b88e46807/data/tlg0059/tlg002/tlg0059.tlg002.perseus-grc2.xml"
+    }
+  ],
+  "entries": [
+    {
+      "id": "grc:phrase:ek-toutou",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἐκ τούτου",
+      "meaning": "a continuación, a partir de esto",
+      "category": "discurso",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἐκ τούτου"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.6.8",
+              "surface": "ἐκ τούτου"
+            }
+          ]
+        }
+      ],
+      "note": "Sucesión narrativa; puede conservar valor de procedencia.",
+      "translations": {
+        "es": "a continuación, a partir de esto",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:meta-tauta",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "μετὰ ταῦτα",
+      "meaning": "después de esto",
+      "category": "temporal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "μετὰ ταῦτα"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.4.9",
+              "surface": "μετὰ ταῦτα"
+            }
+          ]
+        }
+      ],
+      "note": "Sucesión temporal.",
+      "translations": {
+        "es": "después de esto",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:dia-touto",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "διὰ τοῦτο",
+      "meaning": "por eso, por esta razón",
+      "category": "causal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "διὰ τοῦτο"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.7.3",
+              "surface": "διὰ τοῦτο"
+            }
+          ]
+        }
+      ],
+      "note": "Valor causal con acusativo.",
+      "translations": {
+        "es": "por eso, por esta razón",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:epi-toutois",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἐπὶ τούτοις",
+      "meaning": "después de esto, ante esto",
+      "category": "discurso",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἐπὶ τούτοις"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "2.5.40",
+              "surface": "ἐπὶ τούτοις"
+            }
+          ]
+        }
+      ],
+      "note": "Introducción de una intervención; otros contextos admiten condiciones.",
+      "translations": {
+        "es": "después de esto, ante esto",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:en-toutoi",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἐν τούτῳ",
+      "meaning": "entretanto, en ese momento",
+      "category": "temporal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἐν τούτῳ"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.5.15",
+              "surface": "ἐν τούτῳ"
+            }
+          ]
+        }
+      ],
+      "note": "Uso sustantivado temporal; no si τούτῳ determina un nombre, como 1.5.1.",
+      "translations": {
+        "es": "entretanto, en ese momento",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:en-hoi",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἐν ᾧ",
+      "meaning": "mientras, durante ese tiempo",
+      "category": "temporal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἐν ᾧ"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.10.10",
+              "surface": "ἐν ᾧ"
+            }
+          ]
+        }
+      ],
+      "note": "Relativo temporal; también puede ser relativo ordinario.",
+      "translations": {
+        "es": "mientras, durante ese tiempo",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:ex-arches",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἐξ ἀρχῆς",
+      "meaning": "desde el principio",
+      "category": "temporal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἐξ ἀρχῆς"
+          ],
+          "evidence": [
+            {
+              "source": "plat-apol",
+              "ref": "19a",
+              "surface": "ἐξ ἀρχῆς"
+            }
+          ]
+        }
+      ],
+      "note": "Locución temporal.",
+      "translations": {
+        "es": "desde el principio",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:kata-gen",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "κατὰ γῆν",
+      "meaning": "por tierra",
+      "category": "modal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "κατὰ γῆν"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.1.7",
+              "surface": "κατὰ γῆν"
+            }
+          ]
+        }
+      ],
+      "note": "Oposición a κατὰ θάλατταν.",
+      "translations": {
+        "es": "por tierra",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:kata-thalattan",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "κατὰ θάλατταν",
+      "meaning": "por mar",
+      "category": "modal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "κατὰ θάλατταν"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.1.7",
+              "surface": "κατὰ θάλατταν"
+            }
+          ]
+        }
+      ],
+      "note": "Forma ática; no añadir variantes no atestiguadas.",
+      "translations": {
+        "es": "por mar",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:epi-to-dexion",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἐπὶ τὸ δεξιόν",
+      "meaning": "hacia la derecha",
+      "category": "espacial",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἐπὶ τὸ δεξιὸν"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "4.8.17",
+              "surface": "ἐπὶ τὸ δεξιὸν"
+            }
+          ]
+        }
+      ],
+      "note": "Orientación en formación militar.",
+      "translations": {
+        "es": "hacia la derecha",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:epi-to-euonumon",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἐπὶ τὸ εὐώνυμον",
+      "meaning": "hacia la izquierda",
+      "category": "espacial",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἐπὶ τὸ εὐώνυμον"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "4.8.14",
+              "surface": "ἐπὶ τὸ εὐώνυμον"
+            }
+          ]
+        }
+      ],
+      "note": "Flanco izquierdo.",
+      "translations": {
+        "es": "hacia la izquierda",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:kata-meson",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "κατὰ μέσον",
+      "meaning": "por el centro, hacia el centro",
+      "category": "espacial",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "κατὰ μέσον"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.8.12",
+              "surface": "κατὰ μέσον"
+            }
+          ]
+        }
+      ],
+      "note": "Interpretar según verbo y complemento.",
+      "translations": {
+        "es": "por el centro, hacia el centro",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:en-toi-mesoi",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἐν τῷ μέσῳ",
+      "meaning": "en medio, en el centro",
+      "category": "espacial",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἐν τῷ μέσῳ"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "4.8.17",
+              "surface": "ἐν τῷ μέσῳ"
+            }
+          ]
+        }
+      ],
+      "note": "Centro de la formación.",
+      "translations": {
+        "es": "en medio, en el centro",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:ex-aristeras",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἐξ ἀριστερᾶς",
+      "meaning": "por la izquierda, a la izquierda",
+      "category": "espacial",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἐξ ἀριστερᾶς"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "4.8.2",
+              "surface": "ἐξ ἀριστερᾶς"
+            }
+          ]
+        }
+      ],
+      "note": "Posición relativa.",
+      "translations": {
+        "es": "por la izquierda, a la izquierda",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:en-taxei",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἐν τάξει",
+      "meaning": "en formación, en orden",
+      "category": "militar",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἐν τάξει"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.8.19",
+              "surface": "ἐν τάξει"
+            }
+          ]
+        }
+      ],
+      "note": "Mantener formación.",
+      "translations": {
+        "es": "en formación, en orden",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:apo-tou-automatou",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἀπὸ τοῦ αὐτομάτου",
+      "meaning": "espontáneamente, por sí solo",
+      "category": "modal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἀπὸ τοῦ αὐτομάτου"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.2.17",
+              "surface": "ἀπὸ τοῦ αὐτομάτου"
+            },
+            {
+              "source": "plat-apol",
+              "ref": "38c",
+              "surface": "ἀπὸ τοῦ αὐτομάτου"
+            }
+          ]
+        }
+      ],
+      "note": "Acción espontánea.",
+      "translations": {
+        "es": "espontáneamente, por sí solo",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:hos-tachista",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ὡς τάχιστα",
+      "meaning": "lo más rápidamente posible, cuanto antes",
+      "category": "intensiva",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ὡς τάχιστα"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.3.14",
+              "surface": "ὡς τάχιστα"
+            }
+          ]
+        }
+      ],
+      "note": "ὡς intensifica superlativo.",
+      "translations": {
+        "es": "lo más rápidamente posible, cuanto antes",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:hos-malista",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ὡς μάλιστα",
+      "meaning": "lo más posible",
+      "category": "intensiva",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ὡς μάλιστα"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.1.6",
+              "surface": "ὡς μάλιστα"
+            }
+          ]
+        }
+      ],
+      "note": "Intensificación.",
+      "translations": {
+        "es": "lo más posible",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:hoti-tachista",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ὅτι τάχιστα",
+      "meaning": "lo más rápidamente posible",
+      "category": "intensiva",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ὅτι τάχιστα"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "4.3.29",
+              "surface": "ὅτι τάχιστα"
+            }
+          ]
+        }
+      ],
+      "note": "ὅτι intensifica superlativo; no conjunción declarativa.",
+      "translations": {
+        "es": "lo más rápidamente posible",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:hoti-malista",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ὅτι μάλιστα",
+      "meaning": "lo más posible",
+      "category": "intensiva",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ὅτι μάλιστα"
+          ],
+          "evidence": [
+            {
+              "source": "plat-apol",
+              "ref": "34c",
+              "surface": "ὅτι μάλιστα"
+            }
+          ]
+        }
+      ],
+      "note": "Intensificación.",
+      "translations": {
+        "es": "lo más posible",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:hos-epos-eipein",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ὡς ἔπος εἰπεῖν",
+      "meaning": "por así decirlo, prácticamente",
+      "category": "discurso",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ὡς ἔπος εἰπεῖν"
+          ],
+          "evidence": [
+            {
+              "source": "plat-apol",
+              "ref": "17a",
+              "surface": "ὡς ἔπος εἰπεῖν"
+            },
+            {
+              "source": "plat-apol",
+              "ref": "22d",
+              "surface": "ὡς ἔπος εἰπεῖν"
+            }
+          ]
+        }
+      ],
+      "note": "Inciso que atenúa una afirmación.",
+      "translations": {
+        "es": "por así decirlo, prácticamente",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:toi-onti",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "τῷ ὄντι",
+      "meaning": "realmente, de verdad",
+      "category": "modal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "τῷ ὄντι"
+          ],
+          "evidence": [
+            {
+              "source": "plat-apol",
+              "ref": "20d",
+              "surface": "τῷ ὄντι"
+            },
+            {
+              "source": "xen-an",
+              "ref": "5.4.20",
+              "surface": "τῷ ὄντι"
+            }
+          ]
+        }
+      ],
+      "note": "Valor adverbial; conservar lectura literal si el contexto la exige.",
+      "translations": {
+        "es": "realmente, de verdad",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:ma-dia",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "μὰ Δία",
+      "meaning": "¡por Zeus!",
+      "category": "juramento",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "μὰ Δία"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "5.8.21",
+              "surface": "μὰ Δία"
+            }
+          ]
+        }
+      ],
+      "note": "Partícula de juramento; no asignar negación automáticamente, depende del contexto.",
+      "translations": {
+        "es": "¡por Zeus!",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:ne-dia",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "νὴ Δία",
+      "meaning": "¡por Zeus!, ciertamente",
+      "category": "juramento",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "νὴ Δία"
+          ],
+          "evidence": [
+            {
+              "source": "plat-apol",
+              "ref": "35d",
+              "surface": "νὴ Δία"
+            }
+          ]
+        }
+      ],
+      "note": "Afirmación enfática.",
+      "translations": {
+        "es": "¡por Zeus!, ciertamente",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:kai-de",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "καὶ δή",
+      "meaning": "y ciertamente, y entonces",
+      "category": "discurso",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "καὶ δὴ"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.10.10",
+              "surface": "καὶ δὴ"
+            }
+          ]
+        }
+      ],
+      "note": "Transición narrativa enfática; traducir partículas según contexto.",
+      "translations": {
+        "es": "y ciertamente, y entonces",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:kai-mentoi",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "καὶ μέντοι",
+      "meaning": "y ciertamente, y además",
+      "category": "discurso",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "καὶ μέντοι"
+          ],
+          "evidence": [
+            {
+              "source": "plat-apol",
+              "ref": "17c",
+              "surface": "καὶ μέντοι"
+            }
+          ]
+        }
+      ],
+      "note": "Adición enfática.",
+      "translations": {
+        "es": "y ciertamente, y además",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:alla-men",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἀλλὰ μήν",
+      "meaning": "pero ciertamente, además",
+      "category": "discurso",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἀλλὰ μὴν"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "2.5.12",
+              "surface": "ἀλλὰ μὴν"
+            }
+          ]
+        }
+      ],
+      "note": "Transición enfática.",
+      "translations": {
+        "es": "pero ciertamente, además",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:kai-gar",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "καὶ γάρ",
+      "meaning": "pues en efecto, porque también",
+      "category": "discurso",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "καὶ γὰρ"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.1.6",
+              "surface": "καὶ γὰρ"
+            }
+          ]
+        }
+      ],
+      "note": "Explicación o adición; evitar glosa universal.",
+      "translations": {
+        "es": "pues en efecto, porque también",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:ou-monon",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "οὐ μόνον",
+      "meaning": "no solo",
+      "category": "correlativa",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "οὐ μόνον"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "7.4.4",
+              "surface": "οὐ μόνον"
+            }
+          ]
+        }
+      ],
+      "note": "Primer miembro de una correlación.",
+      "translations": {
+        "es": "no solo",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:alla-kai",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἀλλὰ καί",
+      "meaning": "sino también, pero también",
+      "category": "correlativa",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἀλλὰ καὶ"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "7.4.4",
+              "surface": "ἀλλὰ καὶ"
+            }
+          ]
+        }
+      ],
+      "note": "Segundo miembro; también puede ser adición no correlativa.",
+      "translations": {
+        "es": "sino también, pero también",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:epi-poly",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἐπὶ πολύ",
+      "meaning": "en gran extensión, durante mucho tiempo",
+      "category": "cuantitativa",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἐπὶ πολύ"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.8.8",
+              "surface": "ἐπὶ πολύ"
+            }
+          ]
+        }
+      ],
+      "note": "En este pasaje, extensión espacial.",
+      "translations": {
+        "es": "en gran extensión, durante mucho tiempo",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:hos-epi-to-poly",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ὡς ἐπὶ τὸ πολύ",
+      "meaning": "por lo general, generalmente",
+      "category": "modal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ὡς ἐπὶ τὸ πολὺ"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "3.1.42",
+              "surface": "ὡς ἐπὶ τὸ πολὺ"
+            }
+          ]
+        }
+      ],
+      "note": "Generalización habitual.",
+      "translations": {
+        "es": "por lo general, generalmente",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:dia-telous",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "διὰ τέλους",
+      "meaning": "hasta el final, continuamente",
+      "category": "temporal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "διὰ τέλους"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "6.6.11",
+              "surface": "διὰ τέλους"
+            }
+          ]
+        }
+      ],
+      "note": "Continuidad.",
+      "translations": {
+        "es": "hasta el final, continuamente",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:mechri-hou",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "μέχρι οὗ",
+      "meaning": "hasta donde, hasta que",
+      "category": "relativa",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "μέχρι οὗ"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.7.6",
+              "surface": "μέχρι οὗ"
+            }
+          ]
+        }
+      ],
+      "note": "Aquí límite espacial; temporal según contexto.",
+      "translations": {
+        "es": "hasta donde, hasta que",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:heos-an",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἕως ἄν",
+      "meaning": "hasta que, mientras",
+      "category": "temporal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἕως ἂν"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "3.1.43",
+              "surface": "ἕως ἂν"
+            }
+          ]
+        }
+      ],
+      "note": "Con subjuntivo; según contexto duración o límite.",
+      "translations": {
+        "es": "hasta que, mientras",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:prin-an",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "πρὶν ἄν",
+      "meaning": "antes de que, hasta que",
+      "category": "temporal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "πρὶν ἂν"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.1.10",
+              "surface": "πρὶν ἂν"
+            }
+          ]
+        }
+      ],
+      "note": "Con subjuntivo, condicionado por la oración regente.",
+      "translations": {
+        "es": "antes de que, hasta que",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:to-loipon",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "τὸ λοιπόν",
+      "meaning": "en adelante, a partir de entonces",
+      "category": "temporal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "τὸ λοιπὸν"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "2.2.5",
+              "surface": "τὸ λοιπὸν"
+            }
+          ]
+        }
+      ],
+      "note": "Valor adverbial; no cualquier sintagma nominal.",
+      "translations": {
+        "es": "en adelante, a partir de entonces",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:to-proton",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "τὸ πρῶτον",
+      "meaning": "al principio, por primera vez",
+      "category": "temporal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "τὸ πρῶτον"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.10.10",
+              "surface": "τὸ πρῶτον"
+            }
+          ]
+        }
+      ],
+      "note": "Valor adverbial.",
+      "translations": {
+        "es": "al principio, por primera vez",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:en-toi-paronti",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἐν τῷ παρόντι",
+      "meaning": "en el momento presente, por ahora",
+      "category": "temporal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἐν τῷ παρόντι"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "2.5.8",
+              "surface": "ἐν τῷ παρόντι"
+            }
+          ]
+        }
+      ],
+      "note": "Participio sustantivado.",
+      "translations": {
+        "es": "en el momento presente, por ahora",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:hama-tei-hemerai",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἅμα τῇ ἡμέρᾳ",
+      "meaning": "al amanecer",
+      "category": "temporal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἅμα τῇ ἡμέρᾳ"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "4.1.5",
+              "surface": "ἅμα τῇ ἡμέρᾳ"
+            }
+          ]
+        }
+      ],
+      "note": "Simultaneidad con el comienzo del día.",
+      "translations": {
+        "es": "al amanecer",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:peri-mesas-nyktas",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "περὶ μέσας νύκτας",
+      "meaning": "hacia medianoche",
+      "category": "temporal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "περὶ μέσας νύκτας"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.7.1",
+              "surface": "περὶ μέσας νύκτας"
+            }
+          ]
+        }
+      ],
+      "note": "Hora aproximada.",
+      "translations": {
+        "es": "hacia medianoche",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:pro-hemeras",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "πρὸ ἡμέρας",
+      "meaning": "antes del amanecer",
+      "category": "temporal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "πρὸ ἡμέρας"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "7.3.1",
+              "surface": "πρὸ ἡμέρας"
+            }
+          ]
+        }
+      ],
+      "note": "Tiempo anterior a la luz del día.",
+      "translations": {
+        "es": "antes del amanecer",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:kata-mikron",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "κατὰ μικρόν",
+      "meaning": "poco a poco, en pequeñas porciones",
+      "category": "modal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "κατὰ μικρὸν"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "7.3.22",
+              "surface": "κατὰ μικρὸν"
+            }
+          ]
+        }
+      ],
+      "note": "En el pasaje, fraccionamiento del pan.",
+      "translations": {
+        "es": "poco a poco, en pequeñas porciones",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:ana-kratos",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἀνὰ κράτος",
+      "meaning": "a toda velocidad, con todas las fuerzas",
+      "category": "modal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἀνὰ κράτος"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.8.1",
+              "surface": "ἀνὰ κράτος"
+            }
+          ]
+        }
+      ],
+      "note": "En el pasaje, galope rápido.",
+      "translations": {
+        "es": "a toda velocidad, con todas las fuerzas",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:kata-kratos",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "κατὰ κράτος",
+      "meaning": "con toda la fuerza, por la fuerza",
+      "category": "modal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "κατὰ κράτος"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.8.19",
+              "surface": "κατὰ κράτος"
+            },
+            {
+              "source": "xen-an",
+              "ref": "7.7.7",
+              "surface": "κατὰ κράτος"
+            }
+          ]
+        }
+      ],
+      "note": "Persecución enérgica; 7.7.7 dominio por la fuerza.",
+      "translations": {
+        "es": "con toda la fuerza, por la fuerza",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:eis-cheiras-elthein",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "εἰς χεῖρας ἐλθεῖν",
+      "meaning": "llegar a las manos, trabar combate",
+      "category": "verbal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "εἰς χεῖρας ἐλθεῖν"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.2.26",
+              "surface": "εἰς χεῖρας ἐλθεῖν"
+            }
+          ]
+        }
+      ],
+      "note": "No reducir a cualquier εἰς χεῖρας.",
+      "translations": {
+        "es": "llegar a las manos, trabar combate",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:en-noi-echein",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἐν νῷ ἔχειν",
+      "meaning": "tener en mente, tener intención",
+      "category": "verbal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἐν νῷ ἔχετε"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "3.3.2",
+              "surface": "ἐν νῷ ἔχετε"
+            }
+          ]
+        },
+        {
+          "parts": [
+            "ἐν νῷ ἔχεις"
+          ],
+          "evidence": [
+            {
+              "source": "plat-apol",
+              "ref": "20b",
+              "surface": "ἐν νῷ ἔχεις"
+            }
+          ]
+        }
+      ],
+      "note": "Intención; requiere verbo ἔχω.",
+      "translations": {
+        "es": "tener en mente, tener intención",
+        "ca-valencia": null
+      },
+      "morphRule": {
+        "fixed": [
+          "ἐν",
+          "νῷ"
+        ],
+        "lemma": "ἔχω",
+        "position": "after",
+        "review": "requires-engine-and-context-confirmation"
+      }
+    },
+    {
+      "id": "grc:phrase:apo-koinou",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἀπὸ κοινοῦ",
+      "meaning": "en común, con cargo al fondo común",
+      "category": "modal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἀπὸ κοινοῦ"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "4.7.27",
+              "surface": "ἀπὸ κοινοῦ"
+            }
+          ]
+        }
+      ],
+      "note": "Coste compartido.",
+      "translations": {
+        "es": "en común, con cargo al fondo común",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:idiai-kai-demosiai",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἰδίᾳ καὶ δημοσίᾳ",
+      "meaning": "en privado y en público",
+      "category": "modal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἰδίᾳ καὶ δημοσίᾳ"
+          ],
+          "evidence": [
+            {
+              "source": "plat-apol",
+              "ref": "30b",
+              "surface": "ἰδίᾳ καὶ δημοσίᾳ"
+            }
+          ]
+        }
+      ],
+      "note": "Oposición de ámbito privado/público.",
+      "translations": {
+        "es": "en privado y en público",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:allos-te-kai",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἄλλως τε καί",
+      "meaning": "especialmente, sobre todo",
+      "category": "discurso",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἄλλως τε καὶ"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "5.6.9",
+              "surface": "ἄλλως τε καὶ"
+            }
+          ]
+        }
+      ],
+      "note": "Refuerzo de un motivo.",
+      "translations": {
+        "es": "especialmente, sobre todo",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:o-andres-athenaioi",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ὦ ἄνδρες Ἀθηναῖοι",
+      "meaning": "atenienses, ciudadanos atenienses",
+      "category": "formula",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ὦ ἄνδρες Ἀθηναῖοι"
+          ],
+          "evidence": [
+            {
+              "source": "plat-apol",
+              "ref": "17a",
+              "surface": "ὦ ἄνδρες Ἀθηναῖοι"
+            }
+          ]
+        }
+      ],
+      "note": "Fórmula de tratamiento, no nombre propio.",
+      "translations": {
+        "es": "atenienses, ciudadanos atenienses",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:eu-prattein",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "εὖ πράττειν",
+      "meaning": "irle bien a alguien, prosperar",
+      "category": "verbal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "εὖ πράττειν"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "7.6.11",
+              "surface": "εὖ πράττειν"
+            }
+          ]
+        }
+      ],
+      "note": "Aquí estado favorable; no generalizar a todos los usos de πράττω.",
+      "translations": {
+        "es": "irle bien a alguien, prosperar",
+        "ca-valencia": null
+      },
+      "morphRule": {
+        "fixed": [
+          "εὖ"
+        ],
+        "lemma": "πράττω",
+        "position": "after",
+        "review": "requires-engine-and-context-confirmation"
+      }
+    },
+    {
+      "id": "grc:phrase:eu-poiein",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "εὖ ποιεῖν",
+      "meaning": "hacer el bien, beneficiar",
+      "category": "verbal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "εὖ ποιεῖν"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.6.9",
+              "surface": "εὖ ποιεῖν"
+            }
+          ]
+        }
+      ],
+      "note": "Complemento personal en acusativo.",
+      "translations": {
+        "es": "hacer el bien, beneficiar",
+        "ca-valencia": null
+      },
+      "morphRule": {
+        "fixed": [
+          "εὖ"
+        ],
+        "lemma": "ποιέω",
+        "position": "after",
+        "review": "requires-engine-and-context-confirmation"
+      }
+    },
+    {
+      "id": "grc:phrase:kakos-poiein",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "κακῶς ποιεῖν",
+      "meaning": "hacer daño, perjudicar",
+      "category": "verbal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "κακῶς ποιεῖν"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "2.3.23",
+              "surface": "κακῶς ποιεῖν"
+            }
+          ]
+        }
+      ],
+      "note": "Perjudicar a alguien o algo.",
+      "translations": {
+        "es": "hacer daño, perjudicar",
+        "ca-valencia": null
+      },
+      "morphRule": {
+        "fixed": [
+          "κακῶς"
+        ],
+        "lemma": "ποιέω",
+        "position": "after",
+        "review": "requires-engine-and-context-confirmation"
+      }
+    },
+    {
+      "id": "grc:phrase:tou-loipou",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "τοῦ λοιποῦ",
+      "meaning": "en adelante",
+      "category": "temporal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "τοῦ λοιποῦ"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "6.4.11",
+              "surface": "τοῦ λοιποῦ"
+            }
+          ]
+        }
+      ],
+      "note": "Genitivo temporal.",
+      "translations": {
+        "es": "en adelante",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:hos-alethos",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ὡς ἀληθῶς",
+      "meaning": "verdaderamente, de verdad",
+      "category": "modal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ὡς ἀληθῶς"
+          ],
+          "evidence": [
+            {
+              "source": "plat-apol",
+              "ref": "41a",
+              "surface": "ὡς ἀληθῶς"
+            }
+          ]
+        }
+      ],
+      "note": "Valor adverbial.",
+      "translations": {
+        "es": "verdaderamente, de verdad",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:kata-dunamin",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "κατὰ δύναμιν",
+      "meaning": "según las propias fuerzas, en la medida de lo posible",
+      "category": "modal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "κατὰ δύναμιν"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "3.2.9",
+              "surface": "κατὰ δύναμιν"
+            }
+          ]
+        }
+      ],
+      "note": "Adecuación a los medios disponibles.",
+      "translations": {
+        "es": "según las propias fuerzas, en la medida de lo posible",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:ta-deonta",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "τὰ δέοντα",
+      "meaning": "lo necesario, lo que conviene hacer",
+      "category": "nominal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "τὰ δέοντα"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "3.1.47",
+              "surface": "τὰ δέοντα"
+            }
+          ]
+        }
+      ],
+      "note": "Participio sustantivado.",
+      "translations": {
+        "es": "lo necesario, lo que conviene hacer",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:eph-hoi",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "ἐφ’ ᾧ",
+      "meaning": "con la condición de que",
+      "category": "condicional",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "ἐφʼ ᾧ"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "4.4.6",
+              "surface": "ἐφʼ ᾧ"
+            }
+          ]
+        }
+      ],
+      "note": "Condición con infinitivo; en 4.5.1 es relativo ordinario, no condicional.",
+      "translations": {
+        "es": "con la condición de que",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:pollou-dei",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "πολλοῦ δεῖ",
+      "meaning": "falta mucho, dista mucho de",
+      "category": "verbal",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "πολλοῦ δεῖ"
+          ],
+          "evidence": [
+            {
+              "source": "plat-apol",
+              "ref": "35d",
+              "surface": "πολλοῦ δεῖ"
+            }
+          ]
+        }
+      ],
+      "note": "Construcción impersonal de carencia.",
+      "translations": {
+        "es": "falta mucho, dista mucho de",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:phrase:kastolou-pedion",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "Καστωλοῦ πεδίον",
+      "meaning": "llanura de Castolo",
+      "category": "toponimo",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "Καστωλοῦ πεδίον"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.1.2",
+              "surface": "Καστωλοῦ πεδίον"
+            }
+          ]
+        }
+      ],
+      "note": "Topónimo histórico; conservar genitivo de Καστωλός.",
+      "translations": {
+        "es": "llanura de Castolo",
+        "ca-valencia": null
+      }
+    },
+    {
+      "id": "grc:name:xenias-parrasios",
+      "language": "grc",
+      "kind": "name",
+      "lemma": "Ξενίας Παρράσιος",
+      "meaning": "Jenias de Parrasia",
+      "category": "designacion",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "Ξενίαν Παρράσιον"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.1.2",
+              "surface": "Ξενίαν Παρράσιον"
+            }
+          ]
+        }
+      ],
+      "note": "Nombre y étnico en acusativo; lema normalizado a nominativo, no dos nombres propios.",
+      "translations": {
+        "es": "Jenias de Parrasia",
+        "ca-valencia": null
+      },
+      "designationOnly": true
+    },
+    {
+      "id": "grc:name:proxenos-boiotios",
+      "language": "grc",
+      "kind": "name",
+      "lemma": "Πρόξενος Βοιώτιος",
+      "meaning": "Próxeno de Beocia",
+      "category": "designacion",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "Πρόξενος Βοιώτιος"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "2.5.31",
+              "surface": "Πρόξενος Βοιώτιος"
+            }
+          ]
+        }
+      ],
+      "note": "Nombre y étnico en nominativo.",
+      "translations": {
+        "es": "Próxeno de Beocia",
+        "ca-valencia": null
+      },
+      "designationOnly": true
+    },
+    {
+      "id": "grc:name:menon-thettalos",
+      "language": "grc",
+      "kind": "name",
+      "lemma": "Μένων Θετταλός",
+      "meaning": "Menón de Tesalia",
+      "category": "designacion",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "Μένων Θετταλός"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "2.5.31",
+              "surface": "Μένων Θετταλός"
+            }
+          ]
+        }
+      ],
+      "note": "Nombre y étnico en nominativo.",
+      "translations": {
+        "es": "Menón de Tesalia",
+        "ca-valencia": null
+      },
+      "designationOnly": true
+    },
+    {
+      "id": "grc:name:agias-arkas",
+      "language": "grc",
+      "kind": "name",
+      "lemma": "Ἀγίας Ἀρκάς",
+      "meaning": "Agias de Arcadia",
+      "category": "designacion",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "Ἀγίας Ἀρκάς"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "2.5.31",
+              "surface": "Ἀγίας Ἀρκάς"
+            }
+          ]
+        }
+      ],
+      "note": "Nombre y étnico en nominativo.",
+      "translations": {
+        "es": "Agias de Arcadia",
+        "ca-valencia": null
+      },
+      "designationOnly": true
+    },
+    {
+      "id": "grc:name:sokrates-achaios",
+      "language": "grc",
+      "kind": "name",
+      "lemma": "Σωκράτης Ἀχαιός",
+      "meaning": "Sócrates de Acaya",
+      "category": "designacion",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "Σωκράτης Ἀχαιός"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "2.5.31",
+              "surface": "Σωκράτης Ἀχαιός"
+            }
+          ]
+        }
+      ],
+      "note": "No identificar con Sócrates filósofo.",
+      "translations": {
+        "es": "Sócrates de Acaya",
+        "ca-valencia": null
+      },
+      "designationOnly": true
+    },
+    {
+      "id": "grc:name:klearchos-lakedaimonios",
+      "language": "grc",
+      "kind": "name",
+      "lemma": "Κλέαρχος Λακεδαιμόνιος",
+      "meaning": "Clearco de Lacedemonia",
+      "category": "designacion",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "Κλέαρχος Λακεδαιμόνιος"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "1.1.9",
+              "surface": "Κλέαρχος Λακεδαιμόνιος"
+            }
+          ]
+        },
+        {
+          "parts": [
+            "Κλέαρχος Λάκων"
+          ],
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "2.5.31",
+              "surface": "Κλέαρχος Λάκων"
+            }
+          ]
+        }
+      ],
+      "note": "Nombre y étnico; alias contextual Κλέαρχος Λάκων en 2.5.31.",
+      "translations": {
+        "es": "Clearco de Lacedemonia",
+        "ca-valencia": null
+      },
+      "designationOnly": true
+    },
+    {
+      "id": "grc:phrase:ou-monon-alla-kai",
+      "language": "grc",
+      "kind": "phrase",
+      "lemma": "οὐ μόνον … ἀλλὰ καί",
+      "meaning": "no solo … sino también",
+      "category": "correlativa",
+      "review": "cotejado-en-contexto",
+      "mode": "suggest",
+      "patterns": [
+        {
+          "parts": [
+            "οὐ μόνον",
+            "ἀλλὰ καὶ"
+          ],
+          "maxGap": 6,
+          "evidence": [
+            {
+              "source": "xen-an",
+              "ref": "7.4.4",
+              "surfaceParts": [
+                "οὐ μόνον",
+                "ἀλλὰ καὶ"
+              ],
+              "gapWords": 3
+            }
+          ]
+        }
+      ],
+      "note": "Correlación discontinua; los miembros intercalados conservan su identidad y selección.",
+      "translations": {
+        "es": "no solo … sino también",
+        "ca-valencia": null
+      }
+    }
+  ],
+  "excludedUnverified": []
+}

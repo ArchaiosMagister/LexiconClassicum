@@ -40,20 +40,20 @@ function projection(token,analysis){
   });
   return {s:token.start,e:token.end,w:token.word,cands};
 }
-async function collectEvidence(core,tokens,protectedRanges){
+export async function collectPhraseologyEvidence(core,tokens,protectedRanges,{language='la',wordPattern=latinWord}={}){
   const active=tokens.filter(t=>!t.abbreviation&&!protectedRanges.some(r=>crosses(t,r))&&
-    t.word.length<=120&&latinWord.test(t.word.normalize('NFC')));
+    t.word.length<=120&&wordPattern.test(t.word.normalize('NFC')));
   const queries=[...new Set(active.map(t=>t.word.normalize('NFC')))];
   const found=new Map();
   if(core&&typeof core.analyzeMany!=='function')throw TypeError('Expected the Lexicon Core analyzeMany API');
   if(core)for(let start=0;start<queries.length;start+=500){
     const batch=queries.slice(start,start+500);
     try{
-      const results=await core.analyzeMany(batch,{language:'la',notation:'unicode',resolveDictionary:false});
+      const results=await core.analyzeMany(batch,{language,notation:'unicode',resolveDictionary:false});
       if(!Array.isArray(results)||results.length!==batch.length)throw Error('Invalid batch alignment');
       batch.forEach((q,i)=>{
         const a=results[i];
-        if(!a||a.language!=='la'||a.input!==q||!['ok','not-found','unavailable'].includes(a.status)||
+        if(!a||a.language!==language||a.input!==q||!['ok','not-found','unavailable'].includes(a.status)||
           !Array.isArray(a.candidates)||a.candidates.some(c=>!c||typeof c!=='object')){
           found.set(q,{status:'invalid-response',analysis:null});return;
         }
@@ -67,7 +67,7 @@ async function collectEvidence(core,tokens,protectedRanges){
     const status=a?.status??(protectedRanges.some(r=>crosses(t,r))?'protected':eligible.has(t.index)?'not-requested':'unsupported');
     return {start:t.start,end:t.end,exact:t.word,status,analysis:copy(a?.analysis??null),...(a?.error?{error:a.error}:{})};
   });
-  return {evidence,morphology:tokens.map((t,i)=>projection(t,evidence[i].analysis)).filter(Boolean)};
+  return {evidence,morphology:language==='la'?tokens.map((t,i)=>projection(t,evidence[i].analysis)).filter(Boolean):[]};
 }
 
 export function createLatinPhraseology({phraseData,nameData}={}){
@@ -104,7 +104,7 @@ export function createLatinPhraseology({phraseData,nameData}={}){
   async function openDocument({documentId,revision,text,core,protectedRanges=[]}={}){
     if(!nonempty(documentId)||!nonempty(revision)||typeof text!=='string')throw TypeError('Exact document identity and revision required');
     const ranges=checkedRanges(text,protectedRanges);
-    const {evidence,morphology}=await collectEvidence(core,tokenize(text),ranges);
+    const {evidence,morphology}=await collectPhraseologyEvidence(core,tokenize(text),ranges);
     const session=createSelectionSession(engine,text,{automaticPolicy:'suggest-only',protectedRanges:ranges,morphology});
     let closed=false;
     const alive=()=>{if(closed)throw Error('Closed phraseology document');};

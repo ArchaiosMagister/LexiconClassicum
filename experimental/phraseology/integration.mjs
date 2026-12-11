@@ -10,11 +10,11 @@ function stale(message){const error=Error(message);error.name='StaleLexicalReque
 /** Separate identity (preference), rendered variant (row), and occurrence (selection).
  * Keep the old single-word vocabulary pipeline untouched. Do not deduplicate across
  * editorial spellings or different teacher-supplied translations. */
-export function projectVocabularyGroups(plan){
+export function projectVocabularyGroups(plan,formatter=formatVocabularyEntry){
   const rows=new Map();
   for(const hit of plan.groups){
     if(!['phrase','name'].includes(hit.kind)||typeof hit.id!=='string'||typeof hit.occurrenceId!=='string')throw Error('Agrupación léxica inválida.');
-    const formatted=formatVocabularyEntry(hit);
+    const formatted=formatter(hit);
     const variantKey=JSON.stringify([hit.id,hit.headword,hit.meaning]);
     const row=rows.get(variantKey)??{entryId:hit.id,variantKey,kind:hit.kind,headword:hit.headword,meaning:hit.meaning,...formatted,occurrences:[]};
     row.occurrences.push({occurrenceId:hit.occurrenceId,start:hit.start,end:hit.end,exact:hit.exact,members:copy(hit.members),status:hit.status??'proposed',enclitics:copy(hit.enclitics??[])});

@@ -1,11 +1,12 @@
 /** Explicit lexical decisions, anchored to an exact text revision. No workspace writes. */
-import {formatVocabularyEntry} from './vocabulary-format.mjs';
-import {vocabularyPlan,fold,tokenize,selectionAt,isWordGap} from './recognizer.mjs';
+import {formatVocabularyEntry as latinFormatVocabularyEntry} from './vocabulary-format.mjs';
+import {vocabularyPlan,fold as latinFold,tokenize as latinTokenize,selectionAt,isWordGap} from './recognizer.mjs';
 const overlap=(a,b)=>a.members.some(t=>b.members.some(u=>u.start===t.start&&u.end===t.end));
 const membersKey=members=>members.map(t=>`${t.start}-${t.end}`).join(',');
 const allHits=r=>[...r.automatic,...r.suggestions,...(r.unresolvedNames??[])];
 const copy=structuredClone;
-export function createSelectionSession(engine,latin,{protectedRanges=[],morphology,automaticPolicy='experimental'}={}){
+export function createSelectionSession(engine,latin,{protectedRanges=[],morphology,automaticPolicy='experimental',languageAdapter}={}){
+  const {tokenize=latinTokenize,fold=latinFold,formatVocabularyEntry=latinFormatVocabularyEntry,language='la'}=languageAdapter??{};
   if(typeof latin!=='string')throw Error('Texto no válido.');
   const tokens=tokenize(latin),byStart=new Map(tokens.map(t=>[t.start,t]));
   let accepted=[],excluded=new Set(),separatedRanges=[];
@@ -89,6 +90,7 @@ export function createSelectionSession(engine,latin,{protectedRanges=[],morpholo
   /** Explicit menu command. The UI chooses word vs group; never choose an ambiguous
    * group merely because its member was tapped. Returns worker-compatible arguments. */
   function gaffiotRequestAt({requested=false,offset,occurrenceId,candidatesByStart={}}={}){
+    if(language!=='la')throw Error('Gaffiot is Latin-only; use the language-specific dictionary adapter.');
     if(requested!==true)throw Error('La consulta al Gaffiot requiere acción expresa.');
     const context=contextAt(offset);
     if(!context.token)throw Error('Seleccione un término latino.');
