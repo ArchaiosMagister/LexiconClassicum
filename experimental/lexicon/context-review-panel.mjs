@@ -2,12 +2,12 @@
 // It does not initialize engines, call external services or write corrections.
 const labels={'adjacent-preposition-case':'Régimen preposicional','adjacent-latin-nominal-agreement':'Concordancia nominal',
  'adjacent-greek-article-agreement':'Concordancia del artículo','adjacent-latin-perfect-construction':'Perfecto perifrástico',
- 'gapped-preposition-case':'Régimen discontinuo','gapped-greek-article-agreement':'Concordancia discontinua del artículo','gapped-latin-perfect-construction':'Perfecto perifrástico discontinuo'};
+ 'gapped-preposition-case':'Régimen discontinuo','elided-preposition-case':'Régimen con elisión','gapped-latin-nominal-agreement':'Concordancia nominal discontinua','gapped-greek-article-agreement':'Concordancia discontinua del artículo','gapped-latin-perfect-construction':'Perfecto perifrástico discontinuo'};
 const es={nominative:'nominativo',genitive:'genitivo',dative:'dativo',accusative:'acusativo',ablative:'ablativo',vocative:'vocativo',
  masculine:'masculino',feminine:'femenino',neuter:'neutro',singular:'singular',plural:'plural',dual:'dual',perfect:'perfecto',pluperfect:'pluscuamperfecto',
  'future-perfect':'futuro perfecto',indicative:'indicativo',subjunctive:'subjuntivo'};
 const translate=v=>es[v]??v;
-const riskLabels={'governor-category-ambiguous':'Hay otra categoría posible para la preposición.','multiple-regimes':'Varios regímenes posibles.','competing-nominal-neighbour':'El modificador también puede concordar con otro término próximo.'};
+const riskLabels={'governor-category-ambiguous':'Hay otra categoría posible para la preposición.','multiple-regimes':'Varios regímenes posibles.','competing-nominal-neighbour':'El modificador también puede concordar con otro término próximo.','gapped-nominal-attachment-unresolved':'La separación no demuestra dependencia sintáctica.'};
 function traits(t){
  if(t.case)return translate(t.case);
  if(t.possibleTense)return [t.possibleTense,t.mood,t.number].map(translate).join(' · ');
@@ -46,7 +46,8 @@ export function mountContextReviewPanel({root,review,text,onChange=()=>{},onOpen
  function renderLemmas(r){
   header(r.evidence?.exact??'Forma');
   const a=r.evidence?.analysis;
-  if(!a?.candidates?.length){body.append(el('p','Sin análisis morfológico disponible.'));return;}
+  if(r.elisionEvidence){const v=r.elisionEvidence;body.append(el('p','Consulta separada por elisión: '+v.query+' · '+v.status,'lc-context-note'));}
+  if(!a?.candidates?.length){body.append(el('p','Sin análisis morfológico directo disponible.'));return;}
   for(const c of a.candidates){
    const d=el('details'),s=el('summary');s.append(latinSpan(c.lemma??c.rawLemma??'Sin lema'),doc.createTextNode(' · '+c.source+' '+(c.sourceId??'sin ID')));d.append(s);
    const ul=el('ul');for(const v of c.readings??[])ul.append(el('li',(v.raw||v.sourceTag||'Lectura sin etiqueta')+' ['+(v.sourceTagId??'—')+']'));d.append(ul);body.append(d);
@@ -71,7 +72,7 @@ export function mountContextReviewPanel({root,review,text,onChange=()=>{},onOpen
     const v=chosen();if(!v)return;
     action(()=>review.confirmContext({proposalId:v.proposalId,confirmed:true,replace:Boolean(current&&v.proposalId!==current.proposalId)}),'Confirmación anotada en esta sesión.');
    },'confirm-context');
-   function state(){const v=chosen();reading.hidden=!v;reading.textContent=v?optionLabel(v)+(v.traits.gap?' · Entre ambas: '+v.traits.gap.map(t=>t.exact+' ['+t.readings.map(r=>r.sourceId+':'+r.sourceTagId).join(', ')+']').join(' '):''):'';confirm.disabled=!v||v.confirmed;confirm.textContent=current&&v&&!v.confirmed?'Sustituir confirmación':'Confirmar relación';}
+   function state(){const v=chosen();reading.hidden=!v;reading.textContent=v?optionLabel(v)+(v.traits.orthography?' · Forma consultada por elisión: '+v.traits.orthography.query:'')+(v.traits.gap?' · Entre ambas: '+v.traits.gap.map(t=>t.exact+' ['+t.readings.map(r=>r.sourceId+':'+r.sourceTagId).join(', ')+']').join(' '):''):'';confirm.disabled=!v||v.confirmed;confirm.textContent=current&&v&&!v.confirmed?'Sustituir confirmación':'Confirmar relación';}
    select.addEventListener('change',state);state();card.append(select,reading,confirm);
    if(current)card.append(el('p','Confirmada en esta aparición.','lc-context-note'));
    body.append(card);
