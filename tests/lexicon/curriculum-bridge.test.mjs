@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {webcrypto} from 'node:crypto';
 import {candidateKey} from '../../portable-identity.mjs';
+import {teacherIdentity} from '../../experimental/corrections/teacher-schema.mjs';
 import {openRequiredExport,openPinnedRequiredBaseline,verifyRequiredSnapshot,createCurriculumIndex,compareRequired,defaultReviewPolicy,unitThreshold,spellingKey,prepareRequiredPromotion,verifyRequiredPromotion} from '../../experimental/lexicon/curriculum-bridge.mjs';
 const opts={cryptoImpl:webcrypto},id=n=>candidateKey({source:'Collatinus',sourceId:n});
 const target=(n,headword)=>({language:'la',kind:'lemma',targetId:id(n),headword});
@@ -58,4 +59,19 @@ test('promotion is only a detached explicit host-review draft, never writes curr
  assert.equal((await prepareRequiredPromotion(s,{...options,unit:'UD9',approveReserve:true})).reserve,true);
  await assert.rejects(verifyRequiredPromotion({...p,unit:'UD8'},s,opts));
  await assert.rejects(verifyRequiredPromotion(p,await exportRows([...baseline,row('latin1','UD8','amo')]),opts));
+});
+
+test('own senses are distinct targets and translations are compared only for confirmed identity',async()=>{
+ const sense={language:'la',kind:'sense',targetId:teacherIdentity('sense','la','00000000-0000-4000-8000-000000000001'),headword:'sumo',translations:{es:'Adoptar','ca-valencia':'adoptar'}};
+ const reg=createCurriculumIndex([sense,{...d,translations:{es:'tomar','ca-valencia':'prendre'}}]);
+ const s=await exportRows([row('latin1','UD1','sumo',{canonicalIdentity:sense.targetId,meaning:' adoptar ',meaning_va:'triar'}),row('latin1','UD2','sumo',{meaning:'tomar'})]);
+ const r=compareRequired(s,{course:'latin1',index:reg});
+ assert.equal(r.rows[0].confirmed.kind,'sense');assert.equal(r.rows[0].glossComparison.es.status,'same-text');assert.equal(r.rows[0].glossComparison['ca-valencia'].status,'different-text');
+ assert.equal(r.rows[1].glossComparison.es.status,'identity-unconfirmed');assert.equal(r.rows[1].glossComparison.es.source,null);
+ assert.equal(r.rows[1].candidates.length,2);
+});
+test('legacy identity duplicate blocks a proposal even if citation spelling differs',async()=>{
+ const legacy=JSON.stringify(['Collatinus','999',JSON.stringify(['sumo','model','sumo'])]);
+ const s=await exportRows([row('latin1','UD1','different',{lexicalIdentity:legacy})]);
+ await assert.rejects(prepareRequiredPromotion(s,{...opts,index,target:d,course:'latin1',unit:'UD1',entry:'sumo',approveSchoolCitation:true,approveCurricularScope:true,collatinus:{lookup:()=>d}}),/Existing same-unit/);
 });

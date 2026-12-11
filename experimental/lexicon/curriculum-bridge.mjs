@@ -2,7 +2,7 @@
 // curriculum. No storage writes, no automatic promotion, no exam eligibility.
 import {gitHash} from '../../core.mjs';
 import {pinnedCandidateIdentity,pinnedDictionaryIdentity,describeGeneradorLegacyId,parseSenseReference} from '../corrections/migration-identities.mjs';
-import {validLexicalParent} from '../corrections/teacher-schema.mjs';
+import {validLexicalParent,parseTeacherIdentity} from '../corrections/teacher-schema.mjs';
 export const BASELINE_PIN=Object.freeze({repository:'ArchaiosMagister/GeneradorExamenes',revision:'c8ee78ed5314a50c0baca1116acd4c464507bdf1',path:'required-latin-units.js',gitBlob:'d838e5c4a58f96bbbe4335fdb9cddb6fdb1ed66c',bytes:78331});
 export const COURSE_LANGUAGE=Object.freeze({latin1:'la',latin4:'la',greek1:'grc'});
 const assert=(ok,msg)=>{if(!ok)throw Error(msg);};
@@ -103,7 +103,8 @@ export function spellingKey(entry,language,{relaxed=false}={}){
 }
 const identityKey=t=>JSON.stringify([t.language,t.kind,t.targetId]);
 function targetValid(t){
- return validLexicalParent(t)||(t.kind==='sense'&&parseSenseReference(t.targetId)?.language===t.language);
+ const own=parseTeacherIdentity(t.targetId);
+ return validLexicalParent(t)||(t.kind==='sense'&&(parseSenseReference(t.targetId)?.language===t.language||own?.kind==='sense'&&own.language===t.language));
 }
 export function createCurriculumIndex(candidates){
  assert(Array.isArray(candidates)&&candidates.length<=200000,'Invalid local candidate registry');
@@ -112,7 +113,7 @@ export function createCurriculumIndex(candidates){
   assert(plain(raw)&&targetValid(raw)&&text(raw.headword,1000),'Unregistered lexical target');
   const t={language:raw.language,kind:raw.kind,targetId:raw.targetId,headword:raw.headword,
    // A selected own sense is a separate lexical target, not a head alias.
-   review:raw.review??null,provenance:raw.provenance??null};
+   review:raw.review??null,provenance:copy(raw.provenance??null),translations:Object.fromEntries(Object.keys(localeFields).map(l=>[l,typeof raw.translations?.[l]==='string'?raw.translations[l]:null]))};
   const key=identityKey(t);assert(!identities.has(key),'Duplicate lexical identity');
   identities.set(key,t);
   for(const [m,relax] of [[strict,false],[relaxed,true]]){
@@ -161,14 +162,19 @@ export function compareRequired(snapshot,{course,throughUnit=null,unit=null,incl
   if(unit!==null&&row.unit!==unit||limit!==null&&u.threshold>limit){excluded.outsideScope++;continue;}
   const matches=index.lookup(row.entry,l),id=rowIdentity(row,{index,collatinus,greek});
   let status=id?'identity-confirmed':row.canonicalIdentity||row.lexicalIdentity?'identity-unresolved':matches.length>1?'multiple-spellings':matches.length===1?'single-spelling':'not-found';
+  const glossComparison=Object.fromEntries(Object.entries(localeFields).map(([locale,field])=>{
+   const school=row[field],source=id?.target.translations[locale]??null;
+   const norm=s=>s.normalize('NFC').trim().replace(/\s+/gu,' ').toLocaleLowerCase(locale==='es'?'es':'ca');
+   return [locale,{school,source,status:!id?'identity-unconfirmed':!school?'school-empty':!source?'source-empty':norm(school)===norm(source)?'same-text':'different-text'}];
+  }));
   rows.push({row:copy(row),threshold:u.threshold,reserve:u.reserve,status,confirmed:id?.target??null,identityBasis:id?.basis??null,
-   candidates:matches,requiresReview:!id||!matches.some(t=>identityKey(t)===identityKey(id.target))});
+   candidates:matches,glossComparison,requiresReview:!id||!matches.some(t=>identityKey(t)===identityKey(id.target))});
  }
  const counts={rows:rows.length,confirmed:rows.filter(r=>r.status==='identity-confirmed').length,singleSpelling:rows.filter(r=>r.status==='single-spelling').length,
   multipleSpellings:rows.filter(r=>r.status==='multiple-spellings').length,notFound:rows.filter(r=>r.status==='not-found').length,identityUnresolved:rows.filter(r=>r.status==='identity-unresolved').length};
  return {schema:'lexicon-required-comparison/1',snapshotHash:snapshot.hash,origin:snapshot.origin,course,scope:{unit,throughUnit,includeReserve},counts,excluded,rows};
 }
-export async function prepareRequiredPromotion(snapshot,{index,target,course,unit,entry,translations={},policy=defaultReviewPolicy(course),approveReserve=false,approveRepeat=false,approveSchoolCitation=false,approveCurricularScope=false,cryptoImpl=globalThis.crypto}={}){
+export async function prepareRequiredPromotion(snapshot,{index,target,course,unit,entry,translations={},policy=defaultReviewPolicy(course),approveReserve=false,approveRepeat=false,approveSchoolCitation=false,approveCurricularScope=false,collatinus=null,greek=null,cryptoImpl=globalThis.crypto}={}){
  assert(approveCurricularScope===true&&approveSchoolCitation===true,'Explicit course assignment and reviewed citation required');
  const verified=await verifyRequiredSnapshot(snapshot,{cryptoImpl}),l=language(course),units=policyMap(policy,course),u=units.get(unit);
  assert(u&&(!u.reserve||approveReserve===true),'Explicit valid unit and reserve approval required');
@@ -179,7 +185,7 @@ export async function prepareRequiredPromotion(snapshot,{index,target,course,uni
  assert(key&&head&&key===head,'Edited citation no longer matches the selected head; reselect explicitly');
  // Current host deduplicates by head in the same unit. Do not silently
  // collapse two homographs, or claim it can already import this new format.
- const same=verified.rows.filter(r=>r.course===course&&(r.canonicalIdentity===t.targetId||spellingKey(r.entry,l,{relaxed:true})===key));
+ const same=verified.rows.filter(r=>r.course===course&&(r.canonicalIdentity===t.targetId||spellingKey(r.entry,l,{relaxed:true})===key||rowIdentity(r,{index,collatinus,greek})?.target.targetId===t.targetId));
  assert(!same.some(r=>r.unit===unit),'Existing same-unit identity or homograph; host review required');
  assert(!same.length||approveRepeat===true,'Existing course occurrence; explicit repeat approval required');
  const draft={schema:'lexicon-required-proposal/1',expectedSnapshotHash:verified.hash,course,unit,reserve:u.reserve,

@@ -25,6 +25,6 @@ for(const course of ['latin1','latin4','greek1']){
 }
 const ud4=compareRequired(snapshot,{course:'latin1',throughUnit:'UD4',index});
 const heads=new Set(ud4.rows.map(x=>spellingKey(x.row.entry,'la',{relaxed:true})));
-for(const h of ['bos','probus','rex','civis','corpus','silva','peto','porta'])assert(!heads.has(h),h);
-for(const h of ['dux','consul','miles','hostis','urbs','castra','vinco'])assert(heads.has(h),h);
+for(const h of ['bos','probus','rex','civis','corpus','silva','peto','porta'])assert(!heads.has(spellingKey(h,'la',{relaxed:true})),h);
+for(const h of ['dux','consul','miles','hostis','urbs','castra','vinco'])assert(heads.has(spellingKey(h,'la',{relaxed:true})),h);
 console.log(JSON.stringify({snapshotRows:snapshot.rows.length,indexSize:index.size,results,latin1UD4:ud4.counts,automaticConfirmations:0}));
