@@ -1,0 +1,243 @@
+{
+  "schema": "lexicon-context-corpus/1",
+  "annotationStatus": "constructed-boundary-contrasts-frozen-before-rules",
+  "frozenAgainst": "5d440f3f341f02666863f7e8d4f3f825af302cd8",
+  "scope": "Livy praef. 6 excerpt and constructed same-verb perfect participle + gerundive coordinated by -ve. Negative targets are bounded-rule abstentions, not general grammatical invalidity.",
+  "sources": [
+    {
+      "id": "livy-preface",
+      "author": "Titus Livius",
+      "work": "Ab urbe condita, praef. 6",
+      "license": "Public domain"
+    },
+    {
+      "id": "constructed-coordinated-gerundives",
+      "author": "Lexicon Classicum contributors",
+      "work": "Coordinated gerundive boundary contrasts",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "coordinated-gerundive:1",
+      "language": "la",
+      "text": "ante conditam condendamve urbem",
+      "source": "livy-preface",
+      "ref": "praef. 6",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "conditam",
+          "rightExact": "urbem",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "coordinated-gerundive:2",
+      "language": "la",
+      "text": "ante captam capiendamve urbem",
+      "source": "constructed-coordinated-gerundives",
+      "ref": "case-2",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "captam",
+          "rightExact": "urbem",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "coordinated-gerundive:3",
+      "language": "la",
+      "text": "ob amissum amittendumve exercitum",
+      "source": "constructed-coordinated-gerundives",
+      "ref": "case-3",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "amissum",
+          "rightExact": "exercitum",
+          "case": "accusative",
+          "gender": "masculine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "coordinated-gerundive:4",
+      "language": "la",
+      "text": "post scriptas scribendasve epistulas",
+      "source": "constructed-coordinated-gerundives",
+      "ref": "case-4",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "scriptas",
+          "rightExact": "epistulas",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "plural"
+        }
+      ]
+    },
+    {
+      "id": "coordinated-gerundive:5",
+      "language": "la",
+      "text": "ante deletam delendamve civitatem",
+      "source": "constructed-coordinated-gerundives",
+      "ref": "case-5",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "deletam",
+          "rightExact": "civitatem",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular"
+        }
+      ]
+    },
+    {
+      "id": "coordinated-gerundive:6",
+      "language": "la",
+      "text": "ante conditam condendamve, urbem",
+      "source": "constructed-coordinated-gerundives",
+      "ref": "case-6",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "conditam",
+          "rightExact": "urbem",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "punctuation"
+        }
+      ]
+    },
+    {
+      "id": "coordinated-gerundive:7",
+      "language": "la",
+      "text": "ante conditam condendumve urbem",
+      "source": "constructed-coordinated-gerundives",
+      "ref": "case-7",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "conditam",
+          "rightExact": "urbem",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "gerundive gender mismatch"
+        }
+      ]
+    },
+    {
+      "id": "coordinated-gerundive:8",
+      "language": "la",
+      "text": "ante conditam condendamque urbem",
+      "source": "constructed-coordinated-gerundives",
+      "ref": "case-8",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "conditam",
+          "rightExact": "urbem",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "different enclitic; this rule recognizes disjunction only, not a claim that conjunction is ungrammatical"
+        }
+      ]
+    },
+    {
+      "id": "coordinated-gerundive:9",
+      "language": "la",
+      "text": "ante conditam capiendamve urbem",
+      "source": "constructed-coordinated-gerundives",
+      "ref": "case-9",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "conditam",
+          "rightExact": "urbem",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "different verb identity; bounded same-verb disjunction rule"
+        }
+      ]
+    },
+    {
+      "id": "coordinated-gerundive:10",
+      "language": "la",
+      "text": "ante conditam condendamve urbes",
+      "source": "constructed-coordinated-gerundives",
+      "ref": "case-10",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "conditam",
+          "rightExact": "urbes",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "number mismatch"
+        }
+      ]
+    },
+    {
+      "id": "coordinated-gerundive:11",
+      "language": "la",
+      "text": "ante conditam condendamne urbem",
+      "source": "constructed-coordinated-gerundives",
+      "ref": "case-11",
+      "expect": [
+        {
+          "rule": "gapped-latin-nominal-agreement",
+          "leftIndex": 1,
+          "rightIndex": 3,
+          "leftExact": "conditam",
+          "rightExact": "urbem",
+          "case": "accusative",
+          "gender": "feminine",
+          "number": "singular",
+          "absent": true,
+          "reason": "interrogative enclitic is not disjunction"
+        }
+      ]
+    }
+  ]
+}
