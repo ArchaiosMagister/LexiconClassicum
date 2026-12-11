@@ -15,6 +15,8 @@ function endpoints(p){
  // pair. Unlike a generic multiple-reading bridge, their case/gender/number
  // are explicit parts of this review proposal.
  if(t.gapKind==='embedded-genitive-np'&&t.embedded)for(const g of t.gap)result.push({anchor:g,reading:g.readings[0],cases:['genitive'],gender:t.embedded.gender,number:t.embedded.number});
+ if(t.gapKind==='latin-genitive-quantity-homograph-dependent')result.push({anchor:t.gap[0],reading:t.gap[0].readings[0],cases:['genitive'],number:'singular'});
+ if(t.gapKind==='disjoint-participle'){result.push({anchor:t.gap[0],reading:t.gap[0].readings[0],cases:[t.embedded.case],gender:t.embedded.gender,number:t.embedded.number});result.push({anchor:t.precedingGovernor,reading:t.precedingGovernor.readings[0]});}
  if(t.gapKind==='latin-genitive-homograph-dependent')result.push({anchor:t.gap[0],reading:t.gap[0].readings[0],cases:['genitive'],number:'singular'});
  if(t.gapKind==='personal-pronoun')result.push({anchor:t.gap[0],reading:t.gap[0].readings[0],cases:[t.gapCase]});
  if(t.gapKind==='embedded-preposition-np'){
@@ -33,7 +35,7 @@ function endpoints(p){
 }
 function conflict(a,b){
  if(a.scope===b.scope)return null; // existing explicit scope replacement
- if(a.rule.endsWith('-preposition-case')&&b.rule.endsWith('-preposition-case')&&a.left.start===b.left.start&&a.left.end===b.left.end&&a.right.start!==b.right.start&&(a.traits.gapKind==='genitive-dependent'||b.traits.gapKind==='genitive-dependent'))return 'competing-governed-head';
+ if(a.rule.endsWith('-preposition-case')&&b.rule.endsWith('-preposition-case')&&a.left.start===b.left.start&&a.left.end===b.left.end&&a.right.start!==b.right.start&&(['genitive-dependent','latin-genitive-quantity-homograph-dependent'].includes(a.traits.gapKind)||['genitive-dependent','latin-genitive-quantity-homograph-dependent'].includes(b.traits.gapKind)))return 'competing-governed-head';
  for(const x of endpoints(a))for(const y of endpoints(b)){
   if(x.anchor.start!==y.anchor.start||x.anchor.end!==y.anchor.end)continue;
   if(x.reading.identity!==y.reading.identity||x.reading.sourceTagId!==y.reading.sourceTagId)return 'different-source-reading';
@@ -66,6 +68,15 @@ export function createContextDecisionSession({language,documentId,revision,text,
    const proof=traits.embeddedElision;
    if(!verified||['kind','original','query','following','breathing'].some(k=>proof?.[k]!==verified[k])||
     reading.query!==verified.query||typeof reading.sourceSurface!=='string'||reading.source!=='Eulexis')throw Error('Invalid embedded elision witness');
+  }
+  if(traits.gapKind==='latin-genitive-quantity-homograph-dependent'){
+   const witness=traits.gap?.[0],gen=witness?.readings?.[0],others=witness?.competingReadings;
+   const exact={'regis':['19239','18931','18944','18950'],'patris':['15877','15892','15899']}[witness?.exact.toLowerCase()];
+   if(language!=='la'||h.rule!=='gapped-preposition-case'||!exactGap(1)||!exact||gen?.source!=='Collatinus'||gen.sourceId!==exact[0]||gen.sourceTagId!==4||gen.sourceTag!=='genitive singular'||!['accusative','ablative'].includes(traits.case)||!Array.isArray(others)||!others.length||others.some(v=>!nonempty(v.identity)||v.source!=='Collatinus'||!exact.slice(1).includes(v.sourceId)||!Number.isInteger(v.sourceTagId)||!(/^(?:(?:masculine|feminine|neuter) )?(?:ablative|dative) plural$/u.test(v.sourceTag)||v.sourceTagId===122&&v.sourceTag==='present indicative active 2nd singular')))throw Error('Invalid Latin quantity homograph proof');
+  }
+  if(traits.gapKind==='disjoint-participle'){
+   const p=traits.precedingGovernor,m=traits.gap?.[0]?.readings?.[0],e=traits.embedded;
+   if(language!=='la'||h.rule!=='gapped-latin-nominal-agreement'||!exactGap(1)||!nominalTraits(e)||!nominalTraits(traits)||traits.leftRole!=='adjective'||traits.rightRole!=='noun'||!Array.isArray(traits.cases)||traits.cases.length!==1||!['accusative','ablative'].includes(traits.cases[0])||!valid(p)||p.end>l.start||!/^[\s]+$/u.test(text.slice(p.end,l.start))||p.expectedCase!==traits.cases[0]||!Array.isArray(p.readings)||p.readings.length!==1||p.readings[0].source!=='Collatinus'||!nonempty(p.readings[0].identity)||!Number.isInteger(p.readings[0].sourceTagId)||m?.source!=='Collatinus'||!new RegExp('^participle perfect (?:active|passive|deponent) '+e.gender+' '+e.case+' '+e.number+'$','u').test(m.sourceTag)||e.gender===traits.gender&&e.number===traits.number&&e.case===traits.cases[0])throw Error('Invalid disjoint participle proof');
   }
   if(traits.gapKind==='latin-genitive-homograph-dependent'){
    const witness=traits.gap?.[0],gen=witness?.readings?.[0],verbs=witness?.competingReadings;

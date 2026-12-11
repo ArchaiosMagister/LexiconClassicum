@@ -80,6 +80,12 @@ function latinNominalRole(row){
 }
 const latinDemonstratives=new Set(['hic','ille','iste'].map(fold));
 const latinIndefiniteDeterminers=new Set(['quidam'].map(fold));
+// Exact native homographs verified against original readings. The two
+// short-i genitives coexist with plural long-i readings and (regis) a verb.
+const latinQuantityGenitives=new Map([
+ ['regis',{id:'19239',lemma:'rex',competitors:new Map([['18931','regia'],['18944','regius'],['18950','rego']])}],
+ ['patris',{id:'15877',lemma:'pater',competitors:new Map([['15892','patria'],['15899','patrius']])}]
+]);
 // A&G §§383–385: a restricted set of native adjective identities whose
 // dative complement is attested grammar, not a decision about attachment.
 const latinDativeAdjectives=new Map([['10210','idoneus'],['23151','utilis'],['20510','similis'],['9524','gratus'],['15320','opportunus']]);
@@ -161,8 +167,12 @@ function pairRelations(g,d,ga,da,key,language,latinGrammar,{gap=null,modifierRow
      if(nominalGap?.kind==='genitive-nominal-competition'&&(a!=='adjective'||b!=='noun'))continue;
      if(nominalGap?.kind==='adjective-dative-complement'&&!((a==='noun'&&dativeAdjective(r))||(b==='noun'&&dativeAdjective(l))))continue;
      if(nominalGap?.kind==='indefinite-determiner'&&(a!=='adjective'||b!=='noun'||!includes(nominalGap.modifier.r,'genders',traits.gender)||!includes(nominalGap.modifier.r,'numbers',traits.number)))continue;
-     const cases=nominalGap?.cases?traits.cases.filter(c=>nominalGap.cases.includes(c)):traits.cases;
-     if(cases.length)add(nominalGap?'gapped-latin-nominal-agreement':'adjacent-latin-nominal-agreement',l,r,{...traits,cases,leftRole:a,rightRole:b,...(nominalGap?{gap:nominalGap.gap,gapKind:nominalGap.kind,...(nominalGap.embedded?{embedded:nominalGap.embedded}:{}),...(nominalGap.gapCase?{gapCase:nominalGap.gapCase,contextWitness:nominalGap.contextWitness}:{})}:{})},nominalGap?'Concordancia discontinua compatible con lecturas verificadas; no demuestra la dependencia ni excluye otras construcciones.':'Concordancia morfológica posible; no prueba dependencia, aposición ni función sintáctica.');
+     let cases=nominalGap?.cases?traits.cases.filter(c=>nominalGap.cases.includes(c)):traits.cases;
+     if(nominalGap?.kind==='disjoint-participle'){
+      if(a!=='adjective'||b!=='noun'||l.reference.identity!==nominalGap.leftReading.identity||l.reference.readingIndex!==nominalGap.leftReading.readingIndex)continue;
+      cases=cases.filter(c=>!nominalGap.competitors.some(m=>includes(m.r,'grammaticalCases',c)&&includes(m.r,'genders',traits.gender)&&includes(m.r,'numbers',traits.number)));
+     }
+     if(cases.length)add(nominalGap?'gapped-latin-nominal-agreement':'adjacent-latin-nominal-agreement',l,r,{...traits,cases,leftRole:a,rightRole:b,...(nominalGap?{gap:nominalGap.gap,gapKind:nominalGap.kind,...(nominalGap.embedded?{embedded:nominalGap.embedded}:{}),...(nominalGap.gapCase?{gapCase:nominalGap.gapCase,contextWitness:nominalGap.contextWitness}:{}),...(nominalGap.precedingGovernor?{precedingGovernor:nominalGap.precedingGovernor}:{})}:{})},nominalGap?'Concordancia discontinua compatible con lecturas verificadas; no demuestra la dependencia ni excluye otras construcciones.':'Concordancia morfológica posible; no prueba dependencia, aposición ni función sintáctica.');
     }
    }
    for(const [p,s,order] of [[l,r,'participle-auxiliary'],[r,l,'auxiliary-participle']]){
@@ -201,17 +211,19 @@ function appendContextRisks(hints,rows,language){
    const all=rows.get(h.governor.start)??[];
    if(language==='la'&&all.some(({c})=>['d','c','rd','cr'].includes(c.posRaw)))risks.push('governor-category-ambiguous');
    if(h.allowedCases?.length>1)risks.push('multiple-regimes');
-   if(hints.some(o=>o!==h&&o.governor?.start===h.governor.start&&o.dependent?.start!==h.dependent.start&&(o.gapKind==='genitive-dependent'||h.gapKind==='genitive-dependent')))risks.push('competing-governed-head');
+   if(hints.some(o=>o!==h&&o.governor?.start===h.governor.start&&o.dependent?.start!==h.dependent.start&&(['genitive-dependent','latin-genitive-quantity-homograph-dependent'].includes(o.gapKind)||['genitive-dependent','latin-genitive-quantity-homograph-dependent'].includes(h.gapKind))))risks.push('competing-governed-head');
   }
   if(h.rule==='gapped-latin-nominal-agreement')risks.push('gapped-nominal-attachment-unresolved');
-  if(['latin-genitive-dependent','latin-genitive-homograph-dependent'].includes(h.gapKind)||h.pairs?.some(p=>['embedded-genitive-np','bare-genitive','disjoint-genitive'].includes(p.traits.gapKind)))risks.push('embedded-genitive-attachment-unresolved');
+  if(['latin-genitive-dependent','latin-genitive-homograph-dependent','latin-genitive-quantity-homograph-dependent'].includes(h.gapKind)||h.pairs?.some(p=>['embedded-genitive-np','bare-genitive','disjoint-genitive'].includes(p.traits.gapKind)))risks.push('embedded-genitive-attachment-unresolved');
   if(h.rule==='gapped-greek-article-agreement'&&h.pairs?.some(p=>p.traits.contextWitness))risks.push('postpositive-article-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='personal-pronoun'))risks.push('personal-pronoun-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.leftRole==='demonstrative'))risks.push('demonstrative-pronominal-use-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='indefinite-determiner'))risks.push('indefinite-determiner-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='genitive-nominal-competition'))risks.push('genitive-nominal-role-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='adjective-dative-complement'))risks.push('adjective-dative-attachment-unresolved');
-  if(h.gapKind==='latin-genitive-homograph-dependent'||h.pairs?.some(p=>p.traits.gapKind==='disjoint-genitive'&&p.traits.competingCategory))risks.push('interposed-category-ambiguous');
+  if(['latin-genitive-homograph-dependent','latin-genitive-quantity-homograph-dependent'].includes(h.gapKind)||h.pairs?.some(p=>p.traits.gapKind==='disjoint-genitive'&&p.traits.competingCategory))risks.push('interposed-category-ambiguous');
+  if(h.gapKind==='latin-genitive-quantity-homograph-dependent')risks.push('quantity-homograph-unresolved');
+  if(h.pairs?.some(p=>p.traits.gapKind==='disjoint-participle'))risks.push('interposed-participle-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.gapKind==='embedded-preposition-np'))risks.push('embedded-preposition-attachment-unresolved');
   if(h.pairs?.some(p=>p.traits.embeddedElision))risks.push('embedded-elision-expansion');
   if(h.pairs?.some(p=>p.traits.gapKind==='particle-nominal-chain'))risks.push('postpositive-nominal-head-unresolved');
@@ -288,7 +300,7 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
    da.candidates.forEach((c,ci)=>{
     const identity=directKey(c,language);if(!identity)return;
     c.readings.forEach((r,ri)=>{
-     if(alignedReading(r,d,key,language)&&Array.isArray(r.grammaticalCases)&&r.grammaticalCases.includes(expectedCase)&&(!gapKind||nominal(r)&&r.numbers?.length&&(language==='la'?c.posRaw==='n'&&!r.moods?.length:r.genders?.length)))
+     if(alignedReading(r,d,key,language)&&Array.isArray(r.grammaticalCases)&&r.grammaticalCases.includes(expectedCase)&&(!gapKind||nominal(r)&&r.numbers?.length&&(language==='la'?c.posRaw==='n'&&!r.moods?.length:r.genders?.length))&&(gapKind!=='latin-genitive-quantity-homograph-dependent'||singleton(r,'numbers')==='singular'))
       dependents.push(ref(c,ci,r,ri,identity));
     });
    });
@@ -296,7 +308,7 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
    hints.push({rule:orthography?'elided-preposition-case':gap?'gapped-preposition-case':'adjacent-preposition-case',expectedCase,...(orthography?{orthography}:{}),...(gap?{gap}:{}),...(gapKind?{gapKind}:{}),...(allowedCases.length>1?{allowedCases:[...allowedCases]}:{}),
     governor:{start:g.start,end:g.end,exact:g.word,readings:governors},
     dependent:{start:d.start,end:d.end,exact:d.word,readings:dependents},
-    note:orthography?'Consulta separada de la preposición plena compatible con esta elisión; no es una lectura directa de la forma escrita.':gapKind==='latin-genitive-homograph-dependent'?'Posible núcleo nominal regido a través de un genitivo singular documentado. Se conserva además la lectura verbal homógrafa de segunda persona; no se decide la dependencia.':gapKind==='latin-genitive-dependent'?'Posible núcleo nominal regido a través de un genitivo documentado, que no admite el régimen inmediato de esta preposición.':gapKind==='genitive-dependent'?'Posible régimen de un núcleo posterior con genitivo interpuesto. Compite con el régimen directo del genitivo; requiere revisión sintáctica.':gap?'Régimen compatible a través de partículas documentadas; no se determina la dependencia ni se descartan otras lecturas.':extended&&language==='la'&&lemma==='praeter'?'Posible uso preposicional de praeter; conservar la alternativa conjuntiva.':extended&&language==='la'&&lemma==='post'?'Posible uso preposicional de post; conservar la lectura adverbial.':allowedCases.length>1?'Régimen múltiple: caso compatible, no selección de caso, sentido ni valor espacial.':'La lectura es compatible con el régimen de esta preposición si ambas formas están vinculadas sintácticamente. La proximidad no demuestra esa relación.',
+    note:orthography?'Consulta separada de la preposición plena compatible con esta elisión; no es una lectura directa de la forma escrita.':gapKind==='latin-genitive-quantity-homograph-dependent'?'Posible genitivo singular interpuesto entre la preposición y un sustantivo singular. Las lecturas plurales de distinta cantidad y las verbales se conservan; puede existir otro régimen inmediato.':gapKind==='latin-genitive-homograph-dependent'?'Posible núcleo nominal regido a través de un genitivo singular documentado. Se conserva además la lectura verbal homógrafa de segunda persona; no se decide la dependencia.':gapKind==='latin-genitive-dependent'?'Posible núcleo nominal regido a través de un genitivo documentado, que no admite el régimen inmediato de esta preposición.':gapKind==='genitive-dependent'?'Posible régimen de un núcleo posterior con genitivo interpuesto. Compite con el régimen directo del genitivo; requiere revisión sintáctica.':gap?'Régimen compatible a través de partículas documentadas; no se determina la dependencia ni se descartan otras lecturas.':extended&&language==='la'&&lemma==='praeter'?'Posible uso preposicional de praeter; conservar la alternativa conjuntiva.':extended&&language==='la'&&lemma==='post'?'Posible uso preposicional de post; conservar la lectura adverbial.':allowedCases.length>1?'Régimen múltiple: caso compatible, no selección de caso, sentido ni valor espacial.':'La lectura es compatible con el régimen de esta preposición si ambas formas están vinculadas sintácticamente. La proximidad no demuestra esa relación.',
     selected:null,requiresConfirmation:true});
    }
   }
@@ -436,6 +448,35 @@ export function reviewGrammaticalContext({text,language,evidence=[],protectedRan
       const gap=[{...anchorOf(mid),readings:[m.reference],competingReadings:finite.map(v=>v.reference)}];
       prepositionHints(g,d,ga,da,gap,null,'latin-genitive-homograph-dependent');
      }
+    }
+   }
+   // Distinct exact quantity homographs: the competing plural noun/
+   // adjective reading may itself be governed. Show both alternatives,
+   // with a singular exterior head and no automatic category choice.
+   const quantity=latinQuantityGenitives.get(key(mid.word));
+   if(regime&&quantity&&middle.length&&!/\p{M}/u.test(mid.word.normalize('NFD'))){
+    const gen=middle.filter(m=>m.c.sourceId===quantity.id&&key(m.c.lemma)===key(quantity.lemma)&&latinNominalRole(m)==='noun'&&m.r.sourceTagId===4&&m.r.sourceTag==='genitive singular'&&singleton(m.r,'grammaticalCases')==='genitive'&&singleton(m.r,'numbers')==='singular');
+    const others=middle.filter(m=>!gen.includes(m));
+    if(gen.length&&others.length&&others.every(m=>{
+     if(key(m.c.lemma)!==key(quantity.competitors.get(m.c.sourceId)??''))return false;
+     const role=latinNominalRole(m);
+     return ['noun','adjective'].includes(role)&&singleton(m.r,'numbers')==='plural'&&['dative','ablative'].includes(singleton(m.r,'grammaticalCases'))||
+      m.c.posRaw==='v'&&m.r.sourceTagId===122&&m.r.sourceTag==='present indicative active 2nd singular'&&singleton(m.r,'persons')===2;
+    })){
+     for(const m of gen)prepositionHints(g,d,ga,da,[{...anchorOf(mid),readings:[m.reference],competingReadings:others.map(v=>v.reference)}],null,'latin-genitive-quantity-homograph-dependent');
+    }
+   }
+   // Adjective immediately preceded by a verified governor, an exact
+   // intervening perfect participle, and a compatible external noun.
+   // Require every middle reading to be participial with full features;
+   // never skip an agreeing participle or use this as a parse.
+   if(i>0&&safeSpan(i-1,i+2)&&middle.length&&middle.every(m=>latinNominalRole(m)==='participle'&&singleton(m.r,'tenses')==='perfect'&&singleton(m.r,'grammaticalCases')&&singleton(m.r,'numbers')&&singleton(m.r,'genders'))){
+    const prev=tokens[i-1];
+    const governed=hints.filter(h=>h.rule==='adjacent-preposition-case'&&h.governor.start===prev.start&&h.governor.end===prev.end&&h.dependent.start===g.start&&h.dependent.end===g.end);
+    for(const h of governed)for(const lr of h.dependent.readings)for(const pr of h.governor.readings)for(const m of middle){
+     const gap=[{...anchorOf(mid),readings:[m.reference]}],embedded={case:singleton(m.r,'grammaticalCases'),gender:singleton(m.r,'genders'),number:singleton(m.r,'numbers')};
+     const precedingGovernor={...anchorOf(prev),readings:[pr],expectedCase:h.expectedCase};
+     hints.push(...pairRelations(g,d,ga,da,key,language,latinGrammar,{gap,nominalGap:{kind:'disjoint-participle',gap,embedded,cases:[h.expectedCase],precedingGovernor,leftReading:lr,competitors:middle}}));
     }
    }
    // Exactly one embedded noun-adjective genitive pair, supported by

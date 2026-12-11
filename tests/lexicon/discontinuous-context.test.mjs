@@ -176,3 +176,30 @@ test('Latin genitive homograph bridge records both native identities and abstain
  const otherVerb=native('rego','12','v','regis','presente de indicativo activo, 3ª pers. singular',123,'present indicative active 3rd singular');
  for(const control of [make([gen,verb,competing]),make([gen,otherVerb]),make([verb]),make([gen,verb],'in regis, domo'),{...f,protectedRanges:[{start:3,end:8}]},{...f,discontinuous:false}])assert.equal(find(control),undefined);
 });
+
+test('quantity homographs preserve direct competing regime and bind exact native genitive to the occurrence',()=>{
+ const n=(lemma,sourceId,pos,forme,morpho,tagId,tag)=>({lemma,sourceId,pos,readings:[{forme,morpho,tagId,tag,enclitic:''}]});
+ const prep=n('in','10','r','in','invariable',500,'preposition'),rex=n('rex','19239','n','regis','genitivo singular',4,'genitive singular'),regia=n('regia','18931','n','regis','ablativo plural',12,'ablative plural'),rego=n('rego','18950','v','regis','presente de indicativo activo, 2ª pers. singular',122,'present indicative active 2nd singular'),regius=n('regius','18944','a','regis','ablativo masculino plural',24,'masculine ablative plural'),domus=n('domus','13','n','domo','ablativo singular',6,'ablative singular');
+ const build=(mid=[rex,regia,rego,regius],text='in regis domo')=>fixture('la',text,[['in',[prep]],['regis',mid],['domo',[domus]]]);
+ const f=build(),before=structuredClone(f),review=reviewGrammaticalContext(f);
+ const h=review.hints.find(h=>h.gapKind==='latin-genitive-quantity-homograph-dependent');assert.ok(h);assert.equal(h.expectedCase,'ablative');assert.equal(h.selected,null);assert.ok(h.risks.includes('competing-governed-head'));assert.ok(h.risks.includes('quantity-homograph-unresolved'));
+ assert.deepEqual(h.gap[0].competingReadings.map(r=>r.sourceId),['18931','18950','18944']);assert.deepEqual(f,before);
+ const s=createContextDecisionSession({language:'la',text:f.text,documentId:'D',revision:'1',review}),g=s.list().find(p=>p.traits.gapKind==='latin-genitive-quantity-homograph-dependent'),local=s.list().find(p=>p.rule==='adjacent-preposition-case'&&p.rightReading.sourceId==='18931');
+ assert.ok(g&&local);s.confirm({proposalId:local.proposalId,confirmed:true});assert.throws(()=>s.confirm({proposalId:g.proposalId,confirmed:true}),/incompatibles/);
+ const broken=structuredClone(review);broken.hints.find(h=>h.gapKind==='latin-genitive-quantity-homograph-dependent').gap[0].competingReadings[0].sourceId='999';assert.throws(()=>createContextDecisionSession({language:'la',text:f.text,documentId:'D',revision:'1',review:broken}),/Invalid Latin quantity homograph proof/);
+ const other=n('regina','999','n','regis','ablativo plural',12,'ablative plural');
+ for(const bad of [build([rex,other]),build([regia,rego]),build([rex,regia,rego],'in regis, domo')])assert.ok(!reviewGrammaticalContext(bad).hints.some(h=>h.gapKind==='latin-genitive-quantity-homograph-dependent'));
+});
+test('preposition-anchored disjoint participle bridge uses an exact nonagreeing participial witness',()=>{
+ const n=(lemma,sourceId,pos,forme,morpho,tagId,tag)=>({lemma,sourceId,pos,readings:[{forme,morpho,tagId,tag,enclitic:''}]});
+ const p=n('ab','10','r','ab','invariable',500,'preposition'),a=n('exiguus','8032','a','exiguis','ablativo neutro plural',48,'neuter ablative plural'),m=n('proficiscor','17904','v','profecta','participio de perfecto activo nominativo femenino singular',387,'participle perfect active feminine nominative singular'),head=n('initium','11095','n','initiis','ablativo plural',12,'ablative plural');
+ const base=fixture('la','ab exiguis profecta initiis',[['ab',[p]],['exiguis',[a]],['profecta',[m]],['initiis',[head]]]);
+ base.latinGrammar={genderFor(c){return c.sourceId==='11095'?{genders:['neuter'],provenance:{type:'native-noun-gender'}}:null;}};
+ const get=f=>reviewGrammaticalContext(f).hints.find(h=>h.pairs?.some(p=>p.traits.gapKind==='disjoint-participle'));
+ const h=get(base);assert.ok(h);const r=h.pairs[0];assert.deepEqual(r.traits.cases,['ablative']);assert.equal(r.traits.precedingGovernor.exact,'ab');assert.equal(r.traits.embedded.gender,'feminine');assert.equal(h.selected,null);assert.ok(h.risks.includes('interposed-participle-attachment-unresolved'));
+ const review=reviewGrammaticalContext(base),s=createContextDecisionSession({language:'la',text:base.text,documentId:'D',revision:'1',review});const v=s.list().find(p=>p.traits.gapKind==='disjoint-participle');assert.ok(v);assert.equal(s.confirmed().length,0);s.confirm({proposalId:v.proposalId,confirmed:true});
+ const broken=structuredClone(review);broken.hints.find(h=>h.pairs?.some(p=>p.traits.gapKind==='disjoint-participle')).pairs[0].traits.precedingGovernor.expectedCase='accusative';assert.throws(()=>createContextDecisionSession({language:'la',text:base.text,documentId:'D',revision:'1',review:broken}),/Invalid disjoint participle proof/);
+ const agreeing=n('proficiscor','17904','v','profecta','participio de perfecto activo ablativo neutro plural',420,'participle perfect active neuter ablative plural');
+ const bad=fixture('la',base.text,[['ab',[p]],['exiguis',[a]],['profecta',[m,agreeing]],['initiis',[head]]]);bad.latinGrammar=base.latinGrammar;assert.equal(get(bad),undefined);
+ assert.equal(get({...base,protectedRanges:[{start:0,end:2}]}),undefined);
+});
