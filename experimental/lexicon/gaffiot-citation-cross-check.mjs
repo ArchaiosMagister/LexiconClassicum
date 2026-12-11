@@ -42,6 +42,16 @@ function verbEvidence(d,row,input){
  // Exact complete printed forms. Very short or stem-unrelated notation
  // must be supported by a pre-existing, bounded expansion rule instead.
  if(strict(perfectNotation)===strict(perf.surface)&&supineNotation.length>4&&strict(supineNotation).startsWith(strict(p.surface).slice(0,2)))add(supineNotation,'full-printed-form');
+ // A printed perfect suffix plus the native full perfect can establish
+ // an unchanged prefix also present in the first principal part. Expand
+ // only an explicitly printed supine suffix, never a missing supine.
+ // Avoid interpreting an apparently full printed supine as a suffix.
+ const sharedPrefix=perf.surface.endsWith(perfectNotation)&&perf.surface!==perfectNotation?perf.surface.slice(0,-perfectNotation.length):null;
+ if(sharedPrefix&&sharedPrefix.length>=2&&perfectNotation.length>=2&&p.surface.startsWith(sharedPrefix)&&
+    supineNotation.length>=3&&supineNotation.length<=8&&supineNotation.endsWith('um')&&
+    !strict(supineNotation).startsWith(strict(p.surface).slice(0,2))&&!supineNotation.startsWith(sharedPrefix)){
+  add(sharedPrefix+supineNotation,'source-suffix-shared-native-prefix','explicit-perfect-and-supine-suffixes');
+ }
  const normal=normalizeLatinEvidence(input);
  if(normal.conjugation===m[3]&&normal.status==='verb-complete'&&normal.forms.perfect.some(v=>strict(v)===strict(perf.surface)))
   for(const s of normal.forms.supine)add(s,'bounded-source-suffix','regular-explicit-signature');
@@ -51,18 +61,30 @@ function verbEvidence(d,row,input){
  }
  return forms.map(f=>({kind:'dictionary-supine-review',entry:p.surface+', '+perf.surface+', '+f.supine+' ('+m[3]+')',method:f.method,rule:f.rule,corroborations:f.corroborations,sourceNotation:{perfect:parts[0],supine:parts[1],infinitive:parts[2]},nativeEvidence:{present:p,perfect:perf}}));
 }
+function printedGenderFields(fields){
+ if(!Array.isArray(fields)||!fields.length)return null;
+ const genders=[];
+ for(const raw of fields){
+  const m=String(raw).trim().match(/^([mfn])\.?(?:\s+(?:et|ou)\s+([mfn])\.?)*$/u);
+  if(!m)return null;
+  for(const x of raw.matchAll(/\b([mfn])\b/gu))genders.push(x[1]+'.');
+ }
+ return [...new Set(genders)];
+}
 function nounEvidence(d,row,input){
  if(d.pos!=='n'||d.category!=='third'||d.diagnostic!=='nom-gen-present-gender-not-parsed')return [];
  const singular=d.slots.nomSingular?.length>0;
  const nom=uniqueSlot(d,singular?'nomSingular':'nomPlural',singular?[1]:[7]),gen=uniqueSlot(d,singular?'genSingular':'genPlural',singular?[4]:[10]);
- if(!nom||!gen||d.entry!==nom.surface+', '+gen.surface||head(row.latin_raw)!==strict(nom.surface)||head(input.head)!==strict(nom.surface)||input.des.length!==1||!input.genders.length||!input.genders.every(g=>/^[mfn]\.?$/u.test(g)))return [];
+ const genders=printedGenderFields(input.genders);
+ if(!nom||!gen||d.entry!==nom.surface+', '+gen.surface||head(row.latin_raw)!==strict(nom.surface)||head(input.head)!==strict(nom.surface)||input.des.length!==1||!genders)return [];
  const genNotation=clean(input.des[0]);if(!word.test(genNotation))return [];
  const full=strict(genNotation)===strict(gen.surface);
  const teacher=makeEnunciation(row,{format:'teacher'}).teacher;
  const suffix=!full&&!!teacher&&teacher.latin.endsWith(', –'+genNotation)&&strict(genNotation).length>=2&&strict(gen.surface).endsWith(strict(genNotation));
- if(!full&&!suffix)return [];
- const genders=[...new Set(input.genders.map(g=>g[0]+'.'))];
- return [{kind:'dictionary-gender-review',entry:d.entry+' ('+genders.join(' / ')+')',method:full?'full-printed-genitive':'native-genitive-matches-source-suffix',sourceNotation:{genitive:input.des[0],genders:input.genders},nativeEvidence:{nominative:nom,genitive:gen,number:singular?'singular':'plural'}}];
+ const suffixPrefix=!full&&strict(genNotation).length>=2&&strict(gen.surface).endsWith(strict(genNotation))?strict(gen.surface).slice(0,-strict(genNotation).length):'';
+ const sharedPrefix=suffixPrefix.length>=2&&strict(nom.surface).startsWith(suffixPrefix);
+ if(!full&&!suffix&&!sharedPrefix)return [];
+ return [{kind:'dictionary-gender-review',entry:d.entry+' ('+genders.join(' / ')+')',method:full?'full-printed-genitive':suffix?'native-genitive-matches-source-suffix':'native-genitive-matches-shared-prefix-suffix',sourceNotation:{genitive:input.des[0],genders:input.genders},nativeEvidence:{nominative:nom,genitive:gen,number:singular?'singular':'plural'}}];
 }
 export async function prepareGaffiotCrossCheck(bytes){
  check(bytes instanceof ArrayBuffer||ArrayBuffer.isView(bytes),'Original Gaffiot bytes required');

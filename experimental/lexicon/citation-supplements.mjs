@@ -49,3 +49,19 @@ export function proposeNativeCitationSupplement(d){
  }
  return null;
 }
+
+// Individually reviewed exceptional native source declarations. These are
+// documented alternative display candidates, not ordinary complete paradigms.
+export function proposeNativeExceptionalCitation(d){
+ if(d?.status!=='incomplete'||d.selected!==null||d.requiresConfirmation!==true||d.identity!==candidateKey({source:'Collatinus',sourceId:d.sourceId})||typeof d.entry!=='string')return null;
+ const base={schema:'lexicon-citation-supplement/1',identity:d.identity,sourceId:d.sourceId,originalEntry:d.entry,rawGrammar:d.rawGrammar,selected:null,certified:false,requiresConfirmation:true,status:'review-candidate'};
+ if(d.sourceId==='8994'&&d.pos==='n'&&d.model==='inv'&&d.diagnostic==='no-matching-nom-gen-number'&&d.rawGrammar==='n. pr. indecl.'&&plain(d.head)==='Frugi'&&d.entry==='Frugi'&&['nomSingular','nomPlural','genSingular','genPlural'].every(k=>d.slots?.[k]?.length===0)){
+  return {...base,kind:'explicit-source-indeclinable-proper-name',entry:'Frugi (nombre propio indecl.)',evidence:{declaration:d.rawGrammar,nativeHead:d.head},note:'La indicación indeclinable y de nombre propio procede de la gramática original; no se atribuye género ni se inventa genitivo.'};
+ }
+ if(d.sourceId==='23837'&&d.pos==='n'&&d.model==='uis'&&d.diagnostic==='nom-gen-present-format-review'&&d.rawGrammar==='-, f.'&&plain(d.head)==='vis'&&d.entry==='vis (f.)'&&d.slots?.genSingular?.length===0){
+  const nom=singleSurface(d,'nomSingular',[1]),plural=singleSurface(d,'nomPlural',[7]),gen=singleSurface(d,'genPlural',[10]);
+  if(nom?.surface!=='vis'||plural?.surface!=='vires'||gen?.surface!=='virium')return null;
+  return {...base,kind:'native-irregular-plural-citation-review',entry:'vis (f.); pl. vires, virium',evidence:{declaration:d.rawGrammar,nominative:nom,pluralNominative:plural,pluralGenitive:gen},note:'Enunciado alternativo con nominativo singular y plural documentados. No afirma que el genitivo singular sea inexistente.'};
+ }
+ return null;
+}

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {buildIndex} from '../../core.mjs';
 import {candidateKey} from '../../portable-identity.mjs';
 import {compareGaffiotCitation,prepareGaffiotCrossCheck} from '../../experimental/lexicon/gaffiot-citation-cross-check.mjs';
+import {proposeNativeExceptionalCitation} from '../../experimental/lexicon/citation-supplements.mjs';
 const identity=candidateKey({source:'Collatinus',sourceId:'12'});
 const form=(surface,sourceTagId)=>({surface,sourceTagId,sourceTag:'original tag '+sourceTagId});
 const common={sourceId:'12',identity,status:'incomplete',selected:null,requiresConfirmation:true};
@@ -39,4 +40,29 @@ test('nominal source gender requires exact native genitive and explicit gender f
 });
 test('original dictionary pin fails closed before parsing',async()=>{
  await assert.rejects(prepareGaffiotCrossCheck(new Uint8Array([91,93])),/Wrong Gaffiot/);
+});
+
+test('explicit printed supine suffix can be expanded only with shared native present-perfect prefix',()=>{
+ const d={...verb,entry:'adluo, adlui (3ª)',slots:{...verb.slots,presentFirstActive:[form('adluo',121)],perfectFirstActive:[form('adlui',139)]}};
+ const r=compareGaffiotCitation(d,index(row('adluo','adluo','\\des{lui, lutum, ĕre} def')));
+ const p=r.proposals.find(p=>p.method==='source-suffix-shared-native-prefix');
+ assert.ok(p);assert.equal(p.entry,'adluo, adlui, adlutum (3ª)');assert.equal(p.selected,null);
+ for(const wrong of ['\\des{lui, ĕre} def','\\des{lui, lutum, ēre} def','\\des{lusi, lutum, ĕre} def','\\des{lui, adlutum, ĕre} def']){
+  const q=compareGaffiotCitation(d,index(row('adluo','adluo',wrong)));
+  assert.ok(!q.proposals.some(p=>p.method==='source-suffix-shared-native-prefix'));
+ }
+});
+test('a nonstandard printed genitive suffix requires matching native prefix and explicit gender',()=>{
+ const d={...common,pos:'n',category:'third',diagnostic:'nom-gen-present-gender-not-parsed',entry:'adeps, adipis',slots:{nomSingular:[form('adeps',1)],genSingular:[form('adipis',4)]}};
+ const r=compareGaffiotCitation(d,index(row('adeps','adeps','\\des{ipis}, \\gen{m. ou f.} def')));
+ const p=r.proposals[0];assert.ok(p);assert.equal(p.entry,'adeps, adipis (m. / f.)');assert.equal(p.method,'native-genitive-matches-shared-prefix-suffix');
+ assert.equal(compareGaffiotCitation(d,index(row('adeps','adeps','\\des{ipis}, \\gen{n. pr.} def'))).proposals.length,0);
+});
+test('exceptional documented noun formats retain distinct original identity and do not invent singular genitive',()=>{
+ const d={...common,sourceId:'8994',identity:candidateKey({source:'Collatinus',sourceId:'8994'}),pos:'n',model:'inv',diagnostic:'no-matching-nom-gen-number',head:'Frūgi',rawGrammar:'n. pr. indecl.',entry:'Frugi',slots:{nomSingular:[],nomPlural:[],genSingular:[],genPlural:[]}};
+ const p=proposeNativeExceptionalCitation(d);assert.equal(p.entry,'Frugi (nombre propio indecl.)');assert.equal(p.certified,false);
+ assert.equal(proposeNativeExceptionalCitation({...d,rawGrammar:'n. pr.'}),null);
+ const v={...d,sourceId:'23837',identity:candidateKey({source:'Collatinus',sourceId:'23837'}),model:'uis',diagnostic:'nom-gen-present-format-review',head:'vīs',rawGrammar:'-, f.',entry:'vis (f.)',slots:{nomSingular:[form('vis',1)],nomPlural:[form('vires',7)],genSingular:[],genPlural:[form('virium',10)]}};
+ assert.equal(proposeNativeExceptionalCitation(v).entry,'vis (f.); pl. vires, virium');
+ assert.equal(proposeNativeExceptionalCitation({...v,slots:{...v.slots,genSingular:[form('vis',4)]}}),null);
 });
