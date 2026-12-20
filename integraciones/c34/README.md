@@ -1,8 +1,8 @@
 # Lexicon Classicum y Scrinium · C34
 
-[Informe y detalle de los 50 textos](https://github.com/ArchaiosMagister/ThesaurusScriptorumLatinorum/blob/main/docs/lexicon-comparacion.md) · [Código de Scrinium evaluado](https://github.com/ArchaiosMagister/ThesaurusScriptorumLatinorum/tree/0af6ff286fbfcc4f36327ea711dc173073140f71)
+[Informe y detalle de los 50 textos](https://github.com/ArchaiosMagister/ThesaurusScriptorumLatinorum/blob/main/docs/lexicon-comparacion.md) · [Código de Scrinium evaluado](https://github.com/ArchaiosMagister/ThesaurusScriptorumLatinorum/tree/c93c929d77365058d16d6d353d8b53fd397d3d36)
 
-Esta actualización se aplica a los análisis latinos nuevos de **Examinator** y **Cuadernos**. Ambos conservan las lecturas del lector latino, cotejan las propuestas de Lexicon por posición y resuelven ambigüedades con el contexto. Si falla la carga de Lexicon, sigue disponible el lector. Los documentos guardados conservan sus decisiones. El diccionario personal y Generador mantienen su edición anterior.
+Esta actualización se aplica a los análisis latinos nuevos de **Examinator** y **Cuadernos**. Ambos conservan las lecturas del lector latino, cotejan las propuestas de Lexicon por posición y resuelven ambigüedades con el contexto. Cuadernos inicia las dos consultas en paralelo. Si falla la carga de Lexicon, sigue disponible el lector. Los documentos guardados conservan sus decisiones. El diccionario personal y Generador mantienen su edición anterior.
 
 - El infinitivo se contrasta con su regente, las coordinaciones, la puntuación y las marcas de segunda persona. El sistema distingue un infinitivo de una forma personal en contextos como *comportare … instituit*.
 - La concordancia, el régimen de las preposiciones y el auxiliar ayudan a decidir entre formas homónimas. Por ejemplo, *ortum est* puede proceder de *orior*, mientras que en *erat portentum* se conserva el sustantivo.
