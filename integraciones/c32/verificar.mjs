@@ -1,0 +1,20 @@
+import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+import {join} from 'node:path';
+import assert from 'node:assert/strict';
+
+const [generador,scrinium]=process.argv.slice(2);
+if(!generador||!scrinium)throw Error('Indica las carpetas de Generador y Scrinium.');
+const rule=readFileSync(new URL('./contexto.mjs',import.meta.url),'utf8');
+const read=(dir,file)=>readFileSync(join(dir,file),'utf8');
+const packed=readFileSync(join(generador,'lexicon-c27.bin'));
+const files=JSON.parse(gunzipSync(packed));
+assert(read(generador,'lexicon-loader.js').includes(createHash('sha256').update(packed).digest('hex')));
+assert(read(generador,'morphology-engine.js').includes(rule.replaceAll('export function','function')));
+assert(files['puente.mjs'].includes(rule));
+assert(read(scrinium,'lexicon-backup/puente.mjs').includes(rule));
+const greek='lexicon-f04/engine/respaldo.mjs';
+assert(files[greek].includes("c.lemma==='ἄμαξα'"));
+assert.equal(files[greek],read(scrinium,'lexicon-backup/'+greek));
+console.log('Regla contextual, respaldo griego e integridad del paquete verificados.');

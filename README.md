@@ -2,9 +2,9 @@
 
 Diccionario de consulta personal con Gaffiot 2016 para latín y Bailly 4.8 para griego. Versión **1.0.0**.
 
-## Motor escolar C29
+## Motor escolar C32
 
-[Integración de Generador, Examinator y Cuadernos](integraciones/c29/README.md) · [Descargar el motor y sus índices](https://github.com/ArchaiosMagister/LexiconClassicum/releases/tag/lexicon-c29)
+[Integración de Generador, Examinator y Cuadernos](integraciones/c32/README.md) · [Descargar el motor y sus índices](https://github.com/ArchaiosMagister/LexiconClassicum/releases/tag/lexicon-c32)
 
 ## Uso
 
