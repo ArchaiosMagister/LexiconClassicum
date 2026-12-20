@@ -2,6 +2,10 @@
 
 Diccionario de consulta personal con Gaffiot 2016 para latín y Bailly 4.8 para griego. Versión **1.0.0**.
 
+## Motor escolar C29
+
+[Integración de Generador, Examinator y Cuadernos](integraciones/c29/README.md) · [Descargar el motor y sus índices](https://github.com/ArchaiosMagister/LexiconClassicum/releases/tag/lexicon-c29)
+
 ## Uso
 
 En macOS, abre **Abrir Lexicon Classicum.command** en la carpeta del sitio estático. El lanzador abre la webapp en [127.0.0.1:8765](http://127.0.0.1:8765/) y mantiene la misma dirección para conservar los diccionarios instalados en cada navegador. La apertura directa de `index.html` muestra cómo iniciar la aplicación.
