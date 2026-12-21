@@ -17,7 +17,7 @@ export function attachSearchSuggestions(input,list,{suggest,select,language}){
   function update(){
     close();
     const token=request;
-    if(!input.matches(':focus')||Array.from(input.value.trim()).length<2)return;
+    if(!input.matches(':focus')||Array.from(input.value.trim()).length<1)return;
     timer=setTimeout(async()=>{
       try{
         const found=await suggest();
@@ -26,7 +26,13 @@ export function attachSearchSuggestions(input,list,{suggest,select,language}){
         list.replaceChildren(...rows.map((row,index)=>{
           const option=document.createElement('li');
           option.id=`${list.id}-${index}`;option.setAttribute('role','option');option.setAttribute('aria-selected','false');
-          option.lang=language;option.textContent=row.head;
+          const title=document.createElement('span'),head=document.createElement('strong');
+          title.className='suggestion-title';head.lang=typeof language==='function'?language():language;
+          head.textContent=row.head;title.append(head);
+          if(row.grammar){const grammar=document.createElement('span');grammar.textContent=row.grammar;title.append(grammar);}
+          if(row.kind==='forma'){const marker=document.createElement('small');marker.textContent='Por forma';title.append(marker);}
+          option.append(title);
+          if(row.preview){const preview=document.createElement('span');preview.lang='fr';preview.textContent=row.preview;option.append(preview);}
           // Keep the focus on the combobox while clicking an option.
           option.addEventListener('mousedown',event=>event.preventDefault());
           option.addEventListener('click',()=>choose(index));

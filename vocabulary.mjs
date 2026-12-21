@@ -1,0 +1,220 @@
+import {corpusEntry,splitEditorial} from './corpus-lexicon.mjs';
+import {revisedLatin} from './revised-latin.mjs';
+import {parseMorphology} from './lexicon-contract.mjs';
+import {paradigmFile} from './reference-assets.mjs';
+import {romanValue,supplemental} from './recovery.mjs';
+import {fold} from './core.mjs';
+import {foldGreekSearch} from './greek-query.mjs';
+const get=(table,key)=>table&&Object.hasOwn(table,key)?table[key]:undefined;
+const greekKey=value=>value.normalize('NFD').replace(/\u0300/gu,'\u0301').normalize('NFC').replaceAll('ϐ','β');
+const latinKey=value=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('æ','ae').replaceAll('œ','oe').replaceAll('j','i');
+const key=(language,text)=>language==='la'?fold(text):greekKey(text);
+const unique=values=>[...new Set(values.filter(Boolean))];
+
+export function usableGloss(text){
+  return typeof text==='string'&&/\p{L}/u.test(text)&&
+    !/^(?:adj|adv|pron|conj|prep|part|ind[eé]cl|[mfn]|(?:\+\s*)?(?:ind|gen|abl|acc|dat|inf|ac|subj))\.?$/iu.test(text.trim())&&
+    !/^(?:v[ée]ase|cf\.|=)\s*$/iu.test(text.trim());
+}
+export function collatinusMeaning(gloss){
+  if(!gloss)return '';
+  const {language,languageCode,text}=gloss.resolved??{};
+  if(language!=='es'&&languageCode!=='ia')return '';
+  const direct=short(gloss.short);
+  // Spanish loans and names can equal the headword (arena, poeta, Sicilia).
+  // For initials, retain the expanded explanation instead of the letter alone.
+  if(direct&&direct.length>1&&!/^(?:cf\.|v\.|véase|part\. de)\s/iu.test(direct))return direct;
+  if(!text)return '';
+  const cleaned=text.replace(/^\s*(?:I\.\s*)?1[.)]\s*/u,'')
+    .replace(/^(?:\+\s*\p{L}+|adj|adv|pron|conj|prep)\.?\s*:\s*/iu,'')
+    .replace(/\s+(?:II\.|\d+[.)])\s+/gu,', ').trim();
+  return short(cleaned).length>1?short(cleaned):'';
+}
+function short(text){
+  if(!usableGloss(text))return '';
+  return text.replace(/\s*\([^)]*$/u,'').replace(/[,;:]\s*$/u,'').trim();
+}
+function add(map,k,v){
+  if(!map.has(k))map.set(k,[]);
+  map.get(k).push(v);
+}
+export function indexVocabulary(name,data){
+  if(name.endsWith('-logeion')){
+    const language=name.split('-')[0],index=new Map();
+    for(const line of data.split(/\r?\n/u)){
+      const [head,text]=line.split('\t');
+      if(!head||!usableGloss(text))continue;
+      add(index,key(language,head.replace(/\d+$/u,'')),{head,text:text.trim()});
+    }
+    return index;
+  }
+  if(name==='teacher-general'){
+    const maps={la:new Map(),grc:new Map()};
+    for(const [language,rows] of Object.entries(data.languages)){
+      for(const row of rows){
+        const lemma=row.entry.split(/[,()]|\s+\+/u)[0].trim();
+        if(/^[\p{L}\p{M}]+$/u.test(lemma))add(maps[language],key(language,lemma),row);
+      }
+    }
+    return maps;
+  }
+  if(name==='collatinus-school-glosses'){
+    const map=new Map();
+    for(const [identity,id,brief,,text] of data.rows){
+      const [,model,head]=JSON.parse(identity);
+      const meaning=collatinusMeaning({short:brief,head,resolved:{language:'es',text}});
+      add(map,fold(head),{head,model,id,meaning});
+    }
+    return map;
+  }
+  if(name==='grc-lector'){
+    data.folded=new Map();
+    for(const h of Object.keys(data.byHead))add(data.folded,foldGreekSearch(h),h);
+  }
+  if(name==='grc-apoyo'||name==='grc-gorman'||name==='grc-glaux'){
+    const folded=new Map();
+    for(const [form,v] of Object.entries(data.forms)){
+      const k=foldGreekSearch(form);
+      if(!folded.has(k))folded.set(k,v);
+      else if(folded.get(k)?.[0]!==v[0])folded.set(k,null);
+    }
+    data.relaxed=folded;
+  }
+  return data;
+}
+
+const sources={
+  apoyo:'Universal Dependencies',glaux:'GLAUx',gorman:'Gorman',unimorph:'UniMorph',morpheus:'Morpheus · forma generada'
+};
+export function recoverForm(language,input,indices){
+  const k=language==='la'?latinKey(input):greekKey(input).toLowerCase();
+  const keys=language==='la'?unique([k,fold(k),k.replaceAll('u','v')]):[k];
+  const found=[];
+  for(const [suffix,source] of Object.entries(sources)){
+    const index=indices[language+'-'+suffix];
+    if(!index)continue;
+    let hit=keys.map(f=>get(index.forms,f)).find(Boolean);
+    if(!hit&&language==='grc'&&k.length>=4&&!/\p{M}/u.test(k.normalize('NFD')))
+      hit=index.relaxed?.get(foldGreekSearch(k));
+    if(!hit)continue;
+    const [lemma,pos]=suffix==='morpheus'?[get(index.heads,hit),'v']:hit;
+    if(lemma&&!found.some(r=>r.lemma===lemma))found.push({lemma,pos,source});
+  }
+  return found;
+}
+
+export function reverseLatin(input,table){
+  const form=fold(input);
+  if(!table||!/^[a-z]+$/u.test(form))return [];
+  const bucket=get(table.buckets,form.slice(0,3));
+  if(!bucket)return [];
+  const needle='\n'+form+'\t',offset=bucket.indexOf(needle);
+  if(offset<0)return [];
+  const start=offset+needle.length,results=new Map();
+  for(const item of new Set(bucket.slice(start,bucket.indexOf('\n',start)).split(','))){
+    const [id,tag]=item.split(':');
+    if(!results.has(id)){
+      const [lemma,pos,model,rawGrammar,citation,original,flag]=table.heads[id];
+      const revised=flag&&revisedLatin(id,lemma),meaning=revised||original,provisional=flag&&!revised;
+      results.set(id,{lexicalId:id,lemma,pos,meaning,provisional:!!meaning&&provisional,generated:true,
+        source:'Collatinus · paradigma de respaldo',credit:revised?'Lexicon · revisión léxica':meaning&&provisional?'Glosa sin revisar (ia)':'',
+        info:{model,rawGrammar,citation},readings:[]});
+    }
+    results.get(id).readings.push(parseMorphology(table.tags[tag]));
+  }
+  return [...results.values()];
+}
+
+function readerRows(reader,lemma,id,relaxed=false){
+  if(!reader||!lemma)return [];
+  const h=greekKey(lemma);
+  if(id!=null){
+    const row=get(reader.dict,id);
+    return row&&greekKey(row[0])===h?[[String(id),row]]:[];
+  }
+  const heads=get(reader.byHead,h)?[h]:relaxed?reader.folded.get(foldGreekSearch(h))??[]:[];
+  return heads.flatMap(head=>(get(reader.byHead,head)??[]).map(i=>[String(i),reader.dict[i]]));
+}
+
+export function resolveVocabulary({language,input,candidates=[]},indices){
+  const split=language==='grc'&&splitEditorial(input);
+  if(split)return split.map(row=>({...row}));
+  const latin=language==='la',main=indices[language+'-apoyo'],teacher=indices['teacher-general']?.[language];
+  const reader=indices['grc-lector'],rows=[];
+  function append(lemma,source,{candidate,index,pos,generated=false,relaxed=false}={}){
+    if(!lemma)return;
+    const k=key(language,lemma),id=candidate?.sourceId;
+    const teaching=teacher?.get(k)??[];
+    const school=teaching.length===1?teaching[0]:null;
+    const support=get(main?.gloss,lemma)?.[0];
+    const native=candidate?.gloss;
+    const gloss=collatinusMeaning(native);
+    const base={index,lemma,source,pos:pos||candidate?.posRaw,generated};
+    function record(extra={}){
+      let {meaning,credit}=extra;
+      if(!meaning&&short(support)){meaning=short(support);credit='Repertorio de apoyo';}
+      if(!meaning&&short(school?.meaning)){meaning=short(school.meaning);credit='Vocabulario docente · por lema';}
+      if(index==null&&!meaning&&!pos&&!extra.lexicalId)return;
+      rows.push({...base,school:school?.entry,...extra,meaning:meaning||'',credit});
+    }
+    if(latin){
+      if(candidate){
+        const provisional=Boolean(gloss)&&native?.resolved?.languageCode==='ia';
+        const revised=provisional&&revisedLatin(id,lemma);
+        if(revised)return record({meaning:revised,credit:'Lexicon · revisión léxica'});
+        const number=!id&&romanValue(input);
+        if(number)return record({meaning:'Número romano · '+number,credit:'Numeración romana'});
+        return record({meaning:gloss,provisional,credit:provisional?'Glosa sin revisar (ia)':'Collatinus'});
+      }
+      const matches=indices['collatinus-school-glosses']?.get(k)??[];
+      if(matches.length){
+        for(const row of matches)record({lemma:row.head,lexicalId:row.id,meaning:short(row.meaning),credit:'Collatinus · por lema'});
+      }else record();
+    }else{
+      const matches=readerRows(reader,lemma,id,relaxed);
+      if(!matches.length)return record({forms:get(indices['grc-citations'],id)});
+      for(const [lexicalId,[head,brief,full,,ending,category]] of matches){
+        const genitive=get(main?.gens,lexicalId)??get(main?.byLemma,head)??get(main?.uniGen,head)??ending;
+        record({lemma:head,lexicalId,meaning:short(brief)||short(full),detail:full,credit:'Lector Griego',
+          genitive,pos:category||pos,forms:get(indices['grc-citations'],lexicalId)});
+      }
+    }
+  }
+  candidates.forEach((candidate,index)=>{
+    if(candidate.lemma)append(candidate.lemma,candidate.source,{candidate,index});
+    else for(const hit of candidate.dictionaryMatches??[])append(hit.head,'Compuesto · '+hit.source,{index});
+  });
+  if(latin&&!candidates.length){
+    rows.push(...reverseLatin(input,indices[paradigmFile(input)]));
+  }
+  if(!rows.some(r=>r.meaning&&candidates[r.index]?.exact!==false)){
+    for(const hit of recoverForm(language,input,indices)){
+      if(!rows.some(r=>r.meaning&&key(language,r.lemma)===key(language,hit.lemma)))
+        append(hit.lemma,hit.source,{pos:hit.pos,generated:hit.source===sources.morpheus});
+    }
+    if(!rows.some(r=>r.meaning))rows.push(...supplemental(language,input));
+    if(!rows.some(r=>r.meaning))append(input,'Consulta por lema',{relaxed:true});
+  }
+  const supplement=corpusEntry(language,input);
+  if(supplement&&(supplement.alternative||!rows.some(r=>r.meaning)||supplement.source==='Numeración griega')){
+    const same=rows.find(r=>key(language,r.lemma)===key(language,supplement.lemma)&&!r.meaning);
+    if(same)Object.assign(same,{meaning:supplement.meaning,credit:supplement.source,schoolId:supplement.schoolId});
+    else if(!rows.some(r=>r.lemma===supplement.lemma&&r.meaning)){
+      if(supplement.alternative&&/^[a-z]/u.test(input))rows.push({...supplement});
+      else rows.unshift({...supplement});
+    }
+  }
+  if(!rows.some(r=>r.meaning)){
+    const index=indices[language+'-logeion'];
+    for(const lemma of unique([input,...rows.map(r=>r.lemma)])){
+      for(const {head,text} of index?.get(key(language,lemma))??[]){
+        rows.push({lemma:head,source:'Logeion · Perseus',meaning:text,meaningLanguage:'en'});
+      }
+    }
+  }
+  // Keep distinct lexical identities, but don't repeat an empty backup when
+  // a second source has supplied a definition for the same recovered lemma.
+  return rows.filter(r=>r.index!=null||r.lexicalId||r.meaning||
+    !rows.some(s=>s.meaning&&key(language,s.lemma)===key(language,r.lemma)))
+    .sort((a,b)=>Number(!!b.meaning)-Number(!!a.meaning));
+}

@@ -1,3 +1,9 @@
+import {revisedLatin} from './revised-latin.mjs';
+import {latinVariants} from './recovery.mjs';
+import {collatinusMeaning} from './vocabulary.mjs';
+import {normalizeEngineCandidates,makeAnalysis} from './lexicon-contract.mjs';
+import {collectStudy,paintStudy} from './study-view.mjs';
+import {resourcesReady} from './local-resources.mjs';
 import {parseGaffiotMarkup,makeSections,splitEditorialBlocks,splitCitations,scan1934Url,crossReferenceTarget,tokenPresentation,plain} from './core.mjs';
 import {translateWithFallback,translationBatch,candidateFrenchText,partitionArticle,externalTranslationUrl} from './translation.mjs';
 import {bergamotCapable,bergamotSupported,bergamotInstalled,installBergamot,hasBergamotResources,removeBergamot,createBergamotApi} from './bergamot.mjs';
@@ -32,7 +38,7 @@ function status(text){$('status').textContent=text;}
 function utilityStatus(text){if(document.body.dataset.language==='grc')$('grc-status').textContent=text;else status(text);}
 function updateDictionaryButton(){$('search-gaffiot').disabled=busy||morphPending||!installed;}
 function setBusy(on){busy=on;updateBack();updateDictionaryButton();$('update-app').disabled=on;for(const id of ['download','file','import-button','search'])$(id).disabled=on;if(!on)$('download').disabled=installed;}
-function dictionaryState(state){installed=state.installed;recordCount=state.count??0;renderPageLink();$('welcome-text').textContent='Escribe un término latino en el buscador.';$('setup').hidden=installed;updateDictionaryButton();$('dictionary-status').textContent=installed?state.count.toLocaleString('es-ES')+' entradas · offline':'Sin instalar';$('download').disabled=installed;}
+function dictionaryState(state){installed=state.installed;recordCount=state.count??0;renderPageLink();$('setup').hidden=installed;updateDictionaryButton();$('dictionary-status').textContent=installed?state.count.toLocaleString('es-ES')+' entradas · offline':'Sin instalar';$('download').disabled=installed;}
 export async function refreshLatinDictionary(){dictionaryState(await core.dictionaryStatus('la'));}
 
 function node(tag,text,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;}
@@ -102,7 +108,7 @@ function render(){
   clearTranslation();
   const article=$('article');article.replaceChildren();if(!entry)return;
   $('translate-open').hidden=view==='source';
-  $('lemma').replaceChildren();appendTokens($('lemma'),parseGaffiotMarkup(entry.latin));
+  $('lemma').replaceChildren();appendTokens($('lemma'),parseGaffiotMarkup(entry.latin.replace(/,\s*(?=\}*\s*$)/u,'')));
   renderPageLink();
   const scan=scan1934Url(entry.latin_raw);$('scan-1934').hidden=!scan;
   if(scan)$('scan-1934').href=scan;else $('scan-1934').removeAttribute('href');
@@ -122,7 +128,7 @@ async function choose(hit){
     selected=hit.ordinal;
     for(const btn of $('results').querySelectorAll('button'))btn.setAttribute('aria-current',String(Number(btn.dataset.ordinal)===selected));
     entry=next;$('reading').hidden=false;$('welcome').hidden=true;readerTools.setEntry(next,selected,recordCount);
-    $('reading-label').textContent=hit.readings.length?(currentSearch?.query??'')+' → '+hit.readings.map(c=>[c.lemma,...(c.morphos??[])].join(' · ')).join(' / '):hit.kind==='prefijo'?'Coincidencia por prefijo':'';$('reading-label').hidden=!$('reading-label').textContent;
+    $('reading-label').textContent=hit.readings.length?(currentSearch?.query??'')+' → '+hit.readings.map(c=>[c.lemma,...(c.morphos??[])].join(' · ')).join(' / '):hit.kind==='prefijo'?'Coincidencia por prefijo':'';$('reading-label').hidden=!!lastStudy||!$('reading-label').textContent;
     render();
     dispatchEvent(new CustomEvent('lexicon:latin-entry',{detail:{head:stripQuantity(plain(parseGaffiotMarkup(next.latin))).trim().replace(/[,;:]+$/u,'').trim()}}));
   }catch(error){if(token===entrySeq)status(error.message);}
@@ -136,7 +142,7 @@ export async function openOrdinal(ordinal){
     const row=await core.readEntry(ordinal);
     if(snapshot!==searchSeq||chosen!==entrySeq||busy)return;
     $('query').value=row.latin_raw;await search({exactOnly:true,restoreOrdinal:ordinal});
-    if(selected===ordinal)$('reading').scrollIntoView({block:'start'});
+    if(selected===ordinal)$('search-form').scrollIntoView({block:'nearest'});
   }catch(error){if(snapshot===searchSeq)status(error.message);}
 }
 function updateBack(){ $('search-back').hidden=!previousSearches.length;$('search-back').disabled=busy; }
@@ -157,14 +163,15 @@ function renderCollatinus(candidates){
   const records=candidates.filter(candidate=>candidate.gloss);
   panel.replaceChildren();
   panel.hidden=!records.length;
-  let preferred=false;
+
   for(const candidate of records){
     const gloss=candidate.gloss,id='collatinus:teacher:'+lexicon.identity.candidateKey({source:'Collatinus',sourceId:candidate.sourceId});
-    const spanish=gloss.resolved.language==='es'?gloss.short:'';
+    const revised=gloss.resolved.languageCode==='ia'&&revisedLatin(candidate.sourceId,candidate.lemma);
+    const spanish=revised||(gloss.resolved.language==='es'?collatinusMeaning(gloss):'');
     const corrected=preference(id);
-    preferred ||= Boolean(corrected||spanish);
+
     const record=node('details',undefined,'collatinus-record');
-    const summary=node('summary'),head=node('span',gloss.head+(gloss.homograph?' ['+gloss.homograph+']':''));
+    const summary=node('summary'),head=node('span','Glosa y corrección docente · '+gloss.head+(gloss.homograph?' ['+gloss.homograph+']':''));
     head.lang='la';summary.append(head);
     if(corrected||spanish)summary.append(node('span',' · '+(corrected||spanish)));
     const full=node('p',gloss.resolved.text||gloss.raw.text||'Sin glosa registrada.');
@@ -174,7 +181,9 @@ function renderCollatinus(candidates){
       full.setAttribute('lang','');
       full.append(node('small',' · idioma sin declarar ('+(gloss.resolved.languageCode||gloss.raw.languageCode||'sin código')+')'));
     }
-    record.append(summary,full);
+    record.append(summary);
+    if(revised)record.append(node('p','Lexicon · revisión léxica · '+revised),node('small','Texto original de Collatinus'));
+    record.append(full);
     if(gloss.note)record.append(node('small',gloss.note));
     if(gloss.references.length){
       const references=node('p','Remisión a '+gloss.references.map(ref=>ref.head||ref.key).join(' → '));record.append(references);
@@ -185,8 +194,8 @@ function renderCollatinus(candidates){
     const save=node('button','Guardar'),reset=node('button','Restablecer');
     reset.type='button';reset.hidden=corrected==null;
     form.append(label,save,reset);
-    form.onsubmit=event=>{event.preventDefault();if(field.value.trim()){preference(id,field.value.trim());renderCollatinus(candidates);}};
-    reset.onclick=()=>{try{localStorage.removeItem('magistergaffiot:'+id);}catch{}renderCollatinus(candidates);};
+    form.onsubmit=event=>{event.preventDefault();if(field.value.trim()){preference(id,field.value.trim());renderCollatinus(candidates);refreshStudy();}};
+    reset.onclick=()=>{try{localStorage.removeItem('magistergaffiot:'+id);}catch{}renderCollatinus(candidates);refreshStudy();};
     record.append(form);
     if(spanish||corrected){
       const translate=node('button','Valenciano · Apertium'),output=node('p');
@@ -203,55 +212,79 @@ function renderCollatinus(candidates){
     }
     panel.append(record);
   }
-  return preferred;
+
+}
+let lastStudy=null;
+function refreshStudy(){
+  if(!lastStudy)return;
+  paintStudy($('latin-analysis'),lastStudy.analysis,lastStudy.study,{
+    correction:c=>c.sourceId&&preference('collatinus:teacher:'+lexicon.identity.candidateKey(c))
+  });
 }
 async function search({exactOnly=false,back=false,restoreOrdinal=null,savedCandidates=null,dictionary=false}={}){
   if(busy)return;
   const query=$('query').value.trim();
   if(!query){status('Escribe un término latino.');return;}
   if(query.length>120){status('La consulta es demasiado larga.');return;}
-  if(morphPending)return;
+
   if(!back&&currentSearch&&(currentSearch.query!==query||currentSearch.exactOnly!==exactOnly||currentSearch.dictionary!==dictionary)){
     previousSearches.push({...currentSearch,ordinal:selected});
     if(previousSearches.length>40)previousSearches.shift();
   }
-  const sameQuery=currentSearch?.query===query;
+
   setSettings(false);currentSearch={query,exactOnly,dictionary,candidates:[]};updateBack();
+  document.body.dataset.consulted='true';
   const token=++searchSeq;++entrySeq;
   clearTranslation();status('Buscando…');$('results').replaceChildren();$('results-panel').hidden=true;$('reading').hidden=true;$('welcome').hidden=true;entry=null;selected=null;
-  let candidates=savedCandidates??[],morphError='',morphUsed=candidates.length>0;
+  lastStudy=null;$('latin-analysis').replaceChildren();
   const panel=$('collatinus-glosses');
-  if(!dictionary||!sameQuery){panel.hidden=true;panel.replaceChildren();}
+  panel.hidden=true;panel.replaceChildren();
+  let candidates=savedCandidates??[],morphError='',morphUsed=candidates.length>0;
   try{
-    if(!dictionary&&!exactOnly&&/^\p{Script=Latin}[\p{Script=Latin}\p{M}]*$/u.test(query)){
+    await resourcesReady('la');
+    if(token!==searchSeq)return;
+    const surface=query.replace(/^\d+\s+/u,'').replace(/[.,;:!?]+$/u,'');
+    const word=/^\p{Script=Latin}[\p{Script=Latin}\p{M}]*$/u.test(surface);
+    let result={hits:[],unmatched:[],exactCount:0,truncated:false},dictionaryError='';
+    async function lookup(){
+      if(!installed)return;
+      try{result=await core.lookup(query,{candidates,exactOnly});}
+      catch(e){dictionaryError=' · Gaffiot no disponible';}
+    }
+    const showStudy=!dictionary&&word;
+    if(!showStudy)await lookup();
+    async function analyze(){
       morphPending++;updateDictionaryButton();status('Consultando Collatinus…');
       try{
-        candidates=back&&savedCandidates?savedCandidates:await core.analyzeRaw(query);
-        if(token!==searchSeq)return;
-        currentSearch.candidates=candidates;
-        morphUsed=true;
-        const preferred=renderCollatinus(candidates);
-        if(preferred||!installed&&!panel.hidden){status('Collatinus');return;}
-      }catch(error){morphError=' · Collatinus no disponible: '+error.message;}
+        candidates=await core.analyzeRaw(surface);morphUsed=true;
+        if(!candidates.length)for(const variant of latinVariants(surface)){
+          const alternatives=await core.analyzeRaw(variant);
+          for(const row of alternatives)candidates.push({...row,via:variant});
+        }
+      }
+      catch(error){morphError=' · Collatinus no disponible: '+error.message;}
       finally{morphPending--;updateDictionaryButton();}
     }
-    if(!installed){$('welcome').hidden=false;status('No hay glosa para esta entrada.'+morphError);return;}
-    let result=await core.lookup(query,{candidates,exactOnly});if(token!==searchSeq)return;
-    // Exact dictionary hits have priority; suggestions by prefix alone are not a lemma match.
-    const word=/^\p{Script=Latin}[\p{Script=Latin}\p{M}]*$/u.test(query);
-    if(!morphUsed&&!back&&!exactOnly&&word&&result.exactCount===0){
-      morphPending++;updateDictionaryButton();status('Consultando Collatinus…');
-      try{
-        candidates=await core.analyzeRaw(query);morphUsed=true;
-        if(token!==searchSeq)return;
-        if(candidates.length)result=await core.lookup(query,{candidates,exactOnly});
-      }catch(error){morphError=' · Collatinus no disponible: '+error.message;}
-      finally{morphPending--;updateDictionaryButton();}
-    }
+    if(!morphUsed&&!back&&!exactOnly&&word&&result.exactCount===0)await analyze();
+    if(showStudy&&exactOnly&&!morphUsed)await analyze();
+    if(token!==searchSeq)return;
+    if(showStudy||morphUsed)await lookup();
     if(token!==searchSeq)return;
     currentSearch.candidates=candidates;
-    const {hits,unmatched,truncated}=result;
-    const text=hits.length?(hits.length===1?'1 resultado':hits.length+' resultados'):'Sin coincidencias';
+    let {hits,unmatched,truncated}=result;
+    if(showStudy){
+      const analysis=makeAnalysis({language:'la',word:surface,notation:'unicode',candidates:normalizeEngineCandidates('la',candidates),
+        status:morphError?'unavailable':'ok',error:morphError||null});
+      analysis.candidates.forEach((c,i)=>{if(candidates[i].via)c.via=candidates[i].via;});
+      const study=await collectStudy(lexicon,analysis);
+      if(token!==searchSeq)return;
+      lastStudy={analysis,study};refreshStudy();
+      renderCollatinus(candidates);
+      if(!candidates.length)morphUsed=false;
+      if(!result.exactCount){hits=study.extraHits;truncated=false;}
+    }
+    morphError+=dictionaryError;
+    const text=hits.length?(hits.length===1?'1 resultado':hits.length+' resultados'):lastStudy?.study.rows.length?'Sin entrada en Gaffiot':'Sin coincidencias';
     status(text+(truncated?' · Afina la búsqueda':'')+(morphUsed&&!morphError?' · Collatinus':'')+morphError+(unmatched.length?' · Lemas sin entrada: '+[...new Set(unmatched.map(c=>c.lemma))].join(', '):''));
     $('result-count').textContent=String(hits.length);$('results-panel').hidden=!hits.length;document.querySelector('.workspace').classList.toggle('single-result',hits.length===1);
     for(const hit of hits){
@@ -263,7 +296,10 @@ async function search({exactOnly=false,back=false,restoreOrdinal=null,savedCandi
     const restored=hits.find(hit=>hit.ordinal===restoreOrdinal);
     if(restored)await choose(restored);
     else if(hits.length===1)await choose(hits[0]);
-    else if(hits.length)status($('status').textContent+' · Selecciona una entrada');
+    else if(hits.length){
+      status($('status').textContent+' · Selecciona una entrada');
+      if(showStudy)await choose(hits[0]);
+    }
   }catch(error){if(token===searchSeq)status(error.message);}
 }
 async function install(kind,file){
@@ -562,7 +598,10 @@ $('import-button').addEventListener('click',()=>$('file').click());
 $('file').addEventListener('change',()=>{const file=$('file').files[0];$('file').value='';if(file)install('import',file);});
 $('search-gaffiot').addEventListener('click',()=>search({dictionary:true,
   savedCandidates:currentSearch?.query===$('query').value.trim()?currentSearch.candidates:null}));
-$('search-form').addEventListener('submit',event=>{event.preventDefault();search();});
+$('search-form').addEventListener('submit',event=>{
+  event.preventDefault();
+  if(document.body.dataset.language!=='grc')void search();
+});
 $('search-back').addEventListener('click',()=>{if(busy)return;const previous=previousSearches.pop();if(!previous)return;$('query').value=previous.query;updateBack();search({exactOnly:previous.exactOnly,savedCandidates:previous.candidates,back:true,restoreOrdinal:previous.ordinal,dictionary:previous.dictionary});});
 for(const b of document.querySelectorAll('[data-view]'))b.addEventListener('click',()=>{view=b.dataset.view;render();});
 $('collapse').addEventListener('click',()=>{const nodes=[...$('article').querySelectorAll('details.sense')],open=nodes.every(n=>!n.open);for(const n of nodes)n.open=open;$('collapse').textContent=open?'Contraer':'Expandir';});

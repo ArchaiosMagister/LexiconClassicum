@@ -1,8 +1,10 @@
-// Construct a static site from an explicit allowlist. No source dictionaries or PDFs.
-import {access,readFile,mkdir,mkdtemp,copyFile,chmod,rename,rm} from 'node:fs/promises';
+// Construct a static site from an explicit allowlist. Keep code and lexical resources separate.
+import {access,readFile,writeFile,mkdir,mkdtemp,copyFile,chmod,rename,rm} from 'node:fs/promises';
 import {resolve,join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
+import {publishEngine} from './publish-engine.mjs';
+import {prepareReference} from './prepare-reference.mjs';
 import {copyCollatinus} from './collatinus-assets.mjs';
 const root=fileURLToPath(new URL('..',import.meta.url));
 const out=resolve(process.argv[2]??'site');
@@ -31,6 +33,10 @@ await copyFile(join(root,'scripts','serve-local.py'),join(out,'serve-local.py'))
 await copyFile(join(root,'scripts','local-start.html'),join(out,'inicio.html'));
 await chmod(join(out,launcher),0o755);
 await mkdir(join(out,'build'));
+await prepareReference(join(out,'build','reference'),{companion:localInput});
+if(!localInput)await publishEngine(out);
+const html=await readFile(join(out,'index.html'),'utf8');
+await writeFile(join(out,'index.html'),html.replace('<html ', '<html data-reference="'+(localInput?'companion':'bundled')+'" '));
 for(const [script,dir] of [['prepare-bergamot.mjs','bergamot'],['prepare-pdfjs.mjs','pdfjs']]){
   execFileSync(process.execPath,[join(root,'scripts',script),join(out,'build',dir)],{cwd:root,stdio:'inherit',timeout:600000});
 }

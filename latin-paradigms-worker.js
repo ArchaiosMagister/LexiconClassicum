@@ -30,7 +30,10 @@ async function boot(files){
   const shim=new TextDecoder('utf-8',{fatal:true}).decode(files[2]);
   const needle="indexedDB.open('examinator', 1)";
   if(shim.split(needle).length!==2)throw Error('Unexpected Collatinus shim');
-  const isolated=shim.replace(needle,()=>"indexedDB.open("+JSON.stringify('lexicon-collatinus-fs:'+scope)+", 1)");
+  // The host yields to paint for 20 ms per token. This dedicated worker has no UI.
+  const pause='await new Promise((r) => setTimeout(r, 20));';
+  if(shim.split(pause).length!==2)throw Error('Unexpected Collatinus scheduler');
+  const isolated=shim.replace(pause,'').replace(needle,()=>"indexedDB.open("+JSON.stringify('lexicon-collatinus-fs:'+scope)+", 1)");
   // Preserve the pinned motor's actual per-form identifier, quantity-marked
   // surface and raw English tag alongside its existing Spanish description.
   const motor=new TextDecoder('utf-8',{fatal:true}).decode(files[3]);

@@ -14,7 +14,7 @@ try{
  browser=await type.launch();const ctx=await browser.newContext({viewport:{width:820,height:1180},isMobile:true,hasTouch:true}),page=await ctx.newPage();
  page.on('pageerror',e=>errors.push(String(e)));await ctx.route(u=>/^https?:$/u.test(u.protocol)&&u.origin!==origin,r=>{external.push(r.request().url());return r.abort();});
  await page.goto(url);await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{}, {timeout:60000});
- assert.equal(await page.locator('#language-la').getAttribute('aria-pressed'),'true');
+ assert.equal(await page.locator('#language-auto').getAttribute('aria-pressed'),'true');
  // Seed a synthetic Bailly edition through the actual store, never via production import pin.
  await page.evaluate(async()=>{
   const {createBaillyStore}=await import('./bailly-store.mjs'),{partitionBailly}=await import('./bailly-install.mjs');

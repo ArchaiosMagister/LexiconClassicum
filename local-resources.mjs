@@ -1,38 +1,43 @@
-const root='/__lexicon_local/';
+import {referenceURL,unpack} from './reference-assets.mjs';
 
-export async function prepareLocalResources(core,{onProgress=()=>{},onReady=()=>{}}={}){
-  if(location.origin!=='http://127.0.0.1:8765')return [];
+const root='/__lexicon_local/';
+const waits=new Map();
+export function resourcesReady(language){return waits.get(language)??Promise.resolve();}
+
+export function prepareLocalResources(core,{onProgress=()=>{},onReady=()=>{}}={}){
+  const bundled=document.documentElement.dataset.reference==='bundled';
+  const loopback=location.origin==='http://127.0.0.1:8765';
+  if(!bundled&&!loopback)return Promise.resolve([]);
   const get=path=>fetch(root+path,{headers:{'X-Lexicon-Local':'1'},cache:'no-store',signal:AbortSignal.timeout(60000)});
-  const tasks=[
-    ['Gaffiot','gaffiot.json',()=>core.dictionaryStatus('la'),file=>core.installDictionary('la',{file})],
-    ['Bailly','bailly.json',()=>core.dictionaryStatus('grc'),file=>core.installDictionary('grc',{file})],
-    ['Collatinus',null,()=>core.morphologyStatus('la'),()=>core.installMorphology('la')],
-    ['Eulexis','eulexis-local.json',()=>core.morphologyStatus('grc'),file=>core.installMorphology('grc',{file})]
-  ];
-  async function prepare(){
-    let files;
-    const errors=[];
+  const manifest=bundled?null:get('manifest.json').then(r=>r.ok?r.json():null).catch(()=>null);
+  const errors=[];
+  async function prepare(language){
+    const files=await manifest;
+    if(!bundled&&(!files?.files?.length||files.version!==1))return;
+    const latin=language==='la';
+    const tasks=[
+      [latin?'Gaffiot':'Bailly',latin?'gaffiot.json':'bailly.json',()=>core.dictionaryStatus(language),file=>core.installDictionary(language,{file})],
+      [latin?'Collatinus':'Eulexis',latin?null:'eulexis-local.json',()=>core.morphologyStatus(language),file=>core.installMorphology(language,{file})]
+    ];
     for(const [name,path,status,install] of tasks){
       try{
         if((await status()).installed)continue;
-        if(!files){
-          const response=await get('manifest.json').catch(()=>null);
-          if(!response?.ok)return errors;
-          const manifest=await response.json();
-          if(manifest.version!==1||!Array.isArray(manifest.files))return errors;
-          files=new Set(manifest.files);
-        }
-        if(path&&!files.has(path))continue;
+        if(!bundled&&path&&!files.files.includes(path))continue;
         onProgress(name);
+        let file;
         if(path){
-          const response=await get(path);
-          if(!response.ok)throw Error('HTTP '+response.status);
-          await install(await response.blob());
-        }else await install();
+          const response=bundled?await fetch(referenceURL(path+'.gz'),{signal:AbortSignal.timeout(120000)}):await get(path);
+          file=await unpack(response);
+        }
+        await install(file);
         await onReady(name);
       }catch(error){errors.push({resource:name,message:String(error.message??error)});}
     }
-    return errors;
   }
-  return navigator.locks?.request?navigator.locks.request('lexicon-classicum-install',prepare):prepare();
+  for(const lang of ['la','grc']){
+    const run=()=>prepare(lang);
+    const task=navigator.locks?.request?navigator.locks.request('lexicon-classicum-install-'+lang,run):run();
+    waits.set(lang,task.catch(e=>{errors.push({resource:lang,message:e.message});}));
+  }
+  return Promise.all([...waits.values()]).then(()=>errors);
 }

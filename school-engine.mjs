@@ -1,0 +1,140 @@
+// Public browser contract. Input words never go into URLs or request bodies.
+import {createLexiconClassicum} from './lexicon-classicum.mjs';
+import {referenceURL,unpack} from './reference-assets.mjs';
+import {expandGreek,latinVariants} from './recovery.mjs';
+import {schoolLines} from './school-analysis.mjs';
+import {vocabulary} from './vocabulary-client.mjs';
+import {fold} from './core.mjs';
+import {revisedLatin} from './revised-latin.mjs';
+import {candidateKey} from './portable-identity.mjs';
+
+export const schema='lexicon-school/1';
+const engine=createLexiconClassicum();
+const ready=new Map();
+async function prepare(language){
+  if(!ready.has(language)){
+    const task=(async()=>{
+      if((await engine.core.morphologyStatus(language)).installed)return;
+      if(language==='la')return engine.core.installMorphology('la');
+      const response=await fetch(referenceURL('eulexis-local.json.gz'),{signal:AbortSignal.timeout(20000)});
+      return engine.core.installMorphology('grc',{file:await unpack(response)});
+    })();
+    ready.set(language,task.catch(()=>{ready.delete(language);})); // Try the independent indices too.
+  }
+  await ready.get(language);
+}
+export async function analyzeWords(words,{language='la'}={}){
+  if(!['la','grc'].includes(language)||!Array.isArray(words)||words.length>500)throw TypeError('Consulta escolar no válida');
+  if(!words.length)return [];
+  await prepare(language);
+  const items=await engine.analyzeWords(words.map(w=>language==='grc'&&typeof w==='string'?expandGreek(w):w),{language});
+  for(const a of items){
+    if(language!=='la'||a.status!=='not-found')continue;
+    for(const variant of latinVariants(a.input)){
+      const found=await engine.core.analyze(variant,{language});
+      a.candidates.push(...found.candidates.map(c=>({...c,via:variant})));
+    }
+  }
+  const valid=items.filter(a=>a.status!=='invalid-input');
+  const {rows,errors}=await vocabulary(valid,language,{bundled:true});
+  const all=language==='la'?valid.flatMap(a=>a.candidates):[],citations=new Map();
+  for(let i=0;i<all.length;i+=100){
+    const batch=all.slice(i,i+100),results=await engine.schoolCitations(batch).catch(()=>[]);
+    batch.forEach((c,j)=>citations.set(c,results[j]));
+  }
+  let position=0;
+  return items.map((item,i)=>{
+    const entries=item.status==='invalid-input'?[]:rows[position++].map(row=>{
+      const c=item.candidates[row.index];
+      const lines=schoolLines(language,row,c??row,citations.get(c)??row.info);
+      return {lemma:row.lemma,sourceId:c?.sourceId??row.lexicalId??null,schoolId:row.schoolId,source:row.source,credit:row.credit,
+        meaning:row.meaning,meaningLanguage:row.provisional?'und':row.meaningLanguage||'es',
+        provisional:!!row.provisional,exact:c?.exact??null,pos:row.pos,via:c?.via,
+        head:lines[0]?.entry||row.school||row.lemma,lines,morphos:(c?.readings??row.readings??[]).map(r=>r.raw)};
+    });
+    return {schema,language,input:words[i],entries,errors,selected:null};
+  });
+}
+const missing=value=>!value?.trim()||/^(?:adj|pron|tr|intr|ac|1|\+ (?:ind|Acc)|[-–—…]+|\[traducción pendiente\])$/iu.test(value.trim());
+const locked=t=>t.manual||t.locked||t.lexLocked||t.teacherEdited;
+const canonical=(word,lang)=>lang==='la'?fold(word):word.normalize('NFC');
+const supports=t=>!locked(t)&&(!t.cands?.length||t.cands.some(c=>!locked(c)&&missing(c.trad)));
+
+// F04 bridge used by Scrinium and Generador. Never replace a choice or decide a homograph.
+export async function complete(result,text,locale='es'){
+  if(locale!=='es'||!Array.isArray(result?.tokens))return result;
+  // The hosts mark unverified Collatinus glosses explicitly. Update those
+  // locally, even for long texts, without a second morphology pass.
+  const tokens=result.tokens.map(t=>{
+    if(locked(t)||!t.cands?.length||t.w!==text.slice(t.s,t.e))return t;
+    let changed=false;
+    const cands=t.cands.map(c=>{
+      if(locked(c)||c.language!=='la'||!/^Collatinus · ia · [0-9]+ · revisar$/u.test(c.source))return c;
+      const trad=revisedLatin(c.sourceId,c.lemma);
+      if(!trad)return c;
+      changed=true;
+      return {...c,trad,source:'Lexicon · revisión léxica'};
+    });
+    return changed?{...t,cands}:t;
+  });
+  for(const language of ['la','grc']){
+    const pending=tokens.filter(t=>supports(t)&&typeof t.w==='string'&&t.w===text.slice(t.s,t.e)&&
+      (language==='la'?/^\p{Script=Latin}/u:/^\p{Script=Greek}/u).test(t.w));
+    if(!pending.length)continue;
+    const words=[...new Set(pending.map(t=>t.w))],byWord=new Map();
+    for(let i=0;i<words.length;i+=500){
+      for(const row of await analyzeWords(words.slice(i,i+500),{language}))byWord.set(row.input,row.entries);
+    }
+    for(const token of pending){
+      const entries=byWord.get(token.w);
+      if(!entries?.length)continue;
+      const usable=entries.filter(e=>e.meaning&&e.meaningLanguage==='es'&&e.exact!==false);
+      const n=tokens.indexOf(token);
+      if(token.cands?.length){
+        const cands=token.cands.map(c=>{
+          if(locked(c)||!missing(c.trad)||!c.lemma||c.language!==language)return c;
+          // A corpus proposal carries its own ID, distinct from the native dictionary.
+          const support=c.key===JSON.stringify(['lexicon-support/1',language,c.lemma,c.pos]);
+          const matches=usable.filter(e=>canonical(e.lemma,language)===canonical(c.lemma,language)&&
+            (support?e.pos===c.pos:!!e.sourceId&&String(c.sourceId)===String(e.sourceId)));
+          if(matches.length!==1)return c;
+          return {...c,trad:matches[0].meaning,school:matches[0].lines,source:'Lexicon · '+matches[0].source};
+        });
+        // A missing form can also have a misleading homograph. Keep the
+        // host's choice and offer the attested reading under its own ID.
+        for(const e of usable){
+          if(!e.schoolId||cands.some(c=>c.lemma===e.lemma&&c.trad))continue;
+          const other=proposal(e,language,token.w);
+          if(other&&!cands.some(c=>c.lid===other.lid))cands.push(other);
+        }
+        tokens[n]={...token,cands};
+        continue;
+      }
+      if(token.sel||!usable.length)continue;
+      const cands=usable.map(e=>proposal(e,language,token.w)).filter(Boolean);
+      if(!cands.length)continue;
+      if(cands.length>1||entries.some(e=>e.meaning&&e!==usable[0])){
+        tokens[n]={...token,cands,decision:'alternatives'};
+        continue;
+      }
+      const [c]=cands;
+      tokens[n]={...token,cands,lemma:c.lemma,identity:c.key,cat:c.cat,proper:c.proper,
+        sel:{lid:c.lid,morpho:c.morphos.length===1?c.morphos[0]:''},decision:'support-proposal'};
+    }
+  }
+  return {...result,tokens};
+}
+
+// A host can persist this ID. School entries have their own stable namespace.
+// Do not invent a native identity for a loose lemma match.
+function proposal(e,language,word){
+  const school=!e.sourceId&&e.schoolId;
+  const id=school?2**38+Number(school):Number(e.sourceId);
+  if(!Number.isSafeInteger(id)||id<1||id>=2**39||(!school&&!e.sourceId))return;
+  const lid=language==='la'?id:2**40+id;
+  const key=school?JSON.stringify(['lexicon-school-lemma/1',language,school])
+    :candidateKey({source:language==='la'?'Collatinus':'Eulexis',sourceId:e.sourceId});
+  return {lid,key,language,sourceId:String(id),lemma:e.lemma,head:e.head,trad:e.meaning,note:'',
+    source:'Lexicon · '+e.source,cat:e.pos||'',pos:e.pos||'',cats:e.pos?[e.pos]:[],morphos:e.morphos,
+    school:e.lines,proper:/^\p{Lu}/u.test(e.lemma),lig:word,partial:!e.lines.length};
+}

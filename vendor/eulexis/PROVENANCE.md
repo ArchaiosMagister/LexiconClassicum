@@ -5,7 +5,9 @@ Tablas de formas analizadas: Eulexis de Philippe Verkerk (Biblissima), versión 
 
 El lector upstream también incluye glosas españolas, enunciados y régimen derivados de Perseus, Bailly y LSJ. No se copian esos campos: el importador conserva únicamente identificador y Betacode de los lemas, con el resto vacío y frecuencia a cero. No se copia ni modifica el corpus Bailly. Se mantienen los archivos de formas, morfología y metadatos exactos. El worker devuelve candidatos, no elige un lema ni proporciona definiciones de otra fuente.
 
-Importación única, explícita, no parte del build:
+El importador original y el paquete portable de código pueden usarse de forma independiente. La web 1.1 obtiene el paquete Eulexis verificado del respaldo de Scrinium. Las glosas del Lector Griego se consultan en un índice independiente acreditado en build/reference/Lexicon.txt.
+
+Preparación manual alternativa de los archivos fuente
     node scripts/prepare-eulexis.mjs .lexicon-local/eulexis
     node scripts/audit-eulexis.mjs .lexicon-local/eulexis
 
