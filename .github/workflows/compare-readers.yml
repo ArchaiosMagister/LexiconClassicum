@@ -28,7 +28,7 @@ jobs:
             repo=${pair%/*}
             app=build/apps/${repo#*/}
             git init -q "$app"
-            git -C "$app" fetch --depth 1 "https://github.com/$repo.git" "${pair#*/}"
+            git -C "$app" fetch --depth 1 "https://github.com/$repo.git" "${pair##*/}"
             git -C "$app" checkout --detach FETCH_HEAD
           done
           for name in lector-latino lector-griego; do
