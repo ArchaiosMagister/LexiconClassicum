@@ -35,7 +35,7 @@ try{
   });
 
  for(const language of ['la','grc']){
-  const latin=language==='la',dict=new Map();
+  const latin=language==='la',dict=new Map(),langs={},examples={};
   const key=w=>norm(String(w??'').trim().replace(/\d+$/u,'').replace(/æ/giu,'ae').replace(/œ/giu,'oe'),language);
   const isWord=w=>latin?/^\p{Script=Latin}[\p{Script=Latin}\p{M}]*$/u.test(w):/^\p{Script=Greek}[\p{Script=Greek}\p{M}ʼ’᾽᾿']*$/u.test(w);
   await page.evaluate(async latin=>{
@@ -65,7 +65,7 @@ try{
         const their=await window.ask({word:w});
         if(ours[j].errors.length)throw Error(ours[j].errors.join(','));
         result.push([ours[j].entries.map(({lemma,pos,morphos,exact,provisional,meaning,meaningLanguage},lid)=>({lemma,pos,morphos,exact,provisional,lid,language,gloss:meaning&&meaningLanguage==='es'&&!provisional})),
-          their.map(e=>({lemma:language==='la'?e.gr:e.lemme,lid:e.lid,gloss:!!e.trad&&e.lang==='es',morphos:e.formes.map(x=>x.morpho),codes:e.formes.map(x=>x.m)}))]);
+          their.map(e=>({lemma:language==='la'?e.gr:e.lemme,lid:e.lid,lang:e.lang,trad:e.trad?.slice(0,55),gloss:!!e.trad&&e.lang==='es',morphos:e.formes.map(x=>x.morpho),codes:e.formes.map(x=>x.m)}))]);
        }
        return result;
       },{batch,language});
@@ -79,7 +79,7 @@ try{
    const valid=t=>isWord(t.word)&&t.lemma!=='_'&&!['PUNCT','SYM','X'].includes(t.pos);
    await fill(seqs.flat().filter(valid).map(t=>t.word));
    const metrics=()=>({found:0,any:0,first:0,rank:0,caseAny:0,caseFirst:0,caseRank:0,gloss:0,changes:0});
-   const scores=[metrics(),metrics()];let n=0,cases=0,amb=0,win=0,loss=0;
+   const scores=[metrics(),metrics()];let n=0,cases=0,amb=0,win=0,loss=0,union=0;
    const samples=[[],[]];
    for(const seq of seqs){
     let text='';
@@ -88,6 +88,12 @@ try{
       const s=text.length;text+=t.word;
       return {i,w:t.word,s,e:text.length,sent:0,cands:valid(t)?dict.get(t.word)[0]:[]};
     });
+    for(const t of raw){
+      if(t.cands.length===1){
+        const c=t.cands[0];
+        t.sel={lid:c.lid,morpho:c.morphos.length===1?c.morphos[0]:''};
+      }
+    }
     const hints=contextRules.probabilisticReadings(raw,text,contextRules.deterministicReadings(raw,text));
     const det=contextRules.deterministicReadings(raw,text);
     const words=seq.filter(valid).map(t=>t.word);
@@ -99,6 +105,7 @@ try{
      idx++;n++;if(t.cas)cases++;
      const pair=dict.get(t.word),gold=key(t.lemma);
      const ours=[...det,...hints].find(h=>h.start===raw[i].s),theirs=chosen[indices.indexOf(idx)];
+     if(pair.some(es=>es.some(e=>key(e.lemma)===gold)))union++;
      const got=[];
      for(const [k,entries] of pair.entries()){
       const score=scores[k],hint=k?theirs:ours;
@@ -126,14 +133,16 @@ try{
      }
     }
    }
-   console.log('SCORE',JSON.stringify({language,split,n,cases,amb,scores,win,loss,samples}));
+   console.log('SCORE',JSON.stringify({language,split,n,cases,amb,scores,win,loss,union,samples}));
   }
   for(const [name,passages] of Object.entries(banks)){
     if(!name.startsWith(language+'-'))continue;
     const tokens=passages.join(' ').normalize('NFC').match(latin?/\p{Script=Latin}[\p{Script=Latin}\p{M}]*/gu:/\p{Script=Greek}[\p{Script=Greek}\p{M}]*[ʼ’᾽᾿']?/gu);
     await fill(tokens);
-    const coverage=[0,1].map(k=>['lemma','gloss','morphos'].map(field=>tokens.filter(w=>dict.get(w)[k].some(e=>field==='morphos'?e.morphos.some(Boolean):!!e[field])).length));
+    for(const w of tokens){for(const e of dict.get(w)[1]){langs[e.lang]=(langs[e.lang]||0)+1;if(e.trad)examples[e.lang]??=[e.lemma,e.trad];}}
+    const coverage=[0,1].map(k=>['lemma','gloss','morphos','trad'].map(field=>tokens.filter(w=>dict.get(w)[k].some(e=>field==='morphos'?e.morphos.some(Boolean):!!e[field])).length));
     console.log('BANK',JSON.stringify({name,n:tokens.length,coverage}));
   }
+  console.log('LANG',language,JSON.stringify({langs,examples}));
  }
 }finally{await browser.close()}
