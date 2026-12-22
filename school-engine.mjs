@@ -1,7 +1,7 @@
 // Public browser contract. Input words never go into URLs or request bodies.
 import {createLexiconClassicum} from './lexicon-classicum.mjs';
 import {referenceURL,unpack} from './reference-assets.mjs';
-import {expandGreek,latinVariants} from './recovery.mjs';
+import {expandGreek,latinVariants,schoolGloss} from './recovery.mjs';
 import {schoolLines} from './school-analysis.mjs';
 import {vocabulary} from './vocabulary-client.mjs';
 import {fold} from './core.mjs';
@@ -58,7 +58,10 @@ export async function analyzeWords(words,{language='la'}={}){
 const missing=value=>!value?.trim()||/^(?:adj|pron|tr|intr|ac|1|\+ (?:ind|Acc)|[-–—…]+|\[traducción pendiente\])$/iu.test(value.trim());
 const locked=t=>t.manual||t.locked||t.lexLocked||t.teacherEdited;
 const canonical=(word,lang)=>lang==='la'?fold(word):word.normalize('NFC');
-const supports=t=>!locked(t)&&(!t.cands?.length||t.cands.some(c=>!locked(c)&&missing(c.trad)));
+// The host supplies segmentation, identities and contextual decisions.
+// Only automatic readings can use the shared Spanish dictionary first.
+const automatic=c=>!!c.sourceId&&/^(?:Eulexis|Collatinus|Lector Griego)(?: ·|$)/u.test(c.source)&&!c.note;
+const supports=t=>!locked(t)&&(!t.cands?.length||t.cands.some(c=>!locked(c)&&(missing(c.trad)||automatic(c))));
 
 // F04 bridge used by Scrinium and Generador. Never replace a choice or decide a homograph.
 export async function complete(result,text,locale='es'){
@@ -69,11 +72,12 @@ export async function complete(result,text,locale='es'){
     if(locked(t)||!t.cands?.length||t.w!==text.slice(t.s,t.e))return t;
     let changed=false;
     const cands=t.cands.map(c=>{
-      if(locked(c)||c.language!=='la'||!/^Collatinus · ia · [0-9]+ · revisar$/u.test(c.source))return c;
-      const trad=revisedLatin(c.sourceId,c.lemma);
+      if(locked(c)||c.note||c.language!=='la'||!/^Collatinus(?: ·|$)/u.test(c.source))return c;
+      const trad=schoolGloss(c.sourceId,c.lemma)||
+        (/^Collatinus · ia · [0-9]+ · revisar$/u.test(c.source)&&revisedLatin(c.sourceId,c.lemma));
       if(!trad)return c;
       changed=true;
-      return {...c,trad,source:'Lexicon · revisión léxica'};
+      return {...c,localTrad:c.trad,trad,source:'Lexicon · revisión léxica'};
     });
     return changed?{...t,cands}:t;
   });
@@ -88,21 +92,24 @@ export async function complete(result,text,locale='es'){
     for(const token of pending){
       const entries=byWord.get(token.w);
       if(!entries?.length)continue;
-      const usable=entries.filter(e=>e.meaning&&e.meaningLanguage==='es'&&e.exact!==false);
+      const usable=entries.filter(e=>!missing(e.meaning)&&e.meaningLanguage==='es'&&e.exact!==false);
       const n=tokens.indexOf(token);
       if(token.cands?.length){
         const cands=token.cands.map(c=>{
-          if(locked(c)||!missing(c.trad)||!c.lemma||c.language!==language)return c;
+          if(locked(c)||(!missing(c.trad)&&!automatic(c))||!c.lemma||c.language!==language)return c;
           // A corpus proposal carries its own ID, distinct from the native dictionary.
           const support=c.key===JSON.stringify(['lexicon-support/1',language,c.lemma,c.pos]);
           const matches=usable.filter(e=>canonical(e.lemma,language)===canonical(c.lemma,language)&&
             (support?e.pos===c.pos:!!e.sourceId&&String(c.sourceId)===String(e.sourceId)));
           if(matches.length!==1)return c;
-          return {...c,trad:matches[0].meaning,school:matches[0].lines,source:'Lexicon · '+matches[0].source};
+          const [entry]=matches;
+          if(!missing(c.trad)&&entry.exact!==true)return c;
+          return {...c,localTrad:c.trad,localSource:c.source,trad:entry.meaning,
+            school:entry.lines,source:'Lexicon · '+(entry.credit||entry.source)};
         });
         // A missing form can also have a misleading homograph. Keep the
         // host's choice and offer the attested reading under its own ID.
-        for(const e of usable){
+        if(token.cands.some(c=>missing(c.trad)))for(const e of usable){
           if(!e.schoolId||cands.some(c=>c.lemma===e.lemma&&c.trad))continue;
           const other=proposal(e,language,token.w);
           if(other&&!cands.some(c=>c.lid===other.lid))cands.push(other);

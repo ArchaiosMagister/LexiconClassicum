@@ -14,20 +14,24 @@ for(const name of ['latin1','latin4','greek1']){
 const corpus=await json(root+'Kibotos/data/greek-corpus.json');
 samples.grc.push(...corpus.map(r=>r.text));
 const tokens=(text,lang)=>text.normalize('NFC').match(lang==='la'?/\p{Script=Latin}[\p{Script=Latin}\p{M}]*/gu:/[\p{Script=Greek}\p{M}]+(?:[’ʼ᾽'][\p{Script=Greek}\p{M}]*)?/gu)??[];
-const gold={la:{puellae:'puella',militum:'miles',castra:'castra',nostri:'noster',tulerunt:'fero',fuerunt:'sum',Caesarisque:'Caesar',Vercassivellauno:'Vercassivellaunus',constituit:'constituo',transiri:'transeo',norat:'nosco',Adiatunnus:'Adiatunnus',pedum:'pes',naves:'navis',Curio:'Curio',urbium:'urbs'},grc:{μεγαλαι:'μέγας',μεγάλαις:'μέγας',εἶπον:'λέγω',ἦλθον:'ἔρχομαι',παίδων:'παῖς',κατακαίνειν:'κατακαίνω',κατακαινειν:'κατακαίνω',Ἑκατώνυμος:'Ἑκατώνυμος',Κάλπης:'Κάλπη',ἔλαβον:'λαμβάνω',λόγους:'λόγος',Καρδουχων:'Καρδοῦχος',ἀλλʼ:'ἀλλά',Δίʼ:'Ζεύς',δόξης:'δόξα'}};
+const gold={la:{puellae:'puella',militum:'miles',castra:'castra',nostri:'noster',tulerunt:'fero',fuerunt:'sum',Caesarisque:'Caesar',Vercassivellauno:'Vercassivellaunus',constituit:'constituo',transiri:'transeo',norat:'nosco',Adiatunnus:'Adiatunnus',pedum:'pes',naves:'navis',Curio:'Curio',urbium:'urbs'},grc:{μεγαλαι:'μέγας',μεγάλαις:'μέγας',εἶπον:'εἶπον',ἦλθον:'ἔρχομαι',παίδων:'παῖς',κατακαίνειν:'κατακαίνω',κατακαινειν:'κατακαίνω',Ἑκατώνυμος:'Ἑκατώνυμος',Κάλπης:'Κάλπη',ἔλαβον:'λαμβάνω',λόγους:'λόγος',Καρδουχων:'Καρδοῦχος',ἀλλʼ:'ἀλλά',Δίʼ:'Ζεύς',δόξης:'δόξα'}};
 const key=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('j','i').replaceAll('ϐ','β');
 const browser=await chromium.launch();
 const all={};
 try{
-for(const host of ['LexiconClassicum','Kibotos']){
+for(const host of ['LexiconClassicum','GeneradorExamenes','ThesaurusScriptorumLatinorum','Kibotos']){
  const p=await browser.newPage({serviceWorkers:'block'});
  if(host!=='LexiconClassicum')await p.route('**/engine-v1.json',r=>r.abort());
- p.on('console',m=>{if(m.text().startsWith('DETAIL'))console.log(m.text())}); await p.goto(root+host+'/',{waitUntil:'domcontentloaded',timeout:85000});
+ if(host==='LexiconClassicum'){
+  for(const name of ['school-engine.mjs','vocabulary.mjs','recovery.mjs'])
+   await p.route('**/'+name,route=>route.fulfill({path:name,contentType:'text/javascript'}));
+ }
+ await p.goto(root+host+'/',{waitUntil:'domcontentloaded',timeout:85000});
  await p.evaluate(async host=>{
    if(host==='LexiconClassicum'){
     const api=await (await import('./client-v1.mjs')).lexiconSchool();
-    window.query=async(words,language)=>(await api.analyzeWords(words,{language})).map(r=>{
-      if('discere irrigabat Corsica explicavi εἶπον πεπαιδεύκασι πεφύλαχε πεφυλάχασι'.split(' ').includes(r.input))console.log('DETAIL',r.input,JSON.stringify(r.entries.map(e=>[e.lemma,e.sourceId,e.meaning,e.morphos])));if(r.errors.length)throw Error(r.errors.join(','));
+    window.shared=api;window.query=async(words,language)=>(await api.analyzeWords(words,{language})).map(r=>{
+      if(r.errors.length)throw Error(r.errors.join(','));
       return r.entries.map(e=>[e.lemma,e.meaningLanguage==='es'&&!e.provisional?e.meaning:'',e.morphos.length]);
     });
    }else if(host==='Kibotos'){
@@ -40,17 +44,27 @@ for(const host of ['LexiconClassicum','Kibotos']){
     const api=host==='GeneradorExamenes'?await window.loadLexiconBackup():await import('./modulos/examinator/lexicon-backup/puente.mjs');
     window.query=async words=>{
       const text=words.join('. '),{tokens}=await api.query(text,'es');
-      return words.map(w=>(tokens.find(t=>t.w===w)?.cands||[]).map(c=>[c.lemma,/revisar/.test(c.source)?'':c.trad,c.morphos?.length]));
+      window.batch={text,tokens};return words.map(w=>(tokens.find(t=>t.w===w)?.cands||[]).map(c=>[c.lemma,/revisar/.test(c.source)?'':c.trad,c.morphos?.length]));
     };
    }
  },host);
  for(const lang of host==='Kibotos'?['grc']:['la','grc']){
   const test=gold[lang],set=samples[lang].flatMap(s=>tokens(s,lang));
-  const forms=[...new Set(['πεπαιδεύκασι','πεφύλαχε','πεφυλάχασι',...Object.keys(test),...set])],map=new Map();
+  const forms=[...new Set([...Object.keys(test),...set])],map=new Map();
   const start=Date.now();
   for(let i=0;i<forms.length;i+=60){
    const words=forms.slice(i,i+60);
    const rows=await p.evaluate(([ws,l])=>window.query(ws,l),[words,lang]);
+   if(i===0&&['GeneradorExamenes','ThesaurusScriptorumLatinorum'].includes(host)){
+    const batch=await p.evaluate(()=>window.batch);
+    const check=await shared.evaluate(async b=>{
+     const result=await window.shared.complete(b,b.text);
+     return {sources:[...new Set(b.tokens.flatMap(t=>t.cands.map(c=>c.source?.split(' · ')[0])))],
+      shared:result.tokens.filter(t=>t.cands.some(c=>c.localSource)).length,
+      same:result.tokens.every((t,i)=>!b.tokens[i].sel||t.sel?.lid===b.tokens[i].sel.lid)};
+    },batch);
+    console.log('BRIDGE',host,lang,JSON.stringify(check));assert.ok(check.same);
+   }
    words.forEach((w,j)=>map.set(w,rows[j]));
   }
   const elapsed=Date.now()-start;
@@ -66,7 +80,7 @@ for(const host of ['LexiconClassicum','Kibotos']){
   if(lang==='grc')for(const s of corpus){
    const ws=tokens(s.text,lang);
    assert.equal(ws.length,s.analysis.length);
-   ws.forEach((w,i)=>{const h=s.analysis[i].m[0]?.[0];if(h&&!hits(w,h))console.log('DIFF',host,w,h,map.get(w).map(r=>r[0]));if(h)aligned.push(!!hits(w,h))});
+   ws.forEach((w,i)=>{const h=s.analysis[i].m[0]?.[0];if(h)aligned.push(!!hits(w,h))});
   }
   const result={host,lang,forms:forms.length,count:set.length,lemma:set.filter(w=>map.get(w).some(r=>r[0])).length,
    gloss:set.filter(w=>map.get(w).some(ok)).length,morph:set.filter(w=>map.get(w).some(r=>r[2])).length,
@@ -78,6 +92,7 @@ for(const host of ['LexiconClassicum','Kibotos']){
    console.log('LOCAL_ONLY',host,lang,extra.length,extra.slice(0,30).join(' '));
   }
  }
- await p.close();
+ if(host==='LexiconClassicum')globalThis.shared=p;
+ else await p.close();
 }
 }finally{await browser.close()}

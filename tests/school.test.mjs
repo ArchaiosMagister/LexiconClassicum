@@ -147,3 +147,17 @@ test('Respaldo de vocabulario para griego sin acentos y latín con enclíticas',
  assert.deepEqual(look('la','zzzzychque'),[]);
  assert.equal(expandGreek('οὐκέτʼ'),'οὐκέτι');
 });
+
+test('Perfectos escolares, nu móvil y revisión por identidad',()=>{
+ for(const [language,input,lemma,number] of [
+  ['la','explicavi','explico','singular'],['grc','πεπαιδεύκασιν','παιδεύω','plural'],
+  ['grc','πεφύλαχεν','φυλάσσω','singular'],['grc','πεφυλάχασιν','φυλάσσω','plural']
+ ]){
+  const [r]=resolveVocabulary({language,input},{});
+  assert.equal(r.lemma,lemma);
+  assert.ok(r.readings[0].numbers.includes(number));
+ }
+ const read=id=>resolveVocabulary({language:'la',input:'discere',candidates:[{sourceId:id,lemma:'disco'}]}, {})[0].meaning;
+ assert.match(read(6804),/aprender/);
+ assert.equal(read(6805),'');
+});

@@ -1,6 +1,6 @@
 # Lexicon Classicum
 
-Diccionario escolar de latín y griego. La web **1.2.1** incorpora Gaffiot 2016, Bailly 4.8, Collatinus, Eulexis y repertorios de respaldo. Uso docente no comercial.
+Diccionario escolar de latín y griego. La web **1.2.2** incorpora Gaffiot 2016, Bailly 4.8, Collatinus, Eulexis y repertorios de respaldo. Uso docente no comercial.
 
 [Motor compartido y conexión de aplicaciones](integraciones/v1/README.md) · [Pruebas de reconocimiento, glosas y morfología](docs/consulta-escolar.md)
 
