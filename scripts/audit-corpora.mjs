@@ -45,7 +45,7 @@ try{
             if(errors.length)throw Error(errors.join(', '));
             const usable=entries.filter(e=>e.lemma&&e.meaning);
             const es=usable.some(e=>e.meaningLanguage==='es'&&!e.provisional);
-            return {readings:entries.map(({lemma,pos,morphos,sourceId,schoolId})=>({lemma,pos,morphos,sourceId,schoolId})),rows:entries.map(e=>[e.lemma,e.meaning,e.provisional?'ia':e.meaningLanguage,e.sourceId,e.pos,e.source,e.exact]),direct:false,lemma:entries.some(e=>e.lemma),es,review:!es&&usable.some(e=>e.provisional),english:!es&&usable.some(e=>e.meaningLanguage==='en'),gloss:usable.length>0};
+            return {readings:entries.map(({lemma,pos,morphos,sourceId,schoolId,exact,provisional})=>({lemma,pos,morphos,sourceId,schoolId,exact,provisional})),rows:entries.map(e=>[e.lemma,e.meaning,e.provisional?'ia':e.meaningLanguage,e.sourceId,e.pos,e.source,e.exact]),direct:false,lemma:entries.some(e=>e.lemma),es,review:!es&&usable.some(e=>e.provisional),english:!es&&usable.some(e=>e.meaningLanguage==='en'),gloss:usable.length>0};
           });
         }
         const {lexicon:l}=await import('./app-lexicon.mjs');
@@ -74,7 +74,7 @@ try{
     }
     if(process.env.SHARED==='1'){
       const {contextRules,suggestUnits,identifyPeople}=await import('../school-engine.mjs');
-      let checked=0,proposed=0,units=0,people=0;
+      let probabilistic=0,complete=0,checked=0,proposed=0,units=0,people=0;
       for(const source of passages){
         const text=source.normalize('NFC');
         const pattern=language==='la'?/\p{Script=Latin}[\p{Script=Latin}\p{M}]*/gu:/\p{Script=Greek}[\p{Script=Greek}\p{M}]*[ʼ’᾽᾿']?/gu;
@@ -88,6 +88,15 @@ try{
         });
         const before=JSON.stringify(raw);
         const context=contextRules.contextualReadings(raw,text);
+        const prior=contextRules.deterministicReadings(raw,text);
+        const extra=contextRules.probabilisticReadings(raw,text,prior);
+        if(JSON.stringify(prior)!==JSON.stringify(context.filter(h=>!h.evidence?.model)))throw Error('Cambio en reglas previas '+bank);
+        for(const h of extra){
+          if(prior.some(p=>p.start===h.start)||h.certified||!raw.some(t=>t.s===h.start&&t.cands.some(c=>c.lid===h.lid&&c.lemma===h.lemma)))throw Error('Propuesta incompatible '+bank);
+        }
+        if(extra.length&&contextRules.probabilisticReadings(raw.map(t=>({...t,teacherEdited:true})),text).length)throw Error('Cambio docente '+bank);
+        probabilistic+=extra.length;
+        complete+=extra.filter(h=>h.morpho).length;
         const positions=new Map(raw.map(t=>[t.s,t]));
         for(const h of context){
           const t=positions.get(h.start);
@@ -103,7 +112,7 @@ try{
         checked+=raw.length;proposed+=context.length;units+=groups.length;people+=names.length;
       }
       if(checked!==tokens.length)throw Error('Segmentación incompatible '+bank);
-      console.log('Contexto',bank,{checked,proposed,units,people});
+      console.log('Contexto',bank,JSON.stringify({checked,proposed,probabilistic,complete,units,people}));
     }
     if(process.env.DETAILS==='1')await writeFile(target+'-'+bank+'.json',JSON.stringify(Object.fromEntries(report)));
     const count=k=>tokens.filter(t=>report.get(t)[k]).length;

@@ -5,6 +5,27 @@ on:
 permissions:
   contents: read
 jobs:
+  precision:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/fit-probability.mjs
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          mkdir -p build/www
+          node scripts/build-release.mjs build/www/LexiconClassicum
+          python3 -m http.server 8965 --bind 127.0.0.1 --directory build/www 2>build/http.log &
+          server=$!
+          trap 'kill "$server"' EXIT
+          sleep 2
+          node scripts/audit-probability.mjs http://127.0.0.1:8965/LexiconClassicum/
   corpus:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -15,7 +36,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test school-vocabulary.test.mjs
+      - run: node --test school-vocabulary.test.mjs school-probability.test.mjs
       - run: |
           mkdir -p build/apps
           for pair in GeneradorExamenes/0bca0268754855cbdb5fa261441edb7e8cb28028 ThesaurusScriptorumLatinorum/f06afa6e9b5a7e7336686a7996918e818d103076 Kibotos/50498f31846a9d46da0ade7c449157bb80e91030; do
@@ -30,13 +51,26 @@ jobs:
           node scripts/audit-school-context.mjs
           node --test school-fusion.test.mjs
           (cd build/apps/Kibotos && node --test tests/{teacher-morphology,teacher-readings,external-annotations,analysis-backup,analysis-archive,annotation-alignment,school-glosses}.test.mjs)
-      - name: Comprobar lectores y compilar
+      - name: Instalar Chromium y WebKit
+        timeout-minutes: 10
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium webkit
-          (cd build/apps/ThesaurusScriptorumLatinorum && npm ci && npm run build)
+      - name: Compilar Scrinium
+        timeout-minutes: 10
+        working-directory: build/apps/ThesaurusScriptorumLatinorum
+        run: npm ci && npm run build
+      - name: Comprobar vocabulario en Generador
+        timeout-minutes: 10
+        run: |
           (cd build/apps/GeneradorExamenes && npm run vocabulary:test)
+      - name: Probar correcciones, vocabulario y concordancias de Scrinium
+        timeout-minutes: 10
+        run: |
           (cd build/apps/ThesaurusScriptorumLatinorum && node --test tests/latin-fusion.test.mjs tests/vocabulary-corrections.test.mjs tests/scrinium-lexico/{pau-review,personas,recognizer}.test.mjs)
+      - name: Preparar las cuatro aplicaciones
+        timeout-minutes: 12
+        run: |
           mkdir -p build/www
           node scripts/build-release.mjs build/www/LexiconClassicum
           cd build/www

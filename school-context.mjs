@@ -1,3 +1,4 @@
+import {predict} from './probability.mjs';
 // Scrinium 69bdc29 · reglas para lecturas nuevas de F04.
 // Las selecciones conservan la identidad y las alternativas del lector latino.
 // Las sugerencias de Lexicon solo se cotejan en la misma posición del original.
@@ -533,7 +534,7 @@ export function closedTeacherSentence(nodes,unit){
 }
 
 // Salida separada para no reescribir selecciones persistentes de F04.
-export function contextualReadings(tokens,text){
+export function deterministicReadings(tokens,text){
   if(typeof text!=='string'||!Array.isArray(tokens)||tokens.some((t,i)=>
     !Number.isInteger(t.s)||!Number.isInteger(t.e)||t.s<0||t.e<=t.s||t.e>text.length||
     t.w!==text.slice(t.s,t.e)||(i&&t.s<tokens[i-1].e)))return [];
@@ -1131,4 +1132,14 @@ export function schoolGlosses(entries,tokens){
   }
   return e;
  });
+}
+
+export function probabilisticReadings(tokens,text,prior=deterministicReadings(tokens,text)){
+ if(typeof text!=='string'||!Array.isArray(tokens)||tokens.some((t,i)=>!t||t.w!==text.slice(t.s,t.e)||i&&t.s<tokens[i-1].e))return [];
+ return predict(tokens,text,prior.concat(editorialGreek(text)));
+}
+export function contextualReadings(tokens,text){
+ const prior=deterministicReadings(tokens,text);
+ const extra=probabilisticReadings(tokens,text,prior).filter(h=>h.morpho);
+ return prior.concat(extra).sort((a,b)=>a.start-b.start);
 }
