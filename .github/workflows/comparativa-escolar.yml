@@ -18,7 +18,7 @@ jobs:
       - run: node --test school-vocabulary.test.mjs
       - run: |
           mkdir -p build/apps
-          for pair in GeneradorExamenes/6e4e900df5e45d9ad4d9913702024f998d594ca3 ThesaurusScriptorumLatinorum/69bdc2948ccb0316bbb7718690a6ca06c9336595 Kibotos/0380cf479fdf587dd2dbf153fdc821800eefebbf; do
+          for pair in GeneradorExamenes/0bca0268754855cbdb5fa261441edb7e8cb28028 ThesaurusScriptorumLatinorum/f06afa6e9b5a7e7336686a7996918e818d103076 Kibotos/50498f31846a9d46da0ade7c449157bb80e91030; do
             app=${pair%/*}
             git init -q build/apps/$app
             git -C build/apps/$app fetch --depth 1 https://github.com/ArchaiosMagister/$app.git "${pair#*/}"
