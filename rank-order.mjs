@@ -16,7 +16,7 @@ function model(lang){
 const protectedRow=t=>t?.locked||t?.manual||t?.lexLocked||t?.teacherEdited||t?.atlManualReading||
  t?.confirmed||t?.preferred||t?.note||t?.eHead||t?.eTrad||t?.eNote;
 const get=(m,k)=>m.get(k)||0;
-export function orderEntries(entries,word,lang){
+export function orderEntries(entries,word,lang,{profile='guarded'}={}){
  if(entries.length<2||entries.some(protectedRow))return entries;
  const m=model(lang),w=wordKey(word,lang),observed=m.forms.get(w);
  const score=(c,i)=>{
@@ -28,16 +28,23 @@ export function orderEntries(entries,word,lang){
   const caps=proper&&/^\p{Ll}/u.test(word)?-1.6:0;
   return 3*Math.log1p(hits)+.40*Math.log1p(freq)+exact+caps-.65*Math.log1p(i);
  };
- return entries.map((c,i)=>({c,s:score(c,i)})).sort((a,b)=>b.s-a.s).map(o=>o.c);
+ const ranked=entries.map((c,i)=>({c,s:score(c,i)})).sort((a,b)=>b.s-a.s);
+ if(profile==='guarded'&&ranked[0].c!==entries[0]){
+  const lead=ranked[0].c;
+  const support=observed?.find(([key])=>key===wordKey(lead.lemma,lang))?.[1]||0;
+  const total=observed?.reduce((sum,[,n])=>sum+n,0)||0;
+  if(lead.provisional||lead.exact===false&&entries[0].exact===true||support<3||support<.8*total)return entries;
+ }
+ return ranked.map(o=>o.c);
 }
 
 // Viterbi on adjacent case tags, with a non-nominal state. Only attested
 // alternatives participate. The result is a view, never a persisted choice.
-function segment(ts,lang,prior){
+function segment(ts,lang,prior,profile){
  const m=model(lang),words=ts.map(t=>wordKey(t.w,lang));
  const rows=ts.map((t,i)=>{
   const fixed=protectedRow(t)||protectedRow(t.sel)||t.cands?.some(protectedRow);
-  const choices=orderEntries(t.cands??[],t.w,lang);
+  const choices=orderEntries(t.cands??[],t.w,lang,{profile});
   const hint=prior.get(t.s);
   const id=t.sel?.lid??hint?.lid;
   const c=id!=null?choices.find(x=>x.lid===id):choices[0];
@@ -67,9 +74,11 @@ function segment(ts,lang,prior){
  let best=[...states.values()].sort((a,b)=>b.score-a.score)[0];
  const result=[];
  for(let i=rows.length-1;i>=0;i--){
-  const {t,c,fixed,hint}=rows[i],label=labels[best.z];
+  const {t,c,fixed,hint,options,scores}=rows[i],label=labels[best.z];
+  const uncertain=profile==='guarded'&&options.length>1&&best.z!==options[0]&&
+   scores[best.z]-Math.max(...options.filter(k=>k!==best.z).map(k=>scores[k]))<1;
   best=best.path;
-  if(fixed||!c||c.lid==null||t.sel?.morpho||c.provisional||hint?.morpho)continue;
+  if(uncertain||fixed||!c||c.lid==null||t.sel?.morpho||c.provisional||hint?.morpho)continue;
   const alternatives=(c.morphos??[]).filter(m=>caseOf(m)===label);
   if(!alternatives.length&&t.cands.length<2)continue;
   result.push({start:t.s,end:t.e,word:t.w,lid:c.lid,lemma:c.lemma,
@@ -77,16 +86,17 @@ function segment(ts,lang,prior){
  }
  return result.reverse();
 }
-export function rankSentence(tokens,text,prior=[]){
+export function rankSentence(tokens,text,prior=[],{profile='guarded'}={}){
  if(typeof text!=='string'||!Array.isArray(tokens))return [];
  const protectedAt=new Map(prior.map(h=>[h.start,h])),result=[];
- let group=[],lang;
+ let group=[],lang,end=0;
  function flush(){
-  if(group.length)result.push(...segment(group,lang,protectedAt));
+  if(group.length)result.push(...segment(group,lang,protectedAt,profile));
   group=[];
  }
  for(const t of tokens){
-  if(!t||!Number.isInteger(t.s)||!Number.isInteger(t.e)||t.s<0||t.e<=t.s||t.e>text.length||text.slice(t.s,t.e)!==t.w)return [];
+  if(!t||!Number.isInteger(t.s)||!Number.isInteger(t.e)||t.s<end||t.e<=t.s||t.e>text.length||text.slice(t.s,t.e)!==t.w)return [];
+  end=t.e;
   const prev=group.at(-1),current=/^\p{Script=Greek}/u.test(t.w)?'grc':/^\p{Script=Latin}/u.test(t.w)?'la':null;
   if(prev&&(current!==lang||prev.sent!==t.sent||/[.;:?!·\n]/u.test(text.slice(prev.e,t.s))))flush();
   if(!current)continue;

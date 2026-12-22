@@ -1,7 +1,5 @@
 name: Comparativa de lectores UD
 on:
-  push:
-    branches: [codex/orden-contextual-ud]
   pull_request:
     branches: [main]
 permissions:
@@ -21,6 +19,8 @@ jobs:
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium
           node scripts/fit-probability.mjs > /dev/null
+          curl --retry 3 -fsSL https://raw.githubusercontent.com/UniversalDependencies/UD_Latin-Perseus/63aba6ffd132ea5c0f453cad901bbd4547e1e70a/la_perseus-ud-train.conllu -o build/ud/laPerseus-train.conllu
+          curl --retry 3 -fsSL https://raw.githubusercontent.com/UniversalDependencies/UD_Ancient_Greek-Perseus/b4bac91d2e3ab80cf7ba8c117d35c1656b345086/grc_perseus-ud-train.conllu -o build/ud/grcPerseus-train.conllu
           mkdir -p build/www
           node scripts/build-release.mjs build/www/LexiconClassicum
       - run: |

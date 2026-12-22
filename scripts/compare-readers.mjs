@@ -74,15 +74,18 @@ try{
     }
   }
   const signature=s=>s.map(t=>key(t.word)).join(' ');
+  const otherTrain=new Set(dataset(language+'Perseus-train').map(signature));
   const known=new Set(dataset(language+'PROIEL-train').map(signature));
   for(const split of ['PROIEL-test','Perseus-test','PROIEL-dev']){
    const seqs=dataset(language+split).filter(s=>!known.has(signature(s)));
    const valid=t=>isWord(t.word)&&t.lemma!=='_'&&!['PUNCT','SYM','X'].includes(t.pos);
    await fill(seqs.flat().filter(valid).map(t=>t.word));
    const metrics=()=>({found:0,any:0,first:0,rank:0,caseAny:0,caseFirst:0,caseRank:0,gloss:0,changes:0});
-   const scores=[metrics(),metrics(),metrics()];const delta={plus:0,minus:0,casePlus:0,caseMinus:0};let n=0,cases=0,amb=0,win=0,loss=0,union=0;
-   const samples=[[],[]];
+   const scores=[metrics(),metrics(),metrics()];const delta={plus:0,minus:0,casePlus:0,caseMinus:0};let n=0,cases=0,amb=0,union=0;
+   const independent={n:0,cases:0,lemmas:[0,0,0],joint:[0,0,0]};
+
    for(const seq of seqs){
+    const unseen=!otherTrain.has(signature(seq));
     let text='';
     const raw=seq.map((t,i)=>{
       if(i)text+=' ';
@@ -131,17 +134,19 @@ try{
        casesHit.push(rank&&(predicted||caseOf(best?.morphos[0]))===t.cas);score.caseRank+=+casesHit.at(-1);
       }
      }
+     if(unseen){
+      independent.n++;
+      if(t.cas)independent.cases++;
+      got.forEach((v,k)=>independent.lemmas[k]+=+v);
+      casesHit.forEach((v,k)=>independent.joint[k]+=+v);
+     }
      if(got[0]!==got[2])delta[got[2]?'plus':'minus']++;
      if(t.cas&&casesHit[0]!==casesHit[2])delta[casesHit[2]?'casePlus':'caseMinus']++;
      if(pair.some(es=>new Set(es.map(e=>key(e.lemma))).size>1))amb++;
-     if(got[0]!==got[1]){
-      const k=got[0]?0:1;
-      if(k)loss++;else win++;
-      if(samples[k].length<4)samples[k].push([t.word,t.lemma]);
-     }
+
     }
    }
-   console.log('SCORE',JSON.stringify({language,split,n,cases,amb,scores,delta}));
+   console.log('SCORE',JSON.stringify({language,split,n,cases,amb,scores,delta,independent}));
   }
   for(const [name,passages] of Object.entries(banks)){
     if(!name.startsWith(language+'-'))continue;
