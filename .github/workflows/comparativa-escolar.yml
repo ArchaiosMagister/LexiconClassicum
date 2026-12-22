@@ -1,0 +1,46 @@
+name: Comparativa de bancos escolares
+on:
+  push:
+    branches: [codex/lexico-comun-corpus-v1]
+permissions:
+  contents: read
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test school-vocabulary.test.mjs
+      - run: |
+          mkdir -p build/apps
+          for app in GeneradorExamenes ThesaurusScriptorumLatinorum Kibotos; do
+            git clone --depth 1 https://github.com/ArchaiosMagister/$app.git build/apps/$app
+            git -C build/apps/$app rev-parse HEAD
+          done
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+          (cd build/apps/ThesaurusScriptorumLatinorum && npm ci && npm run build)
+          mkdir -p build/www
+          node scripts/build-release.mjs build/www/LexiconClassicum
+          cd build/www
+          ln -s ../apps/GeneradorExamenes .
+          ln -s ../apps/Kibotos .
+          ln -s ../apps/ThesaurusScriptorumLatinorum/dist ThesaurusScriptorumLatinorum
+      - run: |
+          python3 -m http.server 8965 --bind 127.0.0.1 --directory build/www &
+          server=$!
+          trap 'kill "$server"' EXIT
+          url=http://127.0.0.1:8965/
+          sleep 2
+          failed=0
+          for mode in 0 1; do
+            SHARED=$mode node scripts/audit-corpora.mjs "${url}LexiconClassicum/" build/apps/{GeneradorExamenes,ThesaurusScriptorumLatinorum,Kibotos} build/report-$mode || failed=1
+          done
+          node scripts/audit-kibotos.mjs "$url" || failed=1
+          node scripts/shared-browser-smoke.mjs "$url" || failed=1
+          exit "$failed"
