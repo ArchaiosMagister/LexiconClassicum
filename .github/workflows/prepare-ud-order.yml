@@ -1,0 +1,28 @@
+name: Preparar modelos UD en la rama de trabajo
+on:
+  push:
+    branches: [codex/orden-contextual-ud]
+    paths: ['scripts/train-order.mjs']
+permissions:
+  contents: write
+jobs:
+  train:
+    if: github.repository == 'ArchaiosMagister/LexiconClassicum'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node scripts/train-order.mjs
+          for lang in la grc; do
+            echo '// UD PROIEL and Perseus, CC BY-NC-SA 3.0. See docs/orden-ud.md.' > rank-$lang.mjs
+            printf 'export default ' >> rank-$lang.mjs
+            cat build/rank/$lang.json >> rank-$lang.mjs
+            echo ';' >> rank-$lang.mjs
+          done
+          git add rank-la.mjs rank-grc.mjs
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Generar modelos de caso y lema solo con datos de entrenamiento'
+          git push origin HEAD:refs/heads/codex/orden-contextual-ud

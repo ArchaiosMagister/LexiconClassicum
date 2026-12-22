@@ -1,0 +1,5 @@
+# Orden contextual de lecturas
+
+Los recuentos y pesos de rank-la.mjs y rank-grc.mjs son adaptaciones de [UD Latin PROIEL](https://github.com/UniversalDependencies/UD_Latin-PROIEL) y [UD Ancient Greek PROIEL](https://github.com/UniversalDependencies/UD_Ancient_Greek-PROIEL) de Dag Haug y el proyecto PROIEL (CC BY-NC-SA 3.0), [UD Latin Perseus](https://github.com/UniversalDependencies/UD_Latin-Perseus) de Giuseppe G. A. Celano, Daniel Zeman y Federica Gamba y [UD Ancient Greek Perseus](https://github.com/UniversalDependencies/UD_Ancient_Greek-Perseus) de Giuseppe G. A. Celano y Daniel Zeman (CC BY-NC-SA 2.5). Estos modelos se distribuyen bajo [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
+
+El programa `node scripts/train-order.mjs` lee únicamente los cuatro archivos de entrenamiento de las revisiones fijadas en el código. Genera en build/rank los datos JSON que se exportan como módulos. Extrae frecuencias de formas y lemas, transiciones de caso en secuencias de tres posiciones y pesos de una regresión logística multinomial para los casos nominales. No necesita documentos de usuario.
