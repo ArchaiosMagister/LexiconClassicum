@@ -23,7 +23,7 @@ for(const host of ['LexiconClassicum','GeneradorExamenes','ThesaurusScriptorumLa
  const p=await browser.newPage({serviceWorkers:'block'});
  if(host!=='LexiconClassicum')await p.route('**/engine-v1.json',r=>r.abort());
  if(host==='LexiconClassicum'){
-  for(const name of ['school-engine.mjs','vocabulary.mjs','recovery.mjs'])
+  for(const name of ['school-engine.mjs','vocabulary.mjs','recovery.mjs','people.mjs','person-index.mjs'])
    await p.route('**/'+name,route=>route.fulfill({path:name,contentType:'text/javascript'}));
  }
  await p.goto(root+host+'/',{waitUntil:'domcontentloaded',timeout:85000});

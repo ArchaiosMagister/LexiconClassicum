@@ -1,3 +1,5 @@
+import {annotatePeople} from './people.mjs';
+export {identifyPeople} from './people.mjs';
 // Public browser contract. Input words never go into URLs or request bodies.
 import {createLexiconClassicum} from './lexicon-classicum.mjs';
 import {referenceURL,unpack} from './reference-assets.mjs';
@@ -129,7 +131,7 @@ export async function complete(result,text,locale='es'){
         sel:{lid:c.lid,morpho:c.morphos.length===1?c.morphos[0]:''},decision:'support-proposal'};
     }
   }
-  return {...result,tokens};
+  return {...result,...annotatePeople(tokens,text,locked)};
 }
 
 // A host can persist this ID. School entries have their own stable namespace.
