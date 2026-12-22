@@ -45,3 +45,11 @@ test('una decisión guardada prevalece sobre la propuesta de lema',()=>{
  tokens[1].cands[1].teacherEdited=true;
  assert.deepEqual(rules.probabilisticReadings(tokens,text),[]);
 });
+
+test('un artículo puede preceder a otro grupo y se respeta la acentuación de τις',()=>{
+ const nested=sample('τοῖς','τῆς','ὁ',['genitivo singular femenino','dativo plural masculino']);
+ assert.deepEqual(rules.probabilisticReadings(nested.tokens,nested.text),[]);
+ const accent=sample('δέ','τις','τις',['nominativo singular']);
+ accent.tokens[1].cands.push({lemma:'τίς',lid:8,morphos:['nominativo singular']});
+ assert.deepEqual(rules.probabilisticReadings(accent.tokens,accent.text),[]);
+});

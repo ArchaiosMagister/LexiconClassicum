@@ -26,8 +26,8 @@ try{
   const signature=seq=>seq.map(t=>norm(t.word,language)).join(' ');
   const known=new Set(training.map(signature));
   let total=0,correct=0,baseline=0,won=0,lost=0;
-  for(const corpus of ['PROIEL','Perseus']){
-   const all=read(language+corpus+'-test');
+  for(const corpus of ['PROIEL','Perseus','PROIEL-dev']){
+   const all=read(language+corpus+(corpus.endsWith('-dev')?'':'-test'));
    const data=all.filter(seq=>!known.has(signature(seq)));
    const forms=[...new Set(data.flat().map(t=>t.word))],dict=new Map();
    for(let i=0;i<forms.length;i+=200){
@@ -77,6 +77,6 @@ try{
    }
   }
   console.log('EVAL',language,'total',total,baseline,correct,'gained',won,'lost',lost);
-  if(!total||correct<=baseline||correct/total<0.90)process.exitCode=1;
+  if(lost||!total||correct<=baseline||correct/total<0.90)process.exitCode=1;
  }
 }finally{await browser.close()}

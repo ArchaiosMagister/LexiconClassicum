@@ -12,6 +12,15 @@ const language=w=>/^\p{Script=Greek}[\p{Script=Greek}\p{M}]*$/u.test(w)?'grc':
 const fixed=t=>t?.locked||t?.manual||t?.lexLocked||t?.teacherEdited||t?.atlManualReading||t?.note||
  t?.preferred||t?.confirmed||t?.eTrad||t?.eHead||t?.eNote;
 const protectedToken=t=>fixed(t)||fixed(t.sel)||t.cands?.some(fixed);
+// The preceding article alone cannot establish agreement across embedded
+// genitives. Only estimate government after a preposition with a stable case.
+const governors={
+ la:new Set('a ab abs ad apud contra coram de ex extra inter ob per praeter pro propter sine supra trans'.split(' ')),
+ grc:new Set('εἰς ἐς ἀνά ἀντί ἀπό ἐν ἐκ ἐξ πρό σύν'.split(' '))
+};
+// Restrict Greek lexical priors to grammatical words. Do not rank variant
+// dictionary headwords for a noun or resolve enclitic/interrogative accent.
+const grammatical=new Set('ὁ καί δέ γάρ μέν ἀπό ἐκ εἰς ἐν σύν οὐ μή ἀλλά ἐάν περί πρός διά'.split(' '));
 export function predict(tokens,text,prior=[]){
  if(typeof text!=='string'||!Array.isArray(tokens))return [];
  const occupied=new Set(prior.map(h=>h.start)),out=[];
@@ -35,7 +44,8 @@ export function predict(tokens,text,prior=[]){
   const [c]=eligible;
   const morphos=[...new Set(c.morphos??[])].filter(Boolean);
   const cases=new Set(morphos.map(caseOf));
-  const useCase=cas&&cases.size>1&&!cases.has(undefined)&&cases.has(cas.label);
+  if(multi&&lang==='grc'&&!grammatical.has(lemma.label))continue;
+  const useCase=governors[lang].has(prev)&&cas&&cases.size>1&&!cases.has(undefined)&&cases.has(cas.label);
   if(!multi&&!useCase)continue;
   const compatible=useCase?morphos.filter(m=>caseOf(m)===cas.label):morphos;
   out.push({start:t.s,end:t.e,word:t.w,lid:c.lid,lemma:c.lemma,

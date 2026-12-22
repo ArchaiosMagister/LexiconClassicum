@@ -45,7 +45,7 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  mkdirSync('build/ud',{recursive:true});
  for(const [id,url] of Object.entries(sources)){
   const lang=id.startsWith('la')?'la':'grc';
-  for(const part of id.endsWith('PROIEL')?['train','test']:['test']){
+  for(const part of id.endsWith('PROIEL')?['train','test','dev']:['test']){
    const response=await fetch(url+part+'.conllu');
    if(!response.ok)throw Error(id+' '+part+' '+response.status);
    const raw=await response.text();
