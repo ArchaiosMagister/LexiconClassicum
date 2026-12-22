@@ -25,7 +25,7 @@ try{
   assert.deepEqual(fit(training,language),counts.filter(r=>r[0]===language).map(r=>r.slice(1)));
   const signature=seq=>seq.map(t=>norm(t.word,language)).join(' ');
   const known=new Set(training.map(signature));
-  let total=0,correct=0,baseline=0;
+  let total=0,correct=0,baseline=0,won=0,lost=0;
   for(const corpus of ['PROIEL','Perseus']){
    const all=read(language+corpus+'-test');
    const data=all.filter(seq=>!known.has(signature(seq)));
@@ -51,6 +51,8 @@ try{
       return {i,w,s,e:text.length,sent:0,cands:dict.get(w)};
     });
     const proposals=contextRules.probabilisticReadings(raw,text);
+    const frozen=raw.map(t=>({...t,teacherEdited:true}));
+    if(proposals.length)assert.deepEqual(contextRules.probabilisticReadings(frozen,text),[]);
     for(const h of proposals){
       const t=raw.find(t=>t.s===h.start),gold=seq[t.i];
       for(const field of ['case','lemma']){
@@ -58,6 +60,11 @@ try{
         if(!score)continue;
         const truth=field==='case'?gold.cas:norm(gold.lemma,language).replace(/\d+$/u,'');
         const first=field==='case'?caseOf(t.cands.find(c=>c.lid===h.lid).morphos[0]):norm(t.cands[0].lemma,language).replace(/\d+$/u,'');
+        if(first!==truth&&score.label===truth)won++;
+        if(score.label!==truth){
+          if(first===truth)lost++;
+          console.log('MISS',JSON.stringify({language,corpus,field,word:t.w,prev:h.evidence.previous,first,model:score.label,truth}));
+        }
         const a=stats[field];
         a[0]++;a[1]+=Number(first===truth);a[2]+=Number(score.label===truth);
       }
@@ -69,7 +76,7 @@ try{
     if(c<b)process.exitCode=1;
    }
   }
-  console.log('EVAL',language,'total',total,baseline,correct);
+  console.log('EVAL',language,'total',total,baseline,correct,'gained',won,'lost',lost);
   if(!total||correct<=baseline||correct/total<0.90)process.exitCode=1;
  }
 }finally{await browser.close()}

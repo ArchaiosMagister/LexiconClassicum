@@ -35,3 +35,13 @@ test('el lema debe constar entre los candidatos y tener identidad única',()=>{
  tokens[1].cands.push({...other,lid:9});
  assert.deepEqual(rules.probabilisticReadings(tokens,text),[]);
 });
+
+test('una decisión guardada prevalece sobre la propuesta de lema',()=>{
+ const {tokens,text}=sample('ad','eum','eo',['acusativo singular']);
+ tokens[1].cands.push({lemma:'is',lid:8,morphos:['acusativo singular']});
+ tokens[1].sel={lid:7,morpho:''};
+ assert.deepEqual(rules.probabilisticReadings(tokens,text),[]);
+ delete tokens[1].sel;
+ tokens[1].cands[1].teacherEdited=true;
+ assert.deepEqual(rules.probabilisticReadings(tokens,text),[]);
+});

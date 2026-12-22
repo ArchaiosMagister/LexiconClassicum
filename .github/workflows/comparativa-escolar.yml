@@ -36,7 +36,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test school-vocabulary.test.mjs
+      - run: node --test school-vocabulary.test.mjs school-probability.test.mjs
       - run: |
           mkdir -p build/apps
           for pair in GeneradorExamenes/0bca0268754855cbdb5fa261441edb7e8cb28028 ThesaurusScriptorumLatinorum/f06afa6e9b5a7e7336686a7996918e818d103076 Kibotos/50498f31846a9d46da0ade7c449157bb80e91030; do
