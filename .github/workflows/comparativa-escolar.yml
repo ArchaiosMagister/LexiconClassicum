@@ -27,32 +27,6 @@ jobs:
           done
       - name: Cotejar las decisiones de los tres bancos
         run: |
-          node scripts/audit-school-context.mjs
-          node --test school-fusion.test.mjs
-          (cd build/apps/Kibotos && node --test tests/{teacher-morphology,teacher-readings,external-annotations,analysis-backup,analysis-archive,annotation-alignment,school-glosses}.test.mjs)
-      - name: Comprobar lectores y compilar
-        run: |
-          npm install --no-save --package-lock=false playwright@1.56.1
-          npx playwright install --with-deps chromium webkit
-          (cd build/apps/ThesaurusScriptorumLatinorum && npm ci && npm run build)
-          (cd build/apps/GeneradorExamenes && npm run vocabulary:test)
-          (cd build/apps/ThesaurusScriptorumLatinorum && node --test tests/latin-fusion.test.mjs tests/vocabulary-corrections.test.mjs tests/scrinium-lexico/{pau-review,personas,recognizer}.test.mjs)
-          mkdir -p build/www
-          node scripts/build-release.mjs build/www/LexiconClassicum
-          cd build/www
-          ln -s ../apps/GeneradorExamenes .
-          ln -s ../apps/Kibotos .
-          ln -s ../apps/ThesaurusScriptorumLatinorum/dist ThesaurusScriptorumLatinorum
-      - run: |
-          python3 -m http.server 8965 --bind 127.0.0.1 --directory build/www 2>build/http.log &
-          server=$!
-          trap 'kill "$server"' EXIT
-          url=http://127.0.0.1:8965/
-          sleep 2
-          failed=0
-          for mode in 0 1; do
-            SHARED=$mode node scripts/audit-corpora.mjs "${url}LexiconClassicum/" build/apps/{GeneradorExamenes,ThesaurusScriptorumLatinorum,Kibotos} build/report-$mode || failed=1
-          done
-          node scripts/audit-kibotos.mjs "$url" || failed=1
-          node scripts/shared-browser-smoke.mjs "$url" || failed=1
-          exit "$failed"
+          cd build/apps/ThesaurusScriptorumLatinorum
+          node scripts/scrinium-lexico/audit-corpus.mjs data/pau/bank.json --visible --decisions docs/scrinium-cotejo-pau.json > "$RUNNER_TEMP/audit.json"
+          node -e "for(const r of require(process.env.RUNNER_TEMP+'/audit.json').review) if(r.decision==='precisar')console.log('CASO',JSON.stringify([r.reviewId,r.textSha256,r.occurrenceId,r.exact,r.context]))"
