@@ -11,3 +11,5 @@ El orden en analyzeWords se aplica a los candidatos de cada forma. Para consulta
 La comparación usa los trabajadores de Genuensis sin modificarlos. El primer resultado se utiliza cuando no hay prioridad explícita. Los vectores de resultados contienen Lexicon anterior, lector externo y Lexicon candidato, en ese orden. Las métricas independientes excluyen además las frases repetidas en el entrenamiento de Perseus. Cada cambio de acierto y error se registra por aparición. Ninguna mejora de la media garantiza conservar el acierto individual.
 
 El perfil predeterminado strict solo admite sustituciones de lema con al menos cien ejemplos unánimes y exige una diferencia de 12 puntos para cambiar un caso ambiguo. Los perfiles guarded y full son experimentales. El control de publicación falla ante cualquier pérdida individual de lema o de lema y caso. Las filas REVIEW identifican los contextos públicos afectados por el perfil guarded o el predeterminado.
+
+Si los dos lemas admiten un mismo caso, strict respeta la prioridad de origen aunque haya unanimidad en el entrenamiento. La prueba también comprueba el primer lema sin contexto.

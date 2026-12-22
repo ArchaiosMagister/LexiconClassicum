@@ -27,3 +27,9 @@ test('las alternativas griegas conservan identidad, no se reescriben los objetos
  candidates[0].manual=true;
  assert.equal(orderEntries(candidates,'τῷ','grc'),candidates);
 });
+
+test('el consenso de frecuencia no desplaza un lema que admite el mismo caso',()=>{
+ const rows=['ἥμερος','ἡμέρα'].map((lemma,lid)=>({lemma,lid,morphos:['genitivo singular']}));
+ assert.equal(orderEntries(rows,'ἡμέρας','grc',{profile:'guarded'})[0],rows[1]);
+ assert.equal(orderEntries(rows,'ἡμέρας','grc')[0],rows[0]);
+});

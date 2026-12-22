@@ -141,10 +141,11 @@ try{
      const priorBest=priorEntries.find(e=>e.lid===priorHint?.lid)??priorEntries[0];
      const prevCase=ours?.evidence?.case?.label||caseOf(ours?.morpho)||prev?.case||caseOf(priorBest?.morphos[0]);
      const prevOk=key(priorBest?.lemma)===gold;
-     const lost=got[0]&&!got[2]||t.cas&&casesHit[0]&&!casesHit[2];
+     const firstLost=key(pair[0][0]?.lemma)===gold&&key(ranked[0]?.lemma)!==gold;
+     const lost=firstLost||got[0]&&!got[2]||t.cas&&casesHit[0]&&!casesHit[2];
      if(lost)losses++;
      if(lost||got[0]&&!prevOk||t.cas&&casesHit[0]&&(!prevOk||prevCase!==t.cas))
-      console.log('REVIEW',JSON.stringify([language,split,n,seq.slice(Math.max(0,i-2),i+3).map(x=>x.word),t.word,t.lemma,t.cas,priorBest?.lemma,prevCase,!!lost,update?.lemma,update?.case]));
+      console.log('REVIEW',JSON.stringify([language,split,n,seq.slice(Math.max(0,i-2),i+3).map(x=>x.word),t.word,t.lemma,t.cas,priorBest?.lemma,prevCase,!!lost,ranked[0]?.lemma,update?.case,firstLost]));
      if(unseen){
       independent.n++;
       if(t.cas)independent.cases++;

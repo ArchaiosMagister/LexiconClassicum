@@ -33,7 +33,12 @@ export function orderEntries(entries,word,lang,{profile='strict'}={}){
   const lead=ranked[0].c;
   const support=observed?.find(([key])=>key===wordKey(lead.lemma||'',lang))?.[1]||0;
   const total=observed?.reduce((sum,[,n])=>sum+n,0)||0;
-  if(profile!=='guarded'&&(support<100||support!==total))return entries;
+  if(profile!=='guarded'){
+   if(support<100||support!==total)return entries;
+   // Form frequency cannot distinguish homographs compatible with the same case.
+   const sourceCases=new Set((entries[0].morphos??[]).map(caseOf).filter(Boolean));
+   if((lead.morphos??[]).some(m=>sourceCases.has(caseOf(m))))return entries;
+  }
   if(lead.provisional||lead.exact===false&&entries[0].exact===true||support<3||support<.8*total)return entries;
  }
  return ranked.map(o=>o.c);
