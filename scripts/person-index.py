@@ -93,6 +93,12 @@ def index(code,text,ref=''):
   if key=='att' and ref!='abo025':continue
   if key=='ham' and ref not in ('abo022','abo023'):continue
   start=max(0,min(i-3,len(words)-7))
+  # Retain the centred anchor too when a school excerpt ends at legatus.
+  if code=='C' and ref=='1.8' and words[i-2:i+3]==['cuius','pater','caesaris','erat','legatus']:
+   evidence='4 '+' '.join(words[i-4:i+3])
+   h=fingerprint(evidence)
+   assert seen.setdefault(h,(evidence,key))==(evidence,key)
+   anchors[code,key].add('4'+h)
   evidence=str(i-start)+' '+' '.join(words[start:start+7])
   h=fingerprint(evidence)
   assert seen.setdefault(h,(evidence,key))==(evidence,key)

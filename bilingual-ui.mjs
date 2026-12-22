@@ -1,4 +1,4 @@
-import {identifyPeople} from './people.mjs';
+import {identifyUnits} from './people.mjs';
 import {readingVarieties} from './lexicon-greek-tags.mjs';
 import {expandGreek} from './recovery.mjs';
 import {suggestions,collectStudy,paintStudy} from './study-view.mjs';
@@ -127,13 +127,13 @@ const greekInput=$('grc-query');
 // Render a person as a passage annotation. Each word remains independently searchable.
 const personBox=node('section','');
 personBox.id='person-results';
-personBox.setAttribute('aria-label','Personas identificadas');
+personBox.setAttribute('aria-label','Personas y expresiones identificadas');
 personBox.setAttribute('aria-live','polite');
 personBox.hidden=true;
 $('grc-search-form').after(personBox);
 function showPeople(field){
  const text=field.value;
- const matches=identifyPeople(text);
+ const matches=identifyUnits(text);
  personBox.replaceChildren();
  personBox.hidden=!matches.length;
  const displayed=new Set();

@@ -10,7 +10,7 @@ try{
  await page.goto('https://archaiosmagister.github.io/LexiconClassicum/',{waitUntil:'domcontentloaded'});
  await page.waitForSelector('#person-results',{state:'attached',timeout:15000});
  for(const [text,expected] of [
-  ['Titus Labienus','Tito Labieno'],['Titus',''],['T. Labienum','Tito Labieno'],['Tito Labienus',''],
+  ["Cognita militum voluntate Ariminum cum ea legione proficiscitur ibique tribunos plebis, qui ad eum profugerant, convenit; reliquas legiones ex hibernis evocat et [eas] subsequi iubet. Eo L. Cæsar adulescens venit, cuius pater Cæsaris erat legatus.","Julio César"],['magistro fabrum','jefe de los artesanos'],['Titus Labienus','Tito Labieno'],['Titus',''],['T. Labienum','Tito Labieno'],['Tito Labienus',''],
   ['Iulius Cæsar','Julio César'],['Ipse Diviciacum Haeduum magnopere cohortatus docet quanto opere','heduo'],
   ['Apud eos fuisse regem nostra etiam memoria Diviciacum, totius Galliae potentissimum','suesiones']
  ]){

@@ -273,7 +273,10 @@ export function identifyPeople(text){
   if(!id)continue;
   const last=parts[i+n-1],person=people.get(id);
   const lemmas=match?[match[1].at(-1).key]:person.lemmas;
-  hits.push({...person,lemmas:[...lemmas],start:t.start,end:last.end,anchor:last.start,source});
+  const preceding=parts[i-1];
+  const initial={lcs:'l',lca:'l',cae:'c',lab:'t',sca:'sex'}[id];
+  const abbreviated=!match&&initial&&preceding?.key===initial&&preceding.upper&&/^\.[ \t\u00a0]*$/u.test(text.slice(preceding.end,t.start));
+  hits.push({...person,lemmas:[...lemmas],start:abbreviated?preceding.start:t.start,end:last.end,anchor:last.start,source});
   i+=n-1;
  }
  return hits;
@@ -301,4 +304,36 @@ export function annotatePeople(tokens,text,locked){
   });
   return {...t,person,cands};
  })};
+}
+
+// The complement remains genitive while the head inflects independently.
+const titlesByForm=new Map();
+function office(lemma,forms,complement,translation){
+ const entry={id:'office:'+lemma+' '+complement,head:lemma+' '+complement,
+  name:translation,meaning:'“'+translation+'”',kind:'phrase',source:'Locución latina'};
+ for(const form of forms.split(' '))titlesByForm.set(form+' '+complement,entry);
+}
+const tribunes='tribunus tribune tribuni tribuno tribunum tribunorum tribunis tribunos';
+const masters='magister magistri magistro magistrum magistrorum magistris magistros';
+office('tribunus',tribunes,'plebis','tribuno de la plebe');
+office('tribunus',tribunes,'militum','tribuno militar');
+office('magister',masters,'fabrum','jefe de los artesanos');
+office('magister',masters,'equitum','jefe de la caballería');
+office('praefectus','praefectus praefecte praefecti praefecto praefectum praefectorum praefectis praefectos','fabrum','prefecto de los ingenieros');
+export function identifyExpressions(text){
+ if(typeof text!=='string')return [];
+ const hits=[];
+ let previous;
+ for(const m of text.matchAll(/\p{L}[\p{L}\p{M}]*/gu)){
+  const start=m.index,end=start+m[0].length,key=norm(m[0]);
+  if(previous&&/^[ \t\u00a0\u202f]+$/u.test(text.slice(previous.end,start))){
+   const entry=titlesByForm.get(previous.key+' '+key);
+   if(entry)hits.push({...entry,start:previous.start,anchor:previous.start,end});
+  }
+  previous={key,start,end};
+ }
+ return hits;
+}
+export function identifyUnits(text){
+ return [...identifyPeople(text).map(p=>({...p,kind:'name'})),...identifyExpressions(text)].sort((a,b)=>a.start-b.start);
 }
