@@ -1,3 +1,4 @@
+import {readingVarieties} from './lexicon-greek-tags.mjs';
 import {fold} from './core.mjs';
 import {foldGreekSearch} from './greek-query.mjs';
 
@@ -155,11 +156,12 @@ export function schoolLines(language,row,candidate,info){
       if(kind==='adjetivo')fields.push(adjectiveType(language,entry,info));
       if(r.enclitic)fields.push('enclítica '+r.enclitic);
       if(kind==='invariable'&&r.raw)fields.push(r.raw);
-      const text=fields.filter(Boolean).join(', ');
-      const line=lines.get(text)??{text,kind,entry,declension:decl,stem,exact:false};
+      const varieties=language==='grc'?readingVarieties(r):[];
+      const text=fields.filter(Boolean).join(', ')+(varieties.length?' · '+varieties.join(', '):'');
+      const line=lines.get(text)??{text,kind,entry,declension:decl,stem,varieties,exact:false};
       line.exact ||= r.exact!==false;
       lines.set(text,line);
     }
   }
-  return [...lines.values()].sort((a,b)=>Number(b.exact)-Number(a.exact));
+  return [...lines.values()].sort((a,b)=>Number(b.exact)-Number(a.exact)||Number(!!a.varieties.length)-Number(!!b.varieties.length));
 }

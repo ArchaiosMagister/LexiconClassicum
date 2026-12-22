@@ -1,3 +1,4 @@
+import {foldGreekSearch} from './greek-query.mjs';
 // ID escolar estable (no reutilizar) | forma documentada (o grupo de formas) | lema | significado escolar.
 // Las lecturas editoriales quedan separadas. Nunca se aplican reglas de
 // "corrección" por distancia ortográfica a otras palabras de los alumnos.
@@ -395,13 +396,28 @@ register('la',variants,'Variante textual · lectura propuesta');
 register('grc',greek);
 register('la',latinReadings,'Lectura documentada · César',true);
 register('grc',greekReadings,'Lectura documentada · Pseudo-Apolodoro y Jenofonte',true);
+// Only relax an unaccented query where all documented spellings agree.
+const relaxed=new Map();
+for(const table of [byForm.grc,byLemma.grc]){
+  for(const [form,entry] of table){
+    const key=foldGreekSearch(form);
+    if(key.length<4||entry.alternative||entry.lemma.includes('…'))continue;
+    if(!relaxed.has(key))relaxed.set(key,entry);
+    else if(relaxed.get(key)?.lemma!==entry.lemma)relaxed.set(key,null);
+  }
+}
 export function corpusEntry(language,word){
   if(language==='grc'&&Object.hasOwn(numbers,word)){
     return {schoolId:String(2000+numbers[word]),lemma:word==='αιγ'?'͵αιγʹ':word+'ʹ',meaning:'Numeral griego · '+numbers[word],source:'Numeración griega'};
   }
   if(language==='la'&&/^[hH]$/u.test(word)&&word!=='H')return;
   const k=normalize(word);
-  return byForm[language].get(word.normalize('NFC'))??byForm[language].get(k)??byLemma[language].get(k);
+  const exact=byForm[language].get(word.normalize('NFC'))??byForm[language].get(k)??byLemma[language].get(k);
+  if(exact)return exact;
+  if(language==='grc'&&!/\p{M}/u.test(word.normalize('NFD'))){
+    const entry=relaxed.get(foldGreekSearch(word));
+    if(entry)return {...entry,source:'Léxico de los textos · consulta sin acentos'};
+  }
 }
 
 // Some readers omit TEI milestones, comments and deleted text without

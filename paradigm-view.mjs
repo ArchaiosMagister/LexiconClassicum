@@ -1,3 +1,4 @@
+import {readingVarieties} from './lexicon-greek-tags.mjs';
 import {latinEngineParts} from './latin-enunciation.mjs';
 
 // A read-only view, reusable by host apps. No result or source ID is selected automatically.
@@ -6,13 +7,13 @@ const $=(tag,text,className)=>{const n=document.createElement(tag);if(text!=null
 const button=(text,action)=>{const n=$('button',text);n.type='button';n.onclick=action;return n;};
 export function candidateLabel(c){return c.lemma??([...(c.prefixes??[]),c.baseLemma].filter(Boolean).join(' + ')||c.rawLemma||'Identidad sin lema');}
 function form(value,language){const n=$('span',value,'lex-form');n.lang=language==='grc'?'grc':'la';return n;}
-function readingText(r){return [r.raw||r.sourceTag||'Etiqueta '+(r.sourceTagId??'—'),...(r.dialects??[])].filter(Boolean).join(' · ');}
+function readingText(r){return [r.raw||r.sourceTag||'Etiqueta '+(r.sourceTagId??'—'),...readingVarieties(r)].filter(Boolean).join(' · ');}
 function variants(parent,rows,language){
  if(!rows.length){parent.append($('span','—','lex-muted'));return;}
  const seen=new Set();
  for(const r of rows){
   const key=JSON.stringify([r.surface,r.voices,r.dialects,r.genders,r.numbers]);if(seen.has(key))continue;seen.add(key);
-  const n=$('span',null,'lex-variant');n.append(form(r.surface,language));const d=[...(r.dialects??[])];if(d.length)n.append($('small',d.join(', ')));parent.append(n);
+  const n=$('span',null,'lex-variant');n.append(form(r.surface,language));const d=readingVarieties(r);if(d.length)n.append($('small',d.join(', ')));parent.append(n);
  }
 }
 function partsTable(parts){

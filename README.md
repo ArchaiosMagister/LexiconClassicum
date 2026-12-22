@@ -1,8 +1,10 @@
 # Lexicon Classicum
 
-Diccionario escolar de latín y griego. La web **1.2.0** incorpora Gaffiot 2016, Bailly 4.8, Collatinus, Eulexis y repertorios de respaldo. Uso docente no comercial.
+Diccionario escolar de latín y griego. La web **1.2.1** incorpora Gaffiot 2016, Bailly 4.8, Collatinus, Eulexis y repertorios de respaldo. Uso docente no comercial.
 
 [Motor compartido y conexión de aplicaciones](integraciones/v1/README.md) · [Pruebas de reconocimiento, glosas y morfología](docs/consulta-escolar.md)
+
+En 1.2.1 las lecturas indican el dialecto o registro que aporta Eulexis. En *μεγάλαι* se separa el dativo singular dórico y eólico de las dos lecturas de plural. El dativo plural ático es *μεγάλαις*.
 
 La versión 1.2 incorpora glosas castellanas para los bancos escolares, la *Biblioteca* y el *Epítome* de Pseudo-Apolodoro, la *Anábasis* de Jenofonte y las guerras de las Galias y civil de César. El [informe de cobertura](docs/consulta-escolar.md) distingue entre el acceso a un significado y la elección de la lectura en contexto. Las sesiones nuevas de las aplicaciones conectadas consultan la versión publicada de Lexicon.
 

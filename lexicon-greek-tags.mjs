@@ -27,3 +27,10 @@ export function decodeGreekTag(tag){
  }
  return result;
 }
+
+const varieties={attic:'ático',doric:'dórico',aeolic:'eólico',ionic:'jónico',homeric:'homérico',
+ epic:'épico',poetic:'poético',prose:'prosa',paradigm:'forma de paradigma'};
+export function readingVarieties(r){
+ const tags=r.dialects?.length?r.dialects:(r.dialect||'').split(',');
+ return [...new Set(tags.map(t=>t.trim()).filter(Boolean).map(t=>Object.hasOwn(varieties,t)?varieties[t]:t))];
+}

@@ -122,3 +122,28 @@ test('La pérdida de un separador TEI en el lector conserva ambos lemas',()=>{
  assert.deepEqual(rows.map(r=>r.lemma),['ἔχω','τόξον']);
  assert.ok(rows.every(r=>r.meaning&&!r.readings));
 });
+
+test('μεγάλαι conserva el dativo singular dialectal junto a los dos plurales',()=>{
+ const linesFor=tags=>{
+   const [c]=normalizeEngineCandidates('grc',[{lemma:'μέγας',pos:'a',
+     readings:tags.map(tag=>({tag,exact:true,morpho:''}))}]);
+   return schoolLines('grc',{lemma:'μέγας',pos:'a'},c);
+ };
+ const rows=linesFor(['fem dat sg (doric aeolic)','fem nom/voc pl','fem voc pl']);
+ assert.equal(rows.length,3);
+ assert.match(rows[0].text,/nominativo, femenino, plural/u);
+ assert.match(rows[1].text,/vocativo, femenino, plural/u);
+ assert.match(rows[2].text,/dativo, femenino, singular.*dórico, eólico/u);
+ assert.deepEqual(rows[2].varieties,['dórico','eólico']);
+ assert.match(linesFor(['fem dat pl'])[0].text,/dativo, femenino, plural/u);
+ assert.match(linesFor(['fem dat pl (epic ionic)'])[0].text,/épico, jónico/u);
+});
+test('Respaldo de vocabulario para griego sin acentos y latín con enclíticas',()=>{
+ const look=(language,input)=>resolveVocabulary({language,input},{});
+ assert.equal(look('grc','κατακαινειν')[0].lemma,'κατακαίνω');
+ assert.match(look('grc','κατακαινειν')[0].meaning,/matar/u);
+ assert.equal(look('grc','Καρδουχων')[0].lemma,'Καρδοῦχος');
+ assert.equal(look('la','Vercassivellaunoque')[0].lemma,'Vercassivellaunus');
+ assert.deepEqual(look('la','zzzzychque'),[]);
+ assert.equal(expandGreek('οὐκέτʼ'),'οὐκέτι');
+});

@@ -204,6 +204,20 @@ export function resolveVocabulary({language,input,candidates=[]},indices){
       else rows.unshift({...supplement});
     }
   }
+  if(latin&&!candidates.length&&!rows.some(r=>r.meaning)){
+    // Test the whole form first. A suffix alone never establishes a lemma.
+    const match=/^([a-z]{4,}?)(que|ve|ne)$/iu.exec(input);
+    if(match){
+      const [,base,ending]=match,clitic=ending.toLowerCase();
+      const senses={que:'y',ve:'o',ne:'partícula interrogativa'};
+      const extra=corpusEntry('la',base);
+      const hits=reverseLatin(base,indices[paradigmFile(base)]).filter(r=>r.meaning);
+      if(!hits.length&&extra&&!extra.alternative&&extra.source==='Léxico de los textos'&&!extra.lemma.includes('+'))hits.push(extra);
+      for(const hit of hits)rows.push({...hit,source:hit.source+' · posible enclítica -'+clitic,
+        meaning:hit.meaning+' (con -'+clitic+', '+senses[clitic]+')',
+        readings:hit.readings?.map(r=>({...r,enclitic:clitic}))});
+    }
+  }
   if(!rows.some(r=>r.meaning)){
     const index=indices[language+'-logeion'];
     for(const lemma of unique([input,...rows.map(r=>r.lemma)])){
