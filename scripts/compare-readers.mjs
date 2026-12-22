@@ -1,0 +1,139 @@
+// Run against a private, loopback-only copy of the bundled web edition.
+import {execFileSync} from 'node:child_process';
+import {writeFile,readFile,readdir,mkdir} from 'node:fs/promises';
+import {dirname,resolve} from 'node:path';
+import {chromium} from 'playwright';
+const [url,generator,scrinium,kibotos]=process.argv.slice(2);
+if(!kibotos||new URL(url).hostname!=='127.0.0.1')throw Error('node scripts/audit-corpora.mjs http://127.0.0.1:8765/ GeneradorExamenes Scrinium Kibotos');
+const read=async(...path)=>JSON.parse(await readFile(resolve(...path),'utf8'));
+const banks={'grc-generador':[],'la-generador':[]};
+for(const year of ['2026','2027']){
+  const dir=resolve(generator,'banco-'+year);
+  for(const name of (await readdir(dir)).sort()){
+    if(!/-(exam|review)\.json$/u.test(name))continue;
+    banks[name.startsWith('greek')?'grc-generador':'la-generador'].push(...(await read(dir,name)).map(r=>r.text));
+  }
+}
+banks['grc-kibotos']=(await read(kibotos,'data/greek-corpus.json')).map(t=>t.text);
+banks['la-scrinium']=[...new Set((await read(scrinium,'data/pau/bank.json')).exchange.bank.payload.corpus.texts.map(t=>t.latin))];
+Object.assign(banks,JSON.parse(execFileSync('python3',['scripts/corpus-sources.py',scrinium,kibotos],{maxBuffer:18000000})));
+import {readFileSync} from 'node:fs';
+import {norm,sentences} from './fit-probability.mjs';
+import {contextRules} from '../school-engine.mjs';
+import {caseOf} from '../probability.mjs';
+const dataset=id=>sentences(readFileSync('build/ud/'+id+'.conllu','utf8'));
+const browser=await chromium.launch();
+try{
+  const context=await browser.newContext();
+  await context.route('**/*',r=>new URL(r.request().url()).origin===new URL(url).origin?r.continue():r.abort());
+  const page=await context.newPage();
+  await page.goto(url);
+  await page.waitForFunction(()=>document.querySelector('#dictionary-status').textContent.includes('72.163')&&!document.documentElement.dataset.lexiconStart);
+  await page.evaluate(async()=>{
+    const {resourcesReady}=await import('./local-resources.mjs');
+    await Promise.all(['la','grc'].map(resourcesReady));
+  });
+
+ for(const language of ['la','grc']){
+  const latin=language==='la',dict=new Map();
+  const key=w=>norm(String(w??'').trim().replace(/\d+$/u,'').replace(/æ/giu,'ae').replace(/œ/giu,'oe'),language);
+  const isWord=w=>latin?/^\p{Script=Latin}[\p{Script=Latin}\p{M}]*$/u.test(w):/^\p{Script=Greek}[\p{Script=Greek}\p{M}ʼ’᾽᾿']*$/u.test(w);
+  await page.evaluate(async latin=>{
+   window.worker?.terminate();
+   const w=window.worker=new Worker(latin?'/lector-latino/lexworker.js':'/lector-griego/grworker.js');
+   const calls=new Map();let seq=0;
+   await new Promise((ok,fail)=>{
+    w.onerror=e=>fail(Error(e.message));
+    w.onmessage=({data:d})=>{
+     if(d.type==='ready')return ok();
+     if(d.type==='error')return fail(Error(d.message));
+     const [resolve,reject]=calls.get(d.id);calls.delete(d.id);
+     d.error?reject(Error(d.error)):resolve(d.result);
+    };
+   });
+   window.ask=body=>new Promise((resolve,reject)=>{calls.set(++seq,[resolve,reject]);w.postMessage({id:seq,...body})});
+  },latin);
+  async function fill(words){
+    const missing=[...new Set(words)].filter(w=>!dict.has(w));
+    for(let i=0;i<missing.length;i+=160){
+      const batch=missing.slice(i,i+160);
+      const results=await page.evaluate(async({batch,language})=>{
+       const api=await (await import('./client-v1.mjs')).lexiconSchool();
+       const ours=await api.analyzeWords(batch,{language});
+       const result=[];
+       for(const [j,w] of batch.entries()){
+        const their=await window.ask({word:w});
+        if(ours[j].errors.length)throw Error(ours[j].errors.join(','));
+        result.push([ours[j].entries.map(({lemma,pos,morphos,exact,provisional,meaning,meaningLanguage},lid)=>({lemma,pos,morphos,exact,provisional,lid,language,gloss:meaning&&meaningLanguage==='es'&&!provisional})),
+          their.map(e=>({lemma:language==='la'?e.gr:e.lemme,lid:e.lid,gloss:!!e.trad&&e.lang==='es',morphos:e.formes.map(x=>x.morpho),codes:e.formes.map(x=>x.m)}))]);
+       }
+       return result;
+      },{batch,language});
+      batch.forEach((w,j)=>dict.set(w,results[j]));
+    }
+  }
+  const signature=s=>s.map(t=>key(t.word)).join(' ');
+  const known=new Set(dataset(language+'PROIEL-train').map(signature));
+  for(const split of ['PROIEL-test','Perseus-test','PROIEL-dev']){
+   const seqs=dataset(language+split).filter(s=>!known.has(signature(s)));
+   const valid=t=>isWord(t.word)&&t.lemma!=='_'&&!['PUNCT','SYM','X'].includes(t.pos);
+   await fill(seqs.flat().filter(valid).map(t=>t.word));
+   const metrics=()=>({found:0,any:0,first:0,rank:0,caseAny:0,caseFirst:0,caseRank:0,gloss:0,changes:0});
+   const scores=[metrics(),metrics()];let n=0,cases=0,amb=0,win=0,loss=0;
+   const samples=[[],[]];
+   for(const seq of seqs){
+    let text='';
+    const raw=seq.map((t,i)=>{
+      if(i)text+=' ';
+      const s=text.length;text+=t.word;
+      return {i,w:t.word,s,e:text.length,sent:0,cands:valid(t)?dict.get(t.word)[0]:[]};
+    });
+    const hints=contextRules.probabilisticReadings(raw,text,contextRules.deterministicReadings(raw,text));
+    const det=contextRules.deterministicReadings(raw,text);
+    const words=seq.filter(valid).map(t=>t.word);
+    const indices=words.map((w,i)=>dict.get(w)[1].length>1||dict.get(w)[1][0]?.morphos.length>1?i:-1).filter(i=>i>=0);
+    const chosen=latin&&indices.length?await page.evaluate(async({words,indices})=>Promise.all(indices.map(index=>window.ask({ctx:{words,index}}))),{words,indices}):[];
+    let idx=-1;
+    for(const [i,t] of seq.entries()){
+     if(!valid(t))continue;
+     idx++;n++;if(t.cas)cases++;
+     const pair=dict.get(t.word),gold=key(t.lemma);
+     const ours=[...det,...hints].find(h=>h.start===raw[i].s),theirs=chosen[indices.indexOf(idx)];
+     const got=[];
+     for(const [k,entries] of pair.entries()){
+      const score=scores[k],hint=k?theirs:ours;
+      const best=entries.find(e=>e.lid===hint?.lid)??entries[0];
+      const first=key(entries[0]?.lemma)===gold,rank=key(best?.lemma)===gold;
+      got.push(rank);
+      score.found+=+entries.some(e=>!!e.lemma);
+      score.gloss+=+entries.some(e=>e.gloss);
+      score.any+=+entries.some(e=>key(e.lemma)===gold);
+      score.first+=+first;score.rank+=+rank;
+      score.changes+=+(best!==entries[0]);
+      if(t.cas){
+       const morph=k?best?.morphos[best.codes.indexOf(theirs?.morpho)]:ours?.morpho;
+       const predicted=k?caseOf(morph):ours?.evidence?.case?.label||caseOf(morph);
+       score.caseAny+=+entries.some(e=>key(e.lemma)===gold&&e.morphos.some(m=>caseOf(m)===t.cas));
+       score.caseFirst+=+(first&&caseOf(entries[0]?.morphos[0])===t.cas);
+       score.caseRank+=+(rank&&(predicted||caseOf(best?.morphos[0]))===t.cas);
+      }
+     }
+     if(pair.some(es=>new Set(es.map(e=>key(e.lemma))).size>1))amb++;
+     if(got[0]!==got[1]){
+      const k=got[0]?0:1;
+      if(k)loss++;else win++;
+      if(samples[k].length<4)samples[k].push([t.word,t.lemma]);
+     }
+    }
+   }
+   console.log('SCORE',JSON.stringify({language,split,n,cases,amb,scores,win,loss,samples}));
+  }
+  for(const [name,passages] of Object.entries(banks)){
+    if(!name.startsWith(language+'-'))continue;
+    const tokens=passages.join(' ').normalize('NFC').match(latin?/\p{Script=Latin}[\p{Script=Latin}\p{M}]*/gu:/\p{Script=Greek}[\p{Script=Greek}\p{M}]*[ʼ’᾽᾿']?/gu);
+    await fill(tokens);
+    const coverage=[0,1].map(k=>['lemma','gloss','morphos'].map(field=>tokens.filter(w=>dict.get(w)[k].some(e=>field==='morphos'?e.morphos.some(Boolean):!!e[field])).length));
+    console.log('BANK',JSON.stringify({name,n:tokens.length,coverage}));
+  }
+ }
+}finally{await browser.close()}
