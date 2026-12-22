@@ -19,15 +19,15 @@ const key=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('
 const browser=await chromium.launch();
 const all={};
 try{
-for(const host of ['LexiconClassicum','GeneradorExamenes','ThesaurusScriptorumLatinorum','Kibotos']){
+for(const host of ['LexiconClassicum','Kibotos']){
  const p=await browser.newPage({serviceWorkers:'block'});
  if(host!=='LexiconClassicum')await p.route('**/engine-v1.json',r=>r.abort());
- await p.goto(root+host+'/',{waitUntil:'domcontentloaded',timeout:85000});
+ p.on('console',m=>{if(m.text().startsWith('DETAIL'))console.log(m.text())}); await p.goto(root+host+'/',{waitUntil:'domcontentloaded',timeout:85000});
  await p.evaluate(async host=>{
    if(host==='LexiconClassicum'){
     const api=await (await import('./client-v1.mjs')).lexiconSchool();
     window.query=async(words,language)=>(await api.analyzeWords(words,{language})).map(r=>{
-      if(r.errors.length)throw Error(r.errors.join(','));
+      if('discere irrigabat Corsica explicavi εἶπον πεπαιδεύκασι πεφύλαχε πεφυλάχασι'.split(' ').includes(r.input))console.log('DETAIL',r.input,JSON.stringify(r.entries.map(e=>[e.lemma,e.sourceId,e.meaning,e.morphos])));if(r.errors.length)throw Error(r.errors.join(','));
       return r.entries.map(e=>[e.lemma,e.meaningLanguage==='es'&&!e.provisional?e.meaning:'',e.morphos.length]);
     });
    }else if(host==='Kibotos'){
@@ -46,7 +46,7 @@ for(const host of ['LexiconClassicum','GeneradorExamenes','ThesaurusScriptorumLa
  },host);
  for(const lang of host==='Kibotos'?['grc']:['la','grc']){
   const test=gold[lang],set=samples[lang].flatMap(s=>tokens(s,lang));
-  const forms=[...new Set([...Object.keys(test),...set])],map=new Map();
+  const forms=[...new Set(['πεπαιδεύκασι','πεφύλαχε','πεφυλάχασι',...Object.keys(test),...set])],map=new Map();
   const start=Date.now();
   for(let i=0;i<forms.length;i+=60){
    const words=forms.slice(i,i+60);
@@ -66,7 +66,7 @@ for(const host of ['LexiconClassicum','GeneradorExamenes','ThesaurusScriptorumLa
   if(lang==='grc')for(const s of corpus){
    const ws=tokens(s.text,lang);
    assert.equal(ws.length,s.analysis.length);
-   ws.forEach((w,i)=>{const h=s.analysis[i].m[0]?.[0];if(h)aligned.push(!!hits(w,h))});
+   ws.forEach((w,i)=>{const h=s.analysis[i].m[0]?.[0];if(h&&!hits(w,h))console.log('DIFF',host,w,h,map.get(w).map(r=>r[0]));if(h)aligned.push(!!hits(w,h))});
   }
   const result={host,lang,forms:forms.length,count:set.length,lemma:set.filter(w=>map.get(w).some(r=>r[0])).length,
    gloss:set.filter(w=>map.get(w).some(ok)).length,morph:set.filter(w=>map.get(w).some(r=>r[2])).length,
