@@ -16,7 +16,7 @@ for(const r of audit.review){
   if(!refs.has(r.textSha256))refs.set(r.textSha256,new Map());
   refs.get(r.textSha256).set(r.occurrenceId,r);
 }
-let n=0;
+let n=0,reviewed=0;
 for(const item of audit.textCoverage){
   const text=cards.get(item.cardIds[0]);
   const result=suggestUnits(text);
@@ -27,6 +27,11 @@ for(const item of audit.textCoverage){
   for(const h of hits){
     const ref=expected.get(h.occurrenceId);
     assert.ok(ref);
+    if(ref.decision==='precisar'){
+      assert.ok(h.contextReviewIds.includes(ref.reviewId));
+      assert.ok(h.contextNote?.trim());
+      reviewed++;
+    }else assert.equal(h.contextNote,undefined);
     for(const field of ['kind','exact','lemma','headword','meaning','members'])
       assert.deepEqual(h[field]??null,ref[field],field+' '+h.occurrenceId);
     assert.equal(text.slice(h.start,h.end),h.exact);
@@ -35,6 +40,11 @@ for(const item of audit.textCoverage){
   }
 }
 assert.equal(n,audit.review.length);
+assert.equal(reviewed,160);
+console.log('Precisiones PAU verificadas',reviewed);
+for(const text of ['C. Caesar','Hac re cognita','Q. Caepio','P. Scipio Africanus']){
+  assert.ok(suggestUnits(text).suggestions.every(h=>!h.contextNote));
+}
 for(const withdrawn of audit.contextualReview.withdrawn){
   const result=suggestUnits(cards.get(withdrawn.cardId));
   assert.ok(![...result.suggestions,...result.unresolvedNames].some(h=>h.occurrenceId===withdrawn.occurrenceId));

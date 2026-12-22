@@ -18,7 +18,7 @@ jobs:
       - run: node --test school-vocabulary.test.mjs
       - run: |
           mkdir -p build/apps
-          for pair in GeneradorExamenes/6e4e900df5e45d9ad4d9913702024f998d594ca3 ThesaurusScriptorumLatinorum/69bdc2948ccb0316bbb7718690a6ca06c9336595 Kibotos/0380cf479fdf587dd2dbf153fdc821800eefebbf; do
+          for pair in GeneradorExamenes/295ee044f4cfbfa5a56ff82e11ff28adf0406001 ThesaurusScriptorumLatinorum/f06afa6e9b5a7e7336686a7996918e818d103076 Kibotos/50498f31846a9d46da0ade7c449157bb80e91030; do
             app=${pair%/*}
             git init -q build/apps/$app
             git -C build/apps/$app fetch --depth 1 https://github.com/ArchaiosMagister/$app.git "${pair#*/}"
@@ -27,6 +27,32 @@ jobs:
           done
       - name: Cotejar las decisiones de los tres bancos
         run: |
-          cd build/apps/ThesaurusScriptorumLatinorum
-          node scripts/scrinium-lexico/audit-corpus.mjs data/pau/bank.json --visible --decisions docs/scrinium-cotejo-pau.json > "$RUNNER_TEMP/audit.json"
-          node -e "for(const r of require(process.env.RUNNER_TEMP+'/audit.json').review) if(r.decision==='precisar')console.log('CASO',JSON.stringify([r.reviewId,r.textSha256,r.occurrenceId,r.exact,r.context]))"
+          node scripts/audit-school-context.mjs
+          node --test school-fusion.test.mjs
+          (cd build/apps/Kibotos && node --test tests/{teacher-morphology,teacher-readings,external-annotations,analysis-backup,analysis-archive,annotation-alignment,school-glosses}.test.mjs)
+      - name: Comprobar lectores y compilar
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+          (cd build/apps/ThesaurusScriptorumLatinorum && npm ci && npm run build)
+          (cd build/apps/GeneradorExamenes && npm run vocabulary:test)
+          (cd build/apps/ThesaurusScriptorumLatinorum && node --test tests/latin-fusion.test.mjs tests/vocabulary-corrections.test.mjs tests/scrinium-lexico/{pau-review,personas,recognizer}.test.mjs)
+          mkdir -p build/www
+          node scripts/build-release.mjs build/www/LexiconClassicum
+          cd build/www
+          ln -s ../apps/GeneradorExamenes .
+          ln -s ../apps/Kibotos .
+          ln -s ../apps/ThesaurusScriptorumLatinorum/dist ThesaurusScriptorumLatinorum
+      - run: |
+          python3 -m http.server 8965 --bind 127.0.0.1 --directory build/www 2>build/http.log &
+          server=$!
+          trap 'kill "$server"' EXIT
+          url=http://127.0.0.1:8965/
+          sleep 2
+          failed=0
+          for mode in 0 1; do
+            SHARED=$mode node scripts/audit-corpora.mjs "${url}LexiconClassicum/" build/apps/{GeneradorExamenes,ThesaurusScriptorumLatinorum,Kibotos} build/report-$mode || failed=1
+          done
+          node scripts/audit-kibotos.mjs "$url" || failed=1
+          node scripts/shared-browser-smoke.mjs "$url" || failed=1
+          exit "$failed"

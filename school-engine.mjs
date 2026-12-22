@@ -1,6 +1,7 @@
 import * as contextRules from './school-context.mjs';
 import {suggestUnits} from './school-units.mjs';
 export {contextRules,suggestUnits};
+export {recognizeUnits} from './school-units.mjs';
 export * as courseVocabulary from './school-course.mjs';
 export {vocabularyPlan,selectionAt} from './school-recognizer.mjs';
 import {annotatePeople,identifyExpressions} from './people.mjs';

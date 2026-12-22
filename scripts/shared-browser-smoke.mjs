@@ -13,6 +13,17 @@ for(const type of [chromium,webkit]){
     page.on('request',req=>network.push(req.url()));
     await page.route('**/*',route=>new URL(route.request().url()).origin===new URL(base).origin?route.continue():route.abort());
     await page.goto(new URL('/GeneradorExamenes/',base).href);
+    const connected=await page.evaluate(async()=>{
+      await window.ExaminaVocabulary.courseReady;
+      const module=await import('/ThesaurusScriptorumLatinorum/modulos/shared/scrinium-lexico/reading-controls.mjs');
+      const engine=await module.lexicalEngine();
+      const text="Successit ei C. Caesar, cognomento Caligula, Drusi, privigni Augusti, et ipsius Tiberii nepos, sceleratissimus ac funestissimus et qui etiam T";
+      const hits=engine.detect(text,{automaticPolicy:'suggest-only'});
+      const plan=engine.vocabularyPlan(hits,{mode:'all'});
+      const hit=plan.suggestions.find(h=>h.contextNote?.includes('Calígula'));
+      return [window.ExaminaVocabulary.analyze.name,!!hit&&engine.selectionAt(hits,hit.start).suggestions.some(h=>h.contextNote===hit.contextNote)];
+    });
+    assert.deepEqual(connected,['',true]);
     const results=await page.evaluate(async path=>{
       const a=await window.loadLexiconBackup(),b=await import(path);
       const text='Norat amaverunt transiri ignotumzzzz';
@@ -67,6 +78,12 @@ for(const type of [chromium,webkit]){
     const label=page.getByText('Lexicon Classicum · Significado y análisis',{exact:true});
     await label.click();
     await label.locator('..').locator('.item').first().waitFor({timeout:15000});
+    const record=await page.evaluate(async()=>{
+      const mod=await import('/Kibotos/src/teacher-morphology-record.mjs');
+      const grammar=await import('/Kibotos/src/grammar-search.mjs');
+      return [mod.describeExternalPostag('v3spia---'),grammar.schoolCitation('λύω','v3spia---')];
+    });
+    assert.ok(record[0].includes('Indicativo'));
     assert.deepEqual(errors,[]);
     const broken=await browser.newPage({serviceWorkers:'block'});
     await broken.route('**/engine-v1.json',r=>r.fulfill({json:{schema:'obsolete',revision:'../invalid'}}));
