@@ -6,7 +6,6 @@ permissions:
   contents: read
 jobs:
   corpus:
-    if: github.head_ref == 'codex/lexico-comun-corpus-v1'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -19,13 +18,20 @@ jobs:
       - run: node --test school-vocabulary.test.mjs
       - run: |
           mkdir -p build/apps
-          for app in GeneradorExamenes ThesaurusScriptorumLatinorum Kibotos; do
-            git clone --depth 1 https://github.com/ArchaiosMagister/$app.git build/apps/$app
+          for pair in GeneradorExamenes/6e4e900df5e45d9ad4d9913702024f998d594ca3 ThesaurusScriptorumLatinorum/69bdc2948ccb0316bbb7718690a6ca06c9336595 Kibotos/0380cf479fdf587dd2dbf153fdc821800eefebbf; do
+            app=${pair%/*}
+            git init -q build/apps/$app
+            git -C build/apps/$app fetch --depth 1 https://github.com/ArchaiosMagister/$app.git "${pair#*/}"
+            git -C build/apps/$app checkout --detach FETCH_HEAD
             git -C build/apps/$app rev-parse HEAD
           done
+      - name: Cotejar las decisiones de los tres bancos
+        run: |
           node scripts/audit-school-context.mjs
           node --test school-fusion.test.mjs
-          (cd build/apps/Kibotos && node --test tests/{teacher-morphology,teacher-readings,external-annotations,analysis-backup,analysis-archive,annotation-alignment}.test.mjs)
+          (cd build/apps/Kibotos && node --test tests/{teacher-morphology,teacher-readings,external-annotations,analysis-backup,analysis-archive,annotation-alignment,school-glosses}.test.mjs)
+      - name: Comprobar lectores y compilar
+        run: |
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium webkit
           (cd build/apps/ThesaurusScriptorumLatinorum && npm ci && npm run build)

@@ -20,3 +20,31 @@ test('agrupa por identidad sin resolver ni borrar variantes',()=>{
   assert.deepEqual(result.entries[0].occurrences.map(o=>o.choice.trad),['libro','obra']);
   assert.equal(result.unresolved.length,1);
 });
+
+import {contextRules,suggestUnits} from './school-engine.mjs';
+test('la concordancia griega conserva las decisiones y las fronteras',()=>{
+ const text='ἐν χώρᾳ';
+ const d='dativo singular femenino',n='nominativo plural femenino';
+ const raw=[{w:'ἐν',s:0,e:2},{w:'χώρᾳ',s:3,e:7,cands:[{lemma:'χώρα',lid:1,morphos:[n,d]}]}];
+ const result=contextRules.contextualReadings(raw,text);
+ assert.equal(result.length,1);
+ assert.equal(result[0].morpho,d);
+ assert.ok(!raw[1].sel);
+ for(const lock of ['manual','locked','teacherEdited','lexLocked']){
+   assert.deepEqual(contextRules.contextualReadings([raw[0],{...raw[1],[lock]:true}],text),[]);
+ }
+ assert.deepEqual(contextRules.contextualReadings(raw,'ἐν,χώρᾳ'),[]);
+ assert.deepEqual(contextRules.contextualReadings(raw,'ἐν χώρα'),[]);
+});
+test('la glosa de una ficha corregida prevalece incluso con un campo vacío',()=>{
+ const tokens=[{sel:{lid:1},cands:[{lid:1,lemma:'mitto'}]}];
+ const entry={lid:1,trad:''};
+ assert.equal(contextRules.schoolGlosses([entry],tokens)[0].trad,'enviar');
+ const locked={...entry,eTrad:true};
+ assert.equal(contextRules.schoolGlosses([locked],tokens)[0],locked);
+});
+test('la edición griega requiere su contexto y el reconocimiento latino no fuerza una agrupación',()=>{
+ assert.deepEqual(contextRules.editorialGreek('ἦν'),[]);
+ assert.equal(suggestUnits('prima luce').automatic.length,0);
+ assert.ok(suggestUnits('prima luce').suggestions.some(row=>row.id==='phrase:prima-luce'));
+});

@@ -1098,3 +1098,37 @@ export function editorialGreek(text){
   }
   return found.sort((a,b)=>a.start-b.start);
 }
+
+const normLatin=s=>String(s??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
+ .replace(/æ/g,'ae').replace(/œ/g,'oe').replace(/j/g,'i').replace(/\d+$/u,'').split(',')[0].trim();
+const empty=s=>!s?.trim()||/^(?:adj|pron|tr|intr|ac|1|\+ (?:ind|Acc))$/iu.test(s.trim())||/^(?:[-–—…]+|\[traducción pendiente\])$/iu.test(s.trim());
+function nativeCandidate(t){return t?.cands?.find(c=>c.lid===t.sel?.lid)}
+function fixed(e){
+ return e?.preferred||e?.manual||e?.lexLocked||e?.eHead||e?.eTrad||e?.eNote;
+}
+// Solo para residuos de marcas editoriales. Las traducciones completas
+// y las preferencias de usuario tienen prioridad sobre estas glosas.
+const elementary=new Map([
+ ['suus','su, suyo'],['ut','como, cuando, para que, que'],['dum','mientras, hasta que'],
+ ['effugio','escapar, evitar'],['aliquis','alguien, algo'],['mitto','enviar'],
+ ['credo','creer, confiar'],['trans','al otro lado de, a través de']
+]);
+export function schoolGlosses(entries,tokens){
+ return entries.map(e=>{
+  if(fixed(e)||locked(e)||e.note||e.lid==null)return e;
+  const group=tokens.filter(t=>t.sel?.lid===e.lid);
+  if(!group.length || group.some(t=>locked(t)||t.note||locked(nativeCandidate(t))||nativeCandidate(t)?.note))return e;
+  const first=group[0];
+  if(first.praenomenGloss && group.every(t=>t.praenomenGloss===first.praenomenGloss &&
+    t.w===first.w && t.cands?.some(c=>c.lid===e.lid&&c.proper))){
+   return {...e,head:first.w+'.',trad:first.praenomenGloss,note:'prenombre romano',proper:true};
+  }
+  const key=normLatin(nativeCandidate(first)?.lemma);
+  if(empty(e.trad) && elementary.has(key) && group.every(t=>!nativeCandidate(t)?.proper && normLatin(nativeCandidate(t)?.lemma)===key))
+   return {...e,trad:elementary.get(key),source:'Lexicon · glosa escolar'};
+  if(empty(e.trad) && group.every(t=>/^quam$/iu.test(t.w)&&nativeCandidate(t)?.pos==='d')){
+   return {...e,trad:'que, como, cuán',source:'Lexicon · adverbio'};
+  }
+  return e;
+ });
+}
