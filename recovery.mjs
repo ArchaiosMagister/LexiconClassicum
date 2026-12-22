@@ -96,3 +96,10 @@ export function supplemental(language,input){
   const k=language==='la'?fold(input):foldGreekSearch(input);
   return indices[language].get(k)??[];
 }
+
+// Reviewed against the bundled edition. Match both fields to keep homonyms separate.
+const schoolGlosses=new Map([
+ ['6804:disco','aprender, estudiar'],['11701:irrigo','regar, irrigar'],
+ ['5461:Corsica','Córcega'],['5463:Corsicus','corso, de Córcega']
+]);
+export const schoolGloss=(id,lemma)=>schoolGlosses.get(id+':'+lemma);

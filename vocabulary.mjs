@@ -2,7 +2,7 @@ import {corpusEntry,splitEditorial} from './corpus-lexicon.mjs';
 import {revisedLatin} from './revised-latin.mjs';
 import {parseMorphology} from './lexicon-contract.mjs';
 import {paradigmFile} from './reference-assets.mjs';
-import {romanValue,supplemental} from './recovery.mjs';
+import {romanValue,supplemental,schoolGloss} from './recovery.mjs';
 import {fold} from './core.mjs';
 import {foldGreekSearch} from './greek-query.mjs';
 const get=(table,key)=>table&&Object.hasOwn(table,key)?table[key]:undefined;
@@ -13,7 +13,7 @@ const unique=values=>[...new Set(values.filter(Boolean))];
 
 export function usableGloss(text){
   return typeof text==='string'&&/\p{L}/u.test(text)&&
-    !/^(?:adj|adv|pron|conj|prep|part|ind[eé]cl|[mfn]|(?:\+\s*)?(?:ind|gen|abl|acc|dat|inf|ac|subj))\.?$/iu.test(text.trim())&&
+    !/^(?:tr|intr|adj|adv|pron|conj|prep|part|ind[eé]cl|[mfn]|(?:\+\s*)?(?:ind|gen|abl|acc|dat|inf|ac|subj))\.?$/iu.test(text.trim())&&
     !/^(?:v[ée]ase|cf\.|=)\s*$/iu.test(text.trim());
 }
 export function collatinusMeaning(gloss){
@@ -115,7 +115,7 @@ export function reverseLatin(input,table){
     const [id,tag]=item.split(':');
     if(!results.has(id)){
       const [lemma,pos,model,rawGrammar,citation,original,flag]=table.heads[id];
-      const revised=flag&&revisedLatin(id,lemma),meaning=revised||original,provisional=flag&&!revised;
+      const revised=schoolGloss(id,lemma)||flag&&revisedLatin(id,lemma),meaning=revised||original,provisional=flag&&!revised;
       results.set(id,{lexicalId:id,lemma,pos,meaning,provisional:!!meaning&&provisional,generated:true,
         source:'Collatinus · paradigma de respaldo',credit:revised?'Lexicon · revisión léxica':meaning&&provisional?'Glosa sin revisar (ia)':'',
         info:{model,rawGrammar,citation},readings:[]});
@@ -160,7 +160,7 @@ export function resolveVocabulary({language,input,candidates=[]},indices){
     if(latin){
       if(candidate){
         const provisional=Boolean(gloss)&&native?.resolved?.languageCode==='ia';
-        const revised=provisional&&revisedLatin(id,lemma);
+        const revised=schoolGloss(id,lemma)||provisional&&revisedLatin(id,lemma);
         if(revised)return record({meaning:revised,credit:'Lexicon · revisión léxica'});
         const number=!id&&romanValue(input);
         if(number)return record({meaning:'Número romano · '+number,credit:'Numeración romana'});
@@ -194,6 +194,14 @@ export function resolveVocabulary({language,input,candidates=[]},indices){
     }
     if(!rows.some(r=>r.meaning))rows.push(...supplemental(language,input));
     if(!rows.some(r=>r.meaning))append(input,'Consulta por lema',{relaxed:true});
+  }
+  if(!rows.some(r=>r.meaning)){
+    const form=schoolPerfects.get(language+':'+(latin?fold(input):foldGreekSearch(input)));
+    if(form){
+      const [schoolId,lemma,meaning,person,number]=form;
+      rows.unshift({schoolId,lemma,meaning,pos:'v',source:'Lexicon · perfecto escolar',
+        readings:[parseMorphology('perfecto de indicativo activo, '+person+'ª pers. '+number)]});
+    }
   }
   const supplement=corpusEntry(language,input);
   if(supplement&&(supplement.alternative||!rows.some(r=>r.meaning)||supplement.source==='Numeración griega')){
@@ -231,4 +239,19 @@ export function resolveVocabulary({language,input,candidates=[]},indices){
   return rows.filter(r=>r.index!=null||r.lexicalId||r.meaning||
     !rows.some(s=>s.meaning&&key(language,s.lemma)===key(language,r.lemma)))
     .sort((a,b)=>Number(!!b.meaning)-Number(!!a.meaning));
+}
+
+const schoolPerfects=new Map();
+for(const [language,schoolId,lemma,meaning,stem] of [
+ ['la','501','explico','desplegar, desarrollar, explicar','explicav'],
+ ['grc','502','φυλάσσω','vigilar, guardar, proteger','πεφυλαχ'],
+ ['grc','503','παιδεύω','educar, instruir','πεπαιδευκ']
+]){
+  const endings=language==='la'?['i','isti','it','imus','istis','erunt']:['α','ας','ε','αμεν','ατε','ασι'];
+  endings.forEach((ending,i)=>{
+    const row=[schoolId,lemma,meaning,1+i%3,i<3?'singular':'plural'];
+    const k=language+':'+(language==='la'?fold(stem+ending):foldGreekSearch(stem+ending));
+    schoolPerfects.set(k,row);
+    if(language==='grc'&&i%3===2)schoolPerfects.set(k+'ν',row);
+  });
 }

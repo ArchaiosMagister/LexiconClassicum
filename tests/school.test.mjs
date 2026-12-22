@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {parseMorphology,normalizeEngineCandidates,makeAnalysis} from '../lexicon-contract.mjs';
-import {indexVocabulary,resolveVocabulary,recoverForm,collatinusMeaning,reverseLatin} from '../vocabulary.mjs';
+import {usableGloss,indexVocabulary,resolveVocabulary,recoverForm,collatinusMeaning,reverseLatin} from '../vocabulary.mjs';
 import {schoolLines,nounStem} from '../school-analysis.mjs';
 import {expandGreek,latinVariants,romanValue} from '../recovery.mjs';
 
@@ -146,4 +146,19 @@ test('Respaldo de vocabulario para griego sin acentos y latín con enclíticas',
  assert.equal(look('la','Vercassivellaunoque')[0].lemma,'Vercassivellaunus');
  assert.deepEqual(look('la','zzzzychque'),[]);
  assert.equal(expandGreek('οὐκέτʼ'),'οὐκέτι');
+});
+
+test('Perfectos escolares, nu móvil y revisión por identidad',()=>{
+ for(const [language,input,lemma,number] of [
+  ['la','explicavi','explico','singular'],['grc','πεπαιδεύκασιν','παιδεύω','plural'],
+  ['grc','πεφύλαχεν','φυλάσσω','singular'],['grc','πεφυλάχασιν','φυλάσσω','plural']
+ ]){
+  const [r]=resolveVocabulary({language,input},{});
+  assert.equal(r.lemma,lemma);
+  assert.ok(r.readings[0].numbers.includes(number));
+ }
+ for(const tag of ['tr','intr.','adj'])assert.equal(usableGloss(tag),false);
+ const read=id=>resolveVocabulary({language:'la',input:'discere',candidates:[{sourceId:id,lemma:'disco'}]}, {})[0].meaning;
+ assert.match(read(6804),/aprender/);
+ assert.equal(read(6805),'');
 });
