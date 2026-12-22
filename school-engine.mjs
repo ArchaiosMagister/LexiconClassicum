@@ -67,7 +67,7 @@ const supports=t=>!locked(t)&&(!t.cands?.length||t.cands.some(c=>!locked(c)&&(mi
 
 // F04 bridge used by Scrinium and Generador. Never replace a choice or decide a homograph.
 export async function complete(result,text,locale='es'){
-  if(locale!=='es'||!Array.isArray(result?.tokens))return result;
+  if(locked(result??{})||typeof text!=='string'||locale!=='es'||!Array.isArray(result?.tokens))return result;
   // The hosts mark unverified Collatinus glosses explicitly. Update those
   // locally, even for long texts, without a second morphology pass.
   const tokens=result.tokens.map(t=>{
@@ -84,18 +84,17 @@ export async function complete(result,text,locale='es'){
     return changed?{...t,cands}:t;
   });
   for(const language of ['la','grc']){
-    const pending=tokens.filter(t=>supports(t)&&typeof t.w==='string'&&t.w===text.slice(t.s,t.e)&&
+    const pending=tokens.map((t,n)=>({t,n})).filter(({t})=>supports(t)&&typeof t.w==='string'&&t.w===text.slice(t.s,t.e)&&
       (language==='la'?/^\p{Script=Latin}/u:/^\p{Script=Greek}/u).test(t.w));
     if(!pending.length)continue;
-    const words=[...new Set(pending.map(t=>t.w))],byWord=new Map();
+    const words=[...new Set(pending.map(({t})=>t.w))],byWord=new Map();
     for(let i=0;i<words.length;i+=500){
       for(const row of await analyzeWords(words.slice(i,i+500),{language}))byWord.set(row.input,row.entries);
     }
-    for(const token of pending){
+    for(const {t:token,n} of pending){
       const entries=byWord.get(token.w);
       if(!entries?.length)continue;
       const usable=entries.filter(e=>!missing(e.meaning)&&e.meaningLanguage==='es'&&e.exact!==false);
-      const n=tokens.indexOf(token);
       if(token.cands?.length){
         const cands=token.cands.map(c=>{
           if(locked(c)||c.note||(!missing(c.trad)&&!automatic(c))||!c.lemma||c.language!==language)return c;
@@ -122,7 +121,7 @@ export async function complete(result,text,locale='es'){
       if(token.sel||!usable.length)continue;
       const cands=usable.map(e=>proposal(e,language,token.w)).filter(Boolean);
       if(!cands.length)continue;
-      if(cands.length>1||entries.some(e=>e.meaning&&e!==usable[0])){
+      if(cands.length>1||entries.length!==1||usable[0].provisional){
         tokens[n]={...token,cands,decision:'alternatives'};
         continue;
       }
@@ -131,7 +130,9 @@ export async function complete(result,text,locale='es'){
         sel:{lid:c.lid,morpho:c.morphos.length===1?c.morphos[0]:''},decision:'support-proposal'};
     }
   }
-  return {...result,expressions:identifyExpressions(text),...annotatePeople(tokens,text,locked)};
+  const annotated=annotatePeople(tokens,text,locked);
+  return {...result,...annotated,people:mergeSpans(result.people,annotated.people),
+    expressions:mergeSpans(result.expressions,identifyExpressions(text))};
 }
 
 // A host can persist this ID. School entries have their own stable namespace.
@@ -146,4 +147,29 @@ function proposal(e,language,word){
   return {lid,key,language,sourceId:String(id),lemma:e.lemma,head:e.head,trad:e.meaning,note:'',
     source:'Lexicon · '+e.source,cat:e.pos||'',pos:e.pos||'',cats:e.pos?[e.pos]:[],morphos:e.morphos,
     school:e.lines,proper:/^\p{Lu}/u.test(e.lemma),lig:word,partial:!e.lines.length};
+}
+
+function mergeSpans(saved,found){
+  if(saved==null)return found;
+  if(!Array.isArray(saved))return saved;
+  return saved.concat(found.filter(hit=>!saved.some(old=>old&&
+    old.start<hit.end&&hit.start<old.end)));
+}
+
+// Preserve occurrence-specific translations and decisions, including homographs.
+export function buildVocabulary({tokens=[]}={}){
+  const groups=new Map(),unresolved=[];
+  for(const token of tokens){
+    const choices=token.cands?.filter(c=>c.lid!=null&&c.lid===token.sel?.lid)??[];
+    const [choice]=choices;
+    if(choices.length!==1||!choice.key||!choice.language||!choice.lemma){
+      unresolved.push(token);
+      continue;
+    }
+    const id=JSON.stringify([choice.language,choice.key]);
+    if(!groups.has(id))groups.set(id,{key:choice.key,language:choice.language,
+      lemma:choice.lemma,occurrences:[]});
+    groups.get(id).occurrences.push({token,choice});
+  }
+  return {entries:[...groups.values()],unresolved};
 }
