@@ -138,7 +138,7 @@ export async function complete(result,text,locale='es'){
   const annotated=annotatePeople(tokens,text,locked);
   const contextual=contextRules.contextualReadings(tokens,text);
   const groups=/\p{Script=Latin}/u.test(text)?suggestUnits(text):null;
-  return {...result,...annotated,contextual,unitSuggestions:groups?.suggestions??[],people:mergeSpans(result.people,annotated.people),
+  return {...result,...annotated,contextual,editorialGreek:contextRules.editorialGreek(text),unitSuggestions:groups?.suggestions??[],people:mergeSpans(result.people,annotated.people),
     expressions:mergeSpans(result.expressions,identifyExpressions(text))};
 }
 

@@ -2075,3 +2075,116 @@ function entries(rows){
 }
 
 export {analyze,passivePhrases,entries,greekAtticPair};
+function displayEntry(entry,mode){
+ if(mode!=='simple')return entry;
+ // Only shorten explicitly labelled Latin verbs. Never synthesize missing themes.
+ const m=entry.match(/\((?:[1-4]ª|mx\.|irr\.)\)/);
+ return m?head(entry)+' '+m[0]:entry;
+}
+// Clasificación compartida por el glosario del examen y el vocabulario por UD.
+// Es independiente del sorteo o certificación de paradigmas.
+const vocabularyTypeLabels={
+ nouns:['Sustantivos','Substantius'],adjectives:['Adjetivos','Adjectius'],
+ verbs:['Verbos','Verbs'],pronouns:['Pronombres','Pronoms'],
+ prepositions:['Preposiciones','Preposicions'],conjunctions:['Conjunciones','Conjuncions'],
+ adverbs:['Adverbios','Adverbis'],interjections:['Interjecciones','Interjeccions'],
+ numerals:['Numerales','Numerals'],articles:['Artículos','Articles'],
+ particles:['Partículas','Partícules'],other:['Otras categorías','Altres categories']
+};
+const vocabularyTypeMarkers={
+ prepositions:'prep',conjunctions:'conj',adverbs:'adv',interjections:'interj',
+ numerals:'num',articles:'art',particles:'part'
+};
+const vocabularyExplicitTypes={
+ prepositions:/^(?:prep|preposicion)(?:[. +]|$)/u,
+ conjunctions:/^(?:conj|conjuncion|conjuncio)(?:[. +]|$)/u,
+ adverbs:/^(?:adv|adverbio|adverbi)(?:[. +]|$)/u,
+ interjections:/^(?:interj|interjeccion|interjeccio)(?:[. +]|$)/u,
+ numerals:/^(?:num|numeral|cardinal|ordinal)(?:[. +]|$)/u,
+ articles:/^(?:art|articulo|article)(?:[. +]|$)/u,
+ particles:/^(?:particula|part\.(?=$|[,;)])|part$)/u
+};
+const vocabularyNormalizeType=value=>String(value).normalize('NFD').replace(/\p{M}/gu,'')
+ .replace(/æ/gi,'ae').replace(/ς/g,'σ').toLowerCase();
+function explicitVocabularyType(entry){
+ for(const note of String(entry).matchAll(/\(([^)]*)\)/gu)){
+  const value=vocabularyNormalizeType(note[1]);
+  const category=Object.keys(vocabularyExplicitTypes).find(type=>vocabularyExplicitTypes[type].test(value));
+  if(category)return category;
+ }
+ return '';
+}
+const greekPrepositionLemmas=new Set([
+ 'αμφι','ανα','αντι','απο','δια','εισ','εκ','εξ','εν','επι',
+ 'κατα','μετα','παρα','περι','προ','προσ','συν','υπερ','υπο','ανευ'
+]);
+const greekParticleLemmas=new Set(['μεν','δε','τε','γε','δη','περ','τοι','ουν','αρα']);
+function classifyVocabularyEntry(item,course='lat1'){
+ const entry=String(typeof item==='string'?item:item?.entry||'').trim();
+ const first=entry.split(',')[0].trim();
+ const norm=vocabularyNormalizeType;
+ const greek=course==='gr1'||course==='greek1';
+ const base=first.replace(/\s*\(.*$/u,'');
+ const lemma=norm(base);
+ const explicit=explicitVocabularyType(entry);
+ if(explicit)return explicit;
+ if(greek&&/^ὁ\s*,\s*ἡ\s*,\s*(?:τό|τὸ)/u.test(entry))return 'articles';
+ if(greek&&/^εἷς(?:\s*[, (]|$)/u.test(entry))return 'numerals';
+ if(greek&&greekParticleLemmas.has(lemma))return 'particles';
+ if(greek){
+  if(lemma==='και')return 'conjunctions';
+  // El régimen y las variantes ἐκ/ἐξ pertenecen al enunciado, no al lema.
+  const variants=base.split('+')[0].trim().split(/\s*\/\s*/u);
+  if(variants.every(word=>greekPrepositionLemmas.has(norm(word))&&
+   (norm(word)!=='εισ'||greekSpelling(word)==='εἰς')&&greekSpelling(word)!=='ἕν'))return 'prepositions';
+ }
+ const pronouns=greek?
+  new Set(['εγω','συ','ημεισ','υμεισ','αυτοσ','ουτοσ','οδε','εκεινοσ',
+   'οσ','οστισ','τισ','τι','εμαυτου','σεαυτου','αλληλων','εισ','ουδεισ']):
+  new Set(['ego','tu','sui','se','nos','vos','is','hic','ille','iste','ipse',
+   'idem','qui','quis','quisque','uterque','quicumque','aliquis','aliqui',
+   'quidam','quisquam','quispiam','nemo','nihil','meus','tuus','suus',
+   'noster','vester','nostras','vestras']);
+ if(/\((?:pron\.?|pronombre|pronom\.?|demostrativo|interrogativo|relativo|anaf[oó]rico|personal|indefinido|f[oó]rico)[^)]*\)/iu.test(entry)||
+  pronouns.has(lemma))return 'pronouns';
+ if(!greek&&(['a','ab','ad','e','ex','de','per'].includes(lemma)||
+  /^(?:a(?:\s*\/\s*ab)?|ab|ad|e(?:\s*\/\s*ex)?|ex|de|per|in|cum|sine|ante|post|inter|apud|pro|contra|sub|trans|propter|circum|prae|super|extra|intra|adversus|praeter)\s*\+\s*(?:acc?|abl)\b/u.test(lemma)))return 'prepositions';
+ if(/\((?:[1-4][ªa]|mx\.?|irr\.?|dep\.?|semidep\.?|verbo)[^)]*\)/iu.test(entry))
+  return 'verbs';
+ if(greek){
+  if(/(?:ω|ομαι|μι)(?:\s|$|,)/u.test(first))return 'verbs';
+  if(/,\s*[–−-]?(?:α|η)\s*,\s*[–−-]?(?:ον|ο|όv|um)/iu.test(entry)||
+   /,\s*[–−-]?(?:ον|όν)\s*$/u.test(entry)||/,\s*[–−-]?(?:εια|εῖα)\s*,/u.test(entry))
+   return 'adjectives';
+  if(/,/.test(entry))return 'nouns';
+  return 'other';
+ }
+ // Algunos bancos escriben las terminaciones completas y otros con raya.
+ // No confundir miser, misera, miserum con un sustantivo por su formato.
+ const parts=entry.split(',').map(s=>norm(s.replace(/\([^)]*\)/g,'').trim())
+  .replace(/^[–−—-]+/u,''));
+ const fullDecl12=parts.length>=3&&/(?:us|er)$/.test(lemma)&&
+  /^[a-z]+a$/i.test(parts[1])&&/^[a-z]+um$/i.test(parts[2]);
+ const fullDecl3=parts.length>=3&&lemma.endsWith('er')&&
+  /(?:ris|eris)$/.test(parts[1])&&/(?:re|ere)$/.test(parts[2]);
+ if(fullDecl12||fullDecl3||
+  /,\s*[–−-]?(?:a|ra|era)\s*,\s*[–−-]?um\b/iu.test(entry)||
+  /,\s*[–−-]?e\b/iu.test(entry)||/\((?:adj\.?|adjetivo)[^)]*\)/iu.test(entry))
+  return 'adjectives';
+ if(/^[a-z]+(?:o|or)\s*,/i.test(first+',')&&entry.split(',').length>=3)return 'verbs';
+ if(entry.includes(','))return 'nouns';
+ return 'other';
+}
+function vocabularyGroups(rows,course,language='es'){
+ const grouped=new Map();
+ for(const row of rows){
+  const kind=classifyVocabularyEntry(row,course);
+  if(!grouped.has(kind))grouped.set(kind,[]);
+  grouped.get(kind).push(row);
+ }
+ return Object.entries(vocabularyTypeLabels).filter(([key])=>grouped.has(key)).map(([key,labels])=>({
+  key,label:labels[language==='va'?1:0],rows:grouped.get(key)
+ }));
+}
+
+export {classifyVocabularyEntry,vocabularyGroups};

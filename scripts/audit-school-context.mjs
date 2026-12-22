@@ -70,3 +70,19 @@ console.log('Generador',texts,words,phrases);
 const greek=await import('../build/apps/Kibotos/src/teacher-morphology-record.mjs');
 for(const tag of ['n-s---mn-','v3spia---','v3saip---','a-p---fa-','---------','bad'])
   assert.deepEqual(contextRules.describeExternalPostag(tag),greek.describeExternalPostag(tag));
+
+let editorial=0;
+for(const passage of json('build/apps/Kibotos/data/greek-corpus.json')){
+  const tokens=[...passage.text.matchAll(/[\p{Script=Greek}\p{M}]+(?:[’ʼ᾽'][\p{Script=Greek}\p{M}]*)?/gu)];
+  assert.equal(tokens.length,passage.analysis.length);
+  const hits=contextRules.editorialGreek(passage.text);
+  assert.equal(hits.length,passage.analysis.filter(t=>t.editorial).length);
+  for(const [i,t] of passage.analysis.entries()){
+    if(!t.editorial)continue;
+    const h=hits.find(x=>x.start===tokens[i].index);
+    assert.deepEqual([h.word,h.lemma,h.tag],[tokens[i][0],...t.m[0].slice(0,2)]);
+    editorial++;
+  }
+}
+assert.equal(editorial,25);
+console.log('Kibotos · anotaciones editoriales',editorial);
