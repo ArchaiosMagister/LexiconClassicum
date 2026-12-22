@@ -1,0 +1,43 @@
+name: Comparativa de lectores UD
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  lectores:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node scripts/fit-probability.mjs > /dev/null
+          curl --retry 3 -fsSL https://raw.githubusercontent.com/UniversalDependencies/UD_Latin-Perseus/63aba6ffd132ea5c0f453cad901bbd4547e1e70a/la_perseus-ud-train.conllu -o build/ud/laPerseus-train.conllu
+          curl --retry 3 -fsSL https://raw.githubusercontent.com/UniversalDependencies/UD_Ancient_Greek-Perseus/b4bac91d2e3ab80cf7ba8c117d35c1656b345086/grc_perseus-ud-train.conllu -o build/ud/grcPerseus-train.conllu
+          mkdir -p build/www
+          node scripts/build-release.mjs build/www/LexiconClassicum
+      - run: |
+          for pair in genuensis/lector-latino/6e3a05c55dfd0514d1bd507a246172f103b49e92 genuensis/lector-griego/e3ca505b0e028af68a800673f5dc4565b0b05104 ArchaiosMagister/GeneradorExamenes/6ed6107a146175c1a83d68e8ab124de89c6a5eb3 ArchaiosMagister/ThesaurusScriptorumLatinorum/17f2f5a31c452cd257d71d4f5da662ce3cbe042d ArchaiosMagister/Kibotos/456a0b4b5ad91afef83d110ba1e6e2fa8e8a63cc; do
+            repo=${pair%/*}
+            app=build/apps/${repo#*/}
+            git init -q "$app"
+            git -C "$app" fetch --depth 1 "https://github.com/$repo.git" "${pair##*/}"
+            git -C "$app" checkout --detach FETCH_HEAD
+          done
+          for name in lector-latino lector-griego; do
+            mkdir -p build/www/$name
+            cp -r build/apps/$name/{data,*.js} build/www/$name/
+          done
+          (cd build/apps/ThesaurusScriptorumLatinorum && npm ci && npm run build)
+          python3 -m http.server 8965 --bind 127.0.0.1 --directory build/www 2>build/http.log &
+          server=$!
+          trap 'kill "$server"' EXIT
+          sleep 2
+          node scripts/compare-readers.mjs http://127.0.0.1:8965/LexiconClassicum/ build/apps/{GeneradorExamenes,ThesaurusScriptorumLatinorum,Kibotos}

@@ -73,8 +73,8 @@ try{
       batch.forEach((v,j)=>report.set(v,result[j]));
     }
     if(process.env.SHARED==='1'){
-      const {contextRules,suggestUnits,identifyPeople}=await import('../school-engine.mjs');
-      let probabilistic=0,complete=0,checked=0,proposed=0,units=0,people=0;
+      const {contextRules,suggestUnits,identifyPeople,rankSentence}=await import('../school-engine.mjs');
+      let ranked=0,probabilistic=0,complete=0,checked=0,proposed=0,units=0,people=0;
       for(const source of passages){
         const text=source.normalize('NFC');
         const pattern=language==='la'?/\p{Script=Latin}[\p{Script=Latin}\p{M}]*/gu:/\p{Script=Greek}[\p{Script=Greek}\p{M}]*[ʼ’᾽᾿']?/gu;
@@ -97,7 +97,15 @@ try{
         if(extra.length&&contextRules.probabilisticReadings(raw.map(t=>({...t,teacherEdited:true})),text).length)throw Error('Cambio docente '+bank);
         probabilistic+=extra.length;
         complete+=extra.filter(h=>h.morpho).length;
+        const order=rankSentence(raw,text,[...extra,...prior,...contextRules.editorialGreek(text)]);
+        ranked+=order.length;
+        if(order.length&&rankSentence(raw.map(t=>({...t,teacherEdited:true})),text).length)throw Error('Orden alterado en fichas corregidas '+bank);
         const positions=new Map(raw.map(t=>[t.s,t]));
+        for(const h of order){
+          const t=positions.get(h.start);
+          const c=t?.cands.find(c=>c.lid===h.lid&&c.lemma===h.lemma);
+          if(!c||h.certified||t.sel?.morpho||t.e!==h.end||h.morpho&&!c.morphos.includes(h.morpho))throw Error('Orden sin respaldo '+bank);
+        }
         for(const h of context){
           const t=positions.get(h.start);
           if(t?.e!==h.end||!t.cands.some(c=>c.lid===h.lid&&c.lemma===h.lemma&&c.morphos.includes(h.morpho)))throw Error('Lectura ajena al análisis '+bank);
@@ -112,7 +120,7 @@ try{
         checked+=raw.length;proposed+=context.length;units+=groups.length;people+=names.length;
       }
       if(checked!==tokens.length)throw Error('Segmentación incompatible '+bank);
-      console.log('Contexto',bank,JSON.stringify({checked,proposed,probabilistic,complete,units,people}));
+      console.log('Contexto',bank,JSON.stringify({checked,proposed,ranked,probabilistic,complete,units,people}));
     }
     if(process.env.DETAILS==='1')await writeFile(target+'-'+bank+'.json',JSON.stringify(Object.fromEntries(report)));
     const count=k=>tokens.filter(t=>report.get(t)[k]).length;

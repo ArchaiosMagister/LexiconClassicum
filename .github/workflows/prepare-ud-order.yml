@@ -1,0 +1,19 @@
+name: Reproducir pesos UD
+on:
+  pull_request:
+    paths: ['rank-*.mjs','scripts/train-order.mjs']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node scripts/train-order.mjs
+          node --input-type=module -e "import fs from 'node:fs'; for(const l of ['la','grc']) if(JSON.stringify((await import('./rank-'+l+'.mjs')).default)!==fs.readFileSync('build/rank/'+l+'.json','utf8'))throw Error(l)"
