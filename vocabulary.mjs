@@ -13,7 +13,7 @@ const unique=values=>[...new Set(values.filter(Boolean))];
 
 export function usableGloss(text){
   return typeof text==='string'&&/\p{L}/u.test(text)&&
-    !/^(?:tr|intr|adj|adv|pron|conj|prep|part|ind[eé]cl|[mfn]|(?:\+\s*)?(?:ind|gen|abl|acc|dat|inf|ac|subj))\.?$/iu.test(text.trim())&&
+    !/^(?:adj|adv|pron|conj|prep|part|ind[eé]cl|[mfn]|(?:\+\s*)?(?:ind|gen|abl|acc|dat|inf|ac|subj))\.?$/iu.test(text.trim())&&
     !/^(?:v[ée]ase|cf\.|=)\s*$/iu.test(text.trim());
 }
 export function collatinusMeaning(gloss){
@@ -115,7 +115,7 @@ export function reverseLatin(input,table){
     const [id,tag]=item.split(':');
     if(!results.has(id)){
       const [lemma,pos,model,rawGrammar,citation,original,flag]=table.heads[id];
-      const revised=schoolGloss(id,lemma)||flag&&revisedLatin(id,lemma),meaning=revised||original,provisional=flag&&!revised;
+      const revised=schoolGloss(id,lemma)||flag&&revisedLatin(id,lemma),meaning=revised||schoolMeaning(original),provisional=flag&&!revised;
       results.set(id,{lexicalId:id,lemma,pos,meaning,provisional:!!meaning&&provisional,generated:true,
         source:'Collatinus · paradigma de respaldo',credit:revised?'Lexicon · revisión léxica':meaning&&provisional?'Glosa sin revisar (ia)':'',
         info:{model,rawGrammar,citation},readings:[]});
@@ -148,10 +148,11 @@ export function resolveVocabulary({language,input,candidates=[]},indices){
     const school=teaching.length===1?teaching[0]:null;
     const support=get(main?.gloss,lemma)?.[0];
     const native=candidate?.gloss;
-    const gloss=collatinusMeaning(native);
+    const gloss=schoolMeaning(collatinusMeaning(native));
     const base={index,lemma,source,pos:pos||candidate?.posRaw,generated};
     function record(extra={}){
       let {meaning,credit}=extra;
+      meaning=schoolMeaning(meaning);
       if(!meaning&&short(support)){meaning=short(support);credit='Repertorio de apoyo';}
       if(!meaning&&short(school?.meaning)){meaning=short(school.meaning);credit='Vocabulario docente · por lema';}
       if(index==null&&!meaning&&!pos&&!extra.lexicalId)return;
@@ -234,6 +235,15 @@ export function resolveVocabulary({language,input,candidates=[]},indices){
       }
     }
   }
+  if(!latin){
+    const detail=attested.get(greekKey(input));
+    if(detail)for(const row of rows){
+      if(greekKey(row.lemma)===detail[0]&&!row.readings?.length&&!candidates[row.index]?.readings?.length){
+        row.readings=detail.slice(1).map(raw=>parseMorphology(raw));
+        row.pos||='v';
+      }
+    }
+  }
   // Keep distinct lexical identities, but don't repeat an empty backup when
   // a second source has supplied a definition for the same recovered lemma.
   return rows.filter(r=>r.index!=null||r.lexicalId||r.meaning||
@@ -255,3 +265,18 @@ for(const [language,schoolId,lemma,meaning,stem] of [
     if(language==='grc'&&i%3===2)schoolPerfects.set(k+'ν',row);
   });
 }
+
+export const schoolMeaning=value=>/^(?:tr|intr)\.?$/iu.test(value?.trim())?'':value;
+
+const imperfect=['imperfecto de indicativo activo, 1ª pers. singular','imperfecto de indicativo activo, 3ª pers. plural'];
+const attested=new Map([
+ ['ἐλελύκεσαν',['λύω','pluscuamperfecto de indicativo activo, 3ª pers. plural']],
+ ['κατασχεθείς',['κατέχω','participio de aoristo pasivo, nominativo masculino singular']],
+ ['ἀπώξυνε',['ἀποξύνω','aoristo de indicativo activo, 3ª pers. singular','imperfecto de indicativo activo, 3ª pers. singular']],
+ ['ἐκπεφεύγοι',['ἐκφεύγω','perfecto de optativo activo, 3ª pers. singular']],
+ ['ἐβίβρωσκον',['βιβρώσκω',...imperfect]],
+ ['διῃτώμην',['διαιτάω','imperfecto de indicativo medio-pasivo, 1ª pers. singular']],
+ ['ἐκάθευδον',['καθεύδω',...imperfect]],
+ ['ἠντεβόλει',['ἀντιβολέω','imperfecto de indicativo activo, 3ª pers. singular']],
+ ['ἤμπισχεν',['ἀμπίσχω','imperfecto de indicativo activo, 3ª pers. singular']]
+]);

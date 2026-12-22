@@ -46,11 +46,11 @@ export async function analyzeWords(words,{language='la'}={}){
   return items.map((item,i)=>{
     const entries=item.status==='invalid-input'?[]:rows[position++].map(row=>{
       const c=item.candidates[row.index];
-      const lines=schoolLines(language,row,c??row,citations.get(c)??row.info);
+      const lines=schoolLines(language,row,c?.readings?.length||!row.readings?c??row:row,citations.get(c)??row.info);
       return {lemma:row.lemma,sourceId:c?.sourceId??row.lexicalId??null,schoolId:row.schoolId,source:row.source,credit:row.credit,
         meaning:row.meaning,meaningLanguage:row.provisional?'und':row.meaningLanguage||'es',
         provisional:!!row.provisional,exact:c?.exact??null,pos:row.pos,via:c?.via,
-        head:lines[0]?.entry||row.school||row.lemma,lines,morphos:(c?.readings??row.readings??[]).map(r=>r.raw)};
+        head:lines[0]?.entry||row.school||row.lemma,lines,morphos:(c?.readings?.length?c.readings:row.readings??[]).map(r=>r.raw)};
     });
     return {schema,language,input:words[i],entries,errors,selected:null};
   });
