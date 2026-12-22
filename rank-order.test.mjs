@@ -20,7 +20,7 @@ test('la ordenación conserva candidatos y no toca las correcciones',()=>{
 });
 test('las alternativas griegas conservan identidad, no se reescriben los objetos',()=>{
  const candidates=[{lemma:'ἀνήρ',lid:5},{lemma:'ὁ',lid:3}];
- const sorted=orderEntries(candidates,'τῷ','grc');
+ const sorted=orderEntries(candidates,'τῷ','grc',{profile:'guarded'});
  assert.equal(sorted[0],candidates[1]);
  assert.equal(sorted[1],candidates[0]);
  assert.deepEqual(candidates.map(x=>x.lid),[5,3]);

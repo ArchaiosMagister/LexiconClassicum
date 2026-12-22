@@ -16,7 +16,7 @@ function model(lang){
 const protectedRow=t=>t?.locked||t?.manual||t?.lexLocked||t?.teacherEdited||t?.atlManualReading||
  t?.confirmed||t?.preferred||t?.note||t?.eHead||t?.eTrad||t?.eNote;
 const get=(m,k)=>m.get(k)||0;
-export function orderEntries(entries,word,lang,{profile='guarded'}={}){
+export function orderEntries(entries,word,lang,{profile='strict'}={}){
  if(entries.length<2||entries.some(protectedRow))return entries;
  const m=model(lang),w=wordKey(word,lang),observed=m.forms.get(w);
  const score=(c,i)=>{
@@ -29,10 +29,11 @@ export function orderEntries(entries,word,lang,{profile='guarded'}={}){
   return 3*Math.log1p(hits)+.40*Math.log1p(freq)+exact+caps-.65*Math.log1p(i);
  };
  const ranked=entries.map((c,i)=>({c,s:score(c,i)})).sort((a,b)=>b.s-a.s);
- if(profile==='guarded'&&ranked[0].c!==entries[0]){
+ if(profile!=='full'&&ranked[0].c!==entries[0]){
   const lead=ranked[0].c;
-  const support=observed?.find(([key])=>key===wordKey(lead.lemma,lang))?.[1]||0;
+  const support=observed?.find(([key])=>key===wordKey(lead.lemma||'',lang))?.[1]||0;
   const total=observed?.reduce((sum,[,n])=>sum+n,0)||0;
+  if(profile!=='guarded'&&(support<100||support!==total))return entries;
   if(lead.provisional||lead.exact===false&&entries[0].exact===true||support<3||support<.8*total)return entries;
  }
  return ranked.map(o=>o.c);
@@ -75,8 +76,8 @@ function segment(ts,lang,prior,profile){
  const result=[];
  for(let i=rows.length-1;i>=0;i--){
   const {t,c,fixed,hint,options,scores}=rows[i],label=labels[best.z];
-  const uncertain=profile==='guarded'&&options.length>1&&best.z!==options[0]&&
-   scores[best.z]-Math.max(...options.filter(k=>k!==best.z).map(k=>scores[k]))<1;
+  const uncertain=profile!=='full'&&options.length>1&&best.z!==options[0]&&
+   scores[best.z]-Math.max(...options.filter(k=>k!==best.z).map(k=>scores[k]))<(profile==='guarded'?1:12);
   best=best.path;
   if(uncertain||fixed||!c||c.lid==null||t.sel?.morpho||c.provisional||hint?.morpho)continue;
   const alternatives=(c.morphos??[]).filter(m=>caseOf(m)===label);
@@ -86,7 +87,7 @@ function segment(ts,lang,prior,profile){
  }
  return result.reverse();
 }
-export function rankSentence(tokens,text,prior=[],{profile='guarded'}={}){
+export function rankSentence(tokens,text,prior=[],{profile='strict'}={}){
  if(typeof text!=='string'||!Array.isArray(tokens))return [];
  const protectedAt=new Map(prior.map(h=>[h.start,h])),result=[];
  let group=[],lang,end=0;

@@ -23,6 +23,7 @@ import {norm,sentences} from './fit-probability.mjs';
 import {contextRules} from '../school-engine.mjs';
 import {caseOf} from '../probability.mjs';
 const dataset=id=>sentences(readFileSync('build/ud/'+id+'.conllu','utf8'));
+let losses=0;
 const browser=await chromium.launch();
 try{
   const context=await browser.newContext();
@@ -101,6 +102,7 @@ try{
     const hints=contextRules.probabilisticReadings(raw,text,contextRules.deterministicReadings(raw,text));
     const det=contextRules.deterministicReadings(raw,text);
     const priority=[...hints,...det];
+    const previous=new Map(rankSentence(raw,text,priority,{profile:'guarded'}).map(h=>[h.start,h]));
     const ranking=new Map(rankSentence(raw,text,priority).map(h=>[h.start,h]));
     const words=seq.filter(valid).map(t=>t.word);
     const indices=words.map((w,i)=>dict.get(w)[1].length>1||dict.get(w)[1][0]?.morphos.length>1?i:-1).filter(i=>i>=0);
@@ -134,6 +136,15 @@ try{
        casesHit.push(rank&&(predicted||caseOf(best?.morphos[0]))===t.cas);score.caseRank+=+casesHit.at(-1);
       }
      }
+     const prev=previous.get(raw[i].s),priorHint=ours||prev;
+     const priorEntries=orderEntries(pair[0],t.word,language,{profile:'guarded'});
+     const priorBest=priorEntries.find(e=>e.lid===priorHint?.lid)??priorEntries[0];
+     const prevCase=ours?.evidence?.case?.label||caseOf(ours?.morpho)||prev?.case||caseOf(priorBest?.morphos[0]);
+     const prevOk=key(priorBest?.lemma)===gold;
+     const lost=got[0]&&!got[2]||t.cas&&casesHit[0]&&!casesHit[2];
+     if(lost)losses++;
+     if(lost||got[0]&&!prevOk||t.cas&&casesHit[0]&&(!prevOk||prevCase!==t.cas))
+      console.log('REVIEW',JSON.stringify([language,split,n,seq.slice(Math.max(0,i-2),i+3).map(x=>x.word),t.word,t.lemma,t.cas,priorBest?.lemma,prevCase,!!lost,update?.lemma,update?.case]));
      if(unseen){
       independent.n++;
       if(t.cas)independent.cases++;
@@ -159,3 +170,5 @@ try{
   console.log('LANG',language,JSON.stringify({langs,examples}));
  }
 }finally{await browser.close()}
+
+if(losses)throw Error('Regresiones individuales: '+losses);
