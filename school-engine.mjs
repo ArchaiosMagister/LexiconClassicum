@@ -77,7 +77,7 @@ export async function complete(result,text,locale='es'){
         (/^Collatinus · ia · [0-9]+ · revisar$/u.test(c.source)&&revisedLatin(c.sourceId,c.lemma));
       if(!trad)return c;
       changed=true;
-      return {...c,localTrad:c.trad,trad,source:'Lexicon · revisión léxica'};
+      return {...c,localTrad:c.trad,localSource:c.source,trad,source:'Lexicon · revisión léxica'};
     });
     return changed?{...t,cands}:t;
   });
@@ -96,14 +96,14 @@ export async function complete(result,text,locale='es'){
       const n=tokens.indexOf(token);
       if(token.cands?.length){
         const cands=token.cands.map(c=>{
-          if(locked(c)||(!missing(c.trad)&&!automatic(c))||!c.lemma||c.language!==language)return c;
+          if(locked(c)||c.note||(!missing(c.trad)&&!automatic(c))||!c.lemma||c.language!==language)return c;
           // A corpus proposal carries its own ID, distinct from the native dictionary.
           const support=c.key===JSON.stringify(['lexicon-support/1',language,c.lemma,c.pos]);
           const matches=usable.filter(e=>canonical(e.lemma,language)===canonical(c.lemma,language)&&
             (support?e.pos===c.pos:!!e.sourceId&&String(c.sourceId)===String(e.sourceId)));
           if(matches.length!==1)return c;
           const [entry]=matches;
-          if(!missing(c.trad)&&entry.exact!==true)return c;
+          if(!missing(c.trad)&&entry.exact!==true&&!(language==='la'&&!entry.via&&entry.source==='Collatinus'))return c;
           return {...c,localTrad:c.trad,localSource:c.source,trad:entry.meaning,
             school:entry.lines,source:'Lexicon · '+(entry.credit||entry.source)};
         });

@@ -14,7 +14,7 @@ for(const name of ['latin1','latin4','greek1']){
 const corpus=await json(root+'Kibotos/data/greek-corpus.json');
 samples.grc.push(...corpus.map(r=>r.text));
 const tokens=(text,lang)=>text.normalize('NFC').match(lang==='la'?/\p{Script=Latin}[\p{Script=Latin}\p{M}]*/gu:/[\p{Script=Greek}\p{M}]+(?:[’ʼ᾽'][\p{Script=Greek}\p{M}]*)?/gu)??[];
-const gold={la:{puellae:'puella',militum:'miles',castra:'castra',nostri:'noster',tulerunt:'fero',fuerunt:'sum',Caesarisque:'Caesar',Vercassivellauno:'Vercassivellaunus',constituit:'constituo',transiri:'transeo',norat:'nosco',Adiatunnus:'Adiatunnus',pedum:'pes',naves:'navis',Curio:'Curio',urbium:'urbs'},grc:{μεγαλαι:'μέγας',μεγάλαις:'μέγας',εἶπον:'εἶπον',ἦλθον:'ἔρχομαι',παίδων:'παῖς',κατακαίνειν:'κατακαίνω',κατακαινειν:'κατακαίνω',Ἑκατώνυμος:'Ἑκατώνυμος',Κάλπης:'Κάλπη',ἔλαβον:'λαμβάνω',λόγους:'λόγος',Καρδουχων:'Καρδοῦχος',ἀλλʼ:'ἀλλά',Δίʼ:'Ζεύς',δόξης:'δόξα'}};
+const gold={la:{puellae:'puella',militum:'miles',castra:'castra',nostri:'noster',tulerunt:'fero',fuerunt:'sum',Caesarisque:'Caesar',Vercassivellauno:'Vercassivellaunus',constituit:'constituo',transiri:'transeo',norat:'nosco',Adiatunnus:'Adiatunnus',pedum:'pes',naves:'navis',Curio:'Curio',urbium:'urbs'},grc:{μεγαλαι:'μέγας',μεγάλαις:'μέγας',εἶπον:'λέγω',ἦλθον:'ἔρχομαι',παίδων:'παῖς',κατακαίνειν:'κατακαίνω',κατακαινειν:'κατακαίνω',Ἑκατώνυμος:'Ἑκατώνυμος',Κάλπης:'Κάλπη',ἔλαβον:'λαμβάνω',λόγους:'λόγος',Καρδουχων:'Καρδοῦχος',ἀλλʼ:'ἀλλά',Δίʼ:'Ζεύς',δόξης:'δόξα'}};
 const key=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('j','i').replaceAll('ϐ','β');
 const browser=await chromium.launch();
 const all={};
@@ -50,7 +50,7 @@ for(const host of ['LexiconClassicum','GeneradorExamenes','ThesaurusScriptorumLa
  },host);
  for(const lang of host==='Kibotos'?['grc']:['la','grc']){
   const test=gold[lang],set=samples[lang].flatMap(s=>tokens(s,lang));
-  const forms=[...new Set([...Object.keys(test),...set])],map=new Map();
+  const forms=[...new Set([...(lang==='la'?['discere','irrigabat','Corsica','explicavi']:['πεπαιδεύκασιν','πεφύλαχεν','πεφυλάχασιν']),...Object.keys(test),...set])],map=new Map();
   const start=Date.now();
   for(let i=0;i<forms.length;i+=60){
    const words=forms.slice(i,i+60);
@@ -63,7 +63,7 @@ for(const host of ['LexiconClassicum','GeneradorExamenes','ThesaurusScriptorumLa
       shared:result.tokens.filter(t=>t.cands.some(c=>c.localSource)).length,
       same:result.tokens.every((t,i)=>!b.tokens[i].sel||t.sel?.lid===b.tokens[i].sel.lid)};
     },batch);
-    console.log('BRIDGE',host,lang,JSON.stringify(check));assert.ok(check.same);
+    console.log('BRIDGE',host,lang,JSON.stringify(check));assert.ok(check.same);assert.ok(check.shared>0);
    }
    words.forEach((w,j)=>map.set(w,rows[j]));
   }
@@ -76,6 +76,11 @@ for(const host of ['LexiconClassicum','GeneradorExamenes','ThesaurusScriptorumLa
   const ok=r=>r[0]&&r[1]?.trim()&&!/^(adj|pron|tr|intr|ac|1|\[traducción pendiente\])$/iu.test(r[1]);
   const missed=Object.entries(test).filter(([w,h])=>!hits(w,h)).map(([w])=>w);
   const unknown=[...new Set(set)].filter(w=>!map.get(w).some(ok));
+  const senses=lang==='la'?{discere:/aprender/,irrigabat:/regar/,Corsica:/Córcega/,explicavi:/explicar/,militum:/soldado/,urbium:/ciudad/}:
+   {πεπαιδεύκασιν:/educar/,πεφύλαχεν:/vigilar|guardar/,πεφυλάχασιν:/vigilar|guardar/,εἶπον:/decir|dije/,ἔλαβον:/tomar|coger/,παίδων:/niño|hijo/};
+  const senseMisses=Object.keys(senses).filter(w=>!map.get(w)?.some(r=>senses[w].test(r[1])));
+  console.log('SENSES',host,lang,JSON.stringify(senseMisses));
+  if(host==='LexiconClassicum')console.log('NO_MORPH',lang,[...new Set(set)].filter(w=>!map.get(w).some(r=>r[2])));
   const aligned=[];
   if(lang==='grc')for(const s of corpus){
    const ws=tokens(s.text,lang);

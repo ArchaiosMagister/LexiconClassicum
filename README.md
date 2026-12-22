@@ -83,3 +83,9 @@ Si el traductor nativo no devuelve todos los resultados, la siguiente consulta o
 La traducción en línea es una acción explícita dentro del artículo y el diálogo de copia, mediante la API pública Apertium (fra→spa y fra→cat). No se envían consultas al abrir un artículo ni de forma automática. Sólo se envían los fragmentos franceses solicitados, en lotes acotados, sin credenciales ni datos de usuario. El servicio público puede fallar o limitar el uso; se mantiene el motor local y la alternativa web. La traducción local realiza una prueba de funcionamiento al iniciar el modelo, antes de anunciar resultados. La prueba en un dispositivo iOS real sigue pendiente.
 
 La API de Apertium usa el servidor principal y, ante un error temporal, su servidor beta del mismo proveedor. Las sondas externas comprobaron traducciones reales de francés a castellano y catalán, con CORS. La prueba de interfaz con respuestas deterministas es independiente de la sonda real; no equivale a certificar el servicio externo ni el hardware iOS.
+
+### Prioridad de las traducciones escolares
+
+En consultas automáticas en español, el puente compartido coteja la identidad del lector con el lema y el identificador de Lexicon. Una glosa española inequívoca de una lectura exacta tiene prioridad. Las selecciones de análisis y las correcciones manuales se mantienen. Si falta evidencia, se conserva la propuesta del lector. El anfitrión sigue a cargo de la segmentación y del contexto. En Kibotos la consulta léxica se presenta junto al análisis del pasaje.
+
+La comparación de lectores se ejecuta en GitHub Actions con textos públicos. Cuenta la presencia de al menos una glosa por aparición y contrasta por separado los lemas de Kibotos. Estas medidas no certifican el sentido contextual.

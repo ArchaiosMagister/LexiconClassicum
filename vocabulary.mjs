@@ -13,7 +13,7 @@ const unique=values=>[...new Set(values.filter(Boolean))];
 
 export function usableGloss(text){
   return typeof text==='string'&&/\p{L}/u.test(text)&&
-    !/^(?:adj|adv|pron|conj|prep|part|ind[eé]cl|[mfn]|(?:\+\s*)?(?:ind|gen|abl|acc|dat|inf|ac|subj))\.?$/iu.test(text.trim())&&
+    !/^(?:tr|intr|adj|adv|pron|conj|prep|part|ind[eé]cl|[mfn]|(?:\+\s*)?(?:ind|gen|abl|acc|dat|inf|ac|subj))\.?$/iu.test(text.trim())&&
     !/^(?:v[ée]ase|cf\.|=)\s*$/iu.test(text.trim());
 }
 export function collatinusMeaning(gloss){

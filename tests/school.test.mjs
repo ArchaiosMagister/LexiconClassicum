@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {parseMorphology,normalizeEngineCandidates,makeAnalysis} from '../lexicon-contract.mjs';
-import {indexVocabulary,resolveVocabulary,recoverForm,collatinusMeaning,reverseLatin} from '../vocabulary.mjs';
+import {usableGloss,indexVocabulary,resolveVocabulary,recoverForm,collatinusMeaning,reverseLatin} from '../vocabulary.mjs';
 import {schoolLines,nounStem} from '../school-analysis.mjs';
 import {expandGreek,latinVariants,romanValue} from '../recovery.mjs';
 
@@ -157,6 +157,7 @@ test('Perfectos escolares, nu móvil y revisión por identidad',()=>{
   assert.equal(r.lemma,lemma);
   assert.ok(r.readings[0].numbers.includes(number));
  }
+ for(const tag of ['tr','intr.','adj'])assert.equal(usableGloss(tag),false);
  const read=id=>resolveVocabulary({language:'la',input:'discere',candidates:[{sourceId:id,lemma:'disco'}]}, {})[0].meaning;
  assert.match(read(6804),/aprender/);
  assert.equal(read(6805),'');
