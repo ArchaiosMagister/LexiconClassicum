@@ -8,7 +8,7 @@ test('Nombres completos con concordancia, abreviaturas y grafías editoriales',(
  for(const word of ['Iulius Cæsar','Gaium Iulium Caesarem','Julio Caesari','C. Iulii Caesaris']){
   assert.equal(identifyPeople(word)[0]?.head,'Iulius, –i Cæsar, –aris');
  }
- for(const word of ['Titus','Caesar','Tito','Labienus','Titus Labieno','Titus, Labienus','Titus venit. Labienus','L. Caesar','Κῦρος','Σωκράτης','T Labienus','Lucio Labieno']){
+ for(const word of ['Titus','Caesar','Tito','Labienus','Titus Labieno','Titus, Labienus','Titus venit. Labienus','L. Caesar','Κῦρος','Σωκράτης','T Labienus','Lucio Labieno','Lucius Iulius Caesar','L. Iulius Cæsar','Gaium Iulius Caesar']){
   assert.deepEqual(identifyPeople(word),[]);
  }
 });
@@ -30,4 +30,13 @@ test('La identificación no modifica la identidad ni el análisis docente',()=>{
  assert.match(a.cands[0].trad,/Tito Labieno/);
  assert.equal(t.cands[0].trad,'Labieno');
  assert.equal(annotatePeople([t],text,()=>true).tokens[0],t);
+});
+
+test('Jenofonte distingue a los dos Ciros y la consulta respeta el texto original',()=>{
+ const text='πρεσβύτερος μὲν Ἀρταξέρξης, νεώτερος δὲ Κῦρος· ἐπεὶ δὲ ἠσθένει Δαρεῖος';
+ const old='ἀνὴρ ὢν Περσῶν τῶν μετὰ Κῦρον τὸν ἀρχαῖον γενομένων';
+ assert.ok(identifyPeople(text).some(x=>x.id==='cyr'));
+ assert.deepEqual(identifyPeople(old).map(x=>x.id),['old']);
+ const nfd=old.normalize('NFD'),[hit]=identifyPeople(nfd);
+ assert.equal(nfd.slice(hit.start,hit.end).normalize('NFC'),'Κῦρον');
 });

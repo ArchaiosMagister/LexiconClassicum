@@ -56,7 +56,7 @@ lcs|-|Caesar/is|Lucius, –i Cæsar, –aris|Lucio César|hijo del legado de Cé
 sca|-|Caesar/is|Sextus, –i Cæsar, –aris|Sexto César|pariente de Julio César enviado a recibir la legión de Varrón en Hispania
 pms|-|Pompeius|Gnaeus Pompeius, –i|Gneo Pompeyo el Joven|hijo de Pompeyo Magno al mando de naves egipcias
 aes|E|Aeneas|Aeneas, –ae|Eneas|héroe troyano, hijo de Venus y Anquises
-did|E|Dido/Didon |Dido, –onis|Dido|reina y fundadora de Cartago
+did|E|Dido/Didon|Dido, –onis|Dido|reina y fundadora de Cartago
 tur|E|Turnus|Turnus, –i|Turno|jefe de los rútulos y rival de Eneas
 asc|E|Ascanius Iulus|Ascanius, –i|Ascanio|hijo de Eneas, llamado también Julo
 anc|E|Anchises|Anchises, –ae|Anquises|padre de Eneas
@@ -100,7 +100,7 @@ men|X|Μένων/Μένωνος|Μένων, –ωνος|Menón|estratego tesalio
 ari4|X|Ἀριαῖος|Ἀριαῖος, –ου|Arieo|comandante persa del ejército de Ciro
 seu|X|Σεύθης|Σεύθης, –ου|Seutes|príncipe tracio que contrató a los mercenarios griegos
 par|X|Παρύσατις/Παρυσατιδος|Παρύσατις, –ιδος|Parisátide|madre de Ciro y Artajerjes
-soc|KT|Σωκράτης|Σωκράτης, –ους|Sócrates|filósofo ateniense y protagonista del diálogo de Platón
+soc|KT|Σωκράτης Σωκράτη|Σωκράτης, –ους|Sócrates|filósofo ateniense y protagonista del diálogo de Platón
 kri|K|Κρίτων/Κρίτωνος|Κρίτων, –ωνος|Critón|amigo de Sócrates que lo visita en prisión
 prt|T|Πρωταγόρας|Πρωταγόρας, –ου|Protágoras|sofista de Abdera
 era|L|Ἐρατοσθένης|Ἐρατοσθένης, –ους|Eratóstenes|hombre a quien Eufileto reconoce haber dado muerte en el discurso de Lisias
@@ -128,6 +128,71 @@ dion|N|Dion/Dion|Dion, –onis|Dión|político siracusano discípulo de Platón
 timo|N|Timotheus|Timotheus, –i|Timoteo|general ateniense e hijo de Conón
 eum|N|Eumenes|Eumenes, –is|Éumenes de Cardia|secretario de Alejandro Magno
 catil|I|Catilina|Lucius Sergius, –i Catilina, –ae|Lucio Sergio Catilina|senador acusado por Cicerón de conspirar contra la República
+old|-|Κῦρος|Κῦρος, –ου|Ciro el Grande|fundador del Imperio aqueménida
+dar|X|Δαρεῖος|Δαρεῖος, –ου|Darío II|rey persa y padre de Ciro el Joven y Artajerjes II
+qva|-|Varus|Sextus Quintilius Varus, –i|Sexto Quintilio Varo|cuestor de Domicio en Corfinio
+lsp|C|Lentulus|Publius Cornelius Lentulus, –i Spinther, –eris|Publio Cornelio Léntulo Espínter|partidario de Pompeyo que se refugió en Corfinio
+lcr|-|Lentulus|Lucius Cornelius Lentulus, –i Crus, –uris|Lucio Cornelio Léntulo Crus|cónsul del 49 a. C. y adversario de César
+ptx|C|Ptolomaeus|Ptolomaeus, –i|Ptolomeo XIII|rey de Egipto y hermano de Cleopatra VII
+ptp|-|Ptolomaeus|Ptolomaeus, –i|Ptolomeo XII Auletes|padre de Cleopatra VII y Ptolomeo XIII
+sx|G|Sextius|Titus Sextius, –i|Tito Sextio|legado de César en la Galia
+prc|G|Procillus|Gaius Valerius Procillus, –i|Gayo Valerio Procilo|intérprete enviado por César ante Ariovisto
+cab|G|Caburus|Gaius Valerius Caburus, –i|Gayo Valerio Caburo|padre de Procilo, recibió la ciudadanía romana
+divc|G|Divico/Divicon|Divico, –onis|Divicón|jefe helvecio que encabezó la embajada ante César
+cor|G|Correus|Correus, –i|Correo|jefe belóvaco que combatió a César
+vrm|G|Viridomarus|Viridomarus, –i|Viridómaro|noble heduo que se unió a la rebelión gala
+vix|G|Viridovix/Viridovig|Viridovix, –igis|Viridóvix|caudillo de los unelos enfrentado a Sabino
+adt|G|Adiatunnus|Adiatunnus, –i|Adiatuano|jefe de los sociates
+arp|G|Arpineius|Gaius Arpineius, –i|Gayo Arpineyo|caballero romano enviado a parlamentar con Ambiórix
+teu|G|Teutomatus|Teutomatus, –i|Teutómato|rey de los nitióbroges
+mand|G|Mandubracius|Mandubracius, –i|Mandubracio|joven trinovante que buscó la protección de César
+bog|G|Boduognatus|Boduognatus, –i|Boduognato|caudillo de los nervios en la batalla del Sabis
+gal|G|Galba|Servius Sulpicius, –i Galba, –ae|Servio Sulpicio Galba|legado de César que invernó en Octoduro
+gb2|-|Galba|Galba, –ae|Galba|rey de los suesiones durante la campaña contra los belgas
+pau|N|Pausanias|Pausanias, –ae|Pausanias|general espartano vencedor en Platea
+smo|T|Σιμωνίδης Σιμωνίδην|Σιμωνίδης, –ου|Simónides de Ceos|poeta cuya composición se comenta en el diálogo
+pro2|T|Πρόδικος|Πρόδικος, –ου|Pródico de Ceos|sofista interesado en las distinciones entre palabras
+alc2|T|Ἀλκιβιάδης Ἀλκιβιάδην|Ἀλκιβιάδης, –ου|Alcibíades|ateniense que interviene en la conversación con Protágoras
+cal2|T|Καλλίας|Καλλίας, –ου|Calias|ateniense que hospeda a Protágoras
+hip|T|Ἱππίας|Ἱππίας, –ου|Hipias de Élide|sofista que participa en el diálogo
+pit|T|Πιττακός|Πιττακός, –οῦ|Pítaco de Mitilene|sabio cuya máxima se discute en el diálogo
+sim|K|Σιμμίας|Σιμμίας, –ου|Simias|tebano dispuesto a ayudar a Sócrates
+ceb|K|Κέβης Κέβητα Κέβητος|Κέβης, –ητος|Cebes|tebano del círculo de Sócrates
+zeu|AB|Ζεύς Διός Διί Δία Ζεῦ|Ζεύς, Διός|Zeus|soberano de los dioses olímpicos
+pos|AB|Ποσειδῶν/Ποσειδῶνος|Ποσειδῶν, –ῶνος|Posidón|dios del mar y hermano de Zeus
+apl|AB|Ἀπόλλων/Ἀπόλλωνος|Ἀπόλλων, –ωνος|Apolo|dios hijo de Zeus y Leto
+hera|AB|Ἥρα Ἥραν Ἥρᾳ Ἥρας|Ἥρα, –ας|Hera|diosa hermana y esposa de Zeus
+ath|AB|Ἀθηνᾶ Ἀθηνᾶν Ἀθηνᾷ|Ἀθηνᾶ, –ᾶς|Atenea|diosa hija de Zeus y protectora de Atenas
+hel|B|Ἑλένη Ἑλένης Ἑλένην Ἑλένῃ|Ἑλένη, –ης|Helena|esposa de Menelao llevada a Troya
+pen|B|Πηνελόπη Πηνελόπης Πηνελόπην Πηνελόπῃ|Πηνελόπη, –ης|Penélope|esposa de Odiseo y madre de Telémaco
+tel|B|Τηλέμαχος|Τηλέμαχος, –ου|Telémaco|hijo de Odiseo y Penélope
+pri|AB|Πρίαμος|Πρίαμος, –ου|Príamo|rey de Troya y padre de Héctor
+hec|B|Ἕκτωρ/Ἕκτορος|Ἕκτωρ, –ορος|Héctor|hijo de Príamo y defensor de Troya
+min|AB|Μίνως Μίνωα Μίνωος Μίνῳ|Μίνως, –ωος|Minos|rey mítico de Creta
+ant2|A|Ἀμφιτρύων/Ἀμφιτρύωνος|Ἀμφιτρύων, –ωνος|Anfitrión|esposo de Alcmena
+eur|A|Εὐρυσθεύς Εὐρυσθέως Εὐρυσθέα Εὐρυσθεῖ|Εὐρυσθεύς, –έως|Euristeo|rey que encargó a Heracles sus trabajos
+alc3|A|Ἀλκμήνη Ἀλκμήνης Ἀλκμήνην Ἀλκμήνῃ|Ἀλκμήνη, –ης|Alcmena|madre de Heracles
+fer|A|Φερεκύδης Φερεκύδην|Φερεκύδης, –ου|Ferécides|autor citado como fuente de tradiciones míticas
+ky|X|Κλεάνωρ/Κλεάνορος|Κλεάνωρ, –ορος|Cleánor|estratego arcadio del ejército griego
+mir|X|Μιθραδάτης Μιθραδάτην|Μιθραδάτης, –ου|Mitrídates|persa que había estado al servicio de Ciro
+neo|X|Νέων/Νέωνος|Νέων, –ωνος|Neón de Ásine|oficial que sustituyó a Quirísofo
+dex|X|Δέξιππος|Δέξιππος, –ου|Dexipo|espartano que abandonó el ejército con una nave
+ana|X|Ἀναξίβιος|Ἀναξίβιος, –ου|Anaxibio|almirante espartano al que acudieron los Diez Mil
+eus|X|Εὐκλείδης Εὐκλείδην|Εὐκλείδης, –ου|Euclides de Fliunte|adivino que se encontró con Jenofonte
+ail|X|Ἀγησίλαος|Ἀγησίλαος, –ου|Agesilao II|rey de Esparta
+rox|X|Ἀβροκόμας|Ἀβροκόμας, –ου|Abrócomas|comandante persa al servicio de Artajerjes
+dcv|-|Domitius|Gnaeus Domitius Calvinus, –i|Gneo Domicio Calvino|general de César que mandó el centro en Farsalia
+cqu|C|Cassius|Quintus Cassius Longinus, –i|Quinto Casio Longino|tribuno de la plebe al que César confió la Hispania Ulterior
+clu|-|Cassius|Lucius Cassius Longinus, –i|Lucio Casio Longino|oficial de César enviado a Tesalia
+cga|-|Cassius|Gaius Cassius Longinus, –i|Gayo Casio Longino|comandante de las naves sirias de Pompeyo
+ccm|C|Marcellus|Gaius Claudius Marcellus, –i|Gayo Claudio Marcelo|cónsul del 49 a. C. junto con Léntulo Crus
+mcm|-|Marcellus|Marcus Claudius Marcellus, –i|Marco Claudio Marcelo|antiguo cónsul que intervino en el debate del Senado
+mbb|C|Marcellinus|Publius Cornelius Lentulus Marcellinus, –i|Publio Cornelio Léntulo Marcelino|oficial de César al mando de la novena legión
+rog|GC|Roscius|Lucius Roscius Fabatus, –i|Lucio Roscio Fábato|legado en la Galia y mediador entre Pompeyo y César
+sbl|C|Staberius|Lucius Staberius, –i|Lucio Estaberio|oficial pompeyano al mando de Apolonia
+fav|C|Favonius|Marcus Favonius, –i|Marco Favonio|senador del bando de Pompeyo
+cde|C|Caelius|Marcus Caelius Rufus, –i|Marco Celio Rufo|pretor que promovió la cancelación de deudas
+mln|C|Milo/Milon|Titus Annius, –i Milo, –onis|Tito Anio Milón|exiliado romano aliado de Celio Rufo
 `;
 
 const people=new Map(records.trim().split('\n').map(line=>{
@@ -172,6 +237,10 @@ const patterns=[
 ].map(([id,s])=>[id,s.split(' ').map(key=>({key,forms:names[key].split(' ').map(norm)}))]);
 function compound(text,parts,i,pattern){
  if(i+pattern.length>parts.length)return false;
+ if(pattern[0].key==='Iulius'&&i){
+  const before=parts[i-1];
+  if(/^(?:l|lucius|lucii|lucio|lucium|sex|sextus|sexti|sexto|sextum|ti|tiberius|tiberio|tiberium|c|gaius|gaio|gaium|gai)$/u.test(before.key)&&/^\.?\s*$/u.test(text.slice(before.end,parts[i].start)))return false;
+ }
  let cases=[0,1,2,3,4,5];
  for(let j=0;j<pattern.length;j++){
   const t=parts[i+j],{key,forms}=pattern[j];

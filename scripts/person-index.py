@@ -56,15 +56,39 @@ def index(code,text,ref=''):
    elif ref.startswith(('5.','6.')):key='mcy'
    elif not ref.startswith(('1.52.','2.34.','3.','8.46.')):continue
   if key=='ant' and code=='C' and (prev in ('c','gaio','gaium') or ref.startswith('2.')):continue
+  if key=='dom' and ref in ('3.34','3.36','3.37','3.38','3.78','3.79','3.89'):key='dcv'
+  if key=='cqu':
+   if ref in ('3.34','3.35','3.36','3.56'):key='clu'
+   elif ref in ('3.5','3.101'):key='cga'
+   elif ref not in ('1.2','2.19','2.21'):continue
+  if key=='ccm':
+   if ref=='1.2' and prev=='m':key='mcm'
+   elif ref not in ('1.14','3.5'):continue
+  if key=='cde' and ref not in ('3.20','3.21','3.22'):continue
   if key=='dom' and (not ref.startswith(('1.','2.','3.99')) or ref=='2.42' or prev=='cn'):continue
-  if key=='vra' and not (ref.startswith('2.2') or ref.startswith(('2.3','2.4')) or prev.startswith('atti')):continue
+  if key=='vra':
+   if prev=='quintilius' and ref in ('1.23','2.28'):key='qva'
+   elif not (ref in ('1.13','1.31') or ref.startswith(('2.2','2.3','2.4'))):continue
+  if key=='gal':
+   if ref.startswith('2.'):key='gb2'
+   elif not ref.startswith(('3.','8.50.4')):continue
+  if key=='sx' and prev not in ('t','titum','tito','titus'):continue
+  if key=='lsp':
+   if prev in ('l','lucii') or ref in ('1.1','1.2','1.4','1.5','1.14','3.4','3.96'):key='lcr'
+   elif ref in ('1.15','1.16','1.21','1.22','1.23','3.83'):pass
+   elif not (after.startswith('spinth') or prev in ('spintherque','p')):continue
+  if key=='ptx':
+   if after.startswith('patr') or prev.startswith('patr') or ref in ('3.108','3.109','3.110','3.112','3.4'):key='ptp'
+   elif ref not in ('3.103','3.107'):continue
+  if key=='cyr' and words[i+1:i+3]==['τον','αρχαιον']:key='old'
   if key=='ep' and not ref.startswith(('7.38.','7.39.','7.40.')):continue
   if key=='cin' and not ref.startswith(('5.3.','5.4.','5.56.','5.57.','6.8.')):continue
   if key=='fab' and prev not in ('c','gaius','gaio','gaium','gai'):continue
   if key in ('kat','dion','timo','eum') and ref!={'kat':'abo024','dion':'abo010','timo':'abo013','eum':'abo018'}[key]:continue
   if key=='div' and ref=='2.4.7':key='div2'
   if key=='qui' and prev in ('marco','m','marcus'):continue
-  if key=='cyr' and any(v.startswith('παλαι') or v.startswith('πρεσβυτερ') for v in words[max(0,i-3):i+4]):continue
+  if key=='cyr' and any(v.startswith(('παλαι','αρχαι')) or v.startswith('πρεσβυτερ') for v in words[max(0,i-3):i+4]):continue
+  if key=='pau' and ref!='abo004':continue
   if key=='mil' and ref!='abo001':continue
   if key=='att' and ref!='abo025':continue
   if key=='ham' and ref not in ('abo022','abo023'):continue
@@ -76,6 +100,9 @@ def index(code,text,ref=''):
 for p in sorted(w.glob('*.json')):
  code={'phi0448.phi001':'G','phi0448.phi002':'C','phi0588':'N','phi0690':'E','phi0959':'O','latinlibrary':'R','phi0119':'P'}
  which=next(v for u,v in code.items() if p.name.startswith(u))
+ if which=='P':
+  index(which,' '.join(l['t'] for l in json.loads(p.read_text())['lines'] if l['k']!='h'))
+  continue
  for line in json.loads(p.read_text())['lines']:
   if line['k']!='h':index(which,line['t'],p.name.split('.')[1] if which=='N' else line.get('c',''))
 xml={'lysias-1':'L','plato-crito':'K','plato-protagoras':'T','xenophon-anabasis':'X','apollodorus-library':'A','apollodorus-epitome':'B'}
