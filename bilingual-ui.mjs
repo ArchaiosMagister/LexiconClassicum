@@ -1,3 +1,4 @@
+import {identifyPeople} from './people.mjs';
 import {readingVarieties} from './lexicon-greek-tags.mjs';
 import {expandGreek} from './recovery.mjs';
 import {suggestions,collectStudy,paintStudy} from './study-view.mjs';
@@ -122,6 +123,51 @@ for(const [id,input,fn] of [
  };
 }
 const greekInput=$('grc-query');
+
+// Render a person as a passage annotation. Each word remains independently searchable.
+const personBox=node('section','');
+personBox.id='person-results';
+personBox.setAttribute('aria-label','Personas identificadas');
+personBox.setAttribute('aria-live','polite');
+personBox.hidden=true;
+$('grc-search-form').after(personBox);
+function showPeople(field){
+ const text=field.value;
+ const matches=identifyPeople(text);
+ personBox.replaceChildren();
+ personBox.hidden=!matches.length;
+ const displayed=new Set();
+ for(const hit of matches){
+  if(displayed.has(hit.id))continue;
+  displayed.add(hit.id);
+  const card=node('article','');
+  card.className='school-reading';
+  const title=node('strong',hit.head);
+  title.lang=/\p{Script=Greek}/u.test(hit.head)?'grc':'la';
+  card.append(title,node('p',hit.meaning),node('small',hit.source+' · Analizar por separado '));
+  const terms=text.slice(hit.start,hit.end).match(/\p{L}[\p{L}\p{M}]*/gu)??[];
+  for(const term of terms){
+   card.append(' ',button(term,()=>{
+    field.value=term;
+    field.dispatchEvent(new Event('input',{bubbles:true}));
+    field.form.requestSubmit();
+   }));
+  }
+  personBox.append(card);
+ }
+ return matches.length>0;
+}
+for(const field of [common,greekInput]){
+ field.addEventListener('input',()=>showPeople(field));
+ field.form.addEventListener('submit',e=>{
+  if(!showPeople(field))return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  document.body.dataset.consulted='true';
+  field.blur();
+ },true);
+}
+
 const greekOptions=()=>({mode:$('grc-notation').value,betaToUnicode:globalThis.GreekUtil.betaToUni});
 const convertGreek=value=>greekInputPreview(value,greekOptions());
 let greekTyping={raw:'',display:''};

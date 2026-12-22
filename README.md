@@ -1,6 +1,6 @@
 # Lexicon Classicum
 
-Diccionario escolar de latín y griego. La web **1.2.2** incorpora Gaffiot 2016, Bailly 4.8, Collatinus, Eulexis y repertorios de respaldo. Uso docente no comercial.
+Diccionario escolar de latín y griego. La web **1.3.0** incorpora Gaffiot 2016, Bailly 4.8, Collatinus, Eulexis y repertorios de respaldo. Uso docente no comercial.
 
 [Motor compartido y conexión de aplicaciones](integraciones/v1/README.md) · [Pruebas de reconocimiento, glosas y morfología](docs/consulta-escolar.md)
 
@@ -89,3 +89,11 @@ La API de Apertium usa el servidor principal y, ante un error temporal, su servi
 En consultas automáticas en español, el puente compartido coteja la identidad del lector con el lema y el identificador de Lexicon. Una glosa española inequívoca de una lectura exacta tiene prioridad. Las selecciones de análisis y las correcciones manuales se mantienen. Si falta evidencia, se conserva la propuesta del lector. El anfitrión sigue a cargo de la segmentación y del contexto. En Kibotos la consulta léxica se presenta junto al análisis del pasaje.
 
 La comparación de lectores se ejecuta en GitHub Actions con textos públicos. Cuenta la presencia de al menos una glosa por aparición y contrasta por separado los lemas de Kibotos. Estas medidas no certifican el sentido contextual.
+
+### Personas en contexto
+
+Escribe *Titus Labienus*, *T. Labienum* o *Iulius Cæsar*. En un pasaje pega también las palabras que rodean el nombre. Para abrir las fichas morfológicas usa los botones de cada palabra. Una identificación requiere un nombre compuesto de la lista con casos compatibles o la coincidencia de siete palabras en la posición indexada. La búsqueda funciona en el navegador. El índice contiene firmas de texto, sin consultas remotas por palabra.
+
+El motor expone `identifyPeople(text)`. Devuelve posiciones UTF-16 de inicio y fin, identificador de persona, enunciado, traducción, nota y procedencia. En el puente escolar los homónimos con identidades distintas conservan su traducción común en los glosarios agrupados por lema. Las identificaciones quedan en cada aparición. Las variantes ortográficas y los extractos breves pueden impedir una coincidencia. El repertorio es selectivo.
+
+Fuentes de los pasajes y de las notas escolares: ediciones Perseus de César e Hircio (BG I–VIII y BC I–III), Nepote, Plauto, Virgilio y Ovidio en Scrinium, Eutropio (The Latin Library), discursos y textos del banco PAU de Scrinium, y ediciones Perseus de Pseudo-Apolodoro, Jenofonte, Lisias y Platón distribuidas por Kibotos. Las notas son síntesis editoriales de Lexicon. Para reproducir las firmas, ejecutar `python3 scripts/person-index.py RUTA_SCRINIUM RUTA_KIBOTOS` desde la raíz con las bibliotecas compiladas. Las reglas de atribución por pasaje están en ese script.
