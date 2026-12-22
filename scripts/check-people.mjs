@@ -26,5 +26,21 @@ try{
   return a.tokens[0].cands[0].trad;
  });
  assert.match(result,/Tito Labieno/);
+ for(const host of ['GeneradorExamenes','ThesaurusScriptorumLatinorum']){
+   const p=await browser.newPage({serviceWorkers:'block'});
+   for(const name of ['people.mjs','person-index.mjs','school-engine.mjs']){
+    await p.route('**/'+name,route=>route.fulfill({path:name,contentType:'text/javascript'}));
+   }
+   await p.goto('https://archaiosmagister.github.io/'+host+'/',{waitUntil:'domcontentloaded'});
+   const info=await p.evaluate(async host=>{
+    const api=host==='GeneradorExamenes'?await window.loadLexiconBackup():await import('./modulos/examinator/lexicon-backup/puente.mjs');
+    const {tokens}=await api.query('Titus Labienus venit. Titus manet.','es');
+    return tokens.map(t=>[t.w,t.person?.id,t.cands.map(c=>[c.lemma,c.trad])]);
+   },host);
+   console.log(host,JSON.stringify(info).slice(0,600));
+   assert.ok(info.some(([word,id])=>word==='Labienus'&&id==='lab'));
+   assert.ok(info.filter(([word])=>word==='Titus').every(([,id])=>!id));
+   await p.close();
+ }
  console.log('Personas verificadas en la web y el puente escolar');
 }finally{await browser.close()}
