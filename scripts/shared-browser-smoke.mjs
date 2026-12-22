@@ -14,16 +14,16 @@ for(const type of [chromium,webkit]){
     await page.route('**/*',route=>new URL(route.request().url()).origin===new URL(base).origin?route.continue():route.abort());
     await page.goto(new URL('/GeneradorExamenes/',base).href);
     const connected=await page.evaluate(async()=>{
-      await window.ExaminaVocabulary.courseReady;
+      const ready=await window.ExaminaVocabulary.courseReady;
       const module=await import('/ThesaurusScriptorumLatinorum/modulos/shared/scrinium-lexico/reading-controls.mjs');
       const engine=await module.lexicalEngine();
       const text="Successit ei C. Caesar, cognomento Caligula, Drusi, privigni Augusti, et ipsius Tiberii nepos, sceleratissimus ac funestissimus et qui etiam T";
       const hits=engine.detect(text,{automaticPolicy:'suggest-only'});
       const plan=engine.vocabularyPlan(hits,{mode:'all'});
       const hit=plan.suggestions.find(h=>h.contextNote?.includes('Calígula'));
-      return [window.ExaminaVocabulary.analyze.name,!!hit&&engine.selectionAt(hits,hit.start).suggestions.some(h=>h.contextNote===hit.contextNote)];
+      return [ready,!!hit&&engine.selectionAt(hits,hit.start).suggestions.some(h=>h.contextNote===hit.contextNote)];
     });
-    assert.deepEqual(connected,['',true]);
+    assert.deepEqual(connected,[true,true]);
     const results=await page.evaluate(async path=>{
       const a=await window.loadLexiconBackup(),b=await import(path);
       const text='Norat amaverunt transiri ignotumzzzz';
