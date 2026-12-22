@@ -1,3 +1,8 @@
+import * as contextRules from './school-context.mjs';
+import {suggestUnits} from './school-units.mjs';
+export {contextRules,suggestUnits};
+export * as courseVocabulary from './school-course.mjs';
+export {vocabularyPlan,selectionAt} from './school-recognizer.mjs';
 import {annotatePeople,identifyExpressions} from './people.mjs';
 export {identifyPeople,identifyExpressions,identifyUnits} from './people.mjs';
 // Public browser contract. Input words never go into URLs or request bodies.
@@ -131,7 +136,9 @@ export async function complete(result,text,locale='es'){
     }
   }
   const annotated=annotatePeople(tokens,text,locked);
-  return {...result,...annotated,people:mergeSpans(result.people,annotated.people),
+  const contextual=contextRules.contextualReadings(tokens,text);
+  const groups=/\p{Script=Latin}/u.test(text)?suggestUnits(text):null;
+  return {...result,...annotated,contextual,unitSuggestions:groups?.suggestions??[],people:mergeSpans(result.people,annotated.people),
     expressions:mergeSpans(result.expressions,identifyExpressions(text))};
 }
 

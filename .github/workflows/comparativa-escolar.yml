@@ -23,14 +23,14 @@ jobs:
             git clone --depth 1 https://github.com/ArchaiosMagister/$app.git build/apps/$app
             git -C build/apps/$app rev-parse HEAD
           done
-          for app in build/apps/*; do
-            echo "Bancos y controles $app"
-            git -C "$app" ls-files | grep -Ei '(^tests/[^/]+\.test.mjs|^tests/scrinium-lexico/|treebank|golden|ratified|reviewed|gold-standard|morphology.*json$)' | head -180 || true
-          done
-          (cd build/apps/GeneradorExamenes && npm run vocabulary:test)
+          node scripts/audit-school-context.mjs
+          node --test school-fusion.test.mjs
+          (cd build/apps/Kibotos && node --test tests/{teacher-morphology,teacher-readings,external-annotations,analysis-backup,analysis-archive,annotation-alignment}.test.mjs)
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium webkit
           (cd build/apps/ThesaurusScriptorumLatinorum && npm ci && npm run build)
+          (cd build/apps/GeneradorExamenes && npm run vocabulary:test)
+          (cd build/apps/ThesaurusScriptorumLatinorum && node --test tests/latin-fusion.test.mjs tests/vocabulary-corrections.test.mjs tests/scrinium-lexico/{pau-review,personas,recognizer}.test.mjs)
           mkdir -p build/www
           node scripts/build-release.mjs build/www/LexiconClassicum
           cd build/www
