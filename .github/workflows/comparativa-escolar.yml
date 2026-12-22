@@ -1,11 +1,12 @@
 name: Comparativa de bancos escolares
 on:
-  push:
-    branches: [codex/lexico-comun-corpus-v1]
+  pull_request:
+    branches: [main]
 permissions:
   contents: read
 jobs:
   corpus:
+    if: github.head_ref == 'codex/lexico-comun-corpus-v1'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
