@@ -45,7 +45,7 @@ try{
             if(errors.length)throw Error(errors.join(', '));
             const usable=entries.filter(e=>e.lemma&&e.meaning);
             const es=usable.some(e=>e.meaningLanguage==='es'&&!e.provisional);
-            return {rows:entries.map(e=>[e.lemma,e.meaning,e.provisional?'ia':e.meaningLanguage,e.sourceId,e.pos,e.source,e.exact]),direct:false,lemma:entries.some(e=>e.lemma),es,review:!es&&usable.some(e=>e.provisional),english:!es&&usable.some(e=>e.meaningLanguage==='en'),gloss:usable.length>0};
+            return {readings:entries.map(({lemma,pos,morphos,sourceId,schoolId})=>({lemma,pos,morphos,sourceId,schoolId})),rows:entries.map(e=>[e.lemma,e.meaning,e.provisional?'ia':e.meaningLanguage,e.sourceId,e.pos,e.source,e.exact]),direct:false,lemma:entries.some(e=>e.lemma),es,review:!es&&usable.some(e=>e.provisional),english:!es&&usable.some(e=>e.meaningLanguage==='en'),gloss:usable.length>0};
           });
         }
         const {lexicon:l}=await import('./app-lexicon.mjs');
@@ -71,6 +71,39 @@ try{
         });
       },{batch,language,shared:process.env.SHARED==='1'});
       batch.forEach((v,j)=>report.set(v,result[j]));
+    }
+    if(process.env.SHARED==='1'){
+      const {contextRules,suggestUnits,identifyPeople}=await import('../school-engine.mjs');
+      let checked=0,proposed=0,units=0,people=0;
+      for(const source of passages){
+        const text=source.normalize('NFC');
+        const pattern=language==='la'?/\p{Script=Latin}[\p{Script=Latin}\p{M}]*/gu:/\p{Script=Greek}[\p{Script=Greek}\p{M}]*[ʼ’᾽᾿']?/gu;
+        let sent=0,last=0;
+        const raw=Array.from(text.matchAll(pattern),({0:w,index:s},i)=>{
+          const cands=report.get(w).readings.map((c,id)=>({...c,lid:id+1,language}));
+          if(/[.;:?!·]/u.test(text.slice(last,s)))sent++;
+          last=s+w.length;
+          const sel=cands.length===1?{lid:1,morpho:cands[0].morphos.length===1?cands[0].morphos[0]:''}:null;
+          return {i,w,s,e:last,sent,cands,sel,language};
+        });
+        const before=JSON.stringify(raw);
+        const context=contextRules.contextualReadings(raw,text);
+        const positions=new Map(raw.map(t=>[t.s,t]));
+        for(const h of context){
+          const t=positions.get(h.start);
+          if(t?.e!==h.end||!t.cands.some(c=>c.lid===h.lid&&c.lemma===h.lemma&&c.morphos.includes(h.morpho)))throw Error('Lectura ajena al análisis '+bank);
+        }
+        if(JSON.stringify(raw)!==before)throw Error('Se alteró el original '+bank);
+        if(context.length&&contextRules.contextualReadings(raw.map(t=>({...t,teacherEdited:true})),text).length)throw Error('Propuesta sobre una corrección '+bank);
+        const names=identifyPeople(text);
+        const groups=language==='la'?suggestUnits(text).suggestions:[];
+        for(const h of [...groups,...names]){
+          if(!(h.start>=0&&h.end>h.start&&h.end<=text.length)||h.exact&&h.exact!==text.slice(h.start,h.end))throw Error('Ancla incorrecta '+bank);
+        }
+        checked+=raw.length;proposed+=context.length;units+=groups.length;people+=names.length;
+      }
+      if(checked!==tokens.length)throw Error('Segmentación incompatible '+bank);
+      console.log('Contexto',bank,{checked,proposed,units,people});
     }
     if(process.env.DETAILS==='1')await writeFile(target+'-'+bank+'.json',JSON.stringify(Object.fromEntries(report)));
     const count=k=>tokens.filter(t=>report.get(t)[k]).length;

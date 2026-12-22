@@ -204,6 +204,10 @@ export function resolveVocabulary({language,input,candidates=[]},indices){
         readings:[parseMorphology('perfecto de indicativo activo, '+person+'ª pers. '+number)]});
     }
   }
+  if(latin&&!rows.some(r=>r.meaning)){
+    const fallback=latinSchoolForms.get(fold(input));
+    if(fallback)rows.unshift({...fallback,readings:fallback.readings.map(raw=>parseMorphology(raw))});
+  }
   const supplement=corpusEntry(language,input);
   if(supplement&&(supplement.alternative||!rows.some(r=>r.meaning)||supplement.source==='Numeración griega')){
     const same=rows.find(r=>key(language,r.lemma)===key(language,supplement.lemma)&&!r.meaning);
@@ -280,3 +284,38 @@ const attested=new Map([
  ['ἠντεβόλει',['ἀντιβολέω','imperfecto de indicativo activo, 3ª pers. singular']],
  ['ἤμπισχεν',['ἀμπίσχω','imperfecto de indicativo activo, 3ª pers. singular']]
 ]);
+
+// Unmarked vowel length leaves several finite forms ambiguous.
+const latinSchoolForms=new Map();
+function addLatinForms(schoolId,lemma,meaning,forms){
+  for(const [word,readings] of Object.entries(forms)){
+    latinSchoolForms.set(fold(word),{schoolId,lemma,meaning,pos:'v',readings,
+      source:'Lexicon · formas verbales latinas'});
+  }
+}
+const third=(tense,plural=false)=>tense+', 3ª pers. '+(plural?'plural':'singular');
+const infinitive='infinitivo de presente activo';
+const imperfectIndicative='imperfecto de indicativo activo';
+const perfectPlural=third('perfecto de indicativo activo',true);
+addLatinForms('900001','contemno','despreciar, desdeñar',{
+  contemnebat:[third(imperfectIndicative)],
+  contemnit:[third('presente de indicativo activo')],
+  contemnuntur:[third('presente de indicativo pasivo',true)],
+  contempsit:[third('perfecto de indicativo activo')],
+  contemnant:[third('presente de subjuntivo activo',true)],
+  contemnens:['nominativo','vocativo','acusativo neutro'].map(c=>'participio de presente activo, '+c+' singular'),
+  contemnere:[infinitive,'presente de indicativo pasivo, 2ª pers. singular',
+    'futuro de indicativo pasivo, 2ª pers. singular','presente de imperativo pasivo, 2ª pers. singular'],
+  contempserunt:[perfectPlural],
+  contempsissent:[third('pluscuamperfecto de subjuntivo activo',true)],
+  contemnerent:[third('imperfecto de subjuntivo activo',true)],
+  contempserint:[third('futuro perfecto de indicativo activo',true),third('perfecto de subjuntivo activo',true)]
+});
+addLatinForms('900002','effugio','escapar, evitar, huir de',{
+  effugere:[infinitive,perfectPlural],
+  effugerit:[third('futuro perfecto de indicativo activo'),third('perfecto de subjuntivo activo')],
+  effugiebat:[third(imperfectIndicative)],
+  effugit:[third('presente de indicativo activo'),third('perfecto de indicativo activo')],
+  effugerent:[third('imperfecto de subjuntivo activo',true)],
+  effugiebant:[third(imperfectIndicative,true)]
+});

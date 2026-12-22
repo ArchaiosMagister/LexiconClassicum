@@ -45,3 +45,14 @@ Servir las aplicaciones compiladas bajo el mismo origen en las rutas `/LexiconCl
 ```sh
 node scripts/shared-browser-smoke.mjs http://127.0.0.1:8964/
 ```
+
+## Reglas compartidas y revisión
+
+El método `complete` conserva la selección del lector y ofrece en campos separados las sugerencias de contexto (`contextual`), los nombres y expresiones del repertorio PAU (`unitSuggestions`) y las coincidencias con la edición griega (`editorialGreek`). Cada aplicación decide qué mostrar. Al abrir un documento guardado deben conservarse sus correcciones. Una coincidencia literal con un pasaje editado no certifica el resto de la frase.
+
+- `api.contextRules.contextualReadings(tokens,text)` coteja candidatos F04 de una lectura nueva. `combineLatin`, `recoverNames`, `markPraenomina`, `identifyNumerals` y `schoolGlosses` admiten los contratos de Scrinium. Las funciones de integración que llaman al lector nativo necesitan el adaptador del editor.
+- `api.suggestUnits(text)` utiliza el repertorio de Scrinium en modo de sugerencia. `api.vocabularyPlan` permite consultar las unidades por selección.
+- `api.courseVocabulary` aporta las funciones puras `analyze`, `passivePhrases`, `entries`, `classifyVocabularyEntry` y `vocabularyGroups` de Generador. Reciben los datos y el banco de la aplicación. [Vocabulario F04](vocabulario.md).
+- `api.contextRules` incluye la validación de dependencias, el análisis de etiquetas, la crasis, la elisión y los enunciados escolares de Kibotos. `editorialGreek(text)` exige una ventana literal del corpus público. Las predicciones automáticas quedan excluidas de esta referencia.
+
+Las pruebas de integración usan Generador 6e4e900, Scrinium 69bdc29 y Kibotos 0380cf4. La comparación de salidas mide compatibilidad. La auditoría de contexto distingue los testimonios revisados, las propuestas pendientes de precisión y los controles de integridad sin respuesta docente. Las funciones nuevas requieren que los consumidores las invoquen. La actualización por manifiesto cubre las llamadas ya conectadas.
