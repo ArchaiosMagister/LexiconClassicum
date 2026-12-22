@@ -2,7 +2,7 @@
 import {mkdir,readFile,writeFile,copyFile,mkdtemp,rm} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-import {gzipSync} from 'node:zlib';
+import {gzipSync,gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {BAILLY_PIN} from '../bailly-install.mjs';
@@ -36,18 +36,34 @@ export async function prepareReference(out,{companion=false}={}){
   await writeFile(join(out,'grc-citations.json.gz'),gzipSync(citations));
   if(!companion){
     const gaffiot=await acquire(join(local,'gaffiot.json'),SOURCE.url,'4ece01f2d1f5a5ab83bbc437776d737a31fd4186fd1b53571e42031ec24dcc30');
-    const archive=await acquire(join(local,'bailly.zip'),'https://chaerephon.e-monsite.com/medias/files/bailly.zip',BAILLY_PIN.archiveSha256);
+    const archive=await acquire(join(local,'bailly.zip'),'https://chaerephon.e-monsite.com/medias/files/bailly.zip',BAILLY_PIN.archiveSha256).catch(error=>{
+      if(!/HTTP (403|429|5\d\d)/u.test(error.message))throw error;
+      console.warn('Origen de Bailly no disponible. Verificando la edición publicada.');
+      return null;
+    });
     const tmp=await mkdtemp(join(out,'.stardict-'));
     try{
-      await writeFile(join(tmp,'bailly.zip'),archive);
-      // Lossless format conversion. Every index and article is reconstructed and checked.
-      execFileSync('python3',[join(root,'scripts/convert-bailly.py'),join(tmp,'bailly.zip'),join(tmp,'bailly.json')]);
-      const bailly=await readFile(join(tmp,'bailly.json'));
+      let bailly,license;
+      const licenseHash='774dfdc6224f6f8f5c2281c9d6f22a5662e5348dd2c783c00507cc1d6db9957b';
+      if(!archive){
+        const base='https://archaiosmagister.github.io/LexiconClassicum/build/reference/';
+        const res=await fetch(base+'bailly.json.gz',{signal:AbortSignal.timeout(120000)});
+        if(!res.ok)throw Error('Copia de Bailly no disponible · HTTP '+res.status);
+        bailly=gunzipSync(Buffer.from(await res.arrayBuffer()),{maxOutputLength:BAILLY_PIN.bytes});
+        license=await acquire(join(tmp,'Bailly-LICENCE.txt'),base+'Bailly-LICENCE.txt',licenseHash);
+      }else{
+        await writeFile(join(tmp,'bailly.zip'),archive);
+        // Lossless format conversion. Every index and article is reconstructed and checked.
+        execFileSync('python3',[join(root,'scripts/convert-bailly.py'),join(tmp,'bailly.zip'),join(tmp,'bailly.json')]);
+        bailly=await readFile(join(tmp,'bailly.json'));
+        license=execFileSync('unzip',['-p',join(tmp,'bailly.zip'),'*LICENCE.txt']);
+      }
+      if(digest(license)!==licenseHash)throw Error('Licencia de Bailly no verificada.');
       if(digest(bailly)!==BAILLY_PIN.sha256)throw Error('Conversión de Bailly distinta de la verificada.');
       for(const [name,bytes] of Object.entries({gaffiot,bailly,'eulexis-local':eulexis})){
         await writeFile(join(out,name+'.json.gz'),gzipSync(bytes));
       }
-      await writeFile(join(out,'Bailly-LICENCE.txt'),execFileSync('unzip',['-p',join(tmp,'bailly.zip'),'*LICENCE.txt']));
+      await writeFile(join(out,'Bailly-LICENCE.txt'),license);
     }finally{await rm(tmp,{recursive:true,force:true});}
   }
   const generated=new Set();
