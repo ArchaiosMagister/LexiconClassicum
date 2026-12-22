@@ -7,7 +7,7 @@ permissions:
 jobs:
   corpus:
     if: github.head_ref == 'codex/lexico-comun-corpus-v1'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -33,7 +33,7 @@ jobs:
           ln -s ../apps/Kibotos .
           ln -s ../apps/ThesaurusScriptorumLatinorum/dist ThesaurusScriptorumLatinorum
       - run: |
-          python3 -m http.server 8965 --bind 127.0.0.1 --directory build/www &
+          python3 -m http.server 8965 --bind 127.0.0.1 --directory build/www 2>build/http.log &
           server=$!
           trap 'kill "$server"' EXIT
           url=http://127.0.0.1:8965/
