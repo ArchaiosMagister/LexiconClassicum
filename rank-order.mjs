@@ -1,0 +1,97 @@
+import latin from './rank-la.mjs';
+import greek from './rank-grc.mjs';
+import {features,labels,wordKey} from './rank-features.mjs';
+import {caseOf} from './probability.mjs';
+
+const models=new Map();
+function model(lang){
+ if(!models.has(lang)){
+  const data=lang==='la'?latin:greek;
+  const m=Object.fromEntries(['signature','tri','bi','uni','lemmas','forms'].map(k=>[k,new Map(data[k])]));
+  m.weights=new Map(data.weights.map(([key,...values])=>[key,values]));
+  models.set(lang,m);
+ }
+ return models.get(lang);
+}
+const protectedRow=t=>t?.locked||t?.manual||t?.lexLocked||t?.teacherEdited||t?.atlManualReading||
+ t?.confirmed||t?.preferred||t?.note||t?.eHead||t?.eTrad||t?.eNote;
+const get=(m,k)=>m.get(k)||0;
+export function orderEntries(entries,word,lang){
+ if(entries.length<2||entries.some(protectedRow))return entries;
+ const m=model(lang),w=wordKey(word,lang),observed=m.forms.get(w);
+ const score=(c,i)=>{
+  const l=wordKey(c.lemma||'',lang);
+  const hits=observed?.find(([key])=>key===l)?.[1]||0;
+  const freq=get(m.lemmas,l);
+  const exact=c.exact===false?-2.5:c.exact===true ? .35:0;
+  const proper=/^\p{Lu}/u.test(c.lemma);
+  const caps=proper&&/^\p{Ll}/u.test(word)?-1.6:0;
+  return 3*Math.log1p(hits)+.40*Math.log1p(freq)+exact+caps-.65*Math.log1p(i);
+ };
+ return entries.map((c,i)=>({c,s:score(c,i)})).sort((a,b)=>b.s-a.s).map(o=>o.c);
+}
+
+// Viterbi on adjacent case tags, with a non-nominal state. Only attested
+// alternatives participate. The result is a view, never a persisted choice.
+function segment(ts,lang,prior){
+ const m=model(lang),words=ts.map(t=>wordKey(t.w,lang));
+ const rows=ts.map((t,i)=>{
+  const fixed=protectedRow(t)||protectedRow(t.sel)||t.cands?.some(protectedRow);
+  const choices=orderEntries(t.cands??[],t.w,lang);
+  const hint=prior.get(t.s);
+  const id=t.sel?.lid??hint?.lid;
+  const c=id!=null?choices.find(x=>x.lid===id):choices[0];
+  const all=c?.morphos??[];
+  const required=caseOf(t.sel?.morpho)||caseOf(hint?.morpho)||hint?.evidence?.case?.label;
+  const cases=[...new Set(all.map(caseOf).filter(Boolean))].filter(k=>!required||k===required);
+  const scores=new Array(6).fill(0);
+  if(cases.length>1)for(const feature of features(words,i,m.signature)){
+   const v=m.weights.get(feature);
+   if(v)for(let k=0;k<6;k++)scores[k]+=v[k]/100;
+  }
+  const options=cases.map(label=>String(labels.indexOf(label)));
+  return {t,c,fixed,hint,options:options.length?options:['x'],scores};
+ });
+ let states=new Map([['^^',{score:0}]]);
+ for(const {options,scores} of rows){
+  const next=new Map();
+  for(const [ab,path] of states)for(const z of options){
+   const bc=ab[1]+z;
+   const bg=(get(m.bi,bc)+1)/(get(m.uni,ab[1])+7);
+   const transition=(get(m.tri,ab+z)+12*bg)/(get(m.bi,ab)+12);
+   const score=path.score+(scores[z]||0)+.38*Math.log(transition);
+   if(!next.has(bc)||score>next.get(bc).score)next.set(bc,{score,z,path});
+  }
+  states=next;
+ }
+ let best=[...states.values()].sort((a,b)=>b.score-a.score)[0];
+ const result=[];
+ for(let i=rows.length-1;i>=0;i--){
+  const {t,c,fixed,hint}=rows[i],label=labels[best.z];
+  best=best.path;
+  if(fixed||!c||c.lid==null||t.sel?.morpho||c.provisional||hint?.morpho)continue;
+  const alternatives=(c.morphos??[]).filter(m=>caseOf(m)===label);
+  if(!alternatives.length&&t.cands.length<2)continue;
+  result.push({start:t.s,end:t.e,word:t.w,lid:c.lid,lemma:c.lemma,
+   case:label??null,morpho:alternatives.length===1?alternatives[0]:'',certified:false,model:'UD-order/1'});
+ }
+ return result.reverse();
+}
+export function rankSentence(tokens,text,prior=[]){
+ if(typeof text!=='string'||!Array.isArray(tokens))return [];
+ const protectedAt=new Map(prior.map(h=>[h.start,h])),result=[];
+ let group=[],lang;
+ function flush(){
+  if(group.length)result.push(...segment(group,lang,protectedAt));
+  group=[];
+ }
+ for(const t of tokens){
+  if(!t||!Number.isInteger(t.s)||!Number.isInteger(t.e)||t.s<0||t.e<=t.s||t.e>text.length||text.slice(t.s,t.e)!==t.w)return [];
+  const prev=group.at(-1),current=/^\p{Script=Greek}/u.test(t.w)?'grc':/^\p{Script=Latin}/u.test(t.w)?'la':null;
+  if(prev&&(current!==lang||prev.sent!==t.sent||/[.;:?!·\n]/u.test(text.slice(prev.e,t.s))))flush();
+  if(!current)continue;
+  lang=current;group.push(t);
+ }
+ flush();
+ return result;
+}

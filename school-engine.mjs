@@ -1,3 +1,5 @@
+import {orderEntries,rankSentence} from './rank-order.mjs';
+export {orderEntries,rankSentence};
 import * as contextRules from './school-context.mjs';
 import {suggestUnits} from './school-units.mjs';
 export {contextRules,suggestUnits};
@@ -31,7 +33,7 @@ async function prepare(language){
   }
   await ready.get(language);
 }
-export async function analyzeWords(words,{language='la'}={}){
+export async function analyzeWords(words,{language='la',order='ranked'}={}){
   if(!['la','grc'].includes(language)||!Array.isArray(words)||words.length>500)throw TypeError('Consulta escolar no válida');
   if(!words.length)return [];
   await prepare(language);
@@ -60,7 +62,7 @@ export async function analyzeWords(words,{language='la'}={}){
         provisional:!!row.provisional,exact:c?.exact??null,pos:row.pos,via:c?.via,
         head:lines[0]?.entry||row.school||row.lemma,lines,morphos:(c?.readings?.length?c.readings:row.readings??[]).map(r=>r.raw)};
     });
-    return {schema,language,input:words[i],entries,errors,selected:null};
+    return {schema,language,input:words[i],entries:order==='source'?entries:orderEntries(entries,words[i],language),errors,selected:null};
   });
 }
 const missing=value=>!value?.trim()||/^(?:adj|pron|tr|intr|ac|1|\+ (?:ind|Acc)|[-–—…]+|\[traducción pendiente\])$/iu.test(value.trim());
@@ -95,7 +97,7 @@ export async function complete(result,text,locale='es'){
     if(!pending.length)continue;
     const words=[...new Set(pending.map(({t})=>t.w))],byWord=new Map();
     for(let i=0;i<words.length;i+=500){
-      for(const row of await analyzeWords(words.slice(i,i+500),{language}))byWord.set(row.input,row.entries);
+      for(const row of await analyzeWords(words.slice(i,i+500),{language,order:'source'}))byWord.set(row.input,row.entries);
     }
     for(const {t:token,n} of pending){
       const entries=byWord.get(token.w);
@@ -140,8 +142,9 @@ export async function complete(result,text,locale='es'){
   const prior=contextRules.deterministicReadings(tokens,text);
   const probabilistic=contextRules.probabilisticReadings(tokens,text,prior);
   const contextual=prior.concat(probabilistic.filter(h=>h.morpho)).sort((a,b)=>a.start-b.start);
+  const ranking=rankSentence(tokens,text,[...probabilistic,...prior,...contextRules.editorialGreek(text)]);
   const groups=/\p{Script=Latin}/u.test(text)?suggestUnits(text):null;
-  return {...result,...annotated,contextual,probabilistic,editorialGreek:contextRules.editorialGreek(text),unitSuggestions:groups?.suggestions??[],people:mergeSpans(result.people,annotated.people),
+  return {...result,...annotated,contextual,probabilistic,ranking,editorialGreek:contextRules.editorialGreek(text),unitSuggestions:groups?.suggestions??[],people:mergeSpans(result.people,annotated.people),
     expressions:mergeSpans(result.expressions,identifyExpressions(text))};
 }
 

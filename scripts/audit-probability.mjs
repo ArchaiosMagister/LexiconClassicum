@@ -34,7 +34,7 @@ try{
     const words=forms.slice(i,i+200);
     const results=await page.evaluate(async({language,words})=>{
       const api=await (await import('./client-v1.mjs')).lexiconSchool();
-      return (await api.analyzeWords(words,{language})).map(({entries,errors})=>{
+      return (await api.analyzeWords(words,{language,order:'source'})).map(({entries,errors})=>{
        if(errors.length)throw Error(errors.join(', '));
        return entries.map(({lemma,morphos,exact,provisional,pos},lid)=>({lemma,morphos,exact,provisional,pos,lid,language}));
       });
