@@ -40,4 +40,5 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           sleep 2
+          curl --retry 3 -fsSL https://raw.githubusercontent.com/ArchaiosMagister/LexiconClassicum/72d7fb71db16d553e3a23c8203aa02887c2ec5a5/rank-order.mjs -o baseline-order.mjs
           node scripts/compare-readers.mjs http://127.0.0.1:8965/LexiconClassicum/ build/apps/{GeneradorExamenes,ThesaurusScriptorumLatinorum,Kibotos}
