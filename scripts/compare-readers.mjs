@@ -84,7 +84,7 @@ try{
    await fill(seqs.flat().filter(valid).map(t=>t.word));
    const metrics=()=>({found:0,any:0,first:0,rank:0,caseAny:0,caseFirst:0,caseRank:0,gloss:0,changes:0});
    const scores=[metrics(),metrics(),metrics()];const delta={plus:0,minus:0,casePlus:0,caseMinus:0};let n=0,cases=0,amb=0,union=0;
-   const hybrid={lemma:[0,0,0,0],joint:[0,0,0,0]};
+   const extra=[0,0,0,0,0];const hybrid={lemma:[0,0,0,0],joint:[0,0,0,0]};
    const trial=[0,0,0,0,0];const independent={n:0,cases:0,lemmas:[0,0,0],joint:[0,0,0]};
 
    for(const seq of seqs){
@@ -105,6 +105,7 @@ try{
     const det=contextRules.deterministicReadings(raw,text);
     const priority=[...hints,...det];
     const safe=new Map(rankSentence(raw,text,priority,{profile:'balanced'}).map(h=>[h.start,h]));
+    const cautious=new Map(rankSentence(raw,text,priority,{profile:'cautious'}).map(h=>[h.start,h]));
     const previous=new Map(publishedRank(raw,text,priority).map(h=>[h.start,h]));
     const ranking=new Map(rankSentence(raw,text,priority).map(h=>[h.start,h]));
     const words=seq.filter(valid).map(t=>t.word);
@@ -163,6 +164,13 @@ try{
        if(external!==base)hybrid[name][external?0:1]++;
        if(combined!==base)hybrid[name][combined?2:3]++;
      }
+     const ch=cautious.get(raw[i].s),cv=orderEntries(pair[0],t.word,language,{profile:'cautious'});
+     const cb=cv.find(e=>e.lid===(ours||ch)?.lid)??cv[0];
+     const cl=key(cb?.lemma)===gold;
+     const cj=cl&&(ours?.evidence?.case?.label||caseOf(ours?.morpho)||ch?.case||caseOf(cb?.morphos[0]))===t.cas;
+     if(cl!==got[2])extra[cl?1:0]++;
+     if(t.cas&&cj!==casesHit[2])extra[cj?3:2]++;
+     if(key(cv[0]?.lemma)===gold&&key(ranked[0]?.lemma)!==gold)extra[4]++;
      if(unseen){
       independent.n++;
       if(t.cas)independent.cases++;
@@ -175,7 +183,7 @@ try{
 
     }
    }
-   console.log('SCORE',JSON.stringify({language,split,n,cases,amb,scores,delta,trial,hybrid,independent}));
+   console.log('SCORE',JSON.stringify({language,split,n,cases,amb,scores,delta,trial,extra,hybrid,independent}));
   }
   for(const [name,passages] of Object.entries(banks)){
     if(!name.startsWith(language+'-'))continue;

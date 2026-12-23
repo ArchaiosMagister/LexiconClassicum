@@ -57,5 +57,6 @@ for(const lang of ['la','grc']){
  }
  evidence.sort(([a],[b])=>a<b?-1:a>b?1:0);
  console.log('SIZE',lang,evidence.length);
- for(let i=0;i<evidence.length;i+=40)console.log('EVIDENCE',lang,JSON.stringify(evidence.slice(i,i+40)));
+ const packed=(await import('../rank-consensus.mjs')).default;
+ if(JSON.stringify(evidence)!==JSON.stringify(packed[lang]))throw Error('Evidencia no reproducible '+lang);
 }
