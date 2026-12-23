@@ -84,6 +84,7 @@ try{
    await fill(seqs.flat().filter(valid).map(t=>t.word));
    const metrics=()=>({found:0,any:0,first:0,rank:0,caseAny:0,caseFirst:0,caseRank:0,gloss:0,changes:0});
    const scores=[metrics(),metrics(),metrics()];const delta={plus:0,minus:0,casePlus:0,caseMinus:0};let n=0,cases=0,amb=0,union=0;
+   const hybrid={lemma:[0,0,0,0],joint:[0,0,0,0]};
    const trial=[0,0,0,0,0];const independent={n:0,cases:0,lemmas:[0,0,0],joint:[0,0,0]};
 
    for(const seq of seqs){
@@ -149,6 +150,19 @@ try{
      if(ok!==got[0])trial[ok?0:1]++;
      if(t.cas&&joint!==casesHit[0])trial[joint?2:3]++;
      if(key(baseline[0]?.lemma)===gold&&key(view[0]?.lemma)!==gold)trial[4]++;
+     // Counterfactual only. Require agreement with Lexicon's experimental
+     // profile and retain any explicit priority. Never compare IDs across engines.
+     const remote=pair[1].find(e=>e.lid===theirs?.lid)??pair[1][0];
+     const remoteCase=caseOf(remote?.morphos[remote.codes.indexOf(theirs?.morpho)])||caseOf(remote?.morphos[0]);
+     const agree=!ours&&!!top?.lemma&&key(top.lemma)===key(remote?.lemma);
+     const agreedCase=agree&&remoteCase&&(h?.case||caseOf(top?.morphos[0]))===remoteCase;
+     for(const [name,base,external,combined] of [
+       ['lemma',got[2],got[1],agree?ok:got[2]],
+       ['joint',casesHit[2],casesHit[1],agreedCase?joint:casesHit[2]]]){
+       if(name==='joint'&&!t.cas)continue;
+       if(external!==base)hybrid[name][external?0:1]++;
+       if(combined!==base)hybrid[name][combined?2:3]++;
+     }
      if(unseen){
       independent.n++;
       if(t.cas)independent.cases++;
@@ -161,7 +175,7 @@ try{
 
     }
    }
-   console.log('SCORE',JSON.stringify({language,split,n,cases,amb,scores,delta,trial,independent}));
+   console.log('SCORE',JSON.stringify({language,split,n,cases,amb,scores,delta,trial,hybrid,independent}));
   }
   for(const [name,passages] of Object.entries(banks)){
     if(!name.startsWith(language+'-'))continue;
