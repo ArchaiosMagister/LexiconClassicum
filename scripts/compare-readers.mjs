@@ -143,7 +143,7 @@ try{
      }
      const firstLost=key(baseline[0]?.lemma)===gold&&key(ranked[0]?.lemma)!==gold;
      const lost=firstLost||got[0]&&!got[2]||t.cas&&casesHit[0]&&!casesHit[2];
-     if(lost){losses++;console.log('REGRESSION',language,split,n,t.word,t.lemma,t.cas);}
+     if(lost){losses++;console.log('REGRESSION',language,split,n,raw[i-1]?.w,t.word,t.lemma,t.cas,update?.case,update?.caseConsensus);}
      const h=safe.get(raw[i].s),view=orderEntries(pair[0],t.word,language,{profile:'balanced'});
      const top=view.find(e=>e.lid===(ours||h)?.lid)??view[0];
      const ok=key(top?.lemma)===gold;

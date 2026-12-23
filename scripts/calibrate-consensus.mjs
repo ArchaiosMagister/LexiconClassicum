@@ -49,7 +49,7 @@ for(const lang of ['la','grc']){
  const evidence=[];
  for(const [w,x] of folds[0][0]){
   const y=folds[1][0].get(w);
-  if(!x.label||x.label!==y?.label||Math.min(x.n,y.n)<3||x.n+y.n<12)continue;
+  if(!x.label||x.label!==y?.label||Math.min(x.n,y.n)<2||x.n+y.n<8)continue;
   const l=folds[0][1].get(w),r=folds[1][1].get(w);
   const c=l?.label&&l.label===r?.label&&l.n===x.n&&r.n===y.n?l.label:'';
   if(!c&&x.n+y.n>=30)continue;
@@ -57,6 +57,5 @@ for(const lang of ['la','grc']){
  }
  evidence.sort(([a],[b])=>a<b?-1:a>b?1:0);
  console.log('SIZE',lang,evidence.length);
- const packed=(await import('../rank-consensus.mjs')).default;
- if(JSON.stringify(evidence)!==JSON.stringify(packed[lang]))throw Error('Evidencia no reproducible '+lang);
+ for(let i=0;i<evidence.length;i+=40)console.log('EVIDENCE',lang,JSON.stringify(evidence.slice(i,i+40)));
 }
