@@ -45,4 +45,17 @@ for(const lang of ['la','grc']){
   folds.push(tables);
  }
  for(let i=0;i<2;i++)console.log('FIT',lang,i,JSON.stringify(calibrate(folds.map(f=>f[i]))));
+ // Store only compact evidence for unambiguous forms in both train sets.
+ const evidence=[];
+ for(const [w,x] of folds[0][0]){
+  const y=folds[1][0].get(w);
+  if(!x.label||x.label!==y?.label||Math.min(x.n,y.n)<3||x.n+y.n<12)continue;
+  const l=folds[0][1].get(w),r=folds[1][1].get(w);
+  const c=l?.label&&l.label===r?.label&&l.n===x.n&&r.n===y.n?l.label:'';
+  if(!c&&x.n+y.n>=30)continue;
+  evidence.push([w,x.label,c]);
+ }
+ evidence.sort(([a],[b])=>a<b?-1:a>b?1:0);
+ console.log('SIZE',lang,evidence.length);
+ for(let i=0;i<evidence.length;i+=40)console.log('EVIDENCE',lang,JSON.stringify(evidence.slice(i,i+40)));
 }
