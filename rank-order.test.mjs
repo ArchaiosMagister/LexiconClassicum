@@ -33,3 +33,8 @@ test('el consenso de frecuencia no desplaza un lema que admite el mismo caso',()
  assert.equal(orderEntries(rows,'ἡμέρας','grc',{profile:'guarded'})[0],rows[1]);
  assert.equal(orderEntries(rows,'ἡμέρας','grc')[0],rows[0]);
 });
+
+test('un neutro plural en -a conserva el acusativo inicial ante una propuesta de nominativo',()=>{
+ const token={s:0,e:3,w:'tua',cands:[{lemma:'tuus',lid:1,morphos:['acusativo plural neutro','nominativo plural neutro']}]};
+ assert.notEqual(rankSentence([token],'tua')[0]?.case,'Nom');
+});

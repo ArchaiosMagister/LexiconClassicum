@@ -103,9 +103,9 @@ try{
     const hints=contextRules.probabilisticReadings(raw,text,contextRules.deterministicReadings(raw,text));
     const det=contextRules.deterministicReadings(raw,text);
     const priority=[...hints,...det];
-    const safe=new Map(rankSentence(raw,text,priority,{profile:'cautious'}).map(h=>[h.start,h]));
+    const safe=new Map(rankSentence(raw,text,priority,{profile:'balanced'}).map(h=>[h.start,h]));
     const previous=new Map(publishedRank(raw,text,priority).map(h=>[h.start,h]));
-    const ranking=new Map(rankSentence(raw,text,priority,{profile:"balanced"}).map(h=>[h.start,h]));
+    const ranking=new Map(rankSentence(raw,text,priority).map(h=>[h.start,h]));
     const words=seq.filter(valid).map(t=>t.word);
     const indices=words.map((w,i)=>dict.get(w)[1].length>1||dict.get(w)[1][0]?.morphos.length>1?i:-1).filter(i=>i>=0);
     const chosen=latin&&indices.length?await page.evaluate(async({words,indices})=>Promise.all(indices.map(index=>window.ask({ctx:{words,index}}))),{words,indices}):[];
@@ -119,7 +119,7 @@ try{
      const got=[],casesHit=[];
      const update=ranking.get(raw[i].s);
      const baseline=publishedOrder(pair[0],t.word,language);
-     const ranked=orderEntries(pair[0],t.word,language,{profile:"balanced"});
+     const ranked=orderEntries(pair[0],t.word,language);
      if(ranked.length!==pair[0].length||ranked.some(e=>!pair[0].includes(e)))throw Error('Pérdida de candidatos');
      for(const [k,entries] of [baseline,pair[1],ranked].entries()){
       const score=scores[k],hint=k===1?theirs:k===2?(ours||update):(ours||previous.get(raw[i].s));
@@ -141,15 +141,14 @@ try{
      }
      const firstLost=key(baseline[0]?.lemma)===gold&&key(ranked[0]?.lemma)!==gold;
      const lost=firstLost||got[0]&&!got[2]||t.cas&&casesHit[0]&&!casesHit[2];
-     if(lost)losses++;
-     const h=safe.get(raw[i].s),view=orderEntries(pair[0],t.word,language,{profile:'cautious'});
+     if(lost){losses++;console.log('REGRESSION',language,split,n,t.word,t.lemma,t.cas);}
+     const h=safe.get(raw[i].s),view=orderEntries(pair[0],t.word,language,{profile:'balanced'});
      const top=view.find(e=>e.lid===(ours||h)?.lid)??view[0];
      const ok=key(top?.lemma)===gold;
      const joint=ok&&(ours?.evidence?.case?.label||caseOf(ours?.morpho)||h?.case||caseOf(top?.morphos[0]))===t.cas;
      if(ok!==got[0])trial[ok?0:1]++;
      if(t.cas&&joint!==casesHit[0])trial[joint?2:3]++;
      if(key(baseline[0]?.lemma)===gold&&key(view[0]?.lemma)!==gold)trial[4]++;
-     if((!ok&&got[0])||(t.cas&&!joint&&casesHit[0]))console.log('LOSS',language,split,t.word,t.lemma,t.cas,top?.lemma,h?.case);
      if(unseen){
       independent.n++;
       if(t.cas)independent.cases++;

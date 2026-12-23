@@ -16,7 +16,7 @@ function model(lang){
 const protectedRow=t=>t?.locked||t?.manual||t?.lexLocked||t?.teacherEdited||t?.atlManualReading||
  t?.confirmed||t?.preferred||t?.note||t?.eHead||t?.eTrad||t?.eNote;
 const get=(m,k)=>m.get(k)||0;
-export function orderEntries(entries,word,lang,{profile='strict'}={}){
+export function orderEntries(entries,word,lang,{profile='cautious'}={}){
  if(entries.length<2||entries.some(protectedRow))return entries;
  const m=model(lang),w=wordKey(word,lang),observed=m.forms.get(w);
  const score=(c,i)=>{
@@ -77,9 +77,7 @@ function segment(ts,lang,prior,profile){
   const next=new Map();
   for(const [ab,path] of states)for(const z of options){
    const bc=ab[1]+z;
-   const bg=(get(m.bi,bc)+1)/(get(m.uni,ab[1])+7);
-   const transition=(get(m.tri,ab+z)+12*bg)/(get(m.bi,ab)+12);
-   const score=path.score+(scores[z]||0)+(contextual?.55:.38)*Math.log(transition);
+   const score=path.score+(scores[z]||0)+(contextual ? .55 : .38)*logTransition(ab[0],ab[1],z);
    if(!next.has(bc)||score>next.get(bc).score)next.set(bc,{score,z,path});
   }
   states=next;
@@ -99,7 +97,11 @@ function segment(ts,lang,prior,profile){
  const result=[];
  for(let i=rows.length-1;i>=0;i--){
   const {t,c,fixed,hint,options,scores}=rows[i],label=labels[best.z];
-  const uncertain=profile!=='full'&&options.length>1&&best.z!==options[0]&&
+  // Neuter plurals in -a are syncretic. Avoid promoting a nominative
+  // over an accusative on distributional evidence alone.
+  const syncretic=profile==='cautious'&&lang==='la'&&words[i].endsWith('a')&&
+   label==='Nom'&&labels[options[0]]==='Acc';
+  const uncertain=syncretic||profile!=='full'&&options.length>1&&best.z!==options[0]&&
    (contextual?margin(i,best.z,scores,options)<(profile==="balanced"?1.5:9):scores[best.z]-Math.max(...options.filter(k=>k!==best.z).map(k=>scores[k]))<(profile==='guarded'?1:12));
   best=best.path;
   if(uncertain||fixed||!c||c.lid==null||t.sel?.morpho||c.provisional||hint?.morpho)continue;
@@ -110,7 +112,7 @@ function segment(ts,lang,prior,profile){
  }
  return result.reverse();
 }
-export function rankSentence(tokens,text,prior=[],{profile='strict'}={}){
+export function rankSentence(tokens,text,prior=[],{profile='cautious'}={}){
  if(typeof text!=='string'||!Array.isArray(tokens))return [];
  const protectedAt=new Map(prior.map(h=>[h.start,h])),result=[];
  let group=[],lang,end=0;
