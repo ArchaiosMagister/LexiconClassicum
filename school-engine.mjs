@@ -1,5 +1,6 @@
 import {orderEntries,rankSentence} from './rank-order.mjs';
 export {orderEntries,rankSentence};
+export {arbitrateSentence} from './rank-order.mjs';
 import * as contextRules from './school-context.mjs';
 import {suggestUnits} from './school-units.mjs';
 export {contextRules,suggestUnits};

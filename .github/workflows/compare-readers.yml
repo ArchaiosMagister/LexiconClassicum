@@ -5,6 +5,16 @@ on:
 permissions:
   contents: read
 jobs:
+  calibracion:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/calibrate-consensus.mjs
   lectores:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -40,4 +50,5 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           sleep 2
+          curl --retry 3 -fsSL https://raw.githubusercontent.com/ArchaiosMagister/LexiconClassicum/72d7fb71db16d553e3a23c8203aa02887c2ec5a5/rank-order.mjs -o baseline-order.mjs
           node scripts/compare-readers.mjs http://127.0.0.1:8965/LexiconClassicum/ build/apps/{GeneradorExamenes,ThesaurusScriptorumLatinorum,Kibotos}

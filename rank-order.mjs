@@ -1,3 +1,5 @@
+import evidence from './rank-consensus.mjs';
+const consensus=Object.fromEntries(Object.entries(evidence).map(([lang,rows])=>[lang,new Map(rows.map(([w,l,c])=>[w,{lemma:l,case:c}]))]));
 import latin from './rank-la.mjs';
 import greek from './rank-grc.mjs';
 import {features,labels,wordKey} from './rank-features.mjs';
@@ -16,7 +18,7 @@ function model(lang){
 const protectedRow=t=>t?.locked||t?.manual||t?.lexLocked||t?.teacherEdited||t?.atlManualReading||
  t?.confirmed||t?.preferred||t?.note||t?.eHead||t?.eTrad||t?.eNote;
 const get=(m,k)=>m.get(k)||0;
-export function orderEntries(entries,word,lang,{profile='strict'}={}){
+export function orderEntries(entries,word,lang,{profile='consensus'}={}){
  if(entries.length<2||entries.some(protectedRow))return entries;
  const m=model(lang),w=wordKey(word,lang),observed=m.forms.get(w);
  const score=(c,i)=>{
@@ -33,12 +35,15 @@ export function orderEntries(entries,word,lang,{profile='strict'}={}){
   const lead=ranked[0].c;
   const support=observed?.find(([key])=>key===wordKey(lead.lemma||'',lang))?.[1]||0;
   const total=observed?.reduce((sum,[,n])=>sum+n,0)||0;
-  if(profile!=='guarded'){
-   if(support<100||support!==total)return entries;
+  if(profile!=='guarded'&&profile!=='balanced'){
+   const backed=profile==='consensus'&&consensus[lang]?.get(w)?.lemma===wordKey(lead.lemma||'',lang);
+   const minimum=backed?12:['cautious','consensus'].includes(profile)?30:100;
+   if(support<minimum||support!==total)return entries;
    // Form frequency cannot distinguish homographs compatible with the same case.
    const sourceCases=new Set((entries[0].morphos??[]).map(caseOf).filter(Boolean));
    if((lead.morphos??[]).some(m=>sourceCases.has(caseOf(m))))return entries;
   }
+  if(profile==='balanced'&&(support<4||support<.9*total))return entries;
   if(lead.provisional||lead.exact===false&&entries[0].exact===true||support<3||support<.8*total)return entries;
  }
  return ranked.map(o=>o.c);
@@ -65,34 +70,55 @@ function segment(ts,lang,prior,profile){
   const options=cases.map(label=>String(labels.indexOf(label)));
   return {t,c,fixed,hint,options:options.length?options:['x'],scores};
  });
+ const contextual=['balanced','cautious','consensus'].includes(profile);
+ function logTransition(a,b,z){
+  const bg=(get(m.bi,b+z)+1)/(get(m.uni,b)+7);
+  const count=get(m.bi,a+b);
+  return Math.log((get(m.tri,a+b+z)+12*bg)/(count+12));
+ }
  let states=new Map([['^^',{score:0}]]);
  for(const {options,scores} of rows){
   const next=new Map();
   for(const [ab,path] of states)for(const z of options){
    const bc=ab[1]+z;
-   const bg=(get(m.bi,bc)+1)/(get(m.uni,ab[1])+7);
-   const transition=(get(m.tri,ab+z)+12*bg)/(get(m.bi,ab)+12);
-   const score=path.score+(scores[z]||0)+.38*Math.log(transition);
+   const score=path.score+(scores[z]||0)+(contextual ? .55 : .38)*logTransition(ab[0],ab[1],z);
    if(!next.has(bc)||score>next.get(bc).score)next.set(bc,{score,z,path});
   }
   states=next;
  }
  let best=[...states.values()].sort((a,b)=>b.score-a.score)[0];
+ const path=[];
+ for(let node=best;node.path;node=node.path)path.push(node.z);
+ path.push('^','^');path.reverse();
+ // Conditional score includes all three overlapping transitions affected by z.
+ function margin(i,z,scores,options){
+  const [a,b,,c,d]=path.slice(i,i+5);
+  function local(k){
+   return scores[k]+.55*(logTransition(a,b,k)+(c?logTransition(b,k,c):0)+(d?logTransition(k,c,d):0));
+  }
+  return local(z)-Math.max(...options.filter(k=>k!==z).map(local));
+ }
  const result=[];
  for(let i=rows.length-1;i>=0;i--){
   const {t,c,fixed,hint,options,scores}=rows[i],label=labels[best.z];
-  const uncertain=profile!=='full'&&options.length>1&&best.z!==options[0]&&
-   scores[best.z]-Math.max(...options.filter(k=>k!==best.z).map(k=>scores[k]))<(profile==='guarded'?1:12);
+  // Neuter plurals in -a are syncretic. Avoid promoting a nominative
+  // over an accusative on distributional evidence alone.
+  const syncretic=['cautious','consensus'].includes(profile)&&lang==='la'&&words[i].endsWith('a')&&
+   label==='Nom'&&labels[options[0]]==='Acc';
+  const support=profile==='consensus'&&consensus[lang]?.get(words[i]);
+  const corroborated=!!support&&support.case===label&&support.lemma===wordKey(c?.lemma||'',lang);
+  const uncertain=syncretic||profile!=='full'&&options.length>1&&best.z!==options[0]&&
+   (contextual?margin(i,best.z,scores,options)<(profile==="balanced"?1.5:corroborated?6:9):scores[best.z]-Math.max(...options.filter(k=>k!==best.z).map(k=>scores[k]))<(profile==='guarded'?1:12));
   best=best.path;
   if(uncertain||fixed||!c||c.lid==null||t.sel?.morpho||c.provisional||hint?.morpho)continue;
   const alternatives=(c.morphos??[]).filter(m=>caseOf(m)===label);
   if(!alternatives.length&&t.cands.length<2)continue;
   result.push({start:t.s,end:t.e,word:t.w,lid:c.lid,lemma:c.lemma,
-   case:label??null,morpho:alternatives.length===1?alternatives[0]:'',certified:false,model:'UD-order/1'});
+   case:label??null,morpho:alternatives.length===1?alternatives[0]:'',certified:false,model:'UD-order/2',caseConsensus:corroborated});
  }
  return result.reverse();
 }
-export function rankSentence(tokens,text,prior=[],{profile='strict'}={}){
+export function rankSentence(tokens,text,prior=[],{profile='consensus'}={}){
  if(typeof text!=='string'||!Array.isArray(tokens))return [];
  const protectedAt=new Map(prior.map(h=>[h.start,h])),result=[];
  let group=[],lang,end=0;
@@ -110,4 +136,33 @@ export function rankSentence(tokens,text,prior=[],{profile='strict'}={}){
  }
  flush();
  return result;
+}
+
+// Optional readers provide span-aligned data, never native IDs or executable code.
+// Disagreements remain advisory even when the external and balanced votes agree.
+export function arbitrateSentence(tokens,text,prior=[],external=[]){
+ const ranking=rankSentence(tokens,text,prior);
+ const review=[];
+ if(!Array.isArray(external)||!external.length||!Array.isArray(tokens))return {ranking,review};
+ const votes=new Map(),fixed=new Set(prior.map(x=>x.start));
+ for(const x of external){
+  if(!x||!Number.isInteger(x.start))continue;
+  votes.set(x.start,votes.has(x.start)?null:x);
+ }
+ const preferred=new Map(ranking.map(x=>[x.start,x]));
+ const index=new Map(tokens.map(t=>[t?.s,t]));
+ for(const h of rankSentence(tokens,text,prior,{profile:'balanced'})){
+  const x=votes.get(h.start),t=index.get(h.start);
+  if(!x||x.end!==h.end||x.word!==h.word||typeof x.lemma!=='string'||!x.lemma||
+     fixed.has(h.start)||t?.sel||!h.lemma)continue;
+  const lang=/^\p{Script=Greek}/u.test(h.word)?'grc':'la';
+  if(wordKey(x.lemma,lang)!==wordKey(h.lemma,lang))continue;
+  const agreed=h.case&&x.case===h.case?h.case:null;
+  const current=preferred.get(h.start);
+  const c=orderEntries(t.cands,h.word,lang)[0];
+  if((current?.lid??c?.lid)===h.lid&&(!agreed||agreed===(current?.case??caseOf(c?.morphos?.[0]))))continue;
+  review.push({start:h.start,end:h.end,word:h.word,lid:h.lid,lemma:h.lemma,
+   case:agreed,certified:false,reason:'reader-agreement'});
+ }
+ return {ranking,review};
 }
