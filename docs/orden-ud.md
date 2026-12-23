@@ -12,10 +12,14 @@ La comparación usa los trabajadores de Genuensis sin modificarlos. El primer re
 
 El perfil cautious exige treinta ejemplos unánimes y protege los lemas que comparten un caso con el primero. El margen mínimo de nueve puntos incluye las tres transiciones de trigramas que dependen de la decisión y mantiene los límites de oración. En latín conserva el acusativo inicial frente al nominativo en formas en -a, compatibles con el neutro plural. Se conserva strict como opción para reproducir los umbrales anteriores.
 
-La comparativa utiliza el módulo de ordenación de la revisión publicada 72d7fb7 descargado por el flujo de pruebas como baseline-order.mjs. El control de publicación comprueba cada aparición en primer lema, lema contextual y lema con caso. El vector trial recoge ganancias y pérdidas de lema, ganancias y pérdidas conjuntas y pérdidas de primer lema del perfil experimental balanced. Los perfiles balanced, guarded y full pueden desplazar aciertos previos. Los conjuntos reutilizados para detectar errores son pruebas de regresión, sin garantía de generalización a otros textos.
+La comparativa utiliza el módulo de ordenación de la revisión publicada 31b29f5 descargado por el flujo de pruebas como baseline-order.mjs. El control de publicación comprueba cada aparición en primer lema, lema contextual y lema con caso. El vector trial recoge ganancias y pérdidas de lema, ganancias y pérdidas conjuntas y pérdidas de primer lema del perfil experimental balanced. Los perfiles balanced, guarded y full pueden desplazar aciertos previos. Los conjuntos reutilizados para detectar errores son pruebas de regresión, sin garantía de generalización a otros textos.
 
 ## Árbitro de confianza
 
 El perfil predeterminado consensus conserva las reglas de cautious y consulta rank-consensus.mjs, generado exclusivamente con las particiones train de PROIEL y Perseus citadas arriba. Exige acuerdo unánime de ambos corpus y un mínimo de tres observaciones en cada uno y doce en total. Si ambos respaldan el lema puede reducirse el mínimo de treinta a doce. Si todas las apariciones coinciden también en el caso, el margen contextual mínimo pasa de nueve a seis. El vector extra registra cambios de lema, lema y caso y pérdidas de primer lema frente a cautious.
 
 arbitrateSentence(tokens,text,prior,external) admite votos opcionales {start,end,word,lemma,case} con posiciones UTF-16 y casos UD. Devuelve ranking y review por separado. El acuerdo externo con balanced nunca cambia automáticamente una decisión. Se descartan votos duplicados, desalineados o con selección previa. El motor no consulta servicios externos.
+
+## Régimen y concordancia
+
+En latín el margen general de consensus pasa a ocho y se reduce a cuatro cuando la preposición inmediatamente anterior respalda el caso elegido. En griego se exige además unanimidad de lema y caso entre los dos corpus para reducir el margen a cuatro, o a tres tras una preposición o artículo compatible. Se mantienen los candidatos originales. La comparación fija tanto el código como los datos de consenso de 31b29f5.

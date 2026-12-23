@@ -45,3 +45,8 @@ test('un voto externo nunca reemplaza una lectura docente ni modifica ranking',(
  assert.deepEqual(arbitrateSentence(fixed,phrase,[],votes),{ranking:[],review:[]});
  assert.deepEqual(arbitrateSentence(raw,phrase,[],votes.concat(votes)),{ranking:rankSentence(raw,phrase),review:[]});
 });
+
+test('el régimen no inventa casos ausentes de los candidatos',()=>{
+ const token={...raw[1],cands:[{lemma:'urbs',lid:1,morphos:['genitivo singular','dativo singular']}]};
+ assert.notEqual(rankSentence([raw[0],token],phrase)[0]?.case,'Acc');
+});

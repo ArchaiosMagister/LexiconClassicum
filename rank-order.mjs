@@ -51,6 +51,12 @@ export function orderEntries(entries,word,lang,{profile='consensus'}={}){
 
 // Viterbi on adjacent case tags, with a non-nominal state. Only attested
 // alternatives participate. The result is a view, never a persisted choice.
+// A single-case governor or an unambiguous article can corroborate
+// the best path. Never assign a case absent from the candidate analyses.
+const governors={
+ la:new Map([['Acc','ad apud per post ante contra inter ob propter trans'],['Abl','ab a ex e de sine pro prae']].flatMap(([k,s])=>s.split(' ').map(w=>[w,k]))),
+ grc:new Map([['Acc','τόν τήν τούς τάς εἰς'],['Dat','τῷ τῇ τοῖς ταῖς ἐν σύν'],['Gen','τοῦ τῆς τῶν ἐκ ἐξ ἀπό']].flatMap(([k,s])=>s.split(' ').map(w=>[w,k])))
+};
 function segment(ts,lang,prior,profile){
  const m=model(lang),words=ts.map(t=>wordKey(t.w,lang));
  const rows=ts.map((t,i)=>{
@@ -107,8 +113,11 @@ function segment(ts,lang,prior,profile){
    label==='Nom'&&labels[options[0]]==='Acc';
   const support=profile==='consensus'&&consensus[lang]?.get(words[i]);
   const corroborated=!!support&&support.case===label&&support.lemma===wordKey(c?.lemma||'',lang);
+  const governed=profile==='consensus'&&i>0&&governors[lang].get(words[i-1])===label;
+  const threshold=profile==='balanced'?1.5:profile!=='consensus'?9:governed&&lang==='la'?4:
+   corroborated&&lang==='grc'?(governed?3:4):corroborated?6:lang==='la'?8:9;
   const uncertain=syncretic||profile!=='full'&&options.length>1&&best.z!==options[0]&&
-   (contextual?margin(i,best.z,scores,options)<(profile==="balanced"?1.5:corroborated?6:9):scores[best.z]-Math.max(...options.filter(k=>k!==best.z).map(k=>scores[k]))<(profile==='guarded'?1:12));
+   (contextual?margin(i,best.z,scores,options)<threshold:scores[best.z]-Math.max(...options.filter(k=>k!==best.z).map(k=>scores[k]))<(profile==='guarded'?1:12));
   best=best.path;
   if(uncertain||fixed||!c||c.lid==null||t.sel?.morpho||c.provisional||hint?.morpho)continue;
   const alternatives=(c.morphos??[]).filter(m=>caseOf(m)===label);
