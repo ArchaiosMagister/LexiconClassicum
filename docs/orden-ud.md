@@ -22,4 +22,4 @@ arbitrateSentence(tokens,text,prior,external) admite votos opcionales {start,end
 
 ## Régimen y concordancia
 
-En latín el margen general de consensus pasa a ocho y se reduce a cuatro cuando la preposición inmediatamente anterior respalda el caso elegido. En griego se exige además unanimidad de lema y caso entre los dos corpus para reducir el margen a tres tras una preposición o artículo compatible. Se mantienen los candidatos originales. La comparación fija tanto el código como los datos de consenso de 31b29f5.
+En latín el margen general de consensus pasa a ocho y se reduce a cuatro cuando la preposición inmediatamente anterior respalda el caso elegido. En griego se exige además unanimidad de lema y caso entre los dos corpus para reducir el margen a cuatro, o a tres tras una preposición o artículo compatible. Se mantienen los candidatos originales. La comparación fija tanto el código como los datos de consenso de 31b29f5.

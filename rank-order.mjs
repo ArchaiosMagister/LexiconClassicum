@@ -115,7 +115,7 @@ function segment(ts,lang,prior,profile){
   const corroborated=!!support&&support.case===label&&support.lemma===wordKey(c?.lemma||'',lang);
   const governed=profile==='consensus'&&i>0&&governors[lang].get(words[i-1])===label;
   const threshold=profile==='balanced'?1.5:profile!=='consensus'?9:governed&&lang==='la'?4:
-   governed&&corroborated?3:corroborated?6:lang==='la'?8:9;
+   corroborated&&lang==='grc'?(governed?3:4):corroborated?6:lang==='la'?8:9;
   const uncertain=syncretic||profile!=='full'&&options.length>1&&best.z!==options[0]&&
    (contextual?margin(i,best.z,scores,options)<threshold:scores[best.z]-Math.max(...options.filter(k=>k!==best.z).map(k=>scores[k]))<(profile==='guarded'?1:12));
   best=best.path;
