@@ -472,7 +472,7 @@ $('reverse-form').onsubmit=async event=>{
      if(lang==='grc'){setGreekInput(row.lemma);void search();}
      else{common.value=row.lemma;common.form.requestSubmit();}
     });
-    card.append(title,category,node('p',row.meaning),open);
+    card.append(title,category,node('p',row.note?row.meaning+' ('+row.note+')':row.meaning),open);
     (row.score===2?related:column).append(card);
    }
    if(related.childElementCount>1)column.append(related);

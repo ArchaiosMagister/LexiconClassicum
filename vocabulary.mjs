@@ -1,5 +1,5 @@
 import {corpusEntry,splitEditorial} from './corpus-lexicon.mjs';
-import {revisedLatin} from './revised-latin.mjs';
+import {revisedLatin,schoolGlossParts} from './revised-latin.mjs';
 import {parseMorphology} from './lexicon-contract.mjs';
 import {paradigmFile} from './reference-assets.mjs';
 import {romanValue,supplemental,schoolGloss} from './recovery.mjs';
@@ -20,7 +20,12 @@ export function collatinusMeaning(gloss){
   if(!gloss)return '';
   const {language,languageCode,text}=gloss.resolved??{};
   if(language!=='es'&&languageCode!=='ia')return '';
+  // Some abbreviations (e.g. +Gen) are rejected as standalone glosses.
+  // The identity-bound catalogue supplies the translation in those cases.
+  if(schoolGlossParts(gloss.short,'la:'+gloss.sourceId).note)return gloss.short;
   const direct=short(gloss.short);
+  if(['481','5296','20834'].includes(String(gloss.sourceId))&&direct.endsWith(')')&&!direct.includes('('))
+    return direct.slice(0,-1).replace(/[, .]+$/u,'');
   // Spanish loans and names can equal the headword (arena, poeta, Sicilia).
   // For initials, retain the expanded explanation instead of the letter alone.
   if(direct&&direct.length>1&&!/^(?:cf\.|v\.|véase|part\. de)\s/iu.test(direct))return direct;
@@ -51,9 +56,9 @@ export function indexVocabulary(name,data){
   if(name==='teacher-general'){
     const maps={la:new Map(),grc:new Map()};
     for(const [language,rows] of Object.entries(data.languages)){
-      for(const row of rows){
+      for(const [ordinal,row] of rows.entries()){
         const lemma=row.entry.split(/[,()]|\s+\+/u)[0].trim();
-        if(/^[\p{L}\p{M}]+$/u.test(lemma))add(maps[language],key(language,lemma),row);
+        if(/^[\p{L}\p{M}]+$/u.test(lemma))add(maps[language],key(language,lemma),{...row,ordinal});
       }
     }
     return maps;
@@ -62,7 +67,7 @@ export function indexVocabulary(name,data){
     const map=new Map();
     for(const [identity,id,brief,,text] of data.rows){
       const [,model,head]=JSON.parse(identity);
-      const meaning=collatinusMeaning({short:brief,head,resolved:{language:'es',text}});
+      const meaning=collatinusMeaning({sourceId:id,short:brief,head,resolved:{language:'es',text}});
       add(map,fold(head),{head,model,id,meaning});
     }
     return map;
@@ -154,7 +159,7 @@ export function resolveVocabulary({language,input,candidates=[]},indices){
       let {meaning,credit}=extra;
       meaning=schoolMeaning(meaning);
       if(!meaning&&short(support)){meaning=short(support);credit='Repertorio de apoyo';}
-      if(!meaning&&short(school?.meaning)){meaning=short(school.meaning);credit='Vocabulario docente · por lema';}
+      if(!meaning&&short(school?.meaning)){meaning=short(school.meaning);credit='Vocabulario docente · por lema';extra.teacherOrdinal=school.ordinal;}
       if(index==null&&!meaning&&!pos&&!extra.lexicalId)return;
       rows.push({...base,school:school?.entry,...extra,meaning:meaning||'',credit});
     }
@@ -169,14 +174,14 @@ export function resolveVocabulary({language,input,candidates=[]},indices){
       }
       const matches=indices['collatinus-school-glosses']?.get(k)??[];
       if(matches.length){
-        for(const row of matches)record({lemma:row.head,lexicalId:row.id,meaning:short(row.meaning),credit:'Collatinus · por lema'});
+        for(const row of matches)record({lemma:row.head,lexicalId:row.id,meaning:row.meaning,credit:'Collatinus · por lema'});
       }else record();
     }else{
       const matches=readerRows(reader,lemma,id,relaxed);
       if(!matches.length)return record({forms:get(indices['grc-citations'],id)});
       for(const [lexicalId,[head,brief,full,,ending,category]] of matches){
         const genitive=get(main?.gens,lexicalId)??get(main?.byLemma,head)??get(main?.uniGen,head)??ending;
-        record({lemma:head,lexicalId,meaning:short(brief)||short(full),detail:full,credit:'Lector Griego',
+        record({lemma:head,lexicalId,meaning:schoolGlossParts(brief,'grc:'+lexicalId).note?brief:short(brief)||short(full),detail:full,credit:'Lector Griego',
           genitive,pos:category||pos,forms:get(indices['grc-citations'],lexicalId)});
       }
     }
@@ -252,7 +257,17 @@ export function resolveVocabulary({language,input,candidates=[]},indices){
   // a second source has supplied a definition for the same recovered lemma.
   return rows.filter(r=>r.index!=null||r.lexicalId||r.meaning||
     !rows.some(s=>s.meaning&&key(language,s.lemma)===key(language,r.lemma)))
-    .sort((a,b)=>Number(!!b.meaning)-Number(!!a.meaning));
+    .sort((a,b)=>Number(!!b.meaning)-Number(!!a.meaning))
+    .map(row=>{
+      if(!row.meaning||row.meaningLanguage==='en')return row;
+      const id=row.lexicalId??candidates[row.index]?.sourceId;
+      const ref=row.schoolId!=null?'corpus:'+row.schoolId:
+        row.teacherOrdinal!=null?language+'-teacher:'+row.teacherOrdinal:
+        row.credit==='Lexicon · revisión léxica'?'rev:'+id:
+        row.credit==='Repertorio de apoyo'?language+'-support:'+row.lemma:language+':'+id;
+      const parts=schoolGlossParts(row.meaning,ref);
+      return parts.note?{...row,...parts}:row;
+    });
 }
 
 const schoolPerfects=new Map();

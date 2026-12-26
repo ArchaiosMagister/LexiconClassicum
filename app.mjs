@@ -1,5 +1,5 @@
 import {latinDisplay} from './latin-display.mjs';
-import {revisedLatin} from './revised-latin.mjs';
+import {revisedLatin,displaySchoolGloss} from './revised-latin.mjs';
 import {latinVariants} from './recovery.mjs';
 import {collatinusMeaning} from './vocabulary.mjs';
 import {normalizeEngineCandidates,makeAnalysis} from './lexicon-contract.mjs';
@@ -170,11 +170,12 @@ function renderCollatinus(candidates){
     const revised=gloss.resolved.languageCode==='ia'&&revisedLatin(candidate.sourceId,candidate.lemma);
     const spanish=revised||(gloss.resolved.language==='es'?collatinusMeaning(gloss):'');
     const corrected=preference(id);
+    const displayed=displaySchoolGloss(spanish,(revised?'rev:':'la:')+candidate.sourceId);
 
     const record=node('details',undefined,'collatinus-record');
     const summary=node('summary'),head=node('span','Glosa y corrección docente · '+latinDisplay(gloss.head,candidate.lemma,lastStudy?.study.spellings?.get(candidate.lemma))+(gloss.homograph?' ['+gloss.homograph+']':''));
     head.lang='la';summary.append(head);
-    if(corrected||spanish)summary.append(node('span',' · '+(corrected||spanish)));
+    if(corrected||spanish)summary.append(node('span',' · '+(corrected||displayed)));
     const full=node('p',gloss.resolved.text||gloss.raw.text||'Sin glosa registrada.');
     const language=gloss.resolved.text?gloss.resolved.language:gloss.raw.languageCode==='es'?'es':null;
     if(language)full.lang=language;
@@ -183,7 +184,7 @@ function renderCollatinus(candidates){
       full.append(node('small',' · idioma sin declarar ('+(gloss.resolved.languageCode||gloss.raw.languageCode||'sin código')+')'));
     }
     record.append(summary);
-    if(revised)record.append(node('p','Lexicon · revisión léxica · '+revised),node('small','Texto original de Collatinus'));
+    if(revised)record.append(node('p','Lexicon · revisión léxica · '+displayed),node('small','Texto original de Collatinus'));
     record.append(full);
     if(gloss.note)record.append(node('small',gloss.note));
     if(gloss.references.length){

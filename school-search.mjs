@@ -1,6 +1,6 @@
 import {fold} from './core.mjs';
 import {schoolGloss} from './recovery.mjs';
-import {revisedLatinEntries} from './revised-latin.mjs';
+import {revisedLatinEntries,schoolGlossParts} from './revised-latin.mjs';
 import {usableGloss} from './vocabulary.mjs';
 
 const spanish=s=>s.toLowerCase().normalize('NFD').replace(/[\u0301\u0308]/gu,'').normalize('NFC')
@@ -9,12 +9,13 @@ const headKey=(lang,s)=>lang==='la'?fold(s):s.normalize('NFC').replaceAll('ϐ','
 
 export function schoolIndex(data){
   const heads={la:new Map(),grc:new Map()},rows=[];
-  function add(lang,id,lemma,meaning,pos,genitive){
+  function add(lang,id,lemma,raw,pos,genitive,source=lang){
+    const {meaning,note}=schoolGlossParts(raw,source+':'+id);
     if(!usableGloss(meaning)||!lemma)return;
     const key=headKey(lang,lemma);
     const list=heads[lang].get(key)??[];
     const taught=data['teacher-general']?.[lang]?.has(key)??false;
-    const row={lang,id,lemma,meaning,pos,genitive,taught};
+    const row={lang,id,lemma,meaning,...(note?{note}:{}),pos,genitive,taught};
     list.push(row);
     heads[lang].set(key,list);
     rows.push([row,meaning.split(/[,;\/]/u).map(spanish).filter(Boolean)]);
@@ -28,7 +29,7 @@ export function schoolIndex(data){
     }
   }
   for(const [id,{head,meaning}] of revisedLatinEntries()){
-    if(!seen.has(id))add('la',id,head,schoolGloss(id,head)||meaning);
+    if(!seen.has(id))add('la',id,head,schoolGloss(id,head)||meaning,undefined,undefined,'rev');
   }
   for(const [id,[head,brief,full,,ending,pos]] of Object.entries(data['grc-lector'].dict)){
     add('grc',id,head,brief||full,pos,ending);
@@ -36,7 +37,7 @@ export function schoolIndex(data){
   function preview(lang,head){
     const matches=heads[lang].get(headKey(lang,head.replace(/^\d+\s+|[,;]+$/gu,'').trim()))??[];
     const exact=matches.filter(r=>/^\p{Lu}/u.test(r.lemma)===/^\p{Lu}/u.test(head.replace(/^\d+\s+/u,'')));
-    return [...new Set(exact.map(r=>r.meaning))].slice(0,3).join(' · ');
+    return [...new Set(exact.map(r=>r.note?r.meaning+' ('+r.note+')':r.meaning))].slice(0,3).join(' · ');
   }
   function search(query){
     const q=spanish(query),groups={la:[],grc:[]};

@@ -91,7 +91,7 @@ test('Nombres, variantes y homógrafos de los textos continuos',()=>{
  assert.equal(look('grc','Σκιλλοῦντι')[0].meaning.split(',')[0],'Escilunte');
  assert.match(look('la','H')[0].source,/Variante/u);
  assert.deepEqual(look('la','h'),[]);
- assert.match(look('grc','Εὐρυ')[0].meaning,/perdido/u);
+ assert.match(look('grc','Εὐρυ')[0].note,/perdido/u);
  assert.equal(expandGreek('Δίʼ'),'Δία');
  assert.equal(expandGreek('διʼ'),'διά');
  assert.equal(expandGreek('θʼ'),'τε');

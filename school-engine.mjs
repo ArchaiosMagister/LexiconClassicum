@@ -16,7 +16,7 @@ import {expandGreek,latinVariants,schoolGloss} from './recovery.mjs';
 import {schoolLines} from './school-analysis.mjs';
 import {vocabulary} from './vocabulary-client.mjs';
 import {fold} from './core.mjs';
-import {revisedLatin} from './revised-latin.mjs';
+import {revisedLatin,schoolGlossParts} from './revised-latin.mjs';
 import {candidateKey} from './portable-identity.mjs';
 
 export const schema='lexicon-school/1';
@@ -59,7 +59,8 @@ export async function analyzeWords(words,{language='la',order='ranked'}={}){
       const c=item.candidates[row.index];
       const lines=schoolLines(language,row,c?.readings?.length||!row.readings?c??row:row,citations.get(c)??row.info);
       return {lemma:row.lemma,sourceId:c?.sourceId??row.lexicalId??null,schoolId:row.schoolId,source:row.source,credit:row.credit,
-        meaning:row.meaning,meaningLanguage:row.provisional?'und':row.meaningLanguage||'es',
+        meaning:row.meaning,...(row.note?{note:row.note}:{}),
+        meaningLanguage:row.provisional?'und':row.meaningLanguage||'es',
         provisional:!!row.provisional,exact:c?.exact??null,pos:row.pos,via:c?.via,
         head:lines[0]?.entry||row.school||row.lemma,lines,morphos:(c?.readings?.length?c.readings:row.readings??[]).map(r=>r.raw)};
     });
@@ -86,9 +87,14 @@ export async function complete(result,text,locale='es',external=[]){
       if(locked(c)||c.note||c.language!=='la'||!/^Collatinus(?: ·|$)/u.test(c.source))return c;
       const trad=schoolGloss(c.sourceId,c.lemma)||
         (/^Collatinus · ia · [0-9]+ · revisar$/u.test(c.source)&&revisedLatin(c.sourceId,c.lemma));
-      if(!trad)return c;
+      const parts=schoolGlossParts(trad||c.trad,(trad?'rev:':'la:')+c.sourceId);
+      if(!trad&&!parts.note)return c;
+      if(!trad){
+        changed=true;
+        return {...c,trad:parts.meaning,note:parts.note};
+      }
       changed=true;
-      return {...c,localTrad:c.trad,localSource:c.source,trad,source:'Lexicon · revisión léxica'};
+      return {...c,localTrad:c.trad,localSource:c.source,trad:parts.meaning,note:parts.note||'',source:'Lexicon · revisión léxica'};
     });
     return changed?{...t,cands}:t;
   });
@@ -114,7 +120,7 @@ export async function complete(result,text,locale='es',external=[]){
           if(matches.length!==1)return c;
           const [entry]=matches;
           if(!missing(c.trad)&&entry.exact!==true&&!(language==='la'&&!entry.via&&entry.source==='Collatinus'))return c;
-          return {...c,localTrad:c.trad,localSource:c.source,trad:entry.meaning,
+          return {...c,localTrad:c.trad,localSource:c.source,trad:entry.meaning,note:entry.note||'',
             school:entry.lines,source:'Lexicon · '+(entry.credit||entry.source)};
         });
         // A missing form can also have a misleading homograph. Keep the
@@ -159,7 +165,7 @@ function proposal(e,language,word){
   const lid=language==='la'?id:2**40+id;
   const key=school?JSON.stringify(['lexicon-school-lemma/1',language,school])
     :candidateKey({source:language==='la'?'Collatinus':'Eulexis',sourceId:e.sourceId});
-  return {lid,key,language,sourceId:String(id),lemma:e.lemma,head:e.head,trad:e.meaning,note:'',
+  return {lid,key,language,sourceId:String(id),lemma:e.lemma,head:e.head,trad:e.meaning,note:e.note||'',
     source:'Lexicon · '+e.source,cat:e.pos||'',pos:e.pos||'',cats:e.pos?[e.pos]:[],morphos:e.morphos,
     exact:e.exact,provisional:e.provisional,school:e.lines,proper:/^\p{Lu}/u.test(e.lemma),lig:word,partial:!e.lines.length};
 }

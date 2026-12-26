@@ -62,7 +62,7 @@ export function paintStudy(container,analysis,study,{correction=()=>null}={}){
     const display=value=>language==='la'?latinDisplay(value,row.lemma,study.spellings?.get(row.lemma)):value;
     const head=element('strong',display(row.lemma));head.lang=language;
     const corrected=c&&correction(c);
-    const meaning=corrected||row.meaning;
+    const meaning=corrected||(row.note?row.meaning+' ('+row.note+')':row.meaning);
     const source=corrected?'Corrección docente':[row.source,c?.via?'Variante de '+c.via:'',row.credit].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' · ');
     const key=[row.index,row.lexicalId,row.lemma,meaning].join('|');
     if(seen.has(key))continue;

@@ -3255,3 +3255,20 @@ export function revisedLatin(id,head){
   return row&&head===row.head?row.meaning:undefined;
 }
 export const revisedLatinEntries=()=>index.entries();
+
+// Source IDs overlap across editions. Never transfer a note to another gloss.
+import schoolNotes from './school-note-data.mjs';
+export function schoolGlossParts(meaning,key){
+  const row=schoolNotes.get(key);
+  if(row&&row[0]===meaning)return {meaning:row[1],note:row[2]};
+  if(key||typeof meaning!=='string')return {meaning};
+  // Compatibility for callers without an identity. Avoid inferring sense scope.
+  const regime=meaning.match(/^([^()]+?)\s+(?:\((\+\s*(?:gen|dat|ac|acc|abl|inf|ind|subj)\.)\)|(\+\s*(?:gen|dat|ac|acc|abl|inf|ind|subj)\.))$/iu);
+  if(regime)return {meaning:regime[1].replace(/[,’]$/u,''),note:regime[2]||regime[3]};
+  const match=meaning.match(/^(\p{Lu}[^,;()]*), ((?:emperador|isla|ciudad|río) [^,;()]+)$/u);
+  return match?{meaning:match[1],note:match[2]}:{meaning};
+}
+export function displaySchoolGloss(text,key){
+  const {meaning,note}=schoolGlossParts(text,key);
+  return note?meaning+' ('+note+')':meaning;
+}

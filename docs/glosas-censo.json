@@ -1,0 +1,80 @@
+{
+  "correction": {
+    "entries": 4,
+    "notes": 0,
+    "internal": 0,
+    "check": 0
+  },
+  "la": {
+    "entries": 81981,
+    "notes": 15278,
+    "internal": 9366,
+    "check": 16
+  },
+  "grc": {
+    "entries": 98518,
+    "notes": 11279,
+    "internal": 9763,
+    "check": 0
+  },
+  "rev": {
+    "entries": 3243,
+    "notes": 812,
+    "internal": 0,
+    "check": 0
+  },
+  "course": {
+    "entries": 214,
+    "notes": 23,
+    "internal": 2,
+    "check": 0
+  },
+  "corpus": {
+    "entries": 368,
+    "notes": 185,
+    "internal": 0,
+    "check": 0
+  },
+  "split": {
+    "entries": 48,
+    "notes": 0,
+    "internal": 0,
+    "check": 0
+  },
+  "la-support": {
+    "entries": 34,
+    "notes": 0,
+    "internal": 0,
+    "check": 0
+  },
+  "la-teacher": {
+    "entries": 1215,
+    "notes": 33,
+    "internal": 9,
+    "check": 0
+  },
+  "grc-support": {
+    "entries": 730,
+    "notes": 0,
+    "internal": 0,
+    "check": 0
+  },
+  "grc-teacher": {
+    "entries": 434,
+    "notes": 13,
+    "internal": 6,
+    "check": 0
+  },
+  "extra": {
+    "entries": 77,
+    "notes": 0,
+    "internal": 1,
+    "check": 0
+  },
+  "forms": {
+    "entries": 5,
+    "notes": 0,
+    "internal": 0,
+    "check": 0
+  }
+}

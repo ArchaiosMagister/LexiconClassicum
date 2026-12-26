@@ -1,3 +1,4 @@
+import {schoolGlossParts} from './revised-latin.mjs';
 // GeneradorExamenes 6e4e900 · análisis, perífrasis y glosario sin interfaz ni persistencia.
 function writtenForm(value){
  return String(value||'').trim().replace(/^[.,;:!?¿¡“”"'«»·()]+|[.,;:!?¿¡“”"'«»·()]+$/g,'')
@@ -1912,6 +1913,14 @@ function analyze(data,text,course,bank,{contextual=false,unit='',sentenceGlossar
     return {...candidate,exactSpelling,attested:!!exactSpelling&&candidate.attested};
    });
   }else if(isolated)candidates=candidates.map(candidate=>({...candidate,exactSpelling:true}));
+  if(lang==='grc')candidates=candidates.map(c=>{
+   if(c.note||c.manual||c.teacherEdited||!c.meaning)return c;
+   const lemma=head(c.entry).normalize('NFC');
+   const ref=lemma==='μετέχω'&&c.meaning==='participar en’ (+ gen. CRV)'?'grc-teacher:307':
+    lemma==='μετέχω'&&c.meaning==='participar de, tener parte en (+ gen.)'?'grc:62001':'course:'+lemma;
+   const parts=schoolGlossParts(c.meaning,ref);
+   return parts.note?{...c,...parts}:c;
+  });
   const resolved=candidates.length===1&&candidates[0].attested;
   const spellingHint=lang==='grc'?Object.entries(greekSpellingNotes)
    .find(([sample])=>greekSpelling(sample)===written)?.[1]:
@@ -1929,6 +1938,7 @@ function analyze(data,text,course,bank,{contextual=false,unit='',sentenceGlossar
    lemma:resolved&&!requiresSpellingReview?candidates[0].lemma:'',
    entry:resolved&&!requiresSpellingReview?candidates[0].entry:form,
    meaning:resolved&&!requiresSpellingReview?candidates[0].meaning:'',
+   ...(resolved&&!requiresSpellingReview&&candidates[0].note?{note:candidates[0].note}:{}),
    meaning_va:resolved&&!requiresSpellingReview?(candidates[0].meaning_va||''):''};
  });
 }
