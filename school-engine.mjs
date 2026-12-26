@@ -1,4 +1,4 @@
-import {orderEntries,rankSentence} from './rank-order.mjs';
+import {arbitrateSentence,orderEntries,rankSentence} from './rank-order.mjs';
 export {orderEntries,rankSentence};
 export {arbitrateSentence} from './rank-order.mjs';
 import * as contextRules from './school-context.mjs';
@@ -75,7 +75,7 @@ const automatic=c=>!!c.sourceId&&/^(?:Eulexis|Collatinus|Lector Griego)(?: ·|$)
 const supports=t=>!locked(t)&&(!t.cands?.length||t.cands.some(c=>!locked(c)&&(missing(c.trad)||automatic(c))));
 
 // F04 bridge used by Scrinium and Generador. Never replace a choice or decide a homograph.
-export async function complete(result,text,locale='es'){
+export async function complete(result,text,locale='es',external=[]){
   if(locked(result??{})||typeof text!=='string'||locale!=='es'||!Array.isArray(result?.tokens))return result;
   // The hosts mark unverified Collatinus glosses explicitly. Update those
   // locally, even for long texts, without a second morphology pass.
@@ -143,9 +143,10 @@ export async function complete(result,text,locale='es'){
   const prior=contextRules.deterministicReadings(tokens,text);
   const probabilistic=contextRules.probabilisticReadings(tokens,text,prior);
   const contextual=prior.concat(probabilistic.filter(h=>h.morpho)).sort((a,b)=>a.start-b.start);
-  const ranking=rankSentence(tokens,text,[...probabilistic,...prior,...contextRules.editorialGreek(text)]);
+  const editorialGreek=contextRules.editorialGreek(text);
+  const {ranking,review}=arbitrateSentence(tokens,text,[...probabilistic,...prior,...editorialGreek],external);
   const groups=/\p{Script=Latin}/u.test(text)?suggestUnits(text):null;
-  return {...result,...annotated,contextual,probabilistic,ranking,editorialGreek:contextRules.editorialGreek(text),unitSuggestions:groups?.suggestions??[],people:mergeSpans(result.people,annotated.people),
+  return {...result,...annotated,contextual,probabilistic,ranking,editorialGreek,...(external?.length?{review}:{}),unitSuggestions:groups?.suggestions??[],people:mergeSpans(result.people,annotated.people),
     expressions:mergeSpans(result.expressions,identifyExpressions(text))};
 }
 
@@ -160,7 +161,7 @@ function proposal(e,language,word){
     :candidateKey({source:language==='la'?'Collatinus':'Eulexis',sourceId:e.sourceId});
   return {lid,key,language,sourceId:String(id),lemma:e.lemma,head:e.head,trad:e.meaning,note:'',
     source:'Lexicon · '+e.source,cat:e.pos||'',pos:e.pos||'',cats:e.pos?[e.pos]:[],morphos:e.morphos,
-    school:e.lines,proper:/^\p{Lu}/u.test(e.lemma),lig:word,partial:!e.lines.length};
+    exact:e.exact,provisional:e.provisional,school:e.lines,proper:/^\p{Lu}/u.test(e.lemma),lig:word,partial:!e.lines.length};
 }
 
 function mergeSpans(saved,found){

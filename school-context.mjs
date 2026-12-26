@@ -271,18 +271,61 @@ function pick(ts,i,text,alt){
 
 // Finalidad + beneficiario. Exigir dos lecturas documentadas y una
 // construcción reconocible, nunca deducir el caso solo por la terminación.
-function doubleDatives(out,text){
- const purposes=new Map([['praesidio','Para proteger'],['auxilio','Para prestar ayuda'],['subsidio','Como refuerzo']]);
- const protectedReading=t=>locked(t)||t.manualReading||t.note||t.sel?.manual||
-   t.cands?.some(c=>locked(c)||c.note);
+const purposes=new Map([
+ ['praesidio','Para proteger'],['auxilio','Para prestar ayuda'],['subsidio','Como refuerzo'],
+ ['ornamento','Como adorno'],['impedimento','Como obstáculo'],['detrimento','En perjuicio'],
+ ['emolumento','En beneficio'],['exemplo','Como ejemplo'],['solacio','Como consuelo']
+]);
+const marked=t=>locked(t)||t?.manualReading||t?.note||t?.confirmed||t?.preferred||t?.atlManualReading||t?.eHead||t?.eTrad||t?.eNote;
+const protectedReading=t=>marked(t)||marked(t.sel)||t.cands?.some(marked);
+const coordinator=w=>/^(et|atque|ac|aut|uel)$/u.test(w);
+const preposition=w=>regimes.has(w)||/^(in|sub|super|prae|coram|sine|tenus|subter|palam)$/u.test(w);
+
+// Un solo recorrido por grupos coordinados. La cópula debe pertenecer
+// al mismo grupo, sin puntuación, preposición ni auxiliar interpuestos.
+function purposeDatives(out,text,words){
+ const joined=i=>i>0&&i<out.length&&out[i-1].sent===out[i].sent&&
+   /^\s+$/u.test(text.slice(out[i-1].e,out[i].s));
+ const safe=t=>!protectedReading(t)&&!t.group&&!t.aux;
+ function copula(i){
+  const t=out[i],c=chosen(t)??one(t.cands??[]);
+  return safe(t)&&lemma(c)==='sum'&&indicative(t.sel?.morpho||one(c.morphos??[])||'');
+ }
+ for(let i=0;i<out.length;i++){
+  if(!purposes.has(words[i]))continue;
+  const start=i,group=[];
+  while(true){
+   const t=out[i],c=chosen(t)??one(t.cands??[]);
+   if(safe(t)&&!c?.provisional&&lemma(c)===words[i].slice(0,-1)+'um'&&
+      c.morphos?.includes('dativo singular')&&(!t.sel?.morpho||/^(ablativo|dativo) singular$/u.test(t.sel.morpho)))group.push([i,c]);
+   if(!joined(i+1)||!joined(i+2)||!coordinator(words[i+1])||!purposes.has(words[i+2]))break;
+   i+=2;
+  }
+  if(group.length!==1+(i-start)/2)continue;
+  if(joined(start)&&(preposition(words[start-1])||
+     joined(start-1)&&preposition(words[start-2])||
+     coordinator(words[start-1])&&joined(start-1)&&joined(start-2)&&preposition(words[start-3])))continue;
+  const before=joined(start)&&copula(start-1);
+  if(!before&&!(joined(i+1)&&copula(i+1)))continue;
+  const phrase=text.slice(out[before?start-1:start].s,out[before?i:i+1].e);
+  for(const [j,c] of group){
+   if(out[j].latinEvidence?.construction==='Doble dativo')continue;
+   const reason='Dativo de finalidad';
+   out[j]={...select(out[j],c,'dativo singular',reason),
+    latinEvidence:{reason,construction:'Dativo de finalidad con sum',phrase,certified:false,gloss:purposes.get(words[j])}};
+  }
+ }
+}
+
+function doubleDatives(out,text,words){
  for(let i=1;i<out.length;i++){
   const left=out[i-1],right=out[i];
-  const purpose=purposes.has(word(right))?right:purposes.has(word(left))?left:null;
+  const purpose=purposes.has(words[i])?right:purposes.has(words[i-1])?left:null;
   if(!purpose||!purpose.cands?.length||left.sent!==right.sent||!/^\s+$/u.test(text.slice(left.e,right.s)))continue;
   const target=purpose===right?left:right;
   const prev=out[i-2];
   if(prev&&/^\s+$/u.test(text.slice(prev.e,left.s))&&
-     (regimes.has(word(prev))||/^(in|sub|super|prae|coram|sine|tenus)$/u.test(word(prev))))continue;
+     preposition(word(prev)))continue;
   if([left,right].some(t=>protectedReading(t)||t.group||t.aux))continue;
   const camp=word(target)==='castris'&&word(purpose)==='praesidio';
   const beneficiary=chosen(target);
@@ -344,7 +387,11 @@ export function combineLatin(tokens,extra,text){
  for(let i=out.length-1;i>=0;i--){
   if(out[i]===tokens[i] && chosen(out[i])?.morphos.includes(inf))out[i]=pick(out,i,text,indexed.get(position(out[i])));
  }
- doubleDatives(out,text);
+ const words=out.map(word);
+ if(words.some(w=>purposes.has(w))){
+  doubleDatives(out,text,words);
+  purposeDatives(out,text,words);
+ }
  return out;
 }
 

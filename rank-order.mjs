@@ -1,5 +1,11 @@
 import evidence from './rank-consensus.mjs';
 const consensus=Object.fromEntries(Object.entries(evidence).map(([lang,rows])=>[lang,new Map(rows.map(([w,l,c])=>[w,{lemma:l,case:c}]))]));
+import reader from './rank-reader.mjs';
+for(const [lang,rows] of Object.entries(reader))for(const [w,l,c] of rows){
+ const entry=consensus[lang].get(w);
+ if(c&&entry?.lemma===l&&entry.case===c)entry.reader=true;
+}
+import vocatives from './vocative-guard.mjs';
 import latin from './rank-la.mjs';
 import greek from './rank-grc.mjs';
 import {features,labels,wordKey} from './rank-features.mjs';
@@ -11,6 +17,7 @@ function model(lang){
   const data=lang==='la'?latin:greek;
   const m=Object.fromEntries(['signature','tri','bi','uni','lemmas','forms'].map(k=>[k,new Map(data[k])]));
   m.weights=new Map(data.weights.map(([key,...values])=>[key,values]));
+  m.transitions=new Map();
   models.set(lang,m);
  }
  return models.get(lang);
@@ -20,7 +27,10 @@ const protectedRow=t=>t?.locked||t?.manual||t?.lexLocked||t?.teacherEdited||t?.a
 const get=(m,k)=>m.get(k)||0;
 export function orderEntries(entries,word,lang,{profile='consensus'}={}){
  if(entries.length<2||entries.some(protectedRow))return entries;
- const m=model(lang),w=wordKey(word,lang),observed=m.forms.get(w);
+ return orderKnown(entries,word,lang,profile,wordKey(word,lang));
+}
+function orderKnown(entries,word,lang,profile,w){
+ const m=model(lang),observed=m.forms.get(w);
  const score=(c,i)=>{
   const l=wordKey(c.lemma||'',lang);
   const hits=observed?.find(([key])=>key===l)?.[1]||0;
@@ -57,18 +67,95 @@ const governors={
  la:new Map([['Acc','ad apud per post ante contra inter ob propter trans'],['Abl','ab a ex e de sine pro prae']].flatMap(([k,s])=>s.split(' ').map(w=>[w,k]))),
  grc:new Map([['Acc','τόν τήν τούς τάς εἰς'],['Dat','τῷ τῇ τοῖς ταῖς ἐν σύν'],['Gen','τοῦ τῆς τῶν ἐκ ἐξ ἀπό']].flatMap(([k,s])=>s.split(' ').map(w=>[w,k])))
 };
-function segment(ts,lang,prior,profile){
- const m=model(lang),words=ts.map(t=>wordKey(t.w,lang));
+// An article can support a noun over a finite verb even for rare forms.
+const articles=new Map([
+ ['τόν',['Acc','masculino','singular']],['τήν',['Acc','femenino','singular']],
+ ['τούς',['Acc','masculino','plural']],['τάς',['Acc','femenino','plural']],
+ ['τῆς',['Gen','femenino','singular']],['τῇ',['Dat','femenino','singular']],
+ ['ταῖς',['Dat','femenino','plural']],['τῶν',['Gen','','plural']],
+ ['τοῦ',['Gen','','singular']],['τῷ',['Dat','','singular']],['τοῖς',['Dat','','plural']]
+]);
+const grammaticalGreek=new Set(['τε','ὁ','σύ','ἐγώ','ὦ']);
+function greekReading(t,w,c,m,prev,base,nominals){
+ const article=nominals&&articles.get(prev);
+ if(article&&!base&&c.pos==='v'){
+  const [target,gender,number]=article;
+  const nouns=t.cands.filter(x=>x.pos==='n'&&x.exact===true&&!x.provisional&&x.lid!=null&&
+   x.morphos?.some(s=>caseOf(s)===target&&s.includes(gender)&&s.includes(number)));
+  if(nouns.length===1)return {...nouns[0],target};
+ }
+ const observed=m.forms.get(w);
+ if(!observed?.length||observed[0][1]<(nominals?8:40))return;
+ const [lemma,count]=observed[0],total=observed.reduce((n,r)=>n+r[1],0);
+ if(lemma===wordKey(c.lemma||'','grc')||count<.95*total)return;
+ const matches=t.cands.filter(x=>x.exact===true&&!x.provisional&&x.lid!=null&&wordKey(x.lemma||'','grc')===lemma);
+ if(matches.length!==1)return;
+ const noun=matches[0];
+ if(nominals&&noun.pos==='n'){
+  if(/^\p{Lu}/u.test(c.lemma)&&/^\p{Ll}/u.test(noun.lemma)&&count<.98*total)return;
+  const target=article?.[0]||base||governors.grc.get(prev);
+  if(!target||!noun.morphos?.some(s=>caseOf(s)===target&&
+    (!article||s.includes(article[1])&&s.includes(article[2]))))return;
+  if(c.pos==='a'&&new Set(c.morphos.map(caseOf)).size>1&&(!article||base!==target))return;
+  return {...noun,target};
+ }
+ if(count<40||count<.98*total)return;
+ if(!grammaticalGreek.has(lemma)&&matches[0].pos!=='v')return;
+ if(!matches[0].morphos?.length)return;
+ return matches[0];
+}
+
+const copulas=new Map([
+ ...'est erat sit esset fuit erit'.split(' ').map(w=>[w,'singular']),
+ ...'sunt erant sint essent fuerunt erunt'.split(' ').map(w=>[w,'plural'])
+]);
+function copular(rows,words,i,text){
+ const token=rows[i];
+ if(!copulas.has(words[i+1])&&!copulas.has(words[i-1]))return false;
+ if(token.c?.pos==='v'&&token.t.cands.some(c=>c.pos==='n'))return false;
+ if(/^(quisquis|quicumque)$/u.test(wordKey(token.c?.lemma||'','la')))return false;
+ const number=copulas.get(words[i+1]);
+ if(!number&&copulas.has(words[i-1])){
+  const verb=rows[i-1],{t,c}=rows[i];
+  return !verb.fixed&&verb.c?.lemma==='sum'&&/^\s+$/u.test(text.slice(verb.t.e,t.s))&&
+   c.morphos.some(s=>s.startsWith('participio de perfecto pasivo')&&caseOf(s)==='Nom'&&s.includes(copulas.get(words[i-1])));
+ }
+ if(!number||governors.la.has(words[i-1])||/^(in|sub|super|cum|ante|circa|apud|praeter|extra|intra|inter|iuxta|secundum|propter|ob|trans|supra|infra|post|per)$/u.test(words[i-1]))return false;
+ const {t,c}=rows[i],verb=rows[i+1];
+ if(verb.fixed||verb.c?.lemma!=='sum'||!/^\s+$/u.test(text.slice(t.e,verb.t.s)))return false;
+ if(/^(meus|tuus|suus|noster|uester)$/u.test(wordKey(c.lemma,'la')))return false;
+ if(rows[i+2]?.c?.morphos?.some(s=>s.startsWith('participio de futuro activo')))return false;
+ return c.morphos.some(s=>caseOf(s)==='Nom'&&s.includes(number));
+}
+
+const accusativeIndex=String(labels.indexOf('Acc'));
+const emptyScores=new Array(6).fill(0);
+function segment(ts,lang,prior,profile,text,patterns){
+ const m=model(lang);
+ // Lowercase Latin already in the model alphabet needs no Unicode folding.
+ const words=ts.map(t=>lang==='la'&&/^[a-ik-uw-z]+$/u.test(t.w)?t.w:wordKey(t.w,lang));
  const rows=ts.map((t,i)=>{
-  const fixed=protectedRow(t)||protectedRow(t.sel)||t.cands?.some(protectedRow);
-  const choices=orderEntries(t.cands??[],t.w,lang,{profile});
+  const protectedChoices=t.cands?.some(protectedRow);
+  const fixed=protectedRow(t)||protectedRow(t.sel)||protectedChoices;
   const hint=prior.get(t.s);
   const id=t.sel?.lid??hint?.lid;
-  const c=id!=null?choices.find(x=>x.lid===id):choices[0];
+  const choices=t.cands??[];
+  let c=id!=null?choices.find(x=>x.lid===id):choices[0];
+  // Consensus can only promote a unanimous lemma with at least twelve
+  // observations. Avoid sorting when the first candidate cannot change.
+  if(id==null&&choices.length>1&&!protectedChoices){
+   const observed=m.forms.get(words[i]);
+   if(profile!=='consensus'||observed?.length===1&&observed[0][1]>=12)
+    c=orderKnown(choices,t.w,lang,profile,words[i])[0];
+  }
   const all=c?.morphos??[];
-  const required=caseOf(t.sel?.morpho)||caseOf(hint?.morpho)||hint?.evidence?.case?.label;
-  const cases=[...new Set(all.map(caseOf).filter(Boolean))].filter(k=>!required||k===required);
-  const scores=new Array(6).fill(0);
+  const required=(t.sel?.morpho&&caseOf(t.sel.morpho))||(hint?.morpho&&caseOf(hint.morpho))||hint?.evidence?.case?.label;
+  const cases=[];
+  for(const reading of all){
+   const k=caseOf(reading);
+   if(k&&(!required||required===k)&&!cases.includes(k))cases.push(k);
+  }
+  const scores=cases.length>1?new Array(6).fill(0):emptyScores;
   if(cases.length>1)for(const feature of features(words,i,m.signature)){
    const v=m.weights.get(feature);
    if(v)for(let k=0;k<6;k++)scores[k]+=v[k]/100;
@@ -78,21 +165,35 @@ function segment(ts,lang,prior,profile){
  });
  const contextual=['balanced','cautious','consensus'].includes(profile);
  function logTransition(a,b,z){
+  const key=a+b+z;
+  const cached=m.transitions.get(key);
+  if(cached!==undefined)return cached;
   const bg=(get(m.bi,b+z)+1)/(get(m.uni,b)+7);
   const count=get(m.bi,a+b);
-  return Math.log((get(m.tri,a+b+z)+12*bg)/(count+12));
+  const value=Math.log((get(m.tri,key)+12*bg)/(count+12));
+  m.transitions.set(key,value);
+  return value;
  }
- let states=new Map([['^^',{score:0}]]);
+ // Keep a single path until a genuine case ambiguity requires branching.
+ let single={score:0},pair='^^',states;
  for(const {options,scores} of rows){
+  if(single&&options.length===1){
+   const z=options[0];
+   single={score:single.score+(scores[z]||0)+(contextual ? .55 : .38)*logTransition(pair[0],pair[1],z),z,path:single};
+   pair=pair[1]+z;
+   continue;
+  }
   const next=new Map();
-  for(const [ab,path] of states)for(const z of options){
+  for(const [ab,path] of single?[[pair,single]]:states)for(const z of options){
    const bc=ab[1]+z;
    const score=path.score+(scores[z]||0)+(contextual ? .55 : .38)*logTransition(ab[0],ab[1],z);
    if(!next.has(bc)||score>next.get(bc).score)next.set(bc,{score,z,path});
   }
   states=next;
+  single=null;
+  if(states.size===1)[pair,single]=states.entries().next().value;
  }
- let best=[...states.values()].sort((a,b)=>b.score-a.score)[0];
+ let best=single??[...states.values()].sort((a,b)=>b.score-a.score)[0];
  const path=[];
  for(let node=best;node.path;node=node.path)path.push(node.z);
  path.push('^','^');path.reverse();
@@ -104,9 +205,18 @@ function segment(ts,lang,prior,profile){
   }
   return local(z)-Math.max(...options.filter(k=>k!==z).map(local));
  }
+ const nominals=patterns==='consensus';
  const result=[];
  for(let i=rows.length-1;i>=0;i--){
-  const {t,c,fixed,hint,options,scores}=rows[i],label=labels[best.z];
+  const {t,c,fixed,hint,options,scores}=rows[i];
+  const z=best.z;
+  best=best.path;
+  if(fixed||!c||c.lid==null||t.sel?.morpho||c.provisional||hint?.morpho)continue;
+  if(z==='x'&&t.cands.length<2)continue;
+  const object=nominals&&lang==='la'&&labels[options[0]]==='Nom'&&options.includes(accusativeIndex)&&
+   !hint&&i>0&&!rows[i-1].fixed&&rows[i-1].c?.pos==='r'&&governors.la.get(words[i-1])==='Acc'&&
+   /^\s+$/u.test(text.slice(rows[i-1].t.e,t.s));
+  const label=object?'Acc':labels[z];
   // Neuter plurals in -a are syncretic. Avoid promoting a nominative
   // over an accusative on distributional evidence alone.
   const syncretic=['cautious','consensus'].includes(profile)&&lang==='la'&&words[i].endsWith('a')&&
@@ -114,25 +224,47 @@ function segment(ts,lang,prior,profile){
   const support=profile==='consensus'&&consensus[lang]?.get(words[i]);
   const corroborated=!!support&&support.case===label&&support.lemma===wordKey(c?.lemma||'',lang);
   const governed=profile==='consensus'&&i>0&&governors[lang].get(words[i-1])===label;
-  const threshold=profile==='balanced'?1.5:profile!=='consensus'?9:governed&&lang==='la'?4:
+  // Only reconsider an initial vocative. The reader cannot override
+  // a competing oblique case or choose a different lemma.
+  const readerBacked=corroborated&&support.reader&&labels[options[0]]==='Voc'&&label!=='Voc';
+  const subject=patterns&&profile==='consensus'&&lang==='la'&&labels[options[0]]==='Voc'&&label==='Nom'&&
+   (m.signature.get(words[i])==='0'||options.length===2)&&!vocatives.has(words[i])&&words[i-1]!=='o'&&
+   !/^\s*[,!?]/u.test(text.slice(t.e,t.e+6))&&!/[,!?]\s*$/u.test(text.slice(Math.max(0,t.s-6),t.s));
+  const threshold=profile==='balanced'||readerBacked||subject?1.5:profile!=='consensus'?9:governed&&lang==='la'?4:
    corroborated&&lang==='grc'?(governed?3:4):corroborated?6:lang==='la'?8:9;
-  const uncertain=syncretic||profile!=='full'&&options.length>1&&best.z!==options[0]&&
-   (contextual?margin(i,best.z,scores,options)<threshold:scores[best.z]-Math.max(...options.filter(k=>k!==best.z).map(k=>scores[k]))<(profile==='guarded'?1:12));
-  best=best.path;
-  if(uncertain||fixed||!c||c.lid==null||t.sel?.morpho||c.provisional||hint?.morpho)continue;
+  const nominative=nominals&&lang==='la'&&labels[options[0]]==='Acc'&&label==='Nom'&&
+   !hint&&copular(rows,words,i,text);
+  const uncertain=!object&&!nominative&&(syncretic||profile!=='full'&&options.length>1&&z!==options[0]&&
+   (contextual?margin(i,z,scores,options)<threshold:scores[z]-Math.max(...options.filter(k=>k!==z).map(k=>scores[k]))<(profile==='guarded'?1:12)));
+  if(patterns&&profile==='consensus'&&lang==='grc'&&!hint&&!t.sel&&t.cands.length>1){
+   const prev=i&&!rows[i-1].fixed&&/^\s+$/u.test(text.slice(rows[i-1].t.e,t.s))?words[i-1]:null;
+   const lead=greekReading(t,words[i],c,m,prev,uncertain?labels[options[0]]:label,nominals);
+   if(lead){
+    const cases=new Set(lead.morphos.map(caseOf));
+    const compatible=lead.target?lead.morphos.filter(s=>caseOf(s)===lead.target):lead.morphos;
+    result.push({start:t.s,end:t.e,word:t.w,lid:lead.lid,lemma:lead.lemma,case:lead.target??(cases.size===1?caseOf(lead.morphos[0])??null:null),
+     morpho:compatible.length===1?compatible[0]:'',certified:false,model:'UD-order/2',caseConsensus:false});
+    continue;
+   }
+  }
+  if(uncertain)continue;
   const alternatives=(c.morphos??[]).filter(m=>caseOf(m)===label);
   if(!alternatives.length&&t.cands.length<2)continue;
   result.push({start:t.s,end:t.e,word:t.w,lid:c.lid,lemma:c.lemma,
-   case:label??null,morpho:alternatives.length===1?alternatives[0]:'',certified:false,model:'UD-order/2',caseConsensus:corroborated});
+   case:label??null,morpho:alternatives.length===1?alternatives[0]:'',certified:false,model:'UD-order/2',caseConsensus:corroborated,...(readerBacked?{reader:'Genuensis'}:{})});
  }
  return result.reverse();
 }
 export function rankSentence(tokens,text,prior=[],{profile='consensus'}={}){
+ const mode=profile==='reader'||profile==='patterns'?'consensus':profile;
+ return rankSegments(tokens,text,prior,mode,null,profile==='reader'?false:profile);
+}
+function rankSegments(tokens,text,prior,profile,targets,patterns=false){
  if(typeof text!=='string'||!Array.isArray(tokens))return [];
  const protectedAt=new Map(prior.map(h=>[h.start,h])),result=[];
  let group=[],lang,end=0;
  function flush(){
-  if(group.length)result.push(...segment(group,lang,protectedAt,profile));
+  if(group.length&&(!targets||group.some(t=>targets.has(t.s))))result.push(...segment(group,lang,protectedAt,profile,text,patterns));
   group=[];
  }
  for(const t of tokens){
@@ -160,7 +292,24 @@ export function arbitrateSentence(tokens,text,prior=[],external=[]){
  }
  const preferred=new Map(ranking.map(x=>[x.start,x]));
  const index=new Map(tokens.map(t=>[t?.s,t]));
- for(const h of rankSentence(tokens,text,prior,{profile:'balanced'})){
+ // Revisit only sentences with a real disagreement. Keep the entire
+ // sentence for trigram scoring, including neighbours without votes.
+ const targets=new Set();
+ for(const [start,x] of votes){
+  const t=index.get(start);
+  if(!x||!t||t.sel||fixed.has(start)||x.end!==t.e||x.word!==t.w||
+     typeof x.lemma!=='string'||!x.lemma||protectedRow(t)||t.cands?.some(protectedRow))continue;
+  const lang=/^\p{Script=Greek}/u.test(t.w)?'grc':'la';
+  const h=preferred.get(start),c=orderEntries(t.cands??[],t.w,lang)[0];
+  const base=h??c;
+  if(base&&wordKey(base.lemma||'',lang)===wordKey(x.lemma,lang)&&
+     (!x.case||x.case===(h?.case??caseOf(c?.morphos?.[0])))&&
+     t.cands.filter(k=>wordKey(k.lemma||'',lang)===wordKey(x.lemma,lang)).length===1)continue;
+  targets.add(start);
+ }
+ if(!targets.size)return {ranking,review};
+ for(const h of rankSegments(tokens,text,prior,'balanced',targets)){
+  if(!targets.has(h.start))continue;
   const x=votes.get(h.start),t=index.get(h.start);
   if(!x||x.end!==h.end||x.word!==h.word||typeof x.lemma!=='string'||!x.lemma||
      fixed.has(h.start)||t?.sel||!h.lemma)continue;

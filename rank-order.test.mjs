@@ -50,3 +50,89 @@ test('el régimen no inventa casos ausentes de los candidatos',()=>{
  const token={...raw[1],cands:[{lemma:'urbs',lid:1,morphos:['genitivo singular','dativo singular']}]};
  assert.notEqual(rankSentence([raw[0],token],phrase)[0]?.case,'Acc');
 });
+
+test('el segundo análisis contrasta solo votos discrepantes y alineados',()=>{
+ const text='cum militibus';
+ const tokens=[{w:'cum',s:0,e:3,cands:[]},{w:'militibus',s:4,e:13,cands:[
+  {lemma:'miles',lid:1,morphos:['dativo plural','ablativo plural']}]}];
+ const vote={start:4,end:13,word:'militibus',lemma:'mīles',case:'Abl'};
+ const result=arbitrateSentence(tokens,text,[],[vote]);
+ assert.deepEqual(result.ranking,rankSentence(tokens,text));
+ assert.deepEqual(result.review.map(h=>[h.lemma,h.case]),[['miles','Abl']]);
+ for(const overrides of [{end:12},{lemma:'mille'},{case:'Dat'}])
+  assert.deepEqual(arbitrateSentence(tokens,text,[],[{...vote,...overrides}]).review,[]);
+});
+
+test('el apoyo de Genuensis solo rebaja el umbral frente al vocativo inicial',()=>{
+ const text='cuius modi';
+ const token={s:6,e:10,w:'modi',cands:[{lemma:'modus',lid:1,morphos:['vocativo plural','nominativo plural','genitivo singular']}]};
+ const run=t=>rankSentence([{s:0,e:5,w:'cuius',cands:[]},t],text);
+ const [hit]=run(token);
+ assert.equal(hit.reader,'Genuensis');
+ assert.equal(hit.case,'Gen');
+ assert.equal(hit.morpho,'genitivo singular');
+ assert.deepEqual(run({...token,teacherEdited:true}),[]);
+ assert.deepEqual(run({...token,sel:{lid:1,morpho:'vocativo plural'}}),[]);
+ const other={...token,cands:[{...token.cands[0],morphos:['nominativo plural','genitivo singular']}]};
+ assert.ok(run(other).every(h=>!h.reader));
+});
+
+test('la frecuencia respalda partículas, artículos y verbos griegos exactos',()=>{
+ for(const [w,wrong,lemma,morpho,pos] of [
+  ['τε','σύ','τε','partícula, enclítica',''],
+  ['τῷ','τις','ὁ','dativo masculino o neutro singular','a'],
+  ['σου','σέω','σύ','genitivo singular',''],
+  ['ἔχει','ἔχις','ἔχω','presente de indicativo activo','v']
+ ]){
+  const cands=[wrong,lemma].map((lemma,lid)=>({lemma,lid,exact:true,pos:lid?pos:'a',morphos:[lid?morpho:'acusativo singular']}));
+  const token={s:0,e:w.length,w,cands};
+  const run=t=>rankSentence([t],w)[0];
+  assert.equal(run(token)?.lemma,lemma);
+  assert.equal(run({...token,manual:true}),undefined);
+  assert.notEqual(run({...token,cands:[cands[0],{...cands[1],exact:false}]})?.lemma,lemma);
+  assert.notEqual(run({...token,sel:{lid:0,morpho:''}})?.lemma,lemma);
+ }
+});
+
+test('la alternativa nominativa respeta las llamadas y los vocativos documentados',()=>{
+ const run=(text,w)=>{
+  const tokens=Array.from(text.matchAll(/\w+/gu),({0:word,index:s})=>({s,e:s+word.length,w:word,
+   cands:word===w?[{lid:1,lemma:w,morphos:['vocativo singular','nominativo singular']}]:[]}));
+  return rankSentence(tokens,text).find(h=>h.word===w)?.case;
+ };
+ assert.equal(run('Trimalchio dixit','Trimalchio'),'Nom');
+ assert.notEqual(run('o Trimalchio','Trimalchio'),'Nom');
+ assert.notEqual(run('Trimalchio,','Trimalchio'),'Nom');
+ assert.notEqual(run('frater','frater'),'Nom');
+});
+
+function nominalRanking(text,dict,profile='consensus'){
+ const tokens=Array.from(text.matchAll(/\p{L}+/gu),({0:w,index:s})=>({
+  w,s,e:s+w.length,cands:(dict[w]??[]).map(([lemma,pos,...morphos],lid)=>({lemma,pos,lid,exact:true,morphos}))
+ }));
+ return rankSentence(tokens,text,[],{profile});
+}
+
+test('la cópula exige concordancia y el régimen conserva el acusativo',()=>{
+ const possible=['acusativo neutro plural','nominativo neutro plural'];
+ const dict={haec:[['hic','p',...possible]],sunt:[['sum','v','presente de indicativo activo, 3ª pers. plural']],
+  est:[['sum','v','presente de indicativo activo, 3ª pers. singular']],ad:[['ad','r','preposición']],
+  per:[['per','r','preposición']],nubes:[['nubes','n','nominativo plural','acusativo plural']]};
+ const read=(text,w)=>nominalRanking(text,dict).find(h=>h.word===w)?.case;
+ assert.equal(read('haec sunt','haec'),'Nom');
+ for(const text of ['haec est','haec, sunt','ad haec sunt','haec'])assert.notEqual(read(text,'haec'),'Nom',text);
+ assert.equal(read('per nubes','nubes'),'Acc');
+ assert.notEqual(read('per, nubes','nubes'),'Acc');
+});
+
+test('los homógrafos nominales conservan la lectura de caso compatible',()=>{
+ const gen='genitivo femenino singular',acc='acusativo femenino plural';
+ const dict={'γῆς':[['Γαῖα','n',gen],['γῆ','n',gen]],'ἡμέρας':[['ἥμερος','a',acc,gen],['ἡμέρα','n',acc,gen]],
+  'τρυφῆς':[['τρυφάω','v','presente de indicativo activo, 2ª pers. singular'],['τρυφή','n',gen]]};
+ const read=text=>nominalRanking(text,dict).at(-1);
+ assert.equal(read('γῆς')?.lemma,'γῆ');
+ assert.equal(read('γῆς')?.case,'Gen');
+ assert.equal(read('τῆς τρυφῆς')?.lemma,'τρυφή');
+ assert.notEqual(read('τῆς, τρυφῆς')?.lemma,'τρυφή');
+ assert.notEqual(read('ἡμέρας')?.lemma,'ἡμέρα');
+});

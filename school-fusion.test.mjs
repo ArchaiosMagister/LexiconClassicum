@@ -199,3 +199,27 @@ test('doble dativo de interés y finalidad, en ambos órdenes',()=>{
   assert.ok(combineLatin(raw,[],text).every(t=>!t.latinEvidence?.construction));
  }
 });
+
+test('finalidad con sum y coordinación sin beneficiario expreso',()=>{
+ const dat='dativo singular';
+ const dict={præsidio:[candidate(1,'præsĭdĭum','n',abl,dat)],
+  ornamento:[candidate(2,'ornamentum','n',abl,dat)],
+  sit:[candidate(3,'sum','v','presente de subjuntivo activo, 3ª pers. singular')],
+  est:[candidate(4,'sum','v',active)]};
+ for(const text of ['quæ præsidio et ornamento sit','est ornamento atque præsidio','ornamento est']){
+  const raw=parse(text,dict),before=structuredClone(raw);
+  const hits=deterministicReadings(raw,text);
+  assert.deepEqual(hits.map(h=>h.word),raw.filter(t=>t.sel.morpho===abl).map(t=>t.w));
+  assert.ok(hits.every(h=>h.morpho===dat&&h.evidence.reason==='Dativo de finalidad'));
+  assert.deepEqual(raw,before);
+ }
+ for(const text of ['in præsidio et ornamento sit','sine ornamento est','præsidio et ornamento, sit','præsidio et ornamento venit','est in præsidio','in magno præsidio est','cum armis et ornamento est']){
+  assert.deepEqual(deterministicReadings(parse(text,dict),text),[],text);
+ }
+ const text='præsidio et ornamento sit';
+ for(const flag of ['teacherEdited','manual','note','confirmed']){
+  const raw=parse(text,dict);
+  raw[0][flag]=true;
+  assert.deepEqual(deterministicReadings(raw,text),[]);
+ }
+});
