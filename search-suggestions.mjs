@@ -28,7 +28,7 @@ export function attachSearchSuggestions(input,list,{suggest,select,language}){
           option.id=`${list.id}-${index}`;option.setAttribute('role','option');option.setAttribute('aria-selected','false');
           const title=document.createElement('span'),head=document.createElement('strong');
           title.className='suggestion-title';head.lang=typeof language==='function'?language():language;
-          head.textContent=row.head;title.append(head);
+          head.textContent=row.displayHead||row.head;title.append(head);
           if(row.grammar){const grammar=document.createElement('span');grammar.textContent=row.grammar;title.append(grammar);}
           if(row.kind==='forma'){const marker=document.createElement('small');marker.textContent='Por forma';title.append(marker);}
           option.append(title);

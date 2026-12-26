@@ -42,7 +42,13 @@ export function buildIndex(rows){
     exact.get(k).push(i);
   }
   const keys=[...exact.keys()].sort();
-  const describe=(ordinal,kind,readings=[])=>({ordinal,head:rows[ordinal].latin_raw,kind,readings});
+  function heading(ordinal){
+    const {latin_raw:head,latin}=rows[ordinal];
+    if(!/[æœ]/iu.test(latin))return {ordinal,head};
+    const displayHead=plain(parseGaffiotMarkup(latin)).normalize('NFD').replace(/[\u0304\u0306]/gu,'').normalize('NFC').trim().replace(/[,;:]+$/u,'');
+    return fold(displayHead)===fold(head)?{ordinal,head,displayHead}:{ordinal,head};
+  }
+  const describe=(ordinal,kind,readings=[])=>({...heading(ordinal),kind,readings});
   function search(query,candidates=[],limit=70,{exactOnly=false}={}){
     const q=key(query), hits=new Map(),unmatched=[];
     if(!q)return {hits:[],unmatched:[],exactCount:0,truncated:false};
@@ -81,7 +87,7 @@ export function buildIndex(rows){
       for(const match of prefixKeys(keys,key(query)))for(const ordinal of exact.get(match)){
         const head=rows[ordinal].latin_raw;
         if(number&&head.trim().match(/^(\d+)\s+/u)?.[1]!==number)continue;
-        hits.set(ordinal,{ordinal,head});
+        hits.set(ordinal,heading(ordinal));
         if(hits.size>=limit)return [...hits.values()];
       }
     }

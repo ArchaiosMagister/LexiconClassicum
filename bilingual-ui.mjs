@@ -1,3 +1,4 @@
+import {latinDisplay,latinSpellings} from './latin-display.mjs';
 import {identifyUnits} from './people.mjs';
 import {readingVarieties} from './lexicon-greek-tags.mjs';
 import {expandGreek} from './recovery.mjs';
@@ -469,9 +470,14 @@ $('reverse-form').onsubmit=async event=>{
    if(groups[lang].length===30)column.append(node('small','Hasta 30 resultados. Escribe una expresión más precisa para acotar la búsqueda.'));
   }
   if(latin.length){
-   const info=await lexicon.schoolCitations(groups.la.map(r=>({source:'Collatinus',sourceId:r.id})));
+   await resourcesReady('la');
+   const [info,spellings]=await Promise.all([
+    lexicon.schoolCitations(groups.la.map(r=>({source:'Collatinus',sourceId:r.id}))),
+    latinSpellings(core,groups.la.map(r=>r.lemma))
+   ]);
    info.forEach((item,i)=>{
-    if(item.citation?.entry)latin[i].title.textContent=item.citation.entry;
+    const {lemma}=groups.la[i];
+    latin[i].title.textContent=latinDisplay(item.citation?.entry||lemma,lemma,spellings.get(lemma));
     latin[i].category.textContent=names[item.partOfSpeech]||'';
    });
   }
@@ -490,7 +496,7 @@ $('latin-paradigms').addEventListener('toggle',async()=>{
  try{const s=await core.status('la');if(!s.morphology.installed)await core.installMorphology('la');
  const result=await core.analyze(head,{language:'la'});if(token!==latinSeq)return;
  if(result.status==='unavailable'){host.textContent=result.error;return;}
- mountParadigmCandidates(host,result.candidates,{lexicon,language:'la'});
+ mountParadigmCandidates(host,result.candidates,{lexicon,language:'la',latinHead:head});
  }catch(e){if(token===latinSeq)host.textContent=String(e.message??e);}
 });
 addEventListener('pagehide',e=>{if(!e.persisted)translation?.abort();});

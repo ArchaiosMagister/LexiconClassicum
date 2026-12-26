@@ -25,3 +25,14 @@ test('Respeta ñ, palabras completas y glosas castellanas en sugerencias',()=>{
  assert.equal(index.preview('grc','ὕδωρ'),'agua');
  assert.deepEqual(index.search('...'),{la:[],grc:[]});
 });
+
+import {latinDisplay} from '../latin-display.mjs';
+test('Solo liga diptongos documentados y terminaciones de primera declinación',()=>{
+ assert.equal(latinDisplay('Caesar, Caesaris','Caesar','Cæsar'),'Cæsar, Cæsaris');
+ assert.equal(latinDisplay('proelium, –i','proelium','prœlium'),'prœlium, –i');
+ assert.equal(latinDisplay('prōelĭŭm','proelium','prœlium'),'prœlĭŭm');
+ assert.equal(latinDisplay('poeta, –ae','poeta','poeta'),'poeta, –æ');
+ assert.equal(latinDisplay('poena, poenae','poena','pœna'),'pœna, pœnæ');
+ assert.equal(latinDisplay('aer, aeris','aer','aer'),'aer, aeris');
+ assert.equal(latinDisplay('coëmo, aër, poēta'),'coëmo, aër, poēta');
+});

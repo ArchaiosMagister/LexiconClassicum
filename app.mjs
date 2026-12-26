@@ -1,3 +1,4 @@
+import {latinDisplay} from './latin-display.mjs';
 import {revisedLatin} from './revised-latin.mjs';
 import {latinVariants} from './recovery.mjs';
 import {collatinusMeaning} from './vocabulary.mjs';
@@ -171,7 +172,7 @@ function renderCollatinus(candidates){
     const corrected=preference(id);
 
     const record=node('details',undefined,'collatinus-record');
-    const summary=node('summary'),head=node('span','Glosa y corrección docente · '+gloss.head+(gloss.homograph?' ['+gloss.homograph+']':''));
+    const summary=node('summary'),head=node('span','Glosa y corrección docente · '+latinDisplay(gloss.head,candidate.lemma,lastStudy?.study.spellings?.get(candidate.lemma))+(gloss.homograph?' ['+gloss.homograph+']':''));
     head.lang='la';summary.append(head);
     if(corrected||spanish)summary.append(node('span',' · '+(corrected||spanish)));
     const full=node('p',gloss.resolved.text||gloss.raw.text||'Sin glosa registrada.');
@@ -289,8 +290,8 @@ async function search({exactOnly=false,back=false,restoreOrdinal=null,savedCandi
     $('result-count').textContent=String(hits.length);$('results-panel').hidden=!hits.length;document.querySelector('.workspace').classList.toggle('single-result',hits.length===1);
     for(const hit of hits){
       const btn=node('button');btn.type='button';btn.dataset.ordinal=hit.ordinal;
-      const head=node('span',hit.head,'result-lemma');head.lang='la';
-      btn.append(head);if(hit.readings.length)btn.append(node('small',hit.readings.map(c=>c.lemma).join(' / ')));else if(hit.kind==='prefijo')btn.append(node('small','Prefijo'));
+      const head=node('span',hit.displayHead||hit.head,'result-lemma');head.lang='la';
+      btn.append(head);if(hit.readings.length)btn.append(node('small',hit.readings.map(c=>latinDisplay(c.lemma,c.lemma,hit.displayHead)).join(' / ')));else if(hit.kind==='prefijo')btn.append(node('small','Prefijo'));
       btn.addEventListener('click',async()=>{await choose(hit);if(selected===hit.ordinal&&!$('reading').hidden&&matchMedia('(max-width:680px)').matches)$('reading').scrollIntoView({block:'start'});});$('results').append(btn);
     }
     if(showStudy)addSchoolPreviews($('results'),hits,'la');

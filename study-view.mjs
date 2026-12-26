@@ -1,3 +1,4 @@
+import {latinDisplay,latinSpellings} from './latin-display.mjs';
 import {schoolLines} from './school-analysis.mjs';
 import {vocabulary,spanishPreviews} from './vocabulary-client.mjs';
 import {fold} from './core.mjs';
@@ -38,7 +39,8 @@ export async function collectStudy(lexicon,analysis){
   const rows=results.rows[0];
   const extra=[...new Set(rows.filter(r=>r.index==null).map(r=>r.lemma))];
   const matches=extra.length?await lexicon.core.lookupMany(extra,{language}).catch(()=>[]):[];
-  return {rows,errors:results.errors,citations,extraHits:matches.flatMap(m=>m.hits)};
+  const spellings=language==='la'?await latinSpellings(lexicon.core,rows.map(r=>r.lemma)):null;
+  return {rows,spellings,errors:results.errors,citations,extraHits:matches.flatMap(m=>m.hits)};
 }
 
 export function paintStudy(container,analysis,study,{correction=()=>null}={}){
@@ -57,7 +59,8 @@ export function paintStudy(container,analysis,study,{correction=()=>null}={}){
   for(const row of rows){
     const c=candidates[row.index];
     const heading=element('div',null,'study-heading');
-    const head=element('strong',row.lemma);head.lang=language;
+    const display=value=>language==='la'?latinDisplay(value,row.lemma,study.spellings?.get(row.lemma)):value;
+    const head=element('strong',display(row.lemma));head.lang=language;
     const corrected=c&&correction(c);
     const meaning=corrected||row.meaning;
     const source=corrected?'Corrección docente':[row.source,c?.via?'Variante de '+c.via:'',row.credit].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' · ');
@@ -73,7 +76,7 @@ export function paintStudy(container,analysis,study,{correction=()=>null}={}){
     const box=element('div',null,'study-entry');
     box.append(heading);
     const lines=schoolLines(language,row,c??row,citations[row.index]??row.info);
-    for(const line of lines)box.append(readingButton(line,panel));
+    for(const line of lines)box.append(readingButton({...line,text:display(line.text)},panel));
     if(!lines.length){
       box.append(element('small','Lema de respaldo. No hay análisis flexivo confirmado.'));
     }

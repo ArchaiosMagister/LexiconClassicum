@@ -1,3 +1,4 @@
+import {latinDisplay} from './latin-display.mjs';
 import {readingVarieties} from './lexicon-greek-tags.mjs';
 import {latinEngineParts} from './latin-enunciation.mjs';
 
@@ -24,10 +25,12 @@ function partsTable(parts){
  return t;
 }
 function rawTable(host,readings,language){const table=$('table',null,'lex-forms-table'),body=$('tbody');table.append(body);for(const r of readings){const row=$('tr'),surface=$('td'),tag=$('td',readingText(r));surface.append(form(r.surfaceUnicode??r.surface??'',language));row.append(surface,tag);body.append(row);}host.append(table);}
-export function mountParadigmCandidates(host,candidates,{lexicon,language='grc',openSingle=false}={}){
+export function mountParadigmCandidates(host,candidates,{lexicon,language='grc',openSingle=false,latinHead=''}={}){
  host.replaceChildren();if(!Array.isArray(candidates)||!candidates.length){host.append($('p','Sin identidades morfológicas disponibles.','lex-muted'));return;}
  for(const c of candidates){
-  const details=$('details',null,'lex-paradigm'),summary=$('summary');summary.append(form(candidateLabel(c),language),$('small',c.source+' · '+(c.homograph?'homógrafo '+c.homograph+' · ':'')+'ID '+(c.sourceId??'—')));details.append(summary);
+  const display=value=>language==='la'?latinDisplay(value,c.lemma,latinHead):value;
+  const displayed=rows=>language==='la'?rows.map(r=>({...r,surface:display(r.surface)})):rows;
+  const details=$('details',null,'lex-paradigm'),summary=$('summary');summary.append(form(display(candidateLabel(c)),language),$('small',c.source+' · '+(c.homograph?'homógrafo '+c.homograph+' · ':'')+'ID '+(c.sourceId??'—')));details.append(summary);
   const content=$('div',null,'lex-paradigm-content');details.append(content);host.append(details);
   let loaded=false;
   async function load(){
@@ -43,7 +46,7 @@ export function mountParadigmCandidates(host,candidates,{lexicon,language='grc',
      const slots=latinEngineParts(p);
      for(const [key,label] of Object.entries({present:'Presente',perfect:'Perfecto',supine:'Supino',participle:'Participio de perfecto'})){
       if(!slots[key].length)continue;
-      const row=$('div',null,'lex-genitives');row.append($('strong',label+' '));variants(row,slots[key],'la');content.append(row);
+      const row=$('div',null,'lex-genitives');row.append($('strong',label+' '));variants(row,displayed(slots[key]),'la');content.append(row);
      }
     }
     if(p.genitives?.length){const div=$('div',null,'lex-genitives');div.append($('strong','Genitivos '));variants(div,p.genitives,'grc');content.append(div);}
@@ -52,11 +55,11 @@ export function mountParadigmCandidates(host,candidates,{lexicon,language='grc',
      const rows=$('div');full.append(rows);let offset=0,busy=false;
      const more=button('Más formas',async()=>{
       if(busy)return;busy=true;more.disabled=true;
-      try{if(language==='grc'){const n=await lexicon.paradigms.forCandidate(c,{offset,limit:80});if(n.status!=='ok')throw Error(n.error??'No disponible');rawTable(rows,n.readings,language);offset=n.nextOffset;}else{rawTable(rows,p.readings.slice(offset,offset+80),language);offset=offset+80<p.readings.length?offset+80:null;}more.hidden=offset===null;}
+      try{if(language==='grc'){const n=await lexicon.paradigms.forCandidate(c,{offset,limit:80});if(n.status!=='ok')throw Error(n.error??'No disponible');rawTable(rows,n.readings,language);offset=n.nextOffset;}else{rawTable(rows,displayed(p.readings.slice(offset,offset+80)),language);offset=offset+80<p.readings.length?offset+80:null;}more.hidden=offset===null;}
       catch(e){rows.append($('p',String(e.message??e),'lex-muted'));}
       finally{busy=false;more.disabled=false;}
      });
-     rawTable(rows,p.readings.slice(0,80),language);offset=language==='grc'?p.nextOffset:p.total>80?80:null;more.hidden=offset===null;full.append(more);
+     rawTable(rows,displayed(p.readings.slice(0,80)),language);offset=language==='grc'?p.nextOffset:p.total>80?80:null;more.hidden=offset===null;full.append(more);
     }
     if(m){
      if(m.status==='ok'){
