@@ -2,7 +2,7 @@ import {revisedLatin} from './revised-latin.mjs';
 import {latinVariants} from './recovery.mjs';
 import {collatinusMeaning} from './vocabulary.mjs';
 import {normalizeEngineCandidates,makeAnalysis} from './lexicon-contract.mjs';
-import {collectStudy,paintStudy} from './study-view.mjs';
+import {addSchoolPreviews,collectStudy,paintStudy} from './study-view.mjs';
 import {resourcesReady} from './local-resources.mjs';
 import {parseGaffiotMarkup,makeSections,splitEditorialBlocks,splitCitations,scan1934Url,crossReferenceTarget,tokenPresentation,plain} from './core.mjs';
 import {translateWithFallback,translationBatch,candidateFrenchText,partitionArticle,externalTranslationUrl} from './translation.mjs';
@@ -127,7 +127,7 @@ async function choose(hit){
     if(selected!==hit.ordinal)document.querySelector('.entry-more').open=false;
     selected=hit.ordinal;
     for(const btn of $('results').querySelectorAll('button'))btn.setAttribute('aria-current',String(Number(btn.dataset.ordinal)===selected));
-    entry=next;$('reading').hidden=false;$('welcome').hidden=true;readerTools.setEntry(next,selected,recordCount);
+    $('article-original').open=!!currentSearch?.dictionary;entry=next;$('reading').hidden=false;$('welcome').hidden=true;readerTools.setEntry(next,selected,recordCount);
     $('reading-label').textContent=hit.readings.length?(currentSearch?.query??'')+' → '+hit.readings.map(c=>[c.lemma,...(c.morphos??[])].join(' · ')).join(' / '):hit.kind==='prefijo'?'Coincidencia por prefijo':'';$('reading-label').hidden=!!lastStudy||!$('reading-label').textContent;
     render();
     dispatchEvent(new CustomEvent('lexicon:latin-entry',{detail:{head:stripQuantity(plain(parseGaffiotMarkup(next.latin))).trim().replace(/[,;:]+$/u,'').trim()}}));
@@ -199,7 +199,7 @@ function renderCollatinus(candidates){
     record.append(form);
     if(spanish||corrected){
       const translate=node('button','Valenciano · Apertium'),output=node('p');
-      output.setAttribute('role','status');translate.type='button';translate.title='Envía esta glosa castellana a Apertium';
+      output.setAttribute('role','status');translate.type='button';translate.title='Envía esta glosa española a Apertium';
       translate.onclick=async()=>{
         translate.disabled=true;
         output.textContent='Traduciendo…';
@@ -293,6 +293,7 @@ async function search({exactOnly=false,back=false,restoreOrdinal=null,savedCandi
       btn.append(head);if(hit.readings.length)btn.append(node('small',hit.readings.map(c=>c.lemma).join(' / ')));else if(hit.kind==='prefijo')btn.append(node('small','Prefijo'));
       btn.addEventListener('click',async()=>{await choose(hit);if(selected===hit.ordinal&&!$('reading').hidden&&matchMedia('(max-width:680px)').matches)$('reading').scrollIntoView({block:'start'});});$('results').append(btn);
     }
+    if(showStudy)addSchoolPreviews($('results'),hits,'la');
     const restored=hits.find(hit=>hit.ordinal===restoreOrdinal);
     if(restored)await choose(restored);
     else if(hits.length===1)await choose(hits[0]);
@@ -603,7 +604,7 @@ $('search-form').addEventListener('submit',event=>{
   if(document.body.dataset.language!=='grc')void search();
 });
 $('search-back').addEventListener('click',()=>{if(busy)return;const previous=previousSearches.pop();if(!previous)return;$('query').value=previous.query;updateBack();search({exactOnly:previous.exactOnly,savedCandidates:previous.candidates,back:true,restoreOrdinal:previous.ordinal,dictionary:previous.dictionary});});
-for(const b of document.querySelectorAll('[data-view]'))b.addEventListener('click',()=>{view=b.dataset.view;render();});
+for(const b of document.querySelectorAll('[data-view]'))b.addEventListener('click',()=>{view=b.dataset.view;$('article-original').open=true;render();});
 $('collapse').addEventListener('click',()=>{const nodes=[...$('article').querySelectorAll('details.sense')],open=nodes.every(n=>!n.open);for(const n of nodes)n.open=open;$('collapse').textContent=open?'Contraer':'Expandir';});
 function preference(key,value){try{if(value===undefined)return localStorage.getItem('magistergaffiot:'+key);localStorage.setItem('magistergaffiot:'+key,value);}catch{}}
 function setReadingFont(value){

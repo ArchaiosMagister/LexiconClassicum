@@ -40,3 +40,5 @@ export async function vocabulary(items,language,{bundled=false}={}){
   }
   return {rows:items.map(item=>resolveVocabulary(item,{})),errors};
 }
+export const reverseSearch=query=>request({reverse:query});
+export const spanishPreviews=(language,heads)=>request({language,heads});

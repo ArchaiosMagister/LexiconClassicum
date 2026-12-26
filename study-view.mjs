@@ -1,5 +1,5 @@
 import {schoolLines} from './school-analysis.mjs';
-import {vocabulary} from './vocabulary-client.mjs';
+import {vocabulary,spanishPreviews} from './vocabulary-client.mjs';
 import {fold} from './core.mjs';
 import {foldGreekSearch} from './greek-query.mjs';
 
@@ -48,6 +48,8 @@ export function paintStudy(container,analysis,study,{correction=()=>null}={}){
   const top=element('div',null,'study-title');
   top.append(element('h2','Análisis morfológico'),element('span',input,'studied-form'),logeion(input,true));
   panel.append(top);
+  if(!rows.some(r=>r.meaning&&!r.provisional&&(!r.meaningLanguage||r.meaningLanguage==='es')))
+    panel.append(element('p','Sin glosa escolar en español para esta forma.'));
   const variants=element('details',null,'study-variants');
   variants.append(element('summary','Otras grafías y acentos'));
   const strict=rows.some(r=>candidates[r.index]?.exact===true);
@@ -99,14 +101,7 @@ export async function articlePreview(core,hit,language){
   const latin=language==='la';
   const grammar=latin?[...entry.grammar.map(g=>g.value),...entry.genders].join(', '):
     entry.nominal.map(n=>n.text).join(' ')||entry.forms.slice(0,2).map(f=>f.value).join(', ');
-  const gloss=entry.meanings.find(m=>m.kind!=='gloss')?.text;
-  let sample=gloss;
-  if(!sample){
-    const raw=await core.readEntry(hit.ordinal,{language});
-    sample=(latin?raw.french.replace(/\\[a-z]+\{([^{}]*)\}/giu,'$1'):raw.fields[0].text.replace(/<[^>]*>/gu,' '))
-      .replace(/\s+/gu,' ').trim();
-  }
-  return {...hit,grammar:clip(grammar,62),preview:clip(sample||'')};
+  return {...hit,grammar:clip(grammar,62)};
 }
 export async function suggestions(lexicon,queries,language){
   const {core}=lexicon;
@@ -121,5 +116,18 @@ export async function suggestions(lexicon,queries,language){
     const forms=result?.hits??[];
     entries=[...new Map([...forms,...heads].map(r=>[r.ordinal,r])).values()].slice(0,8);
   }
-  return Promise.all(entries.map(h=>articlePreview(core,h,language).catch(()=>h)));
+  const [results,glosses]=await Promise.all([
+    Promise.all(entries.map(h=>articlePreview(core,h,language).catch(()=>h))),
+    spanishPreviews(language,entries.map(h=>h.head)).catch(()=>[])
+  ]);
+  return results.map((h,i)=>({...h,preview:clip(glosses[i]||'Sin glosa escolar') }));
+}
+
+export async function addSchoolPreviews(container,hits,language){
+  if(hits.length<2)return;
+  const buttons=Array.from(container.children);
+  const texts=await spanishPreviews(language,hits.map(h=>h.head)).catch(()=>[]);
+  texts.forEach((text,i)=>{
+    if(text&&buttons[i]?.isConnected)buttons[i].append(element('small',clip(text)));
+  });
 }

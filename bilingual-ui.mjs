@@ -1,8 +1,9 @@
 import {identifyUnits} from './people.mjs';
 import {readingVarieties} from './lexicon-greek-tags.mjs';
 import {expandGreek} from './recovery.mjs';
-import {suggestions,collectStudy,paintStudy} from './study-view.mjs';
-import {cacheVocabulary} from './vocabulary-client.mjs';
+import {addSchoolPreviews,suggestions,collectStudy,paintStudy} from './study-view.mjs';
+import {names,greekEntry} from './school-analysis.mjs';
+import {cacheVocabulary,reverseSearch} from './vocabulary-client.mjs';
 import {prepareLocalResources,resourcesReady} from './local-resources.mjs';
 import {greekQueryCandidates,greekInputPreview,reviseGreekInput} from './greek-query.mjs';
 import {attachSearchSuggestions} from './search-suggestions.mjs';
@@ -66,13 +67,13 @@ async function refresh(){
  return {b,e,m};
 }
 const common=$('query');
-let mode=['la','grc'].includes(readLocal('mode','auto'))?readLocal('mode','auto'):'auto';
+let mode=['la','grc','es'].includes(readLocal('mode','auto'))?readLocal('mode','auto'):'auto';
 function switchLanguage(lang){
  document.body.dataset.language=lang;$('greek-ui').hidden=lang!=='grc';
  settingsToggle.setAttribute('aria-controls',lang==='grc'?'grc-settings':'settings');
  settingsToggle.setAttribute('aria-expanded',String(lang==='grc'?greekSettings.open:!$('settings').hidden));
  document.body.dataset.mode=mode;
- for(const id of ['auto','la','grc'])$('language-'+id).setAttribute('aria-pressed',String(mode===id));
+ for(const id of ['auto','la','grc','es'])$('language-'+id).setAttribute('aria-pressed',String(mode===id));
  document.querySelector('meta[name=theme-color]').content=lang==='grc'?'#21518a':'#174f3d';
  if(lang==='grc'){void refresh().catch(e=>status(String(e.message??e)));renderLibrary();}else translation?.abort();
 
@@ -83,13 +84,14 @@ function detect(){
   if(lang!==document.body.dataset.language)switchLanguage(lang);
 }
 function setMode(next){
+  $('reverse-form').hidden=$('reverse-results').hidden=next!=='es';
   mode=next;writeLocal('mode',mode);
   common.placeholder=mode==='la'?'Lema o forma latina…':'Escribe en latín o en griego…';
   if(mode==='la'&&/\p{Script=Greek}/u.test(common.value))common.value='';
   if(mode==='auto'&&document.body.dataset.language==='grc'&&greekInput.value)common.value=greekInput.value;
   switchLanguage(mode==='auto'&&/\p{Script=Greek}/u.test(common.value)?'grc':mode==='grc'?'grc':'la');
 }
-for(const id of ['auto','la','grc'])$('language-'+id).onclick=()=>{setMode(id);(id==='grc'?greekInput:common).focus();};
+for(const id of ['auto','la','grc','es'])$('language-'+id).onclick=()=>{setMode(id);(id==='es'?$('reverse-query'):id==='grc'?greekInput:common).focus();};
 common.addEventListener('input',e=>{if(!e.isComposing)detect();});
 common.addEventListener('compositionend',detect);
 $('search-form').addEventListener('submit',()=>{
@@ -213,7 +215,7 @@ attachSearchSuggestions(common,$('query-suggestions'),{
 attachSearchSuggestions(greekInput,$('grc-query-suggestions'),{
  language:'grc',suggest:()=>live(readGreekInput(),'grc'),select:row=>chooseSuggestion(row,greekInput)
 });
-function renderHits(hits){const target=$('grc-results');target.replaceChildren();for(const h of hits){const b=button('',()=>void openArticle(h.ordinal,sequence)),span=node('span',h.head);span.lang='grc';b.append(span);if(h.kind==='forma')b.append(node('small','Por forma'));b.dataset.ordinal=String(h.ordinal);target.append(b);}target.hidden=!hits.length;target.closest('.grc-workspace').classList.toggle('single-result',hits.length===1);}
+function renderHits(hits){const target=$('grc-results');target.replaceChildren();for(const h of hits){const b=button('',()=>void openArticle(h.ordinal,sequence)),span=node('span',h.head);span.lang='grc';b.append(span);if(h.kind==='forma')b.append(node('small','Por forma'));b.dataset.ordinal=String(h.ordinal);target.append(b);}addSchoolPreviews(target,hits,'grc');target.hidden=!hits.length;target.closest('.grc-workspace').classList.toggle('single-result',hits.length===1);}
 function renderAnalysis(analysis,study,open){
  const target=$('grc-analysis');
  paintStudy(target,analysis,study);
@@ -292,6 +294,8 @@ async function openArticle(ordinal,token=sequence){
  try{
   const row=await core.readEntry(ordinal,{language:'grc'});if(token!==sequence||selected!==entrySeq)return;entry=row;
   $('grc-entry-head').textContent=row.head.replace(/,\s*$/u,'');$('grc-entry').hidden=false;$('grc-meaning').value='';$('grc-entry-paradigms').replaceChildren();$('grc-paradigm-details').open=false;updateFavorite();
+  $('grc-entry-article-original').open=false;
+  $('grc-senses-panel').open=false;
   const raw=row.fields[0].text;renderBaillyMarkup($('grc-entry-article'),raw);$('grc-entry-source').textContent=raw;
   const p=parseBaillyArticle(row),evidence=$('grc-entry-evidence');evidence.replaceChildren();editorial=p;renderMeanings(extractBaillyMeanings(row,p));
   for(const h of p.nominal){const n=node('p',h.text);n.lang='grc';evidence.append(n);}
@@ -380,7 +384,7 @@ async function translateMeaning(online){
   const [value]=await run([selected],language,pending.signal,text=>{if(translation===pending)message.textContent=text;});
   if(translation!==pending)return;
   meaning.value=value??'';
-  message.textContent=value?'Traducción automática · '+(language==='es'?'castellano':'valenciano / catalán')+'.':'Sin respuesta de traducción. Puedes editar el significado.';
+  message.textContent=value?'Traducción automática · '+(language==='es'?'español':'valenciano / catalán')+'.':'Sin respuesta de traducción. Puedes editar el significado.';
  }catch(error){if(translation===pending)message.textContent=String(error.message??error);}
  finally{if(translation===pending){translation=null;updateMeaningControls();}}
 }
@@ -426,6 +430,55 @@ $('grc-copy-head').onclick=()=>void copyGreek(false);
 $('grc-copy-meaning').onclick=()=>void copyGreek(true);
 $('grc-format').value=readLocal('format','present')==='expanded'?'expanded':'present';
 $('grc-format').onchange();
+let reverseToken=0;
+$('reverse-form').onsubmit=async event=>{
+ event.preventDefault();
+ const query=$('reverse-query').value.trim(),target=$('reverse-results');
+ const token=++reverseToken;
+ document.body.dataset.consulted='true';
+ target.textContent='Buscando en el vocabulario escolar…';
+ try{
+  const groups=await reverseSearch(query);
+  if(token!==reverseToken)return;
+  const columns=node('div',null,'reverse-columns');
+  target.replaceChildren(node('h2','Equivalencias de «'+query+'»'),columns);
+  const latin=[];
+  for(const lang of ['la','grc']){
+   const column=node('section');
+   column.append(node('h3',lang==='la'?'Latín':'Griego'));
+   columns.append(column);
+   if(!groups[lang].length)column.append(node('p','Sin coincidencias escolares. Prueba con el singular o el infinitivo.'));
+   const related=node('details');
+   related.append(node('summary','Expresiones relacionadas'));
+   related.open=groups[lang][0]?.score===2;
+   for(const row of groups[lang]){
+    const card=node('article'),kind=names[row.pos]||'';
+    const title=node('strong',lang==='la'?row.lemma:greekEntry(row,kind));
+    title.lang=lang;
+    const category=node('small',kind);
+    if(lang==='la')latin.push({title,category});
+    const open=button(lang==='la'?'Gaffiot y paradigmas':'Bailly y paradigmas',()=>{
+     setMode(lang);
+     if(lang==='grc'){setGreekInput(row.lemma);void search();}
+     else{common.value=row.lemma;common.form.requestSubmit();}
+    });
+    card.append(title,category,node('p',row.meaning),open);
+    (row.score===2?related:column).append(card);
+   }
+   if(related.childElementCount>1)column.append(related);
+   if(groups[lang].length===30)column.append(node('small','Hasta 30 resultados. Escribe una expresión más precisa para acotar la búsqueda.'));
+  }
+  if(latin.length){
+   const info=await lexicon.schoolCitations(groups.la.map(r=>({source:'Collatinus',sourceId:r.id})));
+   info.forEach((item,i)=>{
+    if(item.citation?.entry)latin[i].title.textContent=item.citation.entry;
+    latin[i].category.textContent=names[item.partOfSpeech]||'';
+   });
+  }
+ }catch(error){
+  if(token===reverseToken)target.textContent='No se pudo consultar el vocabulario escolar. '+error.message;
+ }
+};
 setMode(mode);
 // Latin reader retains its existing dictionary, copy and translation pipeline.
 addEventListener('lexicon:latin-entry',e=>{latinHead=e.detail.head;latinSeq++;$('latin-paradigms').open=false;$('latin-paradigm-list').replaceChildren();});

@@ -1,12 +1,12 @@
 # Lexicon Classicum
 
-Diccionario escolar de latín y griego. La web **1.3.1** incorpora Gaffiot 2016, Bailly 4.8, Collatinus, Eulexis y repertorios de respaldo. Uso docente no comercial.
+Diccionario escolar de latín y griego. La web **1.4.0** incorpora Gaffiot 2016, Bailly 4.8, Collatinus, Eulexis y repertorios de respaldo. Uso docente no comercial.
 
 [Motor compartido y conexión de aplicaciones](integraciones/v1/README.md) · [Pruebas de reconocimiento, glosas y morfología](docs/consulta-escolar.md)
 
 En 1.2.1 las lecturas indican el dialecto o registro que aporta Eulexis. En *μεγάλαι* se separa el dativo singular dórico y eólico de las dos lecturas de plural. El dativo plural ático es *μεγάλαις*.
 
-La versión 1.2 incorpora glosas castellanas para los bancos escolares, la *Biblioteca* y el *Epítome* de Pseudo-Apolodoro, la *Anábasis* de Jenofonte y las guerras de las Galias y civil de César. El [informe de cobertura](docs/consulta-escolar.md) distingue entre el acceso a un significado y la elección de la lectura en contexto. Las sesiones nuevas de las aplicaciones conectadas consultan la versión publicada de Lexicon.
+La versión 1.2 incorpora glosas españolas para los bancos escolares, la *Biblioteca* y el *Epítome* de Pseudo-Apolodoro, la *Anábasis* de Jenofonte y las guerras de las Galias y civil de César. El [informe de cobertura](docs/consulta-escolar.md) distingue entre el acceso a un significado y la elección de la lectura en contexto. Las sesiones nuevas de las aplicaciones conectadas consultan la versión publicada de Lexicon.
 
 ## Análisis latino de Scrinium · C34
 
@@ -16,14 +16,22 @@ La versión 1.2 incorpora glosas castellanas para los bancos escolares, la *Bibl
 
 [Integración de Generador, Examinator y Cuadernos](integraciones/c32/README.md) · [Descargar el motor y sus índices](https://github.com/ArchaiosMagister/LexiconClassicum/releases/tag/lexicon-c32)
 
+## Búsqueda escolar · 1.4.0
+
+Elige **Español** y busca una palabra o expresión, por ejemplo «agua» o «amar». Cada lengua muestra hasta 30 lemas con su glosa y, cuando hay datos, categoría y enunciado. Las acepciones principales preceden a las secundarias. Las coincidencias dentro de expresiones se agrupan aparte. La búsqueda admite vocales sin tilde y distingue ñ de n. Prueba el singular o el infinitivo si falta una forma flexionada.
+
+El índice se construye en el dispositivo con las glosas de Collatinus, la revisión latina de Lexicon y el Lector Griego. Funciona sin conexión tras la instalación y cubre las glosas escolares, no todas las acepciones de los diccionarios. Al pulsar un resultado se consulta el lema, incluidos sus posibles homónimos. Vuelve a Español para recuperar la lista.
+
+En la consulta directa, los originales franceses se despliegan desde cada artículo. El botón Gaffiot mantiene la consulta directa del original.
+
 ## Uso
 
 En macOS, abre **Abrir Lexicon Classicum.command** en la carpeta del sitio estático. El lanzador abre la webapp en [127.0.0.1:8765](http://127.0.0.1:8765/) y mantiene la misma dirección para conservar los diccionarios instalados en cada navegador. La apertura directa de `index.html` muestra cómo iniciar la aplicación.
 
 1. Al abrir el sitio compilado se instalan automáticamente los cuatro recursos y los índices de respaldo. Si falla una descarga, se puede reintentar sin reinstalar lo que ya está verificado. Ajustes mantiene la importación manual.
-2. En Automático, escribe una palabra en alfabeto latino o griego. La lista muestra los lemas, indicaciones gramaticales y un fragmento del artículo. Usa las flechas y Enter, pulsa un resultado o envía la forma completa. Para escribir griego con teclado latino elige Griego y escribe `anthropos`, `physis` o código beta como `a)/nqrwpos`.
+2. En Automático, escribe una palabra en alfabeto latino o griego. La lista muestra los lemas, indicaciones gramaticales y la glosa escolar española disponible. Usa las flechas y Enter, pulsa un resultado o envía la forma completa. Para escribir griego con teclado latino elige Griego y escribe `anthropos`, `physis` o código beta como `a)/nqrwpos`.
 3. Lee las acepciones y el análisis. Pulsa una lectura para subrayarla o vuelve a pulsarla para desmarcarla. Se conservan las alternativas y las correcciones docentes. Las glosas provisionales y las definiciones en inglés se identifican junto al lema.
-4. Puedes copiar el enunciado, añadir un significado o consultar los paradigmas. La traducción automática del francés al castellano funciona tras instalar Bergamot. Para valenciano/catalán se utiliza el traductor local del navegador o una consulta explícita a Apertium. El PDF Komarov y el paquete ampliado de paradigmas generados por Morpheus siguen siendo opcionales.
+4. Puedes copiar el enunciado, añadir un significado o consultar los paradigmas. La traducción automática del francés al español funciona tras instalar Bergamot. Para valenciano/catalán se utiliza el traductor local del navegador o una consulta explícita a Apertium. El PDF Komarov y el paquete ampliado de paradigmas generados por Morpheus siguen siendo opcionales.
 
 Tras la primera instalación la PWA funciona sin conexión. Puedes solicitar almacenamiento persistente en Ajustes. Se conserva el modo de carpeta privada con `node scripts/build-release.mjs build/rc-site --local-resources .lexicon-local`. El lanzador local debe conservar juntas las carpetas `rc-site` y `rc-site.resources`. El paquete portable de código mantiene su propio contrato. [Motor portable](docs/lexicon-classicum.md) · [Conservación y restauración privadas](docs/conservacion.md).
 
@@ -53,13 +61,13 @@ Para generar un índice local alternativo con Poppler: `node scripts/index-pages
 - PDF.js 6.0.227: [Mozilla PDF.js](https://github.com/mozilla/pdf.js), Apache 2.0, licencia en el paquete opcional.
 - Bergamot 0.4.9 y modelos Firefox Translations. La instalación verifica los archivos y el traductor funciona localmente. [Fuentes y licencia MPL 2.0](experimental/BERGAMOT-NOTICE.md).
 - Los [índices de Scrinium](https://github.com/ArchaiosMagister/ThesaurusScriptorumLatinorum/tree/14b5e650e76029a4b4aad1d0c42fcb932be96b2a/lexicon-backup) aportan glosas de Lector Griego y concordancias de Universal Dependencies, UniMorph, GLAUx, Vanessa Gorman y Morpheus. [Autores y licencias de cada componente](integraciones/c32/scrinium/lexicon-backup/licenses/Lexicon.txt).
-- [Definiciones breves de Logeion y Perseus](https://github.com/helmadik/shortdefs/tree/53d50e3f304cf78dc1d5ef890e4fa50d58d3d747), recopiladas por Helma Dik, University of Chicago y Tufts University. Se conservan separadas de las glosas en castellano.
+- [Definiciones breves de Logeion y Perseus](https://github.com/helmadik/shortdefs/tree/53d50e3f304cf78dc1d5ef890e4fa50d58d3d747), recopiladas por Helma Dik, University of Chicago y Tufts University. Se conservan separadas de las glosas en español.
 - Bailly 2020 4.8 conserva los metadatos y licencias de su edición StarDict original. [Instalación](docs/bailly-install.md).
 - Eulexis conserva el código, la licencia GPL 3 y la atribución del lector fijado. [Procedencia](vendor/eulexis/PROVENANCE.md).
 - Morpheus utiliza formas generadas con Alpheios mediante Libmorpheus. Cada grupo conserva el identificador de consulta, sus rasgos y variantes. [Aviso del paquete](vendor/morpheus/libmorpheus-data-NOTICE) · [Procedencia de los datos](vendor/morpheus/MORPHEUS-DATA.json).
 
 ## Herramientas de lectura y copia
-La tarjeta del lema reúne la cabecera y las desinencias/géneros marcados al inicio del artículo. La copia HTML conserva cursivas, ligaduras originales y género en redonda; dispone de alternativa de texto plano. El formato docente se limita a paradigmas con patrones explícitos o comprobados; en caso contrario se conserva el original. La copia con significado permite elegir fragmentos, editar la traducción, elegir francés (predeterminado), castellano, valenciano/catalán, inglés u otro idioma manualmente. La traducción automática a idiomas distintos del castellano depende del traductor nativo del navegador; Bergamot sólo admite castellano vía inglés. Se incluye copia de ejemplos y referencia, índice de acepciones, búsqueda interna, favoritos/historial local, navegación por ordinal, cantidades vocálicas y lectura bilingüe. La fuente original nunca se reescribe.
+La tarjeta del lema reúne la cabecera y las desinencias/géneros marcados al inicio del artículo. La copia HTML conserva cursivas, ligaduras originales y género en redonda; dispone de alternativa de texto plano. El formato docente se limita a paradigmas con patrones explícitos o comprobados; en caso contrario se conserva el original. La copia con significado permite elegir fragmentos, editar la traducción, elegir francés (predeterminado), español, valenciano/catalán, inglés u otro idioma manualmente. La traducción automática a idiomas distintos del español depende del traductor nativo del navegador; Bergamot sólo admite español vía inglés. Se incluye copia de ejemplos y referencia, índice de acepciones, búsqueda interna, favoritos/historial local, navegación por ordinal, cantidades vocálicas y lectura bilingüe. La fuente original nunca se reescribe.
 
 El formato docente usa las cabeceras explícitas, los patrones de abreviación cotejados y los testimonios de Collatinus para resolver abreviaturas compatibles. Conserva las alternativas y señala el cotejo. Si quedan partes ambiguas, mantiene la cabecera del Gaffiot. El formato docente se copia sin cantidades vocálicas.
 
@@ -70,7 +78,7 @@ El diálogo incluye vista previa enriquecida seleccionable, alternativa de texto
 ## Infraestructura de validación
 Las pruebas Chromium y WebKit usan la imagen oficial de Playwright 1.51.1 sobre Ubuntu Noble, con navegadores y dependencias del sistema preinstalados. No ejecutan apt ni reinstalan navegadores en cada prueba. Las acciones conservan una caché npm y, para Bergamot, una caché direccionada por SHA-256; cada modelo recuperado se comprueba de nuevo y se descarga otra vez si no coincide. No se cachean el diccionario ni el PDF original. Estas cachés quedan fuera del paquete estático de publicación.
 
-La 0.3.4 elimina las tarjetas y organiza la consulta como diccionario: buscador, lista plana y artículo continuo. Traducción desde el artículo o el diálogo de copia: si no hay motor compatible instalado, se puede descargar el motor castellano directamente desde la consulta (unos 50 MB); después funciona offline. Se prefiere Bergamot instalado y se gestiona el fallo del traductor nativo. Los artículos se traducen en grupos más cortos, con resultados incrementales.
+La 0.3.4 elimina las tarjetas y organiza la consulta como diccionario: buscador, lista plana y artículo continuo. Traducción desde el artículo o el diálogo de copia: si no hay motor compatible instalado, se puede descargar el motor español directamente desde la consulta (unos 50 MB); después funciona offline. Se prefiere Bergamot instalado y se gestiona el fallo del traductor nativo. Los artículos se traducen en grupos más cortos, con resultados incrementales.
 
 La prueba integral de traducción ahora instala el diccionario original, pulsa Traducir sin motor nativo, provoca un error temporal de descarga y verifica el reintento, traduce el significado del artículo y el diálogo de copia, y repite la traducción sin conexión. Una búsqueda con un único resultado muestra directamente el artículo; el enunciado de copia se consulta en Más para evitar duplicarlo.
 
@@ -82,7 +90,7 @@ Si el traductor nativo no devuelve todos los resultados, la siguiente consulta o
 
 La traducción en línea es una acción explícita dentro del artículo y el diálogo de copia, mediante la API pública Apertium (fra→spa y fra→cat). No se envían consultas al abrir un artículo ni de forma automática. Sólo se envían los fragmentos franceses solicitados, en lotes acotados, sin credenciales ni datos de usuario. El servicio público puede fallar o limitar el uso; se mantiene el motor local y la alternativa web. La traducción local realiza una prueba de funcionamiento al iniciar el modelo, antes de anunciar resultados. La prueba en un dispositivo iOS real sigue pendiente.
 
-La API de Apertium usa el servidor principal y, ante un error temporal, su servidor beta del mismo proveedor. Las sondas externas comprobaron traducciones reales de francés a castellano y catalán, con CORS. La prueba de interfaz con respuestas deterministas es independiente de la sonda real; no equivale a certificar el servicio externo ni el hardware iOS.
+La API de Apertium usa el servidor principal y, ante un error temporal, su servidor beta del mismo proveedor. Las sondas externas comprobaron traducciones reales de francés a español y catalán, con CORS. La prueba de interfaz con respuestas deterministas es independiente de la sonda real; no equivale a certificar el servicio externo ni el hardware iOS.
 
 ### Prioridad de las traducciones escolares
 

@@ -4,7 +4,7 @@ La entrada unificada distingue los alfabetos. El modo Griego reserva la translit
 
 ## Orden de consulta
 
-1. Collatinus o Eulexis conserva cada lectura, con sus identificadores. En griego se comprueban la revisión y el lema al cruzarlos con Lector Griego. En latín se distinguen las glosas castellanas de las marcadas `ia`, que carecen de idioma declarado.
+1. Collatinus o Eulexis conserva cada lectura, con sus identificadores. En griego se comprueban la revisión y el lema al cruzarlos con Lector Griego. En latín se distinguen las glosas españolas de las marcadas `ia`, que carecen de idioma declarado.
 2. Se prueban las elisiones griegas con apóstrofo y algunas variantes latinas ante un fallo del análisis. La variante latina debe volver a pasar por el motor.
 3. Hay un índice inverso de 2.049.385 formas latinas normalizadas generado a partir de los paradigmas de Collatinus. Se abre por inicial. Incluye la forma completa, el identificador de lema y las etiquetas de las lecturas. El índice griego de enunciados usa las etiquetas del mismo paquete Eulexis.
 4. Se cotejan vocabulario docente, Universal Dependencies, GLAUx, Gorman, UniMorph, Morpheus y un suplemento escolar. Las recuperaciones limitadas al lema se identifican en pantalla. El último recurso son las [definiciones breves de Logeion y Perseus](https://github.com/helmadik/shortdefs), en inglés. Los enlaces a Logeion son voluntarios.
@@ -14,7 +14,7 @@ La entrada unificada distingue los alfabetos. El modo Griego reserva la translit
 
 [Informe de las dos pasadas y del lector de Kibotos](audits/consulta-escolar-2026-12.json)
 
-| Muestra | Apariciones | Lema directo | Con lema y glosa en castellano | Solo provisional |
+| Muestra | Apariciones | Lema directo | Con lema y glosa en español | Solo provisional |
 |---|---:|---:|---:|---:|
 | Generador, latín | 27.034 | 27.022 | 27.034 | 0 |
 | Generador, griego | 21.388 | 21.251 | 21.388 | 0 |
@@ -27,7 +27,7 @@ La entrada unificada distingue los alfabetos. El modo Griego reserva la translit
 | César, De bello civili I–III | 32.338 | 32.249 | 32.338 | 0 |
 | **Total** | **268.779** | **266.318** | **268.779** | **0** |
 
-En los bancos escolares se han resuelto las 39 apariciones sin glosa y las 2.835 que dependían de una glosa provisional. El repertorio castellano revisado contiene 3.243 identidades de Collatinus, incluidos homónimos. Se han modificado 199 glosas. Las demás conservan la redacción breve tras revisar el vocabulario y las correspondencias de nombres propios. Para aplicar cada glosa deben coincidir el identificador de Collatinus y el lema. El lector conserva el texto original y las correcciones del profesor. Fuera de la muestra pueden aparecer otras entradas con el marcador original `ia`.
+En los bancos escolares se han resuelto las 39 apariciones sin glosa y las 2.835 que dependían de una glosa provisional. El repertorio español revisado contiene 3.243 identidades de Collatinus, incluidos homónimos. Se han modificado 199 glosas. Las demás conservan la redacción breve tras revisar el vocabulario y las correspondencias de nombres propios. Para aplicar cada glosa deben coincidir el identificador de Collatinus y el lema. El lector conserva el texto original y las correcciones del profesor. Fuera de la muestra pueden aparecer otras entradas con el marcador original `ia`.
 
 Cada aparición debe disponer de al menos una pareja de lema y glosa española. Se comprueba también que ninguna de las alternativas ofrecidas lleve una glosa provisional. La consulta se repite con el motor publicado para los lectores. Se conservan las repeticiones, se deduplican por cadena los pasajes de Scrinium y se cuentan por separado los bancos y las obras completas, incluso si comparten pasajes. Los alfabetos se normalizan a NFC y se guardan las elisiones. Una forma con datos de flexión incompletos puede aportar un lema y su significado. Cada lector aplica sus propios filtros y respeta las elecciones previas.
 

@@ -13,7 +13,7 @@ const labels={
   'future-perfect':'futuro perfecto',aorist:'aoristo',
   conjunction:'conjunción',adverb:'adverbio',preposition:'preposición',particle:'partícula',interjection:'interjección',numeral:'numeral'
 };
-const names={n:'sustantivo',a:'adjetivo',p:'pronombre',v:'verbo',d:'adverbio',c:'conjunción',r:'preposición',i:'interjección',g:'partícula',m:'numeral'};
+export const names={n:'sustantivo',a:'adjetivo',p:'pronombre',v:'verbo',d:'adverbio',c:'conjunción',r:'preposición',i:'interjección',g:'partícula',m:'numeral'};
 const genders={m:'masculino',f:'femenino',n:'neutro'};
 const pronouns={
   personal:'ego tu nos uos ἐγώ σύ ἡμεῖς ὑμεῖς',
@@ -35,7 +35,7 @@ const greekEntries={
   'ἄνθρωπος':'ἄνθρωπος, ἀνθρώπου','Ζεύς':'Ζεύς, Διός','εἰμί':'εἰμί, ἔσομαι'
 };
 const unique=items=>[...new Set(items.filter(Boolean))];
-function greekEntry(row,kind){
+export function greekEntry(row,kind){
   const h=row.lemma.normalize('NFC'),forms=row.forms??{};
   if(Object.hasOwn(greekEntries,h))return greekEntries[h];
   if(['verbo','participio','infinitivo'].includes(kind)){

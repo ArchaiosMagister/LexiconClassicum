@@ -2,7 +2,7 @@ import {copyPayload,lexicalUnits,meaningCandidates,stripQuantity,normalizedHead,
 import {latinEnunciation} from './latin-enunciation.mjs';
 const $=id=>document.getElementById(id);
 const node=(tag,text,className)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(className)n.className=className;return n;};
-const langNames={fr:'Francés',es:'Castellano',ca:'Valenciano / catalán',en:'Inglés',other:'Otro (manual)'};
+const langNames={fr:'Francés',es:'Español',ca:'Valenciano / catalán',en:'Inglés',other:'Otro (manual)'};
 function renderForm(container,form){
   container.replaceChildren(node('i',form.latin));
   if(form.meta)container.append(document.createTextNode(' '),node('span',form.meta,'grammar-meta'));

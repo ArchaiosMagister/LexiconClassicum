@@ -3254,3 +3254,4 @@ export function revisedLatin(id,head){
   const row=index.get(String(id));
   return row&&head===row.head?row.meaning:undefined;
 }
+export const revisedLatinEntries=()=>index.entries();

@@ -41,10 +41,20 @@ async function load(name,installOnly){
   if(name==='grc-lector'&&data.pin!==EULEXIS_PACK_PIN.sha256)throw Error('Revisión de Eulexis incompatible');
   loaded[name]=indexVocabulary(name,data);
 }
-async function handle({language,items,install}){
+import {schoolIndex} from './school-search.mjs';
+let school;
+async function handle({language,items,install,reverse,heads}){
   const errors=[];
   async function ensure(names){
     await Promise.all(names.map(name=>load(name,install).catch(e=>errors.push(name+' · '+e.message))));
+  }
+  if(reverse!==undefined||heads){
+    if(!school){
+      await ensure(['teacher-general','collatinus-school-glosses','grc-lector','grc-citations','grc-apoyo']);
+      if(errors.length)throw Error(errors.join(' · '));
+      school??=schoolIndex(loaded);
+    }
+    return heads?heads.map(h=>school.preview(language,h)):school.search(reverse);
   }
   if(install){
     const names=Object.keys(supportPins);
