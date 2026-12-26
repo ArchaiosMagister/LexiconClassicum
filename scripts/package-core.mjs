@@ -13,7 +13,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 export const RUNTIME=Object.freeze([
  'lexicon-core.mjs','lexicon-contract.mjs','lexicon-greek-tags.mjs','lexicon-compounds.mjs','lexicon-compounds-rho.mjs','lexicon-entry-evidence.mjs','lexicon-storage.mjs',
  'morph-worker.js','collatinus-gloss.js','eulexis-worker.mjs','dictionary-worker.mjs','bailly-worker.mjs',
- 'core.mjs','reading-tools.mjs','translation.mjs','page-index.mjs','lexicon-normalizers.mjs','latin-family-candidates.mjs','latin-enunciation.mjs',
+ 'dictionary-pins.mjs','core.mjs','reading-tools.mjs','translation.mjs','page-index.mjs','lexicon-normalizers.mjs','latin-family-candidates.mjs','latin-enunciation.mjs',
  'bailly-install.mjs','bailly-store.mjs','bailly-editorial.mjs','bailly-candidates.mjs','bailly-meanings.mjs',
  'eulexis-data.mjs','eulexis-pack-pin.mjs','vendor/eulexis/greek.js','vendor/eulexis/greek-tagged.js'
 ]);

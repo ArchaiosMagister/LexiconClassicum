@@ -29,7 +29,7 @@ export function candidateKey(candidate){
 function dictionaryId(entry){
  const source=entry?.authority??entry?.source,ordinal=entry?.ordinal;
  const language=source==='Gaffiot 2016'?'la':source==='Bailly 2020 4.8'?'grc':null;
- const limit=language==='la'?72163:BAILLY_PIN.entries;
+ const limit=language==='la'?SOURCE.entries:BAILLY_PIN.entries;
  if(!language||(entry.language!==undefined&&entry.language!==language)||!Number.isInteger(ordinal)||ordinal<0||ordinal>=limit)throw TypeError('Invalid dictionary identity');
  return {source,ordinal};
 }

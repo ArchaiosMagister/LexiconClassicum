@@ -18,7 +18,7 @@ async function read(key='original'){
 async function write(value){
   const db=await open();
   try{await new Promise((resolve,reject)=>{
-    const tx=db.transaction('data','readwrite');tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error??Error('No se pudo guardar el archivo.'));const store=tx.objectStore('data');store.put(value,'original');store.put({revision:value.revision,count:value.count},'metadata');
+    const tx=db.transaction('data','readwrite');tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error??Error('No se pudo guardar el archivo.'));const store=tx.objectStore('data');store.put(value,'original');store.put({revision:value.revision,count:value.count,edition:value.edition,installedAt:value.installedAt},'metadata');
   });}finally{db.close();}
 }
 async function load(){
@@ -36,18 +36,18 @@ async function install(bytes){
   if(bytes.byteLength!==SOURCE.bytes||await gitHash(bytes)!==SOURCE.sha)throw Error('El archivo no coincide con el JSON original de Gaffiot 2016.');
   const rows=JSON.parse(new TextDecoder().decode(bytes));const count=inspect(rows);
   const next=buildIndex(rows),revision=crypto.randomUUID();
-  await write({bytes,count,revision});
-  index={revision,engine:next,rows};return {installed:true,count};
+  const installedAt=Date.now();await write({bytes,count,revision,edition:SOURCE.sha,installedAt});
+  index={revision,engine:next,rows};return {installed:true,count,edition:SOURCE.sha,installedAt};
 }
 async function handle(method,args){
-  if(method==='status'){const value=await read('metadata')??await read();return value?{installed:true,count:value.count}:{installed:false};}
+  if(method==='status'){const value=await read('metadata')??await read();return value?{installed:true,count:value.count,edition:value.edition??"3d83c5cb082d1d3ee64c32a939857f784461d336",installedAt:value.installedAt}:{installed:false};}
   if(method==='download'){
     const response=await fetch(SOURCE.url,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(120000)});
     if(!response.ok)throw Error('No se pudo descargar el diccionario (HTTP '+response.status+').');
     return install(await response.arrayBuffer());
   }
   if(method==='import'){
-    if(!(args.file instanceof Blob)||args.file.size!==SOURCE.bytes)throw Error('Selecciona el JSON original de 26.712.708 bytes.');
+    if(!(args.file instanceof Blob)||args.file.size!==SOURCE.bytes)throw Error('Selecciona el JSON verificado de Gaffiot.');
     return install(await args.file.arrayBuffer());
   }
   if(method==='search')return (await load()).search(args.query,args.candidates,70,{exactOnly:args.exactOnly===true});

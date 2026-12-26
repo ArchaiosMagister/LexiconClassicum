@@ -4,6 +4,7 @@ import {resolve,join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {publishEngine} from './publish-engine.mjs';
+import {SOURCE,BAILLY_PIN} from '../dictionary-pins.mjs';
 import {prepareReference} from './prepare-reference.mjs';
 import {copyCollatinus} from './collatinus-assets.mjs';
 const root=fileURLToPath(new URL('..',import.meta.url));
@@ -34,7 +35,10 @@ await copyFile(join(root,'scripts','local-start.html'),join(out,'inicio.html'));
 await chmod(join(out,launcher),0o755);
 await mkdir(join(out,'build'));
 await prepareReference(join(out,'build','reference'),{companion:localInput});
-if(!localInput)await publishEngine(out);
+if(!localInput){
+  await publishEngine(out);
+  await writeFile(join(out,'dictionaries.json'),JSON.stringify({la:SOURCE.sha,grc:BAILLY_PIN.sha256}));
+}
 const html=await readFile(join(out,'index.html'),'utf8');
 await writeFile(join(out,'index.html'),html.replace('<html ', '<html data-reference="'+(localInput?'companion':'bundled')+'" '));
 for(const [script,dir] of [['prepare-bergamot.mjs','bergamot'],['prepare-pdfjs.mjs','pdfjs']]){

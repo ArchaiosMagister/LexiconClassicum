@@ -1,4 +1,5 @@
-import {copyPayload,lexicalUnits,meaningCandidates,stripQuantity,normalizedHead,citationReference,LIBRARY_KEY,validateLibrary,rememberEntry,toggleFavorite,matchSpans,searchFold} from './reading-tools.mjs';
+import {inherited,editions} from './dictionary-updates.mjs';
+import {copyPayload,lexicalUnits,meaningCandidates,stripQuantity,normalizedHead,citationReference,validateLibrary,rememberEntry,toggleFavorite,matchSpans,searchFold} from './reading-tools.mjs';
 import {latinEnunciation} from './latin-enunciation.mjs';
 const $=id=>document.getElementById(id);
 const node=(tag,text,className)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(className)n.className=className;return n;};
@@ -27,13 +28,19 @@ export async function writeClipboard(payload){
 export function createReaderTools({status,openOrdinal,translate,translateOnline,onlineLanguage=()=>false,canTranslate,needsDownload=()=>false,preference,getPageContext,rerender,witnessLatin}){
   let entry=null,ordinal=null,recordCount=0,candidates=[],enunciation=null,witness=null;
   let quantity=preference('quantity')!=='off',format=preference('copy-format')==='original'?'original':'teacher';
-  let library;
-  try{library=validateLibrary(JSON.parse(localStorage.getItem(LIBRARY_KEY)??'null'));}
-  catch{library=validateLibrary(null);}
+  let library,libraryKey;
+  function selectEdition(revision=editions.la){
+    const key=id=>'magistergaffiot:library:'+id;
+    if(libraryKey===key(revision))return;
+    libraryKey=key(revision);
+    try{library=validateLibrary(inherited(localStorage,'la',revision,key,'library'));}
+    catch{library=validateLibrary(null);}
+  }
+  selectEdition();
   let composer=null,copyRequest=null,copySeq=0,marks=[],activeMark=-1;
   const dialog=$('copy-dialog');
   function persist(){
-    try{localStorage.setItem(LIBRARY_KEY,JSON.stringify(library));}
+    try{localStorage.setItem(libraryKey,JSON.stringify(library));}
     catch{status('No se pudo guardar el historial local.');}
     $('favorite').setAttribute('aria-pressed',String(library.favorites.some(x=>x.ordinal===ordinal)));
     $('favorite').textContent=library.favorites.some(x=>x.ordinal===ordinal)?'★':'☆';
@@ -310,5 +317,5 @@ export function createReaderTools({status,openOrdinal,translate,translateOnline,
     });
     jump.hidden=!senses.length;
   }
-  return {setEntry,articleRendered,showExample,quantity:()=>quantity,isCopyBusy:()=>!!copyRequest};
+  return {selectEdition,setEntry,articleRendered,showExample,quantity:()=>quantity,isCopyBusy:()=>!!copyRequest};
 }

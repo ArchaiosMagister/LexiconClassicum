@@ -1,3 +1,4 @@
+import {needsDictionary} from './dictionary-updates.mjs';
 import {referenceURL,unpack} from './reference-assets.mjs';
 
 const root='/__lexicon_local/';
@@ -21,12 +22,13 @@ export function prepareLocalResources(core,{onProgress=()=>{},onReady=()=>{}}={}
     ];
     for(const [name,path,status,install] of tasks){
       try{
-        if((await status()).installed)continue;
+        const state=await status();
+        if(state.installed&&(!bundled||!path||name==='Eulexis'||!needsDictionary(language,state)))continue;
         if(!bundled&&path&&!files.files.includes(path))continue;
         onProgress(name);
         let file;
         if(path){
-          const response=bundled?await fetch(referenceURL(path+'.gz'),{signal:AbortSignal.timeout(120000)}):await get(path);
+          const response=bundled?await fetch(referenceURL(path+'.gz'),{cache:'no-store',signal:AbortSignal.timeout(120000)}):await get(path);
           file=await unpack(response);
         }
         await install(file);

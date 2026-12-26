@@ -39,7 +39,7 @@ function status(text){$('status').textContent=text;}
 function utilityStatus(text){if(document.body.dataset.language==='grc')$('grc-status').textContent=text;else status(text);}
 function updateDictionaryButton(){$('search-gaffiot').disabled=busy||morphPending||!installed;}
 function setBusy(on){busy=on;updateBack();updateDictionaryButton();$('update-app').disabled=on;for(const id of ['download','file','import-button','search'])$(id).disabled=on;if(!on)$('download').disabled=installed;}
-function dictionaryState(state){installed=state.installed;recordCount=state.count??0;renderPageLink();$('setup').hidden=installed;updateDictionaryButton();$('dictionary-status').textContent=installed?state.count.toLocaleString('es-ES')+' entradas · offline':'Sin instalar';$('download').disabled=installed;}
+function dictionaryState(state){readerTools.selectEdition(state.edition);installed=state.installed;recordCount=state.count??0;renderPageLink();$('setup').hidden=installed;updateDictionaryButton();$('dictionary-status').textContent=installed?state.count.toLocaleString('es-ES')+' entradas · offline':'Sin instalar';$('download').disabled=installed;}
 export async function refreshLatinDictionary(){dictionaryState(await core.dictionaryStatus('la'));}
 
 function node(tag,text,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;}
@@ -628,12 +628,18 @@ core.dictionaryStatus('la').then(dictionaryState).catch(error=>{status(error.mes
 const updateButtons=[$('update-app'),$('grc-update-app')];
 function showUpdate(){if(registration?.waiting&&navigator.serviceWorker.controller)for(const button of updateButtons)button.textContent='Actualizar ahora';}
 function reloadAfterUpdate(){if(reloading){reloading=false;location.reload();}}
-async function updateApp(){
+export async function updateApp(){
   if(busy||pageBusy||translationRequest||bergamotInstall||morphPending||readerTools.isCopyBusy()||document.querySelector('[data-lexicon-busy=true]')){utilityStatus('Termina la operación en curso antes de actualizar.');return;}
   if(!registration){utilityStatus('La actualización requiere HTTPS y un navegador compatible.');return;}
   for(const button of updateButtons)button.disabled=true;
   try{
     if(!registration.waiting)await registration.update();
+    const installing=registration.installing;
+    if(installing)await new Promise(resolve=>{
+      const timer=setTimeout(resolve,30000);
+      const done=()=>{if(['installed','activated','redundant'].includes(installing.state)){clearTimeout(timer);resolve();}};
+      installing.addEventListener('statechange',done);done();
+    });
     const waiting=registration.waiting;
     if(waiting&&navigator.serviceWorker.controller){
       reloading=true;

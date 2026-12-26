@@ -9,7 +9,8 @@ import {prepareLocalResources,resourcesReady} from './local-resources.mjs';
 import {greekQueryCandidates,greekInputPreview,reviseGreekInput} from './greek-query.mjs';
 import {attachSearchSuggestions} from './search-suggestions.mjs';
 import {lexicon} from './app-lexicon.mjs';
-import {openOrdinal,refreshLatinDictionary,translateForCopy,translateOnlineForCopy} from './app.mjs';
+import {updatePanel,inherited} from './dictionary-updates.mjs';
+import {updateApp,openOrdinal,refreshLatinDictionary,translateForCopy,translateOnlineForCopy} from './app.mjs';
 import {writeClipboard} from './reader-ui.mjs';
 import {extractBaillyMeanings} from './bailly-meanings.mjs';
 import {candidateFrenchText} from './translation.mjs';
@@ -22,12 +23,15 @@ const $=id=>document.getElementById(id);
 const {core,morpheus}=lexicon;
 const notationModes=['auto','transliteration','beta-code'];
 let sequence=0,entrySeq=0,entry=null,editorial=null,settingsBusy=false,latinHead=null,latinSeq=0;
-const key='lexicon-classicum:grc:'+BAILLY_PIN.sha256,word=/^\p{Script=Greek}[\p{Script=Greek}\p{M}]*$/u;
+for(const label of document.querySelectorAll('.bailly-version'))label.textContent=BAILLY_PIN.version;
+let activeGreek=BAILLY_PIN.sha256;
+const greekKey=(id,name)=>'lexicon-classicum:grc:'+id+':'+name;
+const word=/^\p{Script=Greek}[\p{Script=Greek}\p{M}]*$/u;
 const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;return el;};
 const button=(text,action)=>{const b=node('button',text);b.type='button';b.onclick=action;return b;};
 const status=t=>{$('grc-status').textContent=t;};
-function readLocal(name,fallback){try{return JSON.parse(localStorage.getItem(key+':'+name))??fallback;}catch{return fallback;}}
-function writeLocal(name,value){try{localStorage.setItem(key+':'+name,JSON.stringify(value));}catch{status('No se pudo guardar la consulta en este dispositivo.');}}
+function readLocal(name,fallback){try{return inherited(localStorage,'grc',activeGreek,id=>greekKey(id,name),name)??fallback;}catch{return fallback;}}
+function writeLocal(name,value){try{localStorage.setItem(greekKey(activeGreek,name),JSON.stringify(value));}catch{status('No se pudo guardar la consulta en este dispositivo.');}}
 let recent=readLocal('recent',[]),favorites=readLocal('favorites',[]);
 if(!Array.isArray(recent))recent=[];if(!Array.isArray(favorites))favorites=[];
 recent=recent.flatMap(item=>{
@@ -62,6 +66,11 @@ $('grc-notation').onchange=()=>{writeLocal('notation',$('grc-notation').value);s
 async function refresh(){
  const settle=p=>p.catch(e=>({installed:false,error:String(e.message??e)}));
  const [b,e,m]=await Promise.all([settle(core.dictionaryStatus('grc')),settle(core.morphologyStatus('grc')),settle(morpheus.status())]);
+ if(b.installed&&b.revision!==activeGreek){
+   activeGreek=b.revision;
+   favorites=readLocal('favorites',[]);
+   renderLibrary();
+ }
  $('grc-bailly-status').textContent=b.installed?b.count.toLocaleString('es-ES')+' entradas · local':'Sin instalar';
  $('grc-eulexis-status').textContent=e.installed?e.lemmas.toLocaleString('es-ES')+' identidades · local':'Sin instalar';
  $('grc-morpheus-status').textContent=m.installed?m.readings.toLocaleString('es-ES')+' lecturas generadas · local':'Sin instalar';
@@ -503,6 +512,7 @@ addEventListener('pagehide',e=>{if(!e.persisted)translation?.abort();});
 
 const localStatus=$('local-resource-status');
 const retry=$('resource-retry');
+let renderEditions;
 async function initialize(){
  retry.hidden=true;
  const pending=cacheVocabulary();
@@ -510,10 +520,12 @@ async function initialize(){
   onProgress:resource=>{localStatus.hidden=false;localStatus.textContent='Preparando '+resource+'…';},
   onReady:async resource=>{if(resource==='Gaffiot')await refreshLatinDictionary();else if(document.body.dataset.language==='grc')await refresh();}
  });
+ await refresh();
+ await renderEditions?.();
  const problems=[...errors.map(e=>e.resource+' · '+e.message),...await pending];
  localStatus.hidden=!problems.length;retry.hidden=!problems.length;
  if(problems.length)localStatus.textContent='Recursos pendientes · '+problems.join(' · ');
 }
 retry.onclick=()=>void initialize();
 $('bailly-license').hidden=document.documentElement.dataset.reference!=='bundled';
-void initialize();
+void initialize().then(()=>{renderEditions=updatePanel(core,initialize,updateApp);});

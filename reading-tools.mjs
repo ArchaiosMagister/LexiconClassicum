@@ -156,7 +156,7 @@ export function citationReference(head,index,ordinal,recordCount){
   if(!Number.isInteger(page))return base;
   return base+', p. PDF '+page+(evidence==='estimated'?' (aprox.)':' (coincidencia textual automática)');
 }
-const validOrdinal=n=>Number.isInteger(n)&&n>=0&&n<72163;
+const validOrdinal=n=>Number.isInteger(n)&&n>=0&&n<SOURCE.entries;
 export function validateLibrary(value){
   function list(input,limit){
     const result=[],seen=new Set();

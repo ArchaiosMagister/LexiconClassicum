@@ -1,6 +1,6 @@
 # Lexicon Classicum
 
-Diccionario escolar de latín y griego. La web **1.4.0** incorpora Gaffiot 2016, Bailly 4.8, Collatinus, Eulexis y repertorios de respaldo. Uso docente no comercial.
+Diccionario escolar de latín y griego. La web **1.4.1** incorpora Gaffiot 2016, Bailly 4.8, Collatinus, Eulexis y repertorios de respaldo. Uso docente no comercial.
 
 [Motor compartido y conexión de aplicaciones](integraciones/v1/README.md) · [Pruebas de reconocimiento, glosas y morfología](docs/consulta-escolar.md)
 
@@ -15,6 +15,14 @@ La versión 1.2 incorpora glosas españolas para los bancos escolares, la *Bibli
 ## Motor escolar C32
 
 [Integración de Generador, Examinator y Cuadernos](integraciones/c32/README.md) · [Descargar el motor y sus índices](https://github.com/ArchaiosMagister/LexiconClassicum/releases/tag/lexicon-c32)
+
+## Actualizaciones de diccionarios · 1.4.1
+
+Cada lunes a las 04:17 UTC, GitHub Actions comprueba el JSON público de Gaffiot y el archivo StarDict de Bailly. El flujo **Actualizar Gaffiot y Bailly** también admite ejecución manual desde la rama principal. Sin cambios no reconstruye el sitio. Si encuentra novedades, valida la licencia, convierte Bailly sin alterar los artículos, comprueba los índices y la continuidad de las entradas, ejecuta las pruebas y compila antes de registrar las revisiones. Después invoca la publicación de Pages. Una pérdida de entradas, cambio de licencia, homónimo ambiguo o fallo de validación exige revisión en Actions. Las notificaciones de fallos dependen de la configuración de GitHub.
+
+En **Ajustes → Ediciones de los diccionarios** se muestran la revisión instalada, las entradas, la fecha local de instalación y la última consulta al sitio publicado. Las instalaciones anteriores a 1.4.1 pueden carecer de fecha. **Comprobar actualizaciones** consulta el sitio y reintenta descargas pendientes. Las nuevas revisiones se instalan al abrir la web con conexión. Si ya hay una consulta en curso se puede volver a abrir la aplicación. La descarga se verifica antes de sustituir cada diccionario en una transacción independiente. El historial y los favoritos se recuperan por revisión, conservando las claves anteriores. Las correcciones docentes de Collatinus mantienen sus identificadores.
+
+La web publicada es la que recibe ediciones nuevas. El ZIP local consulta los archivos de su propia carpeta. Los índices PDF asociados a una revisión anterior de Gaffiot requieren volver a cotejar el PDF. Las glosas escolares españolas tienen fuentes y revisiones independientes.
 
 ## Búsqueda escolar · 1.4.0
 

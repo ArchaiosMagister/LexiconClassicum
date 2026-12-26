@@ -1,0 +1,46 @@
+name: Actualizar Gaffiot y Bailly
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: lexicon-dictionary-updates
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: editions
+        name: Comprobar ediciones, licencias, artículos y referencias
+        run: node scripts/dictionary-update.mjs
+      - name: Probar y compilar las ediciones candidatas
+        if: steps.editions.outputs.changed == 'true'
+        run: |
+          node --test
+          node scripts/build-release.mjs site
+      - name: Registrar únicamente las revisiones verificadas
+        if: steps.editions.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- dictionary-pins.mjs dictionary-history.mjs sw.js
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Actualizar diccionarios verificados de Lexicon'
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:main
+      - name: Publicar en Pages
+        if: steps.editions.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-pages.yml --ref main
+      - if: failure()
+        run: echo "::error::Actualización detenida. Revisar la fuente, licencia, cambios de entradas o fallo del despliegue. La web conserva su última edición publicada."

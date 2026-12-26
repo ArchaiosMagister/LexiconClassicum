@@ -3,6 +3,7 @@ import {mkdir,readFile,writeFile,copyFile,mkdtemp,rm} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {gzipSync,gunzipSync} from 'node:zlib';
+import {setTimeout as delay} from 'node:timers/promises';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {BAILLY_PIN} from '../bailly-install.mjs';
@@ -19,9 +20,17 @@ const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 async function acquire(local,url,hash){
   let bytes=await readFile(local).catch(error=>{if(error.code!=='ENOENT')throw error;});
   if(!bytes){
-    const res=await fetch(url,{signal:AbortSignal.timeout(120000)});
-    if(!res.ok)throw Error(url+' · HTTP '+res.status);
-    bytes=Buffer.from(await res.arrayBuffer());
+    for(let attempt=1;attempt<=3;attempt++){
+      try{
+        const res=await fetch(url,{signal:AbortSignal.timeout(120000)});
+        if(!res.ok)throw Error(url+' · HTTP '+res.status);
+        bytes=Buffer.from(await res.arrayBuffer());
+        break;
+      }catch(error){
+        if(attempt===3||/HTTP 4(?!29)/u.test(error.message))throw error;
+        await delay(attempt*2000);
+      }
+    }
   }
   if(digest(bytes)!==hash)throw Error('Revisión inesperada de '+url+'. Comprueba la edición antes de actualizar la huella.');
   return bytes;
@@ -35,9 +44,9 @@ export async function prepareReference(out,{companion=false}={}){
   if(digest(citations)!==supportPins['grc-citations'])throw Error('Índice de enunciados griegos no reproducible.');
   await writeFile(join(out,'grc-citations.json.gz'),gzipSync(citations));
   if(!companion){
-    const gaffiot=await acquire(join(local,'gaffiot.json'),SOURCE.url,'4ece01f2d1f5a5ab83bbc437776d737a31fd4186fd1b53571e42031ec24dcc30');
+    const gaffiot=await acquire(join(local,'gaffiot.json'),SOURCE.url,SOURCE.sha256);
     const archive=await acquire(join(local,'bailly.zip'),'https://chaerephon.e-monsite.com/medias/files/bailly.zip',BAILLY_PIN.archiveSha256).catch(error=>{
-      if(!/HTTP (403|429|5\d\d)/u.test(error.message))throw error;
+      if(!/HTTP (403|429|5\d\d)|Revisión inesperada|fetch failed|timeout/iu.test(error.message))throw error;
       console.warn('Origen de Bailly no disponible. Verificando la edición publicada.');
       return null;
     });

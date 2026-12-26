@@ -1,8 +1,6 @@
 // The original dictionary is never rewritten. Ordinal, not ID, identifies a record.
-export const SOURCE=Object.freeze({
-  url:'https://raw.githubusercontent.com/Gaffiot/digital-gaffiot-json/f88dc7480d44e6f3713e46770ef2c473fee77694/gaffiot.json',
-  bytes:26712708, sha:'3d83c5cb082d1d3ee64c32a939857f784461d336'
-});
+import {SOURCE} from './dictionary-pins.mjs';
+export {SOURCE};
 export function fold(value){
   return String(value??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
     .replaceAll('æ','ae').replaceAll('œ','oe').replaceAll('j','i').replaceAll('v','u')

@@ -22,6 +22,7 @@ export function createBaillyStore({idb=globalThis.indexedDB,name=BAILLY_DB}={}){
   }
   async function replace(prepared){
     if(prepared?.meta?.schema!==BAILLY_STORAGE_SCHEMA)throw Error('Paquete privado inválido.');
+    prepared.meta.installedAt=Date.now();
     const db=await open();
     try{await new Promise((resolve,reject)=>{
       const tx=db.transaction('private','readwrite');tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error??Error('No se pudo guardar el Bailly.'));
@@ -38,11 +39,11 @@ export function createBaillyStore({idb=globalThis.indexedDB,name=BAILLY_DB}={}){
   }
   async function status(){
     const meta=await read('metadata');
-    return meta?.schema===BAILLY_STORAGE_SCHEMA?{installed:true,count:meta.count,bibliographyCount:meta.bibliographyCount,revision:meta.revision}:{installed:false};
+    return meta?.schema===BAILLY_STORAGE_SCHEMA?{installed:true,count:meta.count,bibliographyCount:meta.bibliographyCount,revision:meta.revision,installedAt:meta.installedAt,date:meta.main?.metadata?.date}:{installed:false};
   }
   async function metadata(){
     const meta=await read('metadata');
-    if(meta?.schema!==BAILLY_STORAGE_SCHEMA)throw Error('Importa primero el Bailly 4.8.');
+    if(meta?.schema!==BAILLY_STORAGE_SCHEMA)throw Error('Importa primero el Bailly.');
     return meta;
   }
   async function load(bibliography){

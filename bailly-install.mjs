@@ -1,5 +1,6 @@
 // Private corpus installation: exact source, separate compact headers and article blocks.
-export const BAILLY_PIN=Object.freeze({sha256:'a23262413c51639d7550b105a36067f0034d22646c2b9624c592ee4a6ef5cbad',bytes:55054035,archiveSha256:'659bfdc1fc3ac203e75fb2b945644ba1181c3615e996478e455d675271783e35',entries:110646,bibliography:4385,date:'2026.11.30'});
+import {BAILLY_PIN} from './dictionary-pins.mjs';
+export {BAILLY_PIN};
 export const BAILLY_BLOCK_SIZE=256;
 export const BAILLY_STORAGE_SCHEMA='lexicon-classicum/bailly-blocks-1';
 function require(condition,message){if(!condition)throw Error(message);}
@@ -28,7 +29,7 @@ export function partitionBailly(data,pin=BAILLY_PIN){
 }
 export async function prepareBailly(bytes,pin=BAILLY_PIN){
   require(bytes instanceof ArrayBuffer||ArrayBuffer.isView(bytes),'Expected private JSON bytes');
-  require(bytes.byteLength===pin.bytes&&await sha256(bytes)===pin.sha256,'File does not match the verified Bailly 4.8 JSON');
+  require(bytes.byteLength===pin.bytes&&await sha256(bytes)===pin.sha256,'File does not match the verified Bailly JSON');
   const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
   return partitionBailly(data,pin);
 }
