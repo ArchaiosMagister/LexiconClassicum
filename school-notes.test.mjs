@@ -24,7 +24,7 @@ test('El motor entrega la aclaración aparte y conserva las ediciones docentes',
 });
 
 import notes from './school-note-data.mjs';
-import {resolveVocabulary} from './vocabulary.mjs';
+import {resolveVocabulary,collatinusMeaning} from './vocabulary.mjs';
 import {schoolIndex} from './school-search.mjs';
 import {analyze} from './school-course.mjs';
 
@@ -60,4 +60,10 @@ test('Los regímenes iniciales y finales se separan incluso sin paréntesis',()=
   assert.deepEqual(schoolGlossParts('+ gen.: sin','grc:11496'),{meaning:'sin',note:'+ gen.'});
   assert.deepEqual(schoolGlossParts('privar de + abl','la:17794'),{meaning:'privar de',note:'+ abl.'});
   assert.deepEqual(schoolGlossParts('de, desde, a partir de','la:1'),{meaning:'de, desde, a partir de',note:'+ abl.; con un verbo pasivo = por'});
+});
+
+test('El índice reproducible conserva la fuente aunque la consulta corrija la puntuación',()=>{
+  const gloss={sourceId:'481',short:'nadar)',resolved:{language:'es',text:'nadar)'}};
+  assert.equal(collatinusMeaning(gloss,{editorial:false}),'nadar)');
+  assert.equal(collatinusMeaning(gloss),'nadar');
 });

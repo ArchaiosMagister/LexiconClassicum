@@ -16,15 +16,15 @@ export function usableGloss(text){
     !/^(?:adj|adv|pron|conj|prep|part|ind[eé]cl|[mfn]|(?:\+\s*)?(?:ind|gen|abl|acc|dat|inf|ac|subj))\.?$/iu.test(text.trim())&&
     !/^(?:v[ée]ase|cf\.|=)\s*$/iu.test(text.trim());
 }
-export function collatinusMeaning(gloss){
+export function collatinusMeaning(gloss,{editorial=true}={}){
   if(!gloss)return '';
   const {language,languageCode,text}=gloss.resolved??{};
   if(language!=='es'&&languageCode!=='ia')return '';
   // Some abbreviations (e.g. +Gen) are rejected as standalone glosses.
   // The identity-bound catalogue supplies the translation in those cases.
-  if(schoolGlossParts(gloss.short,'la:'+gloss.sourceId).note)return gloss.short;
+  if(editorial&&schoolGlossParts(gloss.short,'la:'+gloss.sourceId).note)return gloss.short;
   const direct=short(gloss.short);
-  if(['481','5296','20834'].includes(String(gloss.sourceId))&&direct.endsWith(')')&&!direct.includes('('))
+  if(editorial&&['481','5296','20834'].includes(String(gloss.sourceId))&&direct.endsWith(')')&&!direct.includes('('))
     return direct.slice(0,-1).replace(/[, .]+$/u,'');
   // Spanish loans and names can equal the headword (arena, poeta, Sicilia).
   // For initials, retain the expanded explanation instead of the letter alone.

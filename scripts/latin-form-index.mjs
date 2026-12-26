@@ -37,7 +37,8 @@ export async function latinFormIndex(root,write){
       for(const [j,p] of full.entries()){
         const id=p.sourceId,gloss=await api.call('indexGloss',{id});
         const lemma=p.rawLemma.split(',')[0].normalize('NFD').replace(/\p{M}/gu,'');
-        const summary=[lemma,p.partOfSpeech,p.model,p.rawGrammar,school[j].citation,collatinusMeaning(gloss),gloss?.resolved?.languageCode==='ia'];
+        // The pinned morphology index must not depend on editorial presentation.
+        const summary=[lemma,p.partOfSpeech,p.model,p.rawGrammar,school[j].citation,collatinusMeaning(gloss,{editorial:false}),gloss?.resolved?.languageCode==='ia'];
         for(const {surface,sourceTagId,raw} of p.readings){
           const form=fold(surface);
           if(!/^[a-z]+$/u.test(form)||!raw)continue;
