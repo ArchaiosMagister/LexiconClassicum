@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { combineLatin, markPraenomina, recoverNames } from './school-context.mjs';
+import { deterministicReadings, combineLatin, markPraenomina, recoverNames } from './school-context.mjs';
 
 const passive='presente de indicativo pasivo, 2ª pers. singular';
 const active='presente de indicativo activo, 3ª pers. singular';
@@ -175,4 +175,27 @@ test('Una propuesta de acusativo plural no descarta un sujeto singular concordan
  const extra=structuredClone(raw);
  extra[0].sel.morpho='acusativo plural';
  assert.deepEqual(combineLatin(raw,extra,text),raw);
+});
+
+test('doble dativo de interés y finalidad, en ambos órdenes',()=>{
+ const dict={castris:[candidate(1,'cāstra','n','ablativo plural','dativo plural')],
+  praesidio:[candidate(2,'praesidium','n',abl,'dativo singular')],
+  nobis:[candidate(3,'nos','p','ablativo plural','dativo plural')],
+  auxilio:[candidate(4,'auxilium','n',abl,'dativo singular')],
+  venit:[candidate(5,'venio','v',active)]};
+ dict.præsidio=dict.praesidio;
+ for(const text of ['castris praesidio','præsidio castris','nobis auxilio venit']){
+  const raw=parse(text,dict),out=combineLatin(raw,[],text);
+  assert.equal(deterministicReadings(raw,text).filter(r=>r.evidence?.construction).length,2);
+  for(const t of out.slice(0,2)){
+   assert.equal(t.latinEvidence.construction,'Doble dativo');
+   assert.equal(t.sel.morpho,t.cands[0].morphos[1]);
+   assert.equal(t.cands,raw[t.i].cands);
+  }
+ }
+ for(const text of ['in castris praesidio','castris, praesidio','nobis auxilio','castris praesidio']){
+  const raw=parse(text,dict);
+  if(text==='castris praesidio')raw[0].teacherEdited=true;
+  assert.ok(combineLatin(raw,[],text).every(t=>!t.latinEvidence?.construction));
+ }
 });

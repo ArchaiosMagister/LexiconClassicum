@@ -269,6 +269,48 @@ function pick(ts,i,text,alt){
  return t;
 }
 
+// Finalidad + beneficiario. Exigir dos lecturas documentadas y una
+// construcción reconocible, nunca deducir el caso solo por la terminación.
+function doubleDatives(out,text){
+ const purposes=new Map([['praesidio','Para proteger'],['auxilio','Para prestar ayuda'],['subsidio','Como refuerzo']]);
+ const protectedReading=t=>locked(t)||t.manualReading||t.note||t.sel?.manual||
+   t.cands?.some(c=>locked(c)||c.note);
+ for(let i=1;i<out.length;i++){
+  const left=out[i-1],right=out[i];
+  const purpose=purposes.has(word(right))?right:purposes.has(word(left))?left:null;
+  if(!purpose||!purpose.cands?.length||left.sent!==right.sent||!/^\s+$/u.test(text.slice(left.e,right.s)))continue;
+  const target=purpose===right?left:right;
+  const prev=out[i-2];
+  if(prev&&/^\s+$/u.test(text.slice(prev.e,left.s))&&
+     (regimes.has(word(prev))||/^(in|sub|super|prae|coram|sine|tenus)$/u.test(word(prev))))continue;
+  if([left,right].some(t=>protectedReading(t)||t.group||t.aux))continue;
+  const camp=word(target)==='castris'&&word(purpose)==='praesidio';
+  const beneficiary=chosen(target);
+  const datives=beneficiary?.morphos?.filter(m=>grammaticalCase(m)==='dativo')??[];
+  const dative=camp?'dativo plural':one(datives);
+  if(!dative||!beneficiary?.morphos.includes(dative))continue;
+  if(camp){
+   if(!['castra','castrum'].includes(lemma(beneficiary)))continue;
+  }else{
+   if(!/^(mihi|tibi|nobis|uobis|ei|eis|iis|sibi|militibus|sociis|legionibus|nostris|romanis)$/u.test(word(target)))continue;
+   const near=out.slice(Math.max(0,i-4),i+4);
+   if(!near.some(t=>t.sent===left.sent&&/^(sum|uenio|mitto|relinquo|do|proficiscor)$/u.test(lemma(chosen(t)))&&
+     !/[,;:.!?]/u.test(text.slice(Math.min(t.s,left.s),Math.max(t.e,right.e)))))continue;
+  }
+  const c=one(purpose.cands.filter(c=>lemma(c)===word(purpose).slice(0,-1)+'um'&&c.morphos.includes('dativo singular')));
+  if(!c)continue;
+  const phrase=text.slice(left.s,right.e);
+  for(const j of [i-1,i]){
+   const t=out[j],goal=t===purpose;
+   const reason=goal?'Dativo de finalidad':'Dativo de interés';
+   out[j]={...select(t,goal?c:beneficiary,goal?'dativo singular':dative,reason),
+    latinEvidence:{reason,construction:'Doble dativo',phrase,certified:false,
+      gloss:camp?'Para la defensa del campamento':purposes.get(word(purpose))}};
+  }
+  i++;
+ }
+}
+
 export function combineLatin(tokens,extra,text){
  const indexed=new Map(extra.map(t=>[position(t),t]));
  const out=tokens.slice();
@@ -302,6 +344,7 @@ export function combineLatin(tokens,extra,text){
  for(let i=out.length-1;i>=0;i--){
   if(out[i]===tokens[i] && chosen(out[i])?.morphos.includes(inf))out[i]=pick(out,i,text,indexed.get(position(out[i])));
  }
+ doubleDatives(out,text);
  return out;
 }
 
