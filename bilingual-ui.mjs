@@ -304,7 +304,7 @@ async function openArticle(ordinal,token=sequence){
  try{
   const row=await core.readEntry(ordinal,{language:'grc'});if(token!==sequence||selected!==entrySeq)return;entry=row;
   $('grc-entry-head').textContent=row.head.replace(/,\s*$/u,'');$('grc-entry').hidden=false;$('grc-meaning').value='';$('grc-entry-paradigms').replaceChildren();$('grc-paradigm-details').open=false;updateFavorite();
-  $('grc-entry-article-original').open=false;
+  $('grc-entry-article-original').open=matchMedia('(min-width:1000px)').matches;
   $('grc-senses-panel').open=false;
   const raw=row.fields[0].text;renderBaillyMarkup($('grc-entry-article'),raw);$('grc-entry-source').textContent=raw;
   const p=parseBaillyArticle(row),evidence=$('grc-entry-evidence');evidence.replaceChildren();editorial=p;renderMeanings(extractBaillyMeanings(row,p));
@@ -529,3 +529,26 @@ async function initialize(){
 retry.onclick=()=>void initialize();
 $('bailly-license').hidden=document.documentElement.dataset.reference!=='bundled';
 void initialize().then(()=>{renderEditions=updatePanel(core,initialize,updateApp);});
+
+// Keep both panes mounted so that highlights, translations and edits survive navigation.
+for(const nav of document.querySelectorAll('.consult-nav')){
+ nav.addEventListener('click',event=>{
+  const action=event.target.closest('button');
+  if(!action)return;
+  if(action.hasAttribute('data-new-search')){
+   const input=$(mode==='grc'?'grc-query':'query');
+   input.focus({preventScroll:true});
+   input.select();
+   input.scrollIntoView({block:'center'});
+   return;
+  }
+  const section=$(action.getAttribute('aria-controls'));
+  let focus=section;
+  if(section instanceof HTMLDetailsElement){
+   section.open=true;
+   focus=section.querySelector('summary');
+  }else section.tabIndex=-1;
+  focus.focus({preventScroll:true});
+  section.scrollIntoView({block:'start'});
+ });
+}

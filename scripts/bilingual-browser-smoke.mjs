@@ -35,6 +35,14 @@ try{
   else await page.waitForFunction(()=>document.getElementById('grc-status').textContent.startsWith('2 entradas'),{},{timeout:60000});
  }
  await search('λύω','λύω');
+ const nav=page.locator('.consult-nav:visible');
+ await nav.getByRole('button',{name:'Bailly',exact:true}).click();
+ assert.ok(await page.locator('#grc-entry-article').isVisible());
+ await nav.getByRole('button',{name:'Análisis',exact:true}).click();
+ assert.ok(await page.locator('#grc-analysis').evaluate(el=>el===document.activeElement));
+ await nav.locator('[data-new-search]').click();
+ assert.ok(await page.locator('#grc-query').evaluate(el=>el===document.activeElement));
+
  assert.equal(await page.locator('#grc-entry-article img,#grc-entry-article script,#grc-entry-article [onclick]').count(),0);
  assert.equal(await page.evaluate(()=>window.__injected),undefined);
  assert.equal(await page.locator('#grc-entry-article i [lang=grc]').last().evaluate(n=>getComputedStyle(n).fontStyle),'normal');
@@ -57,7 +65,7 @@ try{
  await page.waitForFunction(()=>document.getElementById('dictionary-status').textContent.includes('72.163'),{},{timeout:180000});
  await page.locator('#query').fill('amo');await page.locator('#search-gaffiot').click();
  await page.waitForFunction(()=>!document.getElementById('reading').hidden&&document.getElementById('lemma').textContent.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').includes('amo'),{},{timeout:60000});
- await page.locator('#latin-paradigms > summary').click();const amo=page.locator('#latin-paradigm-list .lex-paradigm').filter({hasText:'ID 1273'}).first();await amo.waitFor({state:'visible',timeout:180000});await amo.locator(':scope > summary').click();
+ await nav.locator('[aria-controls=latin-paradigms]').click();const amo=page.locator('#latin-paradigm-list .lex-paradigm').filter({hasText:'ID 1273'}).first();await amo.waitFor({state:'visible',timeout:180000});await amo.locator(':scope > summary').click();
  await amo.locator('.lex-all-forms > summary').waitFor({state:'visible',timeout:60000});assert.match(await amo.locator('.lex-all-forms > summary').textContent(),/264/);
  // Actual restart, not merely a new JS worker; installed source and derived indexes stay local.
  unavailable=true;await page.reload({waitUntil:'load'});await page.waitForFunction(()=>!!navigator.serviceWorker.controller);

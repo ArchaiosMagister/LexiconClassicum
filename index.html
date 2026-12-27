@@ -51,8 +51,17 @@
 </details>
 </section>
 <p id="status" role="status" aria-live="polite"></p>
-<div id="latin-analysis"></div>
+<div class="consultation" data-dictionary="Gaffiot">
+<nav class="consult-nav" aria-label="Consulta de Gaffiot">
+<button type="button" aria-controls="latin-analysis">Análisis</button>
+<button type="button" aria-controls="reading">Ficha</button>
+<button type="button" aria-controls="article-original">Gaffiot</button>
+<button type="button" aria-controls="latin-paradigms">Paradigmas</button>
+<button type="button" data-new-search>Buscar</button>
+</nav>
+<div class="consult-body"><div class="consult-analysis"><div id="latin-analysis"></div>
 <section id="collatinus-glosses" hidden aria-label="Glosas de Collatinus"></section>
+</div>
 <div class="workspace"><aside id="results-panel" hidden><div class="aside-head"><strong>Resultados</strong><small id="result-count"></small></div><div id="results"></div></aside>
 <section id="reading" hidden aria-label="Artículo">
 <div class="entry-head">
@@ -68,7 +77,7 @@
 <details class="original" id="article-original"><summary>Gaffiot · Artículo original en francés</summary><div id="article" lang="fr"></div></details>
 </section>
 <section id="welcome"><div class="welcome-inner"><button id="setup" type="button" hidden>Configurar diccionario</button></div></section>
-</div>
+</div></div></div>
 <section id="greek-ui" hidden aria-label="Diccionario griego">
 <details id="grc-settings" class="lex-settings"><summary>Ajustes de griego</summary>
 <div class="dictionary-updates"><strong>Ediciones de los diccionarios</strong><p style="white-space:pre-line"></p><small role="status"></small><button type="button">Comprobar actualizaciones</button></div>
@@ -81,7 +90,16 @@
 <details class="settings-group"><summary>Aplicación y almacenamiento</summary><div class="setting-row"><button id="grc-update-app" type="button">Actualizar aplicación</button><button id="grc-persist" type="button">Proteger recursos locales</button></div>
 </details></details>
 <dialog id="grc-library" class="utility-dialog" aria-label="Consultas griegas"><div class="utility-head"><strong>Consultas</strong><button id="grc-library-close" type="button" aria-label="Cerrar">×</button></div><div class="utility-body"><div class="utility-row"><select id="grc-library-mode" aria-label="Consultas griegas"><option value="favorites">Favoritos</option><option value="recent">Historial</option></select><button id="grc-clear-history" type="button" hidden>Borrar historial</button></div><div id="grc-library-list"></div></div></dialog>
-<p id="grc-status" role="status" aria-live="polite"></p><section id="grc-analysis" aria-label="Análisis morfológico"></section><div class="grc-workspace"><aside id="grc-results" hidden aria-label="Entradas de Bailly"></aside><div class="grc-main">
+<p id="grc-status" role="status" aria-live="polite"></p><div class="consultation" data-dictionary="Bailly">
+<nav class="consult-nav" aria-label="Consulta de Bailly">
+<button type="button" aria-controls="grc-analysis">Análisis</button>
+<button type="button" aria-controls="grc-entry">Ficha</button>
+<button type="button" aria-controls="grc-entry-article-original">Bailly</button>
+<button type="button" aria-controls="grc-paradigm-details">Paradigmas</button>
+<button type="button" data-new-search>Buscar</button>
+</nav>
+<div class="consult-body"><div class="consult-analysis"><section id="grc-analysis" aria-label="Análisis morfológico"></section></div>
+<div class="grc-workspace"><aside id="grc-results" hidden aria-label="Entradas de Bailly"></aside><div class="grc-main">
 <section id="grc-entry" hidden aria-label="Artículo"><div class="entry-head"><div class="entry-title"><h1 id="grc-entry-head" lang="grc"></h1><button id="grc-favorite" type="button" aria-label="Favorito" aria-pressed="false">☆</button></div>
 <div id="grc-entry-evidence"></div>
 <div class="entry-actions"><button id="grc-copy-head" type="button">Copiar enunciado</button><button id="grc-open-copy" type="button" aria-controls="grc-copy-tools" aria-expanded="false">+ significado</button><button id="grc-open-translation" type="button" aria-controls="grc-copy-tools">Traducir</button></div>
@@ -94,7 +112,7 @@
 </details>
 <details id="grc-paradigm-details"><summary>Paradigmas</summary><div id="grc-entry-paradigms"></div></details>
 <details class="original" id="grc-entry-article-original"><summary>Bailly · Artículo original en francés</summary><div id="grc-entry-article" lang="fr"></div></details></section>
-</div></div></section>
+</div></div></div></div></section>
 </main>
 <dialog id="copy-dialog" class="utility-dialog" aria-labelledby="copy-title"><div class="utility-head"><strong id="copy-title">Enunciado + significado</strong><button id="copy-close" type="button" aria-label="Cerrar">×</button></div><div class="utility-body"><div id="copy-heading"></div><label id="copy-language-wrap" class="utility-row">Idioma <select id="copy-language"><option value="fr">Francés</option><option value="es">Español</option><option value="ca">Valenciano / catalán</option><option value="en">Inglés</option><option value="other">Otro (manual)</option></select></label><section id="copy-meanings-wrap"><small>Elige las acepciones del original</small><input id="copy-filter" type="search" placeholder="Filtrar acepciones…" aria-label="Filtrar acepciones" hidden><div id="copy-meanings"></div></section><label id="copy-meaning-wrap" class="utility-label">Significado (editable)<textarea id="copy-meaning" rows="3"></textarea></label><div class="copy-translation-actions"><button id="copy-online" type="button" hidden title="Envía la selección francesa a Apertium por Internet">En línea · Apertium</button><button id="copy-translate" type="button" hidden>Sin conexión</button></div><div class="utility-label"><span>Vista previa</span><div id="copy-rich-preview" aria-label="Vista previa con formato"></div></div><details class="plain-preview"><summary>Texto plano</summary><label class="utility-label"><textarea id="copy-preview" rows="3" readonly aria-label="Vista previa de texto plano"></textarea></label></details><p id="copy-status" role="status" aria-live="polite"></p></div><div class="utility-foot"><button id="copy-confirm" type="button">Copiar</button></div></dialog>
 <dialog id="library-dialog" class="utility-dialog" aria-label="Consultas guardadas"><div class="utility-head"><strong>Consultas</strong><button id="library-close" type="button" aria-label="Cerrar">×</button></div><div class="utility-body"><div class="utility-row"><select id="library-mode" aria-label="Lista"><option value="favorites">Favoritos</option><option value="recent">Historial</option></select><button id="library-clear" type="button">Borrar historial</button></div><div id="library-list"></div></div></dialog>

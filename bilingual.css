@@ -206,3 +206,58 @@ body[data-mode=es] :is(#search-form,#status,#latin-analysis,#collatinus-glosses,
 .dictionary-updates{border-bottom:1px solid var(--line);padding:.8rem 0}
 .dictionary-updates p,.dictionary-updates small{display:block;font:normal .88rem/1.6 system-ui;color:var(--muted);margin:.35rem 0}
 .dictionary-updates button{margin:.4rem 0}
+
+/* The query analysis stays separate from the selected dictionary article. */
+body[data-language=grc] .consultation[data-dictionary=Gaffiot],
+body[data-mode=es] .consultation,
+.consultation:not(:has(.study-panel,#reading:not([hidden]),#grc-entry:not([hidden]))) .consult-nav,
+.consultation:not(:has(.study-panel)) .consult-nav button:first-child,
+.consultation:not(:has(#reading:not([hidden]),#grc-entry:not([hidden]))) .consult-nav button:not(:first-child,[data-new-search]){
+ display:none
+}
+.consult-nav{
+ position:sticky;top:0;z-index:5;display:flex;align-items:center;
+ gap:clamp(.15rem,1vw,1rem);background:var(--bg);border-block:1px solid var(--line);
+ margin:.65rem 0 1rem;padding:.2rem 0
+}
+.consult-nav button{
+ background:transparent;border:0;color:var(--accent);font:600 .92rem system-ui;
+ padding:.45rem .65rem;min-height:40px
+}
+.consult-nav button:hover,.consult-nav button:focus-visible{background:var(--soft)}
+.consult-nav [data-new-search]{margin-left:auto}
+.consult-body :is(#latin-analysis,#grc-analysis,#reading,#grc-entry,.original,#latin-paradigms,#grc-paradigm-details){scroll-margin-top:4rem}
+.consult-body .study-panel{border-top:0;padding-top:0;margin-top:0}
+.consult-analysis,.consult-body>.workspace,.consult-body>.grc-workspace{min-width:0}
+.consult-body .original{margin-inline:0}
+.consult-body .original>summary{color:var(--accent);font-weight:600;cursor:pointer;padding-block:.55rem}
+@media(min-width:1000px){
+ .consult-body:has(.study-panel):has(#reading:not([hidden]),#grc-entry:not([hidden])){
+  display:grid;grid-template-columns:minmax(18rem,32%) minmax(0,1fr);
+  gap:clamp(1rem,2vw,2rem)
+ }
+ .consult-body:has(.study-panel):has(#reading:not([hidden]),#grc-entry:not([hidden])) .consult-analysis{
+  border-inline-end:1px solid var(--line);padding-inline-end:1.25rem
+ }
+ .consult-body .study-heading small{flex-basis:100%}
+ .consult-body .study-heading strong{font-size:1.45rem}
+ .consult-body .study-meaning{line-height:1.5}
+ .consult-body:has(.study-panel) :is(.workspace,.grc-workspace){
+  align-self:start;grid-template-columns:minmax(0,1fr);gap:1rem
+ }
+ .consult-body:has(.study-panel) :is(#results-panel,#grc-results){
+  max-height:12rem;border-right:0;padding:0
+ }
+ .consult-body:has(.study-panel) :is(#results,.grc-workspace:not(.single-result) #grc-results){
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.3rem
+ }
+ .consult-body:has(.study-panel) :is(#results,#grc-results) button{
+  overflow-wrap:anywhere;min-width:0;border-radius:.25rem
+ }
+}
+@media(max-width:600px){
+ .consult-nav{gap:0;justify-content:space-between;flex-wrap:wrap}
+ .consult-nav button{padding:.35rem .18rem;font-size:clamp(.72rem,3.3vw,.88rem)}
+ .consult-nav [data-new-search]{margin-left:0}
+ .consult-body :is(#latin-analysis,#grc-analysis,#reading,#grc-entry,.original,#latin-paradigms,#grc-paradigm-details){scroll-margin-top:6rem}
+}
