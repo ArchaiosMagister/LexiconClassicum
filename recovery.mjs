@@ -3,6 +3,7 @@ import {foldGreekSearch} from './greek-query.mjs';
 
 // A final apostrophe is significant: never turn an isolated tau or delta into a particle.
 const elisions={
+  'ἄλγε':'ἄλγεα',
   'μήδ':'μηδέ',
   'ἄλλ':'ἄλλα','ἄλλοτ':'ἄλλοτε','πότ':'πότε','ποτ':'ποτε','τότ':'τότε','τόθ':'τότε',
   'ἕνεκ':'ἕνεκα','οὐκέτ':'οὐκέτι','μηκέτ':'μηκέτι',

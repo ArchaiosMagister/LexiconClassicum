@@ -172,3 +172,12 @@ test('ad- ante s más consonante admite la grafía simplificada',()=>{
  assert.ok(!latinVariants('adsunt').includes('asunt'));
  assert.ok(!latinVariants('adsum').includes('asum'));
 });
+
+test('ἄλγε᾽ conserva el plural épico del sustantivo neutro',()=>{
+ assert.equal(expandGreek('ἄλγε᾽'),'ἄλγεα');
+ assert.equal(expandGreek('ἄλγε'),'ἄλγε');
+ const [candidate]=normalizeEngineCandidates('grc',[{lemma:'ἄλγος',pos:'a',
+  readings:[{tag:'neut acc pl (epic)',exact:true,morpho:''}]}]);
+ const lines=schoolLines('grc',{lemma:'ἄλγος',pos:'a'},candidate);
+ assert.match(lines[0].text,/sustantivo, ἄλγος, ἄλγους, acusativo, neutro, plural/u);
+});

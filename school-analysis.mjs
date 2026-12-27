@@ -26,6 +26,7 @@ const pronouns={
   posesivo:'meus tuus suus noster uester ἐμός σός ἡμέτερος ὑμέτερος'
 };
 const greekEntries={
+  'ἄλγος':'ἄλγος, ἄλγους',
   'νεανίης':'νεανίας, νεανίου','τιμάω':'τιμάω, τιμήσω, ἐτίμησα, τετίμηκα, τετίμημαι, ἐτιμήθην',
   'ὁ':'ὁ, ἡ, τό','ὅς':'ὅς, ἥ, ὅ','ὅδε':'ὅδε, ἥδε, τόδε','οὗτος':'οὗτος, αὕτη, τοῦτο',
   'ἐκεῖνος':'ἐκεῖνος, ἐκείνη, ἐκεῖνο','αὐτός':'αὐτός, αὐτή, αὐτό','τίς':'τίς, τί','τις':'τις, τι',
@@ -119,6 +120,7 @@ function category(row,c,r,pronoun){
   if(special)return labels[special];
   if(r.moods.length)return 'verbo';
   if(row.lemma==='ὁ'&&c.sourceId==='65371')return 'artículo';
+  if(row.lemma==='ἄλγος'&&r.grammaticalCases.length)return 'sustantivo';
   if(row.lemma==='νεανίης'&&c.sourceId==='64244')return 'sustantivo';
   if(row.lemma==='ἀλλά'&&c.sourceId==='14734')return 'conjunción';
   if(pronoun&&r.grammaticalCases.length)return 'pronombre';
