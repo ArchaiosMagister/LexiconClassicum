@@ -1,7 +1,7 @@
 import {paradigmFile,referenceURL,supportPins,unpack} from './reference-assets.mjs';
 import {sha256} from './bailly-install.mjs';
 import {EULEXIS_PACK_PIN} from './eulexis-pack-pin.mjs';
-import {indexVocabulary,resolveVocabulary} from './vocabulary.mjs';
+import {compareIndex,indexVocabulary,resolveVocabulary} from './vocabulary.mjs';
 
 const loaded=Object.create(null),pending=new Map();
 const cacheName='lexicon-support:'+new URL('.',import.meta.url).pathname;
@@ -43,10 +43,17 @@ async function load(name,installOnly){
 }
 import {schoolIndex} from './school-search.mjs';
 let school;
-async function handle({language,items,install,reverse,heads}){
+const alphabetical=new Map();
+async function handle({language,items,install,reverse,heads,compare}){
   const errors=[];
   async function ensure(names){
     await Promise.all(names.map(name=>load(name,install).catch(e=>errors.push(name+' · '+e.message))));
+  }
+  if(compare){
+    const name=language+'-logeion';
+    await load(name,false);
+    if(!alphabetical.has(name))alphabetical.set(name,compareIndex(language,loaded[name]));
+    return alphabetical.get(name)(compare);
   }
   if(reverse!==undefined||heads){
     if(!school){

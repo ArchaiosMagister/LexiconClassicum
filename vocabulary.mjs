@@ -1,3 +1,4 @@
+import {spanishSenses} from './spanish-senses.mjs';
 import {corpusEntry,splitEditorial} from './corpus-lexicon.mjs';
 import {revisedLatin,schoolGlossParts} from './revised-latin.mjs';
 import {parseMorphology} from './lexicon-contract.mjs';
@@ -261,6 +262,9 @@ export function resolveVocabulary({language,input,candidates=[]},indices){
     .map(row=>{
       if(!row.meaning||row.meaningLanguage==='en')return row;
       const id=row.lexicalId??candidates[row.index]?.sourceId;
+      const curated=row.schoolId==null&&row.teacherOrdinal==null&&spanishSenses(language,id,row.lemma);
+      if(curated)return {...row,meaning:curated.meaning,senses:curated.senses,
+        detail:row.detail||row.meaning,credit:'Lexicon · acepciones en español',provisional:false};
       const ref=row.schoolId!=null?'corpus:'+row.schoolId:
         row.teacherOrdinal!=null?language+'-teacher:'+row.teacherOrdinal:
         row.credit==='Lexicon · revisión léxica'?'rev:'+id:
@@ -334,3 +338,23 @@ addLatinForms('900002','effugio','escapar, evitar, huir de',{
   effugerent:[third('imperfecto de subjuntivo activo',true)],
   effugiebant:[third(imperfectIndicative,true)]
 });
+
+// Construct once in the vocabulary worker. Keep all homographs for comparison.
+export function compareIndex(language,index){
+ const collator=new Intl.Collator(language==='la'?'la':'el',{sensitivity:'variant'});
+ const compare=collator.compare;
+ const keys=[...index.keys()].sort(compare);
+ const label=k=>index.get(k)[0].head.replace(/\d+$/u,'');
+ return head=>{
+  const k=key(language,head);
+  let lo=0,hi=keys.length;
+  while(lo<hi){
+   const mid=(lo+hi)>>1;
+   if(compare(keys[mid],k)<0)lo=mid+1;
+   else hi=mid;
+  }
+  const next=lo+Number(keys[lo]===k);
+  return {definitions:index.get(k)??[],before:keys.slice(Math.max(0,lo-3),lo).map(label),
+   after:keys.slice(next,next+3).map(label)};
+ };
+}

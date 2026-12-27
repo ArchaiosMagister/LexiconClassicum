@@ -57,6 +57,9 @@ try{
  await search('λόγος');assert.equal(await page.locator('#grc-results button').count(),2);assert.equal(await page.locator('#grc-entry').isVisible(),false);
  await page.locator('#grc-results button').nth(1).click();await page.waitForFunction(()=>document.getElementById('grc-entry-head').textContent==='λόγος ²');
  await search('ἔλαβον','λαμβάνω');assert.match(await page.locator('#grc-analysis').textContent(),/Análisis de Eulexis/);
+ await nav.locator('[aria-controls=grc-use]').click();
+ await page.locator('#grc-use mark').first().waitFor({state:'visible'});
+ assert.match(await page.locator('#grc-use').innerText(),/Frecuencia en Perseus/);
  await page.locator('#grc-library').evaluate(n=>n.open=true);await page.locator('#grc-library-mode').selectOption('recent');assert.match(await page.locator('#grc-library-list').textContent(),/ἔλαβον/);
  await page.locator('#grc-library-mode').selectOption('favorites');assert.match(await page.locator('#grc-library-list').textContent(),/λύω/);
  // Keep the original Latin dictionary and UI functional, using its verified JSON import.
@@ -70,6 +73,17 @@ try{
  // Actual restart, not merely a new JS worker; installed source and derived indexes stay local.
  unavailable=true;await page.reload({waitUntil:'load'});await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  await page.locator('#language-grc').click();await search('ἔλαβον','λαμβάνω');assert.match(await page.locator('#grc-analysis').textContent(),/Análisis de Eulexis/);
+ await nav.locator('[aria-controls=grc-use]').click();
+ await page.locator('#grc-use mark').first().waitFor({state:'visible'});
+ assert.match(await page.locator('#grc-use').innerText(),/Frecuencia en Perseus/);
+ const concordances=page.locator('#grc-use .concordance');
+ await concordances.locator(':scope > summary').click();
+ await concordances.getByLabel('Forma',{exact:true}).waitFor();
+ const first=concordances.locator('figure').first();
+ assert.ok(await first.locator('mark').innerText());
+ assert.doesNotMatch(await first.locator('figcaption').innerText(),/\.xml@/);
+ await first.getByText('Ver análisis',{exact:true}).click();
+ assert.ok(await first.locator('details p').isVisible());
  await page.locator('#grc-library').evaluate(n=>n.open=true);assert.match(await page.locator('#grc-library-list').textContent(),/λύω/);
  await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'mobile overflow');
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.deepEqual(denied.filter(x=>x!==prefix+'sw.js'),[],JSON.stringify(denied));

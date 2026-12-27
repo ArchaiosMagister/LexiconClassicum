@@ -1,3 +1,5 @@
+import {dependencies} from './dependencies.mjs';
+export {dependencies};
 import {arbitrateSentence,orderEntries,rankSentence} from './rank-order.mjs';
 export {orderEntries,rankSentence};
 export {arbitrateSentence} from './rank-order.mjs';
@@ -57,11 +59,13 @@ export async function analyzeWords(words,{language='la',order='ranked'}={}){
   return items.map((item,i)=>{
     const entries=item.status==='invalid-input'?[]:rows[position++].map(row=>{
       const c=item.candidates[row.index];
-      const lines=schoolLines(language,row,c?.readings?.length||!row.readings?c??row:row,citations.get(c)??row.info);
+      const info=citations.get(c)??row.info;
+      const lines=schoolLines(language,row,c?.readings?.length||!row.readings?c??row:row,info);
       return {lemma:row.lemma,sourceId:c?.sourceId??row.lexicalId??null,schoolId:row.schoolId,source:row.source,credit:row.credit,
-        meaning:row.meaning,...(row.note?{note:row.note}:{}),
+        meaning:row.meaning,...(row.senses?{senses:row.senses}:{}),...(row.note?{note:row.note,lexicalNote:row.note}:{}),
         meaningLanguage:row.provisional?'und':row.meaningLanguage||'es',
         provisional:!!row.provisional,exact:c?.exact??null,pos:row.pos,via:c?.via,
+        ...(language==='la'&&info?.rawGrammar?{im:info.rawGrammar}:{}),
         head:lines[0]?.entry||row.school||row.lemma,lines,morphos:(c?.readings?.length?c.readings:row.readings??[]).map(r=>r.raw)};
     });
     return {schema,language,input:words[i],entries:order==='source'?entries:orderEntries(entries,words[i],language),errors,selected:null};
@@ -120,8 +124,8 @@ export async function complete(result,text,locale='es',external=[]){
           if(matches.length!==1)return c;
           const [entry]=matches;
           if(!missing(c.trad)&&entry.exact!==true&&!(language==='la'&&!entry.via&&entry.source==='Collatinus'))return c;
-          return {...c,localTrad:c.trad,localSource:c.source,trad:entry.meaning,note:entry.note||'',
-            school:entry.lines,source:'Lexicon · '+(entry.credit||entry.source)};
+          return {...c,localTrad:c.trad,localSource:c.source,trad:entry.meaning,note:entry.note||'',...(entry.note?{lexicalNote:entry.note}:{}),
+            school:entry.lines,...(!c.im&&entry.im?{im:entry.im}:{}),...(entry.senses?{senses:entry.senses}:{}),source:entry.credit?.startsWith('Lexicon · ')?entry.credit:'Lexicon · '+(entry.credit||entry.source)};
         });
         // A missing form can also have a misleading homograph. Keep the
         // host's choice and offer the attested reading under its own ID.
@@ -147,12 +151,13 @@ export async function complete(result,text,locale='es',external=[]){
   }
   const annotated=annotatePeople(tokens,text,locked);
   const prior=contextRules.deterministicReadings(tokens,text);
-  const probabilistic=contextRules.probabilisticReadings(tokens,text,prior);
+  const constructionSuggestions=[];
+  const probabilistic=contextRules.probabilisticReadings(tokens,text,prior,constructionSuggestions);
   const contextual=prior.concat(probabilistic.filter(h=>h.morpho)).sort((a,b)=>a.start-b.start);
   const editorialGreek=contextRules.editorialGreek(text);
   const {ranking,review}=arbitrateSentence(tokens,text,[...probabilistic,...prior,...editorialGreek],external);
   const groups=/\p{Script=Latin}/u.test(text)?suggestUnits(text):null;
-  return {...result,...annotated,contextual,probabilistic,ranking,editorialGreek,...(external?.length?{review}:{}),unitSuggestions:groups?.suggestions??[],people:mergeSpans(result.people,annotated.people),
+  return {...result,...annotated,contextual,probabilistic,constructionSuggestions,dependencySuggestions:dependencies(tokens,text),ranking,editorialGreek,...(external?.length?{review}:{}),unitSuggestions:groups?.suggestions??[],people:mergeSpans(result.people,annotated.people),
     expressions:mergeSpans(result.expressions,identifyExpressions(text))};
 }
 
@@ -165,8 +170,8 @@ function proposal(e,language,word){
   const lid=language==='la'?id:2**40+id;
   const key=school?JSON.stringify(['lexicon-school-lemma/1',language,school])
     :candidateKey({source:language==='la'?'Collatinus':'Eulexis',sourceId:e.sourceId});
-  return {lid,key,language,sourceId:String(id),lemma:e.lemma,head:e.head,trad:e.meaning,note:e.note||'',
-    source:'Lexicon · '+e.source,cat:e.pos||'',pos:e.pos||'',cats:e.pos?[e.pos]:[],morphos:e.morphos,
+  return {lid,key,language,sourceId:String(id),lemma:e.lemma,head:e.head,trad:e.meaning,note:e.note||'',...(e.note?{lexicalNote:e.note}:{}),...(e.senses?{senses:e.senses}:{}),
+    source:'Lexicon · '+e.source,...(e.im?{im:e.im}:{}),cat:e.pos||'',pos:e.pos||'',cats:e.pos?[e.pos]:[],morphos:e.morphos,
     exact:e.exact,provisional:e.provisional,school:e.lines,proper:/^\p{Lu}/u.test(e.lemma),lig:word,partial:!e.lines.length};
 }
 

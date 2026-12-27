@@ -1,0 +1,3 @@
+la_circse { kept: 1607, tokens: 24790, short: 56, duplicates: 1, overlap: 0 }
+la_udante { kept: 1691, tokens: 54624, short: 11, duplicates: 0, overlap: 21 }
+grc_ptnk { kept: 1571, tokens: 39344, short: 0, duplicates: 0, overlap: 5 }

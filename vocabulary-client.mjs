@@ -42,3 +42,4 @@ export async function vocabulary(items,language,{bundled=false}={}){
 }
 export const reverseSearch=query=>request({reverse:query});
 export const spanishPreviews=(language,heads)=>request({language,heads});
+export const compareHead=(language,compare)=>request({language,compare});

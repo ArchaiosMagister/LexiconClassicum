@@ -55,6 +55,7 @@
 <nav class="consult-nav" aria-label="Consulta de Gaffiot">
 <button type="button" aria-controls="latin-analysis">Análisis</button>
 <button type="button" aria-controls="reading">Ficha</button>
+<button type="button" aria-controls="latin-use">Uso</button>
 <button type="button" aria-controls="article-original">Gaffiot</button>
 <button type="button" aria-controls="latin-paradigms">Paradigmas</button>
 <button type="button" data-new-search>Buscar</button>
@@ -67,6 +68,8 @@
 <div class="entry-head">
 <div class="entry-title"><h1 id="lemma" lang="la"></h1><button id="favorite" type="button" aria-pressed="false" aria-label="Favorito" title="Añadir a favoritos">☆</button></div>
 <div id="reading-label" hidden></div>
+<div class="spanish-head" id="latin-spanish"></div>
+<details class="word-use" id="latin-use"><summary>Uso y fuentes</summary><div></div></details>
 <div class="entry-actions"><button id="copy-head" type="button">Copiar enunciado</button><button id="copy-with-meaning" type="button">+ significado</button><button type="button" id="translate-open" aria-controls="translation-panel" aria-expanded="false">Traducir</button><button id="local-page" class="page-link" type="button" hidden title="Página física del PDF local">Página PDF</button></div>
 <details class="entry-more"><summary>Más</summary><div class="copy-enunciation"><small>Enunciado de copia</small><div id="entry-enunciation"></div><small id="copy-format-note" hidden></small></div><div class="entry-more-actions"><label>Formato <select id="copy-format"><option value="original">Gaffiot</option><option value="teacher">Docente</option></select></label><button id="copy-reference" type="button">Copiar referencia</button><button id="entry-prev" type="button">‹ Anterior</button><button id="entry-next" type="button">Siguiente ›</button><a id="scan-1934" hidden target="_blank" rel="noopener noreferrer">Escaneo 1934</a><a href="https://www.alesiajura.fr/Dico_latin_franc_Gaffiot%202016.pdf" target="_blank" rel="noopener noreferrer">PDF 2016</a><div role="group" aria-label="Vista" class="segments"><button type="button" data-view="structured" aria-pressed="true">Acepciones</button><button type="button" data-view="full" aria-pressed="false">Íntegra</button><button type="button" data-view="source" aria-pressed="false">Fuente</button></div><button type="button" id="collapse" hidden>Contraer</button></div></details>
 </div>
@@ -94,6 +97,7 @@
 <nav class="consult-nav" aria-label="Consulta de Bailly">
 <button type="button" aria-controls="grc-analysis">Análisis</button>
 <button type="button" aria-controls="grc-entry">Ficha</button>
+<button type="button" aria-controls="grc-use">Uso</button>
 <button type="button" aria-controls="grc-entry-article-original">Bailly</button>
 <button type="button" aria-controls="grc-paradigm-details">Paradigmas</button>
 <button type="button" data-new-search>Buscar</button>
@@ -102,6 +106,8 @@
 <div class="grc-workspace"><aside id="grc-results" hidden aria-label="Entradas de Bailly"></aside><div class="grc-main">
 <section id="grc-entry" hidden aria-label="Artículo"><div class="entry-head"><div class="entry-title"><h1 id="grc-entry-head" lang="grc"></h1><button id="grc-favorite" type="button" aria-label="Favorito" aria-pressed="false">☆</button></div>
 <div id="grc-entry-evidence"></div>
+<div class="spanish-head" id="grc-spanish"></div>
+<details class="word-use" id="grc-use"><summary>Uso y fuentes</summary><div></div></details>
 <div class="entry-actions"><button id="grc-copy-head" type="button">Copiar enunciado</button><button id="grc-open-copy" type="button" aria-controls="grc-copy-tools" aria-expanded="false">+ significado</button><button id="grc-open-translation" type="button" aria-controls="grc-copy-tools">Traducir</button></div>
 <details class="entry-more"><summary>Más</summary><button id="grc-use-selection" type="button">Usar fragmento del artículo</button><details><summary>Fuente íntegra</summary><pre id="grc-entry-source"></pre></details></details></div>
 <details id="grc-senses-panel"><summary>Acepciones en francés</summary><ol id="grc-senses"></ol></details>
@@ -122,6 +128,7 @@
 </dialog><footer><details id="sources"><summary>Fuentes y licencias</summary>
 <p>Lexicon Classicum · Edición docente de uso no comercial. Los diccionarios conservan los artículos originales. El cambio de formato para la lectura local y la compresión son técnicos. Las glosas, el análisis y las traducciones se muestran por separado.</p>
 <p><strong>Respaldos de vocabulario</strong> de Generador y Scrinium. Lector Griego de genuensis, UniMorph, Universal Dependencies (Perseus y PROIEL), GLAUx de Alek Keersmaekers y colaboradores, Vanessa Gorman y Morpheus-Alpheios. <a href="./build/reference/Lexicon.txt">Créditos y licencias por recurso</a> · <a href="./build/reference/glaux-12.csv">Créditos de los textos</a> · <a href="https://github.com/ArchaiosMagister/ThesaurusScriptorumLatinorum/tree/14b5e650e76029a4b4aad1d0c42fcb932be96b2a/lexicon-backup">Fuentes de los índices</a>.</p>
+<p><strong>Uso y fuentes</strong> · Recuentos, relaciones sintácticas y ejemplos adaptados de UD Perseus por Lexicon Classicum. Giuseppe G. A. Celano, Daniel Zeman, Federica Gamba y colaboradores. <a href="https://github.com/UniversalDependencies/UD_Latin-Perseus/tree/63aba6ffd132ea5c0f453cad901bbd4547e1e70a">Latín</a> · <a href="https://github.com/UniversalDependencies/UD_Ancient_Greek-Perseus/tree/b4bac91d2e3ab80cf7ba8c117d35c1656b345086">Griego</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/2.5/">CC BY-NC-SA 2.5</a>. Localizaciones tomadas de <a href="https://github.com/PerseusDL/treebank_data/tree/bf4334f0af5e13d16b04c1cccd6237e683ac6f5f/v2.1">Perseus Treebank 2.1</a>. Los identificadores de frase están disponibles en «Referencia de Perseus».</p>
 <p><strong>Logeion y Perseus</strong> · University of Chicago y Tufts University. <a href="https://github.com/helmadik/shortdefs/tree/53d50e3f304cf78dc1d5ef890e4fa50d58d3d747">Definiciones breves en inglés</a>, recopiladas por Helma Dik. Los enlaces externos solo envían la palabra al pulsarlos.</p>
 <p><strong>Gaffiot 2016</strong>, de Félix Gaffiot. Edición digital de Gérard Gréco, Mark De Wilde, Bernard Maréchal y Katsuhiko Ôkubo, © Gérard Gréco 2015–2016. <a href="https://github.com/Gaffiot/digital-gaffiot-json">JSON original</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</p>
 <p><strong>Bailly 2020 Hugo Chávez, <span class="bailly-version">4.8</span></strong>, de Anatole Bailly. Edición digital de Gérard Gréco, André Charbonnet, Mark De Wilde y Bernard Maréchal, © Gérard Gréco 2018–2026. Formato StarDict de André Charbonnet. <a href="https://chaerephon.e-monsite.com/pages/litterature/grec-ancien/bailly2020.html">Edición y condiciones</a> · <a id="bailly-license" href="./build/reference/Bailly-LICENCE.txt">Aviso original</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</p>

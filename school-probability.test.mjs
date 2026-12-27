@@ -95,3 +95,99 @@ test('el régimen solo separa lemas nominales con un candidato compatible',()=>{
   }
  }
 });
+test('las pautas complementarias se abstienen ante contextos inciertos',()=>{
+ const morphos=['nominativo singular','ablativo singular','dativo singular'];
+ const {tokens,text}=sample('in','terra','terra',morphos);
+ const [hit]=rules.probabilisticReadings(tokens,text);
+ assert.equal(hit.evidence.case.pattern,'in terra');
+ assert.equal(hit.certified,false);
+ assert.equal(hit.morpho,'ablativo singular');
+ for(const word of ['domino','ignoto']){
+  const s=sample('in',word,word,morphos);
+  assert.deepEqual(rules.probabilisticReadings(s.tokens,s.text),[]);
+ }
+});
+test('el artículo griego no permite saltar una pausa o una lectura protegida',()=>{
+ const {tokens,text}=sample('τῇ','κώμῃ','κώμη',['nominativo femenino plural','dativo femenino singular']);
+ for(const t of tokens){t.s+=3;t.e+=3;}
+ tokens.unshift({w:'ἐν',s:0,e:2,sent:0});
+ const [hit]=rules.probabilisticReadings(tokens,'ἐν '+text);
+ assert.equal(hit.morpho,'dativo femenino singular');
+ assert.deepEqual(rules.probabilisticReadings(tokens,'ἐν,'+text),[]);
+ tokens[0].locked=true;
+ assert.deepEqual(rules.probabilisticReadings(tokens,'ἐν '+text),[]);
+});
+test('el participio exige concordancia, contexto intacto y una sola lectura',()=>{
+ const part='participio de perfecto pasivo: nominativo neutro singular';
+ const {tokens,text}=sample('scriptum','est','sum',['presente de indicativo activo, 3ª pers. singular']);
+ tokens[0].cands=[{lid:1,lemma:'scribo',morphos:[part,'supino en -um']},{lid:2,lemma:'scriptum',morphos:['nominativo singular']}];
+ const run=(prior=[])=>rules.probabilisticReadings(tokens,text,prior);
+ assert.equal(run()[0].morpho,part);
+ assert.equal(run()[0].certified,false);
+ assert.deepEqual(run([{start:0}]),[]);
+ assert.deepEqual(run([{start:9,lemma:'edo'}]),[]);
+ assert.deepEqual(rules.probabilisticReadings(tokens,'scriptum,est',[]),[]);
+ tokens[0].cands[1].morphos.push(part);
+ assert.deepEqual(run(),[]);
+ tokens[0].cands.pop();
+ tokens[1].locked=true;
+ assert.deepEqual(run(),[]);
+});
+test('ὁ ἔχων distingue el participio de las formas personales',()=>{
+ const {tokens,text}=sample('ὁ','ἔχων','ἔχω',['participio de presente activo: nominativo masculino singular']);
+ tokens[0].cands=[{lid:2,lemma:'ὁ',morphos:['nominativo masculino singular']}];
+ tokens[1].cands.push({lemma:'χόω',lid:8,morphos:['imperfecto de indicativo activo, 3ª pers. plural']});
+ assert.equal(rules.probabilisticReadings(tokens,text,[])[0].lemma,'ἔχω');
+ tokens[1].sel={lid:8};
+ assert.deepEqual(rules.probabilisticReadings(tokens,text,[]),[]);
+});
+
+test('tu es distingue indicativo, imperativo y el homógrafo de edo',()=>{
+ const ind='presente de indicativo activo, 2ª pers. singular';
+ const {tokens,text}=sample('tu','es','sum',['presente de imperativo activo, 2ª pers. singular',ind]);
+ const homograph=structuredClone(tokens);
+ homograph[1].cands.push({lemma:'edo',lid:8,morphos:[ind]});
+ const [legacy]=rules.probabilisticReadings(homograph,text,[]);
+ assert.equal(legacy.lemma,'sum');
+ assert.equal(legacy.evidence.model,'PROIEL/1');
+ const before=structuredClone(tokens);
+ const [hit]=rules.probabilisticReadings(tokens,text,[]);
+ assert.equal(hit.morpho,ind);
+ assert.equal(hit.lid,7);
+ assert.equal(hit.evidence.finite.pattern,'es<tu');
+ assert.equal(hit.certified,false);
+ assert.deepEqual(tokens,before);
+ for(const patch of [{note:'manual'},{locked:true},{sel:{lid:8}},{sel:{morpho:ind}},{sent:1}]){
+  assert.deepEqual(rules.probabilisticReadings([tokens[0],{...tokens[1],...patch}],text,[]),[]);
+ }
+ for(const gap of [',','\n'])assert.deepEqual(rules.probabilisticReadings(tokens,'tu'+gap+'es',[]),[]);
+ assert.deepEqual(rules.probabilisticReadings(tokens,text,[{start:3}]),[]);
+ tokens[1].cands.push({...tokens[1].cands[0],lid:9});
+ assert.deepEqual(rules.probabilisticReadings(tokens,text,[]),[]);
+});
+test('ἔχει distingue persona y voz sin reconstruir una lectura ausente',()=>{
+ const {tokens,text}=sample('οὐκ','ἔχει','ἔχω',['presente de indicativo medio-pasivo, 2ª pers. singular','presente de indicativo activo, 3ª pers. singular']);
+ const run=()=>rules.probabilisticReadings(tokens,text,[]);
+ assert.equal(run()[0].morpho,tokens[1].cands[0].morphos[1]);
+ for(const flag of [{exact:false},{provisional:true},{language:'la'}]){
+  const other=structuredClone(tokens);
+  Object.assign(other[1].cands[0],flag);
+  assert.deepEqual(rules.probabilisticReadings(other,text,[]),[]);
+ }
+ tokens[1].cands[0].morphos.pop();
+ assert.deepEqual(run(),[]);
+});
+test('ἦν admite contexto derecho pero respeta un sujeto de primera persona',()=>{
+ const text='ἐγὼ ἦν δέ';
+ const tokens=[{w:'ἐγὼ',s:0,e:3},{w:'ἦν',s:4,e:6,cands:[{lemma:'εἰμί',lid:1,
+  morphos:['imperfecto de indicativo activo, 1ª pers. singular','imperfecto de indicativo activo, 3ª pers. singular']}]},{w:'δέ',s:7,e:9}];
+ assert.deepEqual(rules.probabilisticReadings(tokens.slice(1),text,[]),[]);
+ tokens[2]={w:'ὁ',s:7,e:8};
+ const article='ἐγὼ ἦν ὁ';
+ assert.equal(rules.probabilisticReadings(tokens.slice(1),article,[])[0].evidence.finite.person,'3');
+ assert.deepEqual(rules.probabilisticReadings(tokens,article,[]),[]);
+});
+test('una cantidad vocálica expresa impide asimilar ēst a est',()=>{
+ const s=sample('bonum','ēst','sum',['presente de indicativo activo, 3ª pers. singular','otra lectura']);
+ assert.deepEqual(rules.probabilisticReadings(s.tokens,s.text,[]),[]);
+});

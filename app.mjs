@@ -128,10 +128,10 @@ async function choose(hit){
     if(selected!==hit.ordinal)document.querySelector('.entry-more').open=false;
     selected=hit.ordinal;
     for(const btn of $('results').querySelectorAll('button'))btn.setAttribute('aria-current',String(Number(btn.dataset.ordinal)===selected));
-    $('article-original').open=!!currentSearch?.dictionary||matchMedia('(min-width:1000px)').matches;entry=next;$('reading').hidden=false;$('welcome').hidden=true;readerTools.setEntry(next,selected,recordCount);
+    $('article-original').open=!!currentSearch?.dictionary;entry=next;$('reading').hidden=false;$('welcome').hidden=true;readerTools.setEntry(next,selected,recordCount);
     $('reading-label').textContent=hit.readings.length?(currentSearch?.query??'')+' → '+hit.readings.map(c=>[c.lemma,...(c.morphos??[])].join(' · ')).join(' / '):hit.kind==='prefijo'?'Coincidencia por prefijo':'';$('reading-label').hidden=!!lastStudy||!$('reading-label').textContent;
     render();
-    dispatchEvent(new CustomEvent('lexicon:latin-entry',{detail:{head:stripQuantity(plain(parseGaffiotMarkup(next.latin))).trim().replace(/[,;:]+$/u,'').trim()}}));
+    dispatchEvent(new CustomEvent('lexicon:latin-entry',{detail:{raw:next.latin_raw,head:stripQuantity(plain(parseGaffiotMarkup(next.latin))).trim().replace(/[,;:]+$/u,'').trim()}}));
   }catch(error){if(token===entrySeq)status(error.message);}
 }
 export async function openOrdinal(ordinal){
@@ -222,6 +222,7 @@ function refreshStudy(){
   paintStudy($('latin-analysis'),lastStudy.analysis,lastStudy.study,{
     correction:c=>c.sourceId&&preference('collatinus:teacher:'+lexicon.identity.candidateKey(c))
   });
+  if(!$('reading').hidden)dispatchEvent(new Event('lexicon:latin-study'));
 }
 async function search({exactOnly=false,back=false,restoreOrdinal=null,savedCandidates=null,dictionary=false}={}){
   if(busy)return;

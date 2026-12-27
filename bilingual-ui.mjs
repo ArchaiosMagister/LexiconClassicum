@@ -1,3 +1,4 @@
+import {showUsage} from './word-use.mjs';
 import {latinDisplay,latinSpellings} from './latin-display.mjs';
 import {identifyUnits} from './people.mjs';
 import {readingVarieties} from './lexicon-greek-tags.mjs';
@@ -109,6 +110,13 @@ $('search-form').addEventListener('submit',()=>{
     setGreekInput(common.value);void search();
   }
 });
+function lookupNeighbour(word){
+ const field=mode==='grc'?greekInput:common;
+ if(mode==='grc')setGreekInput(word);
+ else field.value=word;
+ field.form.requestSubmit();
+ field.scrollIntoView({block:'center'});
+}
 for(const button of $('examples').querySelectorAll('button')){
   button.onclick=()=>{
     if(mode!=='auto'&&mode!==button.lang)setMode('auto');
@@ -304,10 +312,12 @@ async function openArticle(ordinal,token=sequence){
  try{
   const row=await core.readEntry(ordinal,{language:'grc'});if(token!==sequence||selected!==entrySeq)return;entry=row;
   $('grc-entry-head').textContent=row.head.replace(/,\s*$/u,'');$('grc-entry').hidden=false;$('grc-meaning').value='';$('grc-entry-paradigms').replaceChildren();$('grc-paradigm-details').open=false;updateFavorite();
-  $('grc-entry-article-original').open=matchMedia('(min-width:1000px)').matches;
+  $('grc-entry-article-original').open=false;
   $('grc-senses-panel').open=false;
   const raw=row.fields[0].text;renderBaillyMarkup($('grc-entry-article'),raw);$('grc-entry-source').textContent=raw;
-  const p=parseBaillyArticle(row),evidence=$('grc-entry-evidence');evidence.replaceChildren();editorial=p;renderMeanings(extractBaillyMeanings(row,p));
+  const p=parseBaillyArticle(row),evidence=$('grc-entry-evidence');evidence.replaceChildren();editorial=p;
+  renderMeanings(extractBaillyMeanings(row,p));
+  showUsage('grc',p.head.base,lookupNeighbour,senses[0]?.text);
   for(const h of p.nominal){const n=node('p',h.text);n.lang='grc';evidence.append(n);}
   if(p.forms.length){
    const line=node('div',null,'lex-bailly-evidence');line.dataset.expandedOnly='';line.append(node('small','Formas explícitas de Bailly'));
@@ -473,6 +483,12 @@ $('reverse-form').onsubmit=async event=>{
      else{common.value=row.lemma;common.form.requestSubmit();}
     });
     card.append(title,category,node('p',row.note?row.meaning+' ('+row.note+')':row.meaning),open);
+    if(row.example){
+     const line=node('p'),phrase=node('i',row.example.phrase);
+     phrase.lang=lang;
+     line.append(phrase,' «'+row.example.translation+'»');
+     card.insertBefore(line,open);
+    }
     (row.score===2?related:column).append(card);
    }
    if(related.childElementCount>1)column.append(related);
@@ -496,7 +512,9 @@ $('reverse-form').onsubmit=async event=>{
 };
 setMode(mode);
 // Latin reader retains its existing dictionary, copy and translation pipeline.
-addEventListener('lexicon:latin-entry',e=>{latinHead=e.detail.head;latinSeq++;$('latin-paradigms').open=false;$('latin-paradigm-list').replaceChildren();});
+addEventListener('lexicon:latin-entry',e=>{latinHead=e.detail.head;latinSeq++;
+ showUsage('la',e.detail.raw,lookupNeighbour,$('article').querySelector('.fr-fragment')?.textContent);
+ $('latin-paradigms').open=false;$('latin-paradigm-list').replaceChildren();});
 $('latin-paradigms').addEventListener('toggle',async()=>{
  const panel=$('latin-paradigms'),host=$('latin-paradigm-list'),head=(latinHead??'').replace(/^\d+\s+/u,'').trim(),token=latinSeq;
  if(!panel.open||!head||host.childNodes.length)return;

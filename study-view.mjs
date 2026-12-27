@@ -67,14 +67,32 @@ export function paintStudy(container,analysis,study,{correction=()=>null}={}){
     const key=[row.index,row.lexicalId,row.lemma,meaning].join('|');
     if(seen.has(key))continue;
     seen.add(key);
+    head.dataset.lemma=row.lemma;
     heading.append(head);
     if(meaning){
-      const gloss=element('span',(row.meaningLanguage==='en'?'Inglés · ':'')+meaning,'study-meaning');
-      gloss.lang=row.provisional?'':row.meaningLanguage??'es';heading.append(gloss);
+      const gloss=element('span',meaning,'study-meaning');
+      gloss.lang=corrected?'es':row.provisional?'':row.meaningLanguage??'es';
+      if(corrected)gloss.dataset.teacher='';
+      if(gloss.lang==='en'){
+        const foreign=element('details',null,'study-gloss');
+        foreign.append(element('summary','Glosa en inglés'),gloss);
+        heading.append(foreign);
+      }else heading.append(gloss);
     }
     heading.append(element('small',source),logeion(row.lemma,false));
     const box=element('div',null,'study-entry');
     box.append(heading);
+    if(!corrected&&row.senses){
+      const uses=element('details',null,'study-gloss'),list=element('ol');
+      for(const {meaning,phrase,translation} of row.senses){
+        const item=element('li'),example=element('i',phrase);
+        example.lang=language;
+        item.append(element('strong',meaning),' · ',example,' «'+translation+'»');
+        list.append(item);
+      }
+      uses.append(element('summary','Acepciones y ejemplos de uso'),list);
+      box.append(uses);
+    }
     const lines=schoolLines(language,row,c??row,citations[row.index]??row.info);
     for(const line of lines)box.append(readingButton({...line,text:display(line.text)},panel));
     if(!lines.length){
@@ -82,7 +100,7 @@ export function paintStudy(container,analysis,study,{correction=()=>null}={}){
     }
     if(!corrected&&row.detail&&row.detail!==meaning){
       const more=element('details',null,'study-gloss');
-      more.append(element('summary','Más significados'),element('p',row.detail));
+      more.append(element('summary',row.senses?'Glosa de origen':'Más significados'),element('p',row.detail));
       box.append(more);
     }
     (strict&&c?.exact===false?variants:panel).append(box);

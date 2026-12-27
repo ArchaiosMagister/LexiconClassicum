@@ -1224,9 +1224,9 @@ export function schoolGlosses(entries,tokens){
  });
 }
 
-export function probabilisticReadings(tokens,text,prior=deterministicReadings(tokens,text)){
+export function probabilisticReadings(tokens,text,prior=deterministicReadings(tokens,text),constructions){
  if(typeof text!=='string'||!Array.isArray(tokens)||tokens.some((t,i)=>!t||t.w!==text.slice(t.s,t.e)||i&&t.s<tokens[i-1].e))return [];
- return predict(tokens,text,prior.concat(editorialGreek(text)));
+ return predict(tokens,text,prior.concat(editorialGreek(text)),constructions);
 }
 export function contextualReadings(tokens,text){
  const prior=deterministicReadings(tokens,text);

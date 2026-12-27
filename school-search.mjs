@@ -1,3 +1,4 @@
+import {spanishSenses} from './spanish-senses.mjs';
 import {fold} from './core.mjs';
 import {schoolGloss} from './recovery.mjs';
 import {revisedLatinEntries,schoolGlossParts} from './revised-latin.mjs';
@@ -10,7 +11,9 @@ const headKey=(lang,s)=>lang==='la'?fold(s):s.normalize('NFC').replaceAll('ϐ','
 export function schoolIndex(data){
   const heads={la:new Map(),grc:new Map()},rows=[];
   function add(lang,id,lemma,raw,pos,genitive,source=lang){
-    const {meaning,note}=schoolGlossParts(raw,source+':'+id);
+    const {meaning:original,note}=schoolGlossParts(raw,source+':'+id);
+    const curated=spanishSenses(lang,id,lemma);
+    const meaning=curated?.meaning??original;
     if(!usableGloss(meaning)||!lemma)return;
     const key=headKey(lang,lemma);
     const list=heads[lang].get(key)??[];
@@ -18,7 +21,10 @@ export function schoolIndex(data){
     const row={lang,id,lemma,meaning,...(note?{note}:{}),pos,genitive,taught};
     list.push(row);
     heads[lang].set(key,list);
-    rows.push([row,meaning.split(/[,;\/]/u).map(spanish).filter(Boolean)]);
+    const terms=(meaning===original?meaning:meaning+';'+original).split(/[,;\/]/u).map(spanish).filter(Boolean);
+    const examples=curated?.senses.map(s=>({...s,query:spanish(s.translation),
+      terms:s.meaning.replace(/\s*\([^)]*\)/gu,'').split(',').map(spanish)}));
+    rows.push([row,terms,examples]);
   }
   const seen=new Set();
   for(const list of data['collatinus-school-glosses'].values()){
@@ -42,10 +48,13 @@ export function schoolIndex(data){
   function search(query){
     const q=spanish(query),groups={la:[],grc:[]};
     if(!q)return groups;
-    for(const [row,senses] of rows){
+    for(const [row,senses,examples] of rows){
       const index=senses.indexOf(q);
-      const score=index===0?0:index>0?1:senses.some(s=>(' '+s+' ').includes(' '+q+' '))?2:3;
-      if(score<3)groups[row.lang].push({...row,score});
+      const example=examples?.find(s=>s.query===q||s.terms.includes(q))??
+        (q.includes(' ')?examples?.find(s=>(' '+s.query+' ').includes(' '+q+' ')):null);
+      const score=index===0?0:index>0||example?.query===q||example?.terms.includes(q)?1:example?2:senses.some(s=>(' '+s+' ').includes(' '+q+' '))?2:3;
+      if(score<3)groups[row.lang].push({...row,score,...(example?{
+        example:{phrase:example.phrase,translation:example.translation}}:{})});
     }
     for(const group of Object.values(groups)){
       group.sort((a,b)=>a.score-b.score||Number(/^\p{Lu}/u.test(a.lemma))-Number(/^\p{Lu}/u.test(b.lemma))||Number(b.taught)-Number(a.taught)||a.meaning.length-b.meaning.length||a.lemma.localeCompare(b.lemma));
