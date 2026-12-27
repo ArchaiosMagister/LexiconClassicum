@@ -189,3 +189,8 @@ test('formas clásicas con caso, acento grave y ambigüedad verbal',()=>{
  assert.equal(get('Gitona','la').lemma,'Giton');
  assert.ok(latinVariants('adspersos').includes('aspersos'));
 });
+test('un candidato sin lema utilizable no impide recuperar el infinitivo compuesto',()=>{
+ const rows=resolveVocabulary({language:'grc',input:'συνδιαθεῖναι',candidates:[{dictionaryMatches:[]}]},{});
+ assert.equal(rows[0].lemma,'συνδιατίθημι');
+ assert.deepEqual(rows[0].readings[0].moods,['infinitive']);
+});

@@ -243,9 +243,14 @@ export function resolveVocabulary({language,input,candidates=[]},indices){
     const fallback=latinSchoolForms.get(fold(input));
     if(fallback)rows.unshift({...fallback,readings:fallback.readings.map(raw=>parseMorphology(raw))});
   }
-  if(!candidates.length&&!rows.some(r=>r.readings?.length)){
+  if(!rows.some(r=>r.readings?.length||candidates[r.index]?.readings?.length)){
     const entry=classical.get(language+':'+(latin?input:greekKey(input)));
-    if(entry)rows.unshift({...entry,readings:entry.readings.map(s=>parseMorphology(s))});
+    if(entry){
+      const same=rows.find(r=>r.lemma===entry.lemma&&r.index==null);
+      const detail={...entry,readings:entry.readings.map(s=>parseMorphology(s))};
+      if(same)Object.assign(same,detail);
+      else rows.unshift(detail);
+    }
   }
   const supplement=corpusEntry(language,input);
   if(supplement&&(supplement.alternative||!rows.some(r=>r.meaning)||supplement.source==='Numeración griega')){
