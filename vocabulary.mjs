@@ -142,6 +142,35 @@ function readerRows(reader,lemma,id,relaxed=false){
   return heads.flatMap(head=>(get(reader.byHead,head)??[]).map(i=>[String(i),reader.dict[i]]));
 }
 
+// Reviewed classical forms. Keep breathings and capitals on personal names.
+// Never infer a name from a bare ending or displace a native reading.
+const classical=new Map();
+function addForm(language,form,lemma,meaning,pos,...readings){
+ const k=language==='la'?form:greekKey(form);
+ classical.set(language+':'+k,{lemma,meaning,pos,source:'Lexicon · suplemento clásico',readings});
+}
+for(const [lemma,meaning] of [['Ἀλκμαιωνίδης','alcmeónida'],['Εὐρυπωντίδης','euripóntida']]){
+ const stem=lemma.slice(0,-2);
+ for(const [suffix,cas,num] of [['ης','nominativo','singular'],['ου','genitivo','singular'],['ῃ','dativo','singular'],['ην','acusativo','singular'],['αι','nominativo','plural'],['ας','acusativo','plural']]){
+  addForm('grc',stem+suffix,lemma,meaning,'n',cas+' masculino '+num);
+ }
+}
+for(const [word,lemma,meaning,cas] of [
+ ['Εὐρυπῶν','Εὐρυπῶν','Euriponte','nominativo'],
+ ['Σολεύς','Σολεύς','natural de Solos','nominativo'],
+ ['Φιλήβῳ','Φίληβος','Filebo','dativo'],
+ ['Θέωλον','Θέωλος','Teoro (pronunciación de Alcibíades)','acusativo']
+])addForm('grc',word,lemma,meaning,'n',cas+' masculino singular');
+addForm('grc','Ῥόδιος','Ῥόδιος','rodio, de Rodas','a','nominativo masculino singular');
+addForm('grc','συνδιαθεῖναι','συνδιατίθημι','disponer conjuntamente','v','infinitivo de aoristo activo');
+addForm('grc','ἐπετρόπευον','ἐπιτροπεύω','ejercer la tutela','v','imperfecto de indicativo activo, 1ª pers. singular','imperfecto de indicativo activo, 3ª pers. plural');
+addForm('grc','ἠμπίσχοντο','ἀμπίσχω','vestir, envolver','v','imperfecto de indicativo medio pasivo, 3ª pers. plural');
+addForm('grc','συνεγκλειομένων','συνεγκλείω','encerrar juntos','v','participio de presente medio pasivo, genitivo masculino femenino neutro plural');
+addForm('grc','κοινογαμίων','κοινογαμία','comunidad de esposas','n','genitivo femenino plural');
+for(const [word,cas] of [['Giton','nominativo'],['Gitona','acusativo'],['Gitonis','genitivo'],['Gitoni','dativo'],['Gitone','ablativo']]){
+ addForm('la',word,'Giton','Gitón','n',cas+' masculino singular');
+}
+
 export function resolveVocabulary({language,input,candidates=[]},indices){
   const split=language==='grc'&&splitEditorial(input);
   if(split)return split.map(row=>({...row}));
@@ -213,6 +242,10 @@ export function resolveVocabulary({language,input,candidates=[]},indices){
   if(latin&&!rows.some(r=>r.meaning)){
     const fallback=latinSchoolForms.get(fold(input));
     if(fallback)rows.unshift({...fallback,readings:fallback.readings.map(raw=>parseMorphology(raw))});
+  }
+  if(!candidates.length&&!rows.some(r=>r.readings?.length)){
+    const entry=classical.get(language+':'+(latin?input:greekKey(input)));
+    if(entry)rows.unshift({...entry,readings:entry.readings.map(s=>parseMorphology(s))});
   }
   const supplement=corpusEntry(language,input);
   if(supplement&&(supplement.alternative||!rows.some(r=>r.meaning)||supplement.source==='Numeración griega')){

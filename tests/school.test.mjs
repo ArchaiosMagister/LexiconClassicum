@@ -181,3 +181,11 @@ test('ἄλγε᾽ conserva el plural épico del sustantivo neutro',()=>{
  const lines=schoolLines('grc',{lemma:'ἄλγος',pos:'a'},candidate);
  assert.match(lines[0].text,/sustantivo, ἄλγος, ἄλγους, acusativo, neutro, plural/u);
 });
+test('formas clásicas con caso, acento grave y ambigüedad verbal',()=>{
+ const get=(input,language='grc')=>resolveVocabulary({language,input},{})[0];
+ assert.equal(get('Σολεὺς').lemma,'Σολεύς');
+ assert.equal(get('Εὐρυπωντίδας').readings[0].grammaticalCases[0],'accusative');
+ assert.equal(get('ἐπετρόπευον').readings.length,2);
+ assert.equal(get('Gitona','la').lemma,'Giton');
+ assert.ok(latinVariants('adspersos').includes('aspersos'));
+});
