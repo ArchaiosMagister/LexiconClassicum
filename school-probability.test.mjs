@@ -53,3 +53,45 @@ test('un artículo puede preceder a otro grupo y se respeta la acentuación de �
  accent.tokens[1].cands.push({lemma:'τίς',lid:8,morphos:['nominativo singular']});
  assert.deepEqual(rules.probabilisticReadings(accent.tokens,accent.text),[]);
 });
+test('régimen con grafías de imprenta y genitivos griegos',()=>{
+ for(const [prep,w,l,cas] of [
+  ['præter','omnia','omnis','acusativo'],['ſine','cura','cura','ablativo'],
+  ...['μέχρι','ἄχρι','ἐνώπιον','ἐϰ','εἰϲ'].map(p=>[p,p==='εἰϲ'?'τά':'τῆς','ὁ',p==='εἰϲ'?'acusativo':'genitivo'])
+ ]){
+  const {tokens,text}=sample(prep,w,l,[cas+' singular','dativo plural']);
+  const [hit]=rules.probabilisticReadings(tokens,text,[]);
+  assert.equal(hit?.morpho,cas+' singular',prep);
+  assert.equal(hit.evidence.previous,prep);
+  assert.equal(text.slice(hit.start,hit.end),w);
+  assert.equal(hit.certified,false);
+  tokens[1].locked=true;
+  assert.deepEqual(rules.probabilisticReadings(tokens,text,[]),[]);
+ }
+});
+test('secundum necesita una lectura preposicional inequívoca',()=>{
+ const {tokens,text}=sample('secundum','animal','animal',['nominativo singular','acusativo singular']);
+ const run=()=>rules.probabilisticReadings(tokens,text,[]);
+ assert.deepEqual(run(),[]);
+ tokens[0].cands=[{lid:1,pos:'r',lemma:'secundum'},{lid:2,pos:'a',lemma:'secundus'}];
+ assert.deepEqual(run(),[]);
+ tokens[0].sel={lid:2};
+ assert.deepEqual(run(),[]);
+ tokens[0].sel={lid:1};
+ assert.equal(run()[0]?.morpho,'acusativo singular');
+});
+test('el régimen solo separa lemas nominales con un candidato compatible',()=>{
+ for(const [prep,w,l,alt] of [['ad','mare','mare','mas'],['εἰς','πόλεμον','πόλεμος','πολεμέω']]){
+  const {tokens,text}=sample(prep,w,l,['nominativo singular','acusativo singular']);
+  const other={lemma:alt,lid:8,morphos:['dativo singular']};
+  tokens[1].cands.unshift(other);
+  const run=()=>rules.probabilisticReadings(tokens,text,[]);
+  const [hit]=run();
+  assert.equal(hit?.lid,7);
+  assert.equal(hit.evidence.lemma,null);
+  assert.equal(hit.evidence.case.label,'Acc');
+  for(const readings of [[],['acusativo singular'],['verbo'],['dativo singular','infinitivo']]){
+   other.morphos=readings;
+   assert.deepEqual(run(),[]);
+  }
+ }
+});
