@@ -61,7 +61,10 @@ export async function analyzeWords(words,{language='la',order='ranked'}={}){
       const c=item.candidates[row.index];
       const info=citations.get(c)??row.info;
       const lines=schoolLines(language,row,c?.readings?.length||!row.readings?c??row:row,info);
-      return {lemma:row.lemma,sourceId:c?.sourceId??row.lexicalId??null,schoolId:row.schoolId,source:row.source,credit:row.credit,
+      // Collatinus indexes both the defective odi and regular odio under odio.
+      // Keep the native identifier and align the school lemma with its citation.
+      const lemma=language==='la'&&row.lemma==='odio'&&/^odi\s+–/u.test(lines[0]?.entry)?'odi':row.lemma;
+      return {lemma,sourceId:c?.sourceId??row.lexicalId??null,schoolId:row.schoolId,source:row.source,credit:row.credit,
         meaning:row.meaning,...(row.senses?{senses:row.senses}:{}),...(row.note?{note:row.note,lexicalNote:row.note}:{}),
         meaningLanguage:row.provisional?'und':row.meaningLanguage||'es',
         provisional:!!row.provisional,exact:c?.exact??null,pos:row.pos,via:c?.via,

@@ -136,3 +136,24 @@ test('los homógrafos nominales conservan la lectura de caso compatible',()=>{
  assert.notEqual(read('τῆς, τρυφῆς')?.lemma,'τρυφή');
  assert.notEqual(read('ἡμέρας')?.lemma,'ἡμέρα');
 });
+
+test('el régimen discrimina lemas nominales sin cruzar puntuación ni decisiones',()=>{
+ const words=[{s:0,e:2,w:'de',cands:[{pos:'r',lemma:'de',lid:1,morphos:['']}]},
+  {s:3,e:7,w:'oris',cands:[{pos:'n',lemma:'os',lid:2,morphos:['genitivo singular']},
+   {pos:'n',lemma:'ora',lid:3,morphos:['ablativo plural','dativo plural']}]}];
+ const pick=(s='de oris')=>rankSentence(words,s).find(h=>h.start===3);
+ assert.equal(pick().lemma,'ora');
+ assert.equal(pick().case,'Abl');
+ assert.notEqual(pick('de,oris')?.lemma,'ora');
+ words[1].manual=true;
+ assert.equal(pick(),undefined);
+});
+test('quam con superlativo y sustantivo griego con artículo',()=>{
+ const token=(w,s,cands)=>({w,s,e:s+w.length,cands:cands.map(([lemma,pos,r],lid)=>({lemma,pos,lid,exact:true,morphos:[r]}))});
+ const latin=[token('quam',0,[['qui','p','acusativo femenino singular'],['quam','d','']]),
+  token('plurimos',5,[['multus','a','acusativo masculino plural, superlativo']])];
+ assert.equal(rankSentence(latin,'quam plurimos')[0].lemma,'quam');
+ const greek=[token('τὴν',0,[['ὁ','a','acusativo femenino singular']]),
+  token('γῆν',4,[['Γαῖα','n','acusativo femenino singular'],['γῆ','n','acusativo femenino singular']])];
+ assert.equal(rankSentence(greek,'τὴν γῆν').at(-1).lemma,'γῆ');
+});

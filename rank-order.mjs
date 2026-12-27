@@ -78,6 +78,14 @@ const articles=new Map([
 const grammaticalGreek=new Set(['τε','ὁ','σύ','ἐγώ','ὦ']);
 function greekReading(t,w,c,m,prev,base,nominals){
  const article=nominals&&articles.get(prev);
+ // A lower-case common noun after its article can compete with a
+ // personification. Require agreement and an exact, unique common reading.
+ if(article&&/^\p{Ll}/u.test(t.w)&&c.pos==='n'&&/^\p{Lu}/u.test(c.lemma)){
+  const [target,gender,number]=article;
+  const common=t.cands.filter(x=>x.pos==='n'&&/^\p{Ll}/u.test(x.lemma)&&x.exact===true&&
+   !x.provisional&&x.lid!=null&&x.morphos?.some(s=>caseOf(s)===target&&s.includes(gender)&&s.includes(number)));
+  if(common.length===1)return {...common[0],target};
+ }
  if(article&&!base&&c.pos==='v'){
   const [target,gender,number]=article;
   const nouns=t.cands.filter(x=>x.pos==='n'&&x.exact===true&&!x.provisional&&x.lid!=null&&
@@ -130,6 +138,40 @@ function copular(rows,words,i,text){
 
 const accusativeIndex=String(labels.indexOf('Acc'));
 const emptyScores=new Array(6).fill(0);
+// Prefer an unambiguous syntactic fit, retaining every competing reading.
+function latinContext(rows,words,i,text){
+ const {t}=rows[i];
+ const adjacent=j=>rows[j]&&!rows[j].fixed&&/^\s+$/u.test(j<i?
+  text.slice(rows[j].t.e,t.s):text.slice(t.e,rows[j].t.s));
+ const unique=predicate=>{
+  const hits=t.cands.filter(predicate);
+  return hits.length===1&&!hits[0].provisional&&hits[0].lid!=null?hits[0]:null;
+ };
+ const target=governors.la.get(words[i-1]);
+ if(target&&rows[i-1]?.c?.pos==='r'&&adjacent(i-1)&&
+    t.cands.every(x=>['n','a','p','ap'].includes(x.pos)&&x.morphos?.some(caseOf))){
+  const lead=unique(x=>x.morphos.some(r=>caseOf(r)===target));
+  if(lead)return {lead,target};
+ }
+ // Quam intensifies a superlative, including adverbial superlatives.
+ if(words[i]==='quam'&&adjacent(i+1)&&rows[i+1].t.cands?.some(x=>x.morphos?.some(r=>r.includes('superlativo')))){
+  const lead=unique(x=>x.lemma==='quam'&&x.pos==='d');
+  if(lead)return {lead};
+ }
+ if(words[i]==='quo'&&words[i+1]==='usque'&&adjacent(i+1)){
+  const lead=unique(x=>x.lemma==='quo'&&x.pos==='cd');
+  if(lead)return {lead};
+ }
+ // A feminine possessive supports an abstract noun in -ia over
+ // a neuter plural participle. Require an overt singular ablative option.
+ if(/ia$/u.test(words[i])&&t.cands.some(x=>x.pos==='v'&&x.morphos?.some(r=>/participio.*neutro plural/u.test(r)))&&
+    [i-1,i+1].some(j=>adjacent(j)&&/^(meus|tuus|suus|noster|vester)$/iu.test(rows[j].c?.lemma)&&
+     rows[j].c.morphos?.some(r=>/ablativo femenino singular/u.test(r)))){
+  const lead=unique(x=>x.pos==='n'&&x.morphos?.includes('ablativo singular'));
+  if(lead)return {lead};
+ }
+}
+
 function segment(ts,lang,prior,profile,text,patterns){
  const m=model(lang);
  // Lowercase Latin already in the model alphabet needs no Unicode folding.
@@ -213,6 +255,16 @@ function segment(ts,lang,prior,profile,text,patterns){
   best=best.path;
   if(fixed||!c||c.lid==null||t.sel?.morpho||c.provisional||hint?.morpho)continue;
   if(z==='x'&&t.cands.length<2)continue;
+  if(nominals&&lang==='la'&&!hint&&!t.sel&&t.cands.length>1){
+   const match=latinContext(rows,words,i,text);
+   if(match){
+    const {lead,target}=match;
+    const readings=target?lead.morphos.filter(r=>caseOf(r)===target):[];
+    result.push({start:t.s,end:t.e,word:t.w,lid:lead.lid,lemma:lead.lemma,case:target??null,
+     morpho:readings.length===1?readings[0]:'',certified:false,model:'UD-order/2',caseConsensus:false});
+    continue;
+   }
+  }
   const object=nominals&&lang==='la'&&labels[options[0]]==='Nom'&&options.includes(accusativeIndex)&&
    !hint&&i>0&&!rows[i-1].fixed&&rows[i-1].c?.pos==='r'&&governors.la.get(words[i-1])==='Acc'&&
    /^\s+$/u.test(text.slice(rows[i-1].t.e,t.s));
