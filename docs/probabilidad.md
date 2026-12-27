@@ -147,3 +147,5 @@ El control conserva las propuestas anteriores y no detectó pérdidas frente a l
 | Concordancia de participio | 112 | 31 |
 
 Se comprueba el nexo marcado como `mark` con el modo esperado, admitiendo el predicado de una cópula o auxiliar. En los absolutos se exige sujeto del participio y una cláusula adverbial. En otras concordancias se cuenta el sujeto del participio o la modificación nominal mediante `acl` o `amod`. En 28 casos adicionales el participio y el nombre dependen de la misma palabra. Eso no basta para confirmar la relación. La ausencia de una dependencia directa puede obedecer a la convención del corpus o a una asociación incorrecta. Los indicios no deben usarse como árboles sintácticos ni como selecciones automáticas.
+
+[Modelo de casos latinos especiales y evaluación con LASLA](casos-especiales.md)

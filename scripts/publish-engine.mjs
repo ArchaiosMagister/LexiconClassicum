@@ -8,7 +8,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 export async function publishEngine(out){
   const files=new Map(),hash=createHash('sha256');
   const shell=await readFile(join(root,'sw.js'),'utf8');
-  const names=new Set([...RUNTIME,'school-engine.mjs','rank-order.mjs','rank-consensus.mjs','rank-reader.mjs','vocative-guard.mjs','rank-features.mjs','rank-la.mjs','rank-grc.mjs','school-context.mjs','probability.mjs','proiel-counts.mjs','context-counts.mjs','participle-counts.mjs','finite-counts.mjs','distance.mjs','clauses.mjs','dependencies.mjs','dependency-features.mjs','dependency-model.mjs','link-priors.mjs','link-extension.mjs','link-context.mjs','school-units.mjs','school-pau.mjs','school-recognizer.mjs','school-course.mjs',...[...shell.matchAll(/'\.\/([\w./-]+\.m?js)'/gu)].map(m=>m[1])]);
+  const names=new Set([...RUNTIME,'school-engine.mjs','rank-order.mjs','rank-consensus.mjs','rank-reader.mjs','vocative-guard.mjs','rank-features.mjs','rank-la.mjs','rank-grc.mjs','school-context.mjs','probability.mjs','special-cases.mjs','special-weights.mjs','proiel-counts.mjs','context-counts.mjs','participle-counts.mjs','finite-counts.mjs','distance.mjs','clauses.mjs','dependencies.mjs','dependency-features.mjs','dependency-model.mjs','link-priors.mjs','link-extension.mjs','link-context.mjs','school-units.mjs','school-pau.mjs','school-recognizer.mjs','school-course.mjs',...[...shell.matchAll(/'\.\/([\w./-]+\.m?js)'/gu)].map(m=>m[1])]);
   for(const name of [...names].sort()){
     if(name.includes('..'))throw Error('Ruta del motor no válida');
     let source=await readFile(join(root,name),'utf8');

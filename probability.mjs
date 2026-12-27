@@ -1,3 +1,5 @@
+import specialWeights from './special-weights.mjs';
+import {specialReadings} from './special-cases.mjs';
 import {clauseReadings} from './clauses.mjs';
 import {distanceReadings} from './distance.mjs';
 import finiteCounts from './finite-counts.mjs';
@@ -104,6 +106,8 @@ export function predict(tokens,text,prior=[],constructions){
  addFinite(tokens,text,prior,out);
  for(const h of distanceReadings(tokens,text,[...prior,...out],{language,norm,protectedToken}))out.push(h);
  for(const h of clauseReadings(tokens,text,[...prior,...out],{language,norm,protectedToken},constructions))out.push(h);
+ const taken=new Set([...prior,...out].map(h=>h.start));
+ out.push(...specialReadings(tokens,text,taken,specialWeights,{caseOf,protectedToken}));
  out.sort((a,b)=>a.start-b.start);
  return out;
 }
