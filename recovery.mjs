@@ -32,6 +32,9 @@ export function latinVariants(word){
   const offer=(pattern,replacement)=>{if(pattern.test(word))proposals.add(word.replace(pattern,replacement));};
   offer(/([ai])s(se(?:m|s|t|mus|tis|nt)?|ti(?:s)?)$/iu,'$1vis$2');
   offer(/([ao])r(am|as|at|amus|atis|ant|im|is|it|imus|itis|int|o|unt)$/iu,'$1ver$2');
+  // Before s + consonant the prefix ad- can lose d without gemination.
+  // Offer only known stem families, then require a real analyzer hit.
+  offer(/^ad(?=s(?:pir|pic|pec|cri|tru|cen|tan|tit))/iu,'a');
   offer(/^ad([sc])/iu,'a$1$1');
   offer(/^in([mpb])/iu,'im$1');
   offer(/^ptolom/iu,'Ptolem');

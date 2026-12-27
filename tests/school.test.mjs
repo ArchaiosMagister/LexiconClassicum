@@ -164,3 +164,11 @@ test('Perfectos escolares, nu móvil y revisión por identidad',()=>{
  assert.match(read(6804),/aprender/);
  assert.equal(read(6805),'');
 });
+
+test('ad- ante s más consonante admite la grafía simplificada',()=>{
+ for(const [w,variant] of [['adspirate','aspirate'],['adspicio','aspicio'],['adspectum','aspectum'],['adscripsit','ascripsit']]){
+  assert.ok(latinVariants(w).includes(variant));
+ }
+ assert.ok(!latinVariants('adsunt').includes('asunt'));
+ assert.ok(!latinVariants('adsum').includes('asum'));
+});
