@@ -1,3 +1,4 @@
+import {compact} from './reading-groups.mjs';
 import {latinDisplay,latinSpellings} from './latin-display.mjs';
 import {schoolLines} from './school-analysis.mjs';
 import {vocabulary,spanishPreviews} from './vocabulary-client.mjs';
@@ -94,7 +95,15 @@ export function paintStudy(container,analysis,study,{correction=()=>null}={}){
       box.append(uses);
     }
     const lines=schoolLines(language,row,c??row,citations[row.index]??row.info);
-    for(const line of lines)box.append(readingButton({...line,text:display(line.text)},panel));
+    const groups=compact(lines);
+    let choices=box;
+    if(groups.length<lines.length){
+      for(const text of groups)box.append(element('p',display(text)));
+      choices=element('details');
+      choices.append(element('summary','Elegir entre las '+lines.length+' lecturas'));
+      box.append(choices);
+    }
+    for(const line of lines)choices.append(readingButton({...line,text:display(line.text)},panel));
     if(!lines.length){
       box.append(element('small','Lema de respaldo. No hay análisis flexivo confirmado.'));
     }

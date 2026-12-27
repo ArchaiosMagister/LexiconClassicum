@@ -1,3 +1,4 @@
+import {compact} from './reading-groups.mjs';
 import {dependencies} from './dependencies.mjs';
 export {dependencies};
 import {arbitrateSentence,orderEntries,rankSentence} from './rank-order.mjs';
@@ -69,7 +70,7 @@ export async function analyzeWords(words,{language='la',order='ranked'}={}){
         meaningLanguage:row.provisional?'und':row.meaningLanguage||'es',
         provisional:!!row.provisional,exact:c?.exact??null,pos:row.pos,via:c?.via,
         ...(language==='la'&&info?.rawGrammar?{im:info.rawGrammar}:{}),
-        head:lines[0]?.entry||row.school||row.lemma,lines,morphos:(c?.readings?.length?c.readings:row.readings??[]).map(r=>r.raw)};
+        head:lines[0]?.entry||row.school||row.lemma,lines,groupedLines:compact(lines),morphos:(c?.readings?.length?c.readings:row.readings??[]).map(r=>r.raw)};
     });
     return {schema,language,input:words[i],entries:order==='source'?entries:orderEntries(entries,words[i],language),errors,selected:null};
   });

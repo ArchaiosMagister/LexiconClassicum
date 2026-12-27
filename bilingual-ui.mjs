@@ -1,3 +1,4 @@
+import {compactRaw} from './reading-groups.mjs';
 import {showUsage} from './word-use.mjs';
 import {latinDisplay,latinSpellings} from './latin-display.mjs';
 import {identifyUnits} from './people.mjs';
@@ -242,7 +243,7 @@ function renderAnalysis(analysis,study,open){
  more.append(node('summary','Análisis de Eulexis · variantes y paradigmas'));
  for(const c of analysis.candidates){
    const line=node('div',null,'lex-analysis-line'),label=node('span',candidateLabel(c));label.lang='grc';
-   line.append(label,node('small',c.readings.map(r=>[r.raw,readingVarieties(r).join(', ')].filter(Boolean).join(' · ')).join(' / ')));more.append(line);
+   line.append(label,node('small',compactRaw(c.readings.map(r=>[r.raw,readingVarieties(r).join(', ')].filter(Boolean).join(' · '))).join(' / ')));more.append(line);
  }
  more.append(host);target.append(more);mountParadigmCandidates(host,analysis.candidates,{lexicon,language:'grc'});
  more.open=open;
